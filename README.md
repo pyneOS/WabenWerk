@@ -17,4 +17,4 @@ Offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbs-Imker. Kein Konto, ke
 Prototyp. Varroa-Richtwerte dienen nur der Orientierung – regionale Empfehlungen der Bieneninstitute haben Vorrang.
 
 ## Credits
-- Shine-Button „Durchsicht starten“ adaptiert von [Uiverse.io](https://uiverse.io) (satyamchaudharydev), MIT-Lizenz.
+- Button „Durchsicht starten“ (Form) adaptiert von [Uiverse.io](https://uiverse.io) (satyamchaudharydev), MIT-Lizenz.
