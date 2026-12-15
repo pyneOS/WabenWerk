@@ -234,7 +234,7 @@ html.nt .tsw .sl,html.nt .tsw .sl::before{transition:left .4s,background .4s,box
 .search input::-webkit-search-cancel-button{opacity:.5}
 .search{transition:box-shadow .2s}.search:focus-within{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--honey) 45%,transparent)}
 .tools{display:flex;gap:8px;align-items:center}
-.tools .search{flex:1}
+.tools .search{flex:1;min-width:0}.search input{width:100%}.sortb{flex:none}
 .sortb{border:0;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink2);border-radius:12px;height:42px;padding:0 12px;font:600 13px var(--ff);display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;margin-bottom:10px}
 .sortb svg.i{width:16px;height:16px}
 .fchips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}
@@ -510,19 +510,16 @@ function viewHome(){
  <div class="hero">${honeycomb}<div class="date">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</div><h1>${gr}${vn&&vn!=='Demo'?', '+esc(vn):''}</h1>
  <div class="hb">${beeSvg(true)}</div>
  <div class="kpis"><div><b>${aktiv().length}</b><span>Völker</span></div><div><b>${n1(honig)}<small> kg</small></b><span>Honig ${y}</span></div><div><b>${beh}</b><span>Behandlungen</span></div></div>
- <div class="meadow mlight">${meadow(400,86,18,m+3,false)}</div><div class="meadow mdark">${meadow(400,86,18,m+3,true)}</div></div>
- ${S.voelker.length?wxCard(allStands().find(s=>S.staende[s]?.lat!=null&&standVoelker(s).length)||allStands().find(s=>standVoelker(s).length)):''}${tskCard()}${backupBanner()}
- <div class="card tipc"><div class="ti">${ic('cal')}</div><div><b>${TIPS[m][0]}</b><p>${TIPS[m][1]}</p></div></div>`;
+ <div class="meadow mlight">${meadow(400,86,18,m+3,false)}</div><div class="meadow mdark">${meadow(400,86,18,m+3,true)}</div></div>`;
+ const TIP=`<div class="card tipc"><div class="ti">${ic('cal')}</div><div><b>${TIPS[m][0]}</b><p>${TIPS[m][1]}</p></div></div>`;
  if(!S.voelker.length){
-  return h+`<div class="card empty"><div class="ei">${ic('hive')}</div><h3>Noch keine Völker</h3><p style="margin:0 0 16px">Lege dein erstes Volk an oder sieh dir die App mit Beispieldaten an.</p>
+  return h+TIP+`<div class="card empty"><div class="ei">${ic('hive')}</div><h3>Noch keine Völker</h3><p style="margin:0 0 16px">Lege dein erstes Volk an oder sieh dir die App mit Beispieldaten an.</p>
   <div style="display:grid;gap:8px"><button class="btn" data-act="newVolk">${ic('plus')}Volk anlegen</button><button class="btn sec" data-act="demo">${ic('spark')}Beispieldaten laden</button></div></div>`;
  }
  const todo=[];for(const v of aktiv())for(const c of status(v))if(c[0]==='bad'||c[0]==='warn')todo.push([v,c]);
  todo.sort((a,b)=>(a[1][0]==='bad'?0:1)-(b[1][0]==='bad'?0:1));
  if(todo.length)h+=`<h2>Zu erledigen <span>${todo.length}</span></h2><div class="group">`+todo.map(([v,[k,t]])=>`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile" style="background:var(--${k}l);color:var(--${k})">${ic('alert')}</div><div class="t"><h3>${esc(t)}</h3><div class="s">${esc(v.name)}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
- const TT=termine(),T14=TT.filter(x=>daysUntil(x.d)<=14),TS=T14.length?T14:TT.slice(0,2);
- h+=`<h2>Termine <span>${T14.length?'nächste 14 Tage':TS.length?'demnächst':''}</span></h2>`+(TS.length?`<div class="group">${TS.slice(0,6).map(termRow).join('')}${TT.length>TS.slice(0,6).length?`<div class="lrow small" data-act="allTermine" style="justify-content:center;color:var(--honeyd);font-weight:600">Alle ${TT.length} Termine anzeigen</div>`:''}</div>`:`<div class="card small" style="margin-bottom:12px">Keine anstehenden Termine.</div>`)+
-  (S.cfg.remind==='calendar'?`<button class="linkb" data-act="ics">${ic('cal')}Termine in den Kalender übernehmen</button>`:S.cfg.remind==='notify'?`<button class="linkb" data-act="go" data-to="#/mehr" style="color:var(--mute)">${ic('bell')}Benachrichtigungen sind an</button>`:`<button class="linkb" data-act="go" data-to="#/mehr">${ic('bell')}Erinnerungen einrichten</button>`);
+ h+=tskCard()+backupBanner();
  const stands=[...new Set(aktiv().map(v=>v.stand||'Ohne Stand'))];
  for(const st of stands){
   const vs=aktiv().filter(v=>(v.stand||'Ohne Stand')===st);
@@ -531,6 +528,10 @@ function viewHome(){
    h+=`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile">${ic('hive')}${qdot(v)}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">${esc(base?base[1]:'')}${v.beute?' · '+esc(v.beute):''}</div>${w?`<span class="pill ${w[0]}" style="margin-top:6px">${esc(w[1].replace('Varroa: ','Varroa '))}</span>`:''}</div>${ic('chevR','chev')}</div>`}
   h+='</div>';
  }
+ const TT=termine(),T14=TT.filter(x=>daysUntil(x.d)<=14),TS=T14.length?T14:TT.slice(0,2);
+ h+=`<h2>Termine <span>${T14.length?'nächste 14 Tage':TS.length?'demnächst':''}</span></h2>`+(TS.length?`<div class="group">${TS.slice(0,6).map(termRow).join('')}${TT.length>TS.slice(0,6).length?`<div class="lrow small" data-act="allTermine" style="justify-content:center;color:var(--honeyd);font-weight:600">Alle ${TT.length} Termine anzeigen</div>`:''}</div>`:`<div class="card small" style="margin-bottom:12px">Keine anstehenden Termine.</div>`)+
+  (S.cfg.remind==='calendar'?`<button class="linkb" data-act="ics">${ic('cal')}Termine in den Kalender übernehmen</button>`:S.cfg.remind==='notify'?`<button class="linkb" data-act="go" data-to="#/mehr" style="color:var(--mute)">${ic('bell')}Benachrichtigungen sind an</button>`:`<button class="linkb" data-act="go" data-to="#/mehr">${ic('bell')}Erinnerungen einrichten</button>`);
+ h+=`<h2>Wetter & Saison</h2>`+wxCard(allStands().find(s=>S.staende[s]?.lat!=null&&standVoelker(s).length)||allStands().find(s=>standVoelker(s).length))+TIP;
  const LR=(act,icon,c,t,sub)=>`<div class="lrow" data-act="${act}"><span class="ti2" style="${tint(c)}">${ic(icon)}</span><span class="t">${t}${sub?`<small class="small" style="display:block">${sub}</small>`:''}</span>${ic('chevR','chev')}</div>`;
  h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#2557C9','Völker vergleichen','Ertrag, Sanftmut, Varroa, Schwarmneigung').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${LR('go','map','#2F7D4F','Bienenstände & Karte','Standorte, Trachten, Wanderung').replace('data-act="go"','data-act="go" data-to="#/staende"')}${LR('labels','qr','#57534E','QR-Etiketten drucken','Für alle Beuten')}</div>`;
  const arch=S.voelker.filter(v=>v.aufgeloest);
@@ -589,12 +590,13 @@ function viewVolk(id){
  ${v.notiz?`<p class="small" style="margin:-2px 4px 14px">${esc(v.notiz)}</p>`:''}
  <button class="cta" data-act="add" data-typ="durchsicht" data-id="${id}"><span class="lead">${ic('search')}</span><span class="tx">Durchsicht starten<small>${ds?'Letzte '+(daysSince(ds.datum)===0?'heute':daysSince(ds.datum)===1?'gestern':'vor '+daysSince(ds.datum)+' Tagen'):'Noch keine Durchsicht erfasst'}</small></span>${ic('arrowc','arr')}</button>
  <div class="actions five">${Object.keys(TYP).filter(t=>t!=='durchsicht'&&t!=='wanderung').map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}</div>
- ${v.stand&&!v.aufgeloest?wxCard(v.stand):''}${spark(L)}${jahrCard(v,L)}<h2>Stockkarte <span id="skc"></span></h2>`;
- if(!L.length)return h+`<div class="card empty"><div class="ei">${ic('note')}</div><h3>Noch keine Einträge</h3>Starte mit einer Durchsicht.</div>`;
+ <h2>Stockkarte <span id="skc"></span></h2>`;
+ const AN=`${L.length?`<h2>Auswertung</h2>${spark(L)}${jahrCard(v,L)}`:''}${v.stand&&!v.aufgeloest?wxCard(v.stand):''}`;
+ if(!L.length)return h+`<div class="card empty"><div class="ei">${ic('note')}</div><h3>Noch keine Einträge</h3>Starte mit einer Durchsicht.</div>`+AN;
  if(SK.id!==id)SK={q:'',typ:'alle',asc:false,id};
  const typs=Object.keys(TYP).filter(t=>L.some(e=>e.typ===t));
  h+=`<div class="tools"><label class="search">${ic('search')}<input id="skq" type="search" placeholder="Stockkarte durchsuchen" value="${esc(SK.q)}" autocomplete="off"></label><button class="sortb" data-act="sksort">${ic(SK.asc?'sortUp':'sort')}${SK.asc?'Älteste':'Neueste'}</button></div>
- <div class="fchips">${['alle',...typs].map(t=>`<button data-act="sktyp" data-t="${t}" class="${SK.typ===t?'on':''}">${t==='alle'?'Alle':`<i style="background:${TYP[t].c}"></i>${TYP[t].l}`}</button>`).join('')}</div><div id="tl"></div>`;
+ <div class="fchips">${['alle',...typs].map(t=>`<button data-act="sktyp" data-t="${t}" class="${SK.typ===t?'on':''}">${t==='alle'?'Alle':`<i style="background:${TYP[t].c}"></i>${TYP[t].l}`}</button>`).join('')}</div><div id="tl"></div>`+AN;
  return h;
 }
 /* ---------- Suche ---------- */
