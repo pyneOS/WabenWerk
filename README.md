@@ -1,5 +1,17 @@
-# Stockkarte – Imker-App (Prototyp)
+<p align="center"><img src="logo.svg" alt="Wabenwerk" width="520"></p>
 
-Offline-fähige Web-App (PWA) für Hobby-Imker: Völker, Durchsichten, Varroa-Kontrolle mit Ampel, Behandlungen, Fütterung, Ernte – und ein automatisch geführtes **Bestandsbuch über Tierarzneimittel** (Art. 108 VO (EU) 2019/6) mit Druck/PDF- und CSV-Export.
+# Wabenwerk – die digitale Stockkarte für Imker
 
-Alle Daten bleiben lokal im Browser (localStorage), Sicherung per JSON-Export.
+Offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbs-Imker. Kein Konto, keine Cloud: alle Daten bleiben auf dem eigenen Gerät.
+
+## Funktionen
+- **Völker & Bienenstände** – mit Königinnen-Jahrgang und internationalem Farbcode
+- **Stockkarte** – Durchsicht, Varroa-Kontrolle, Behandlung, Fütterung, Ernte, Notizen
+- **Varroa-Ampel & Verlauf** – Gemüllwindel, Auswaschung oder Puderzucker, mit monatlichen Richtwerten
+- **Bestandsbuch über Tierarzneimittel** (Art. 108 VO (EU) 2019/6) – automatisch geführt, Druck/PDF und CSV-Export
+- **Hinweise** – Schwarmstimmung, weisellos?, Futter knapp, Durchsicht fällig
+- **Saisontipp** für jeden Monat
+- Sicherung als JSON exportieren/importieren
+
+## Status
+Prototyp. Varroa-Richtwerte dienen nur der Orientierung – regionale Empfehlungen der Bieneninstitute haben Vorrang.
