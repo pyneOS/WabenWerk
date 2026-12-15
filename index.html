@@ -290,7 +290,13 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 .scanframe{position:absolute;left:50%;top:42%;width:64vw;max-width:280px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:24px;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 0 100vmax rgba(0,0,0,.45)}
 .scanmsg{position:relative;color:#fff;font-weight:600;margin-bottom:14px;text-align:center;padding:0 20px}
 .scanwrap .btn{position:relative}
-svg.jahr{width:100%;display:block;margin-top:8px}
+.jk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px}.jk div{background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:12px;padding:9px 6px;text-align:center}.jk b{display:block;font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.02em}.jk b small{font-size:12px;font-weight:600;color:var(--mute)}.jk span{font-size:11.5px;color:var(--mute);font-weight:500}
+.jbars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:84px;margin:14px 0 4px;align-items:end}
+.jb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}.jb span{font-size:12px;font-weight:600;color:var(--mute)}.jb.now span{color:var(--honeyd)}
+.jst{width:100%;max-width:20px;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden;min-height:3px;background:color-mix(in srgb,var(--ink) 7%,transparent);gap:1px}.jst i{display:block;min-height:3px}
+.jms{margin-top:8px}.jm{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}.jm>b{font-size:14px;font-weight:600;padding-top:4px}
+.jcs{display:flex;flex-wrap:wrap;gap:6px}.jc{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink2);background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:99px;padding:3px 10px 3px 3px}
+.jci{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}.jci svg.i{width:13px;height:13px;stroke-width:2.2}
 .ynav{display:flex;align-items:center;gap:4px}.ynav b{font-size:14px;min-width:38px;text-align:center}
 .ynav button{border:0;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink2);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;cursor:pointer}
 .ynav button:disabled{opacity:.3}.ynav svg.i{width:15px;height:15px}
@@ -1027,24 +1033,29 @@ function jahrCard(v,L){
  const years=[...new Set([new Date().getFullYear(),...L.map(e=>+e.datum.slice(0,4))])].sort();
  const y=YV[v.id]??new Date().getFullYear();
  const E=L.filter(e=>e.datum.startsWith(y));
- const rows=['durchsicht','varroa','behandlung','fuetterung','ernte',...(E.some(e=>e.typ==='wanderung')?['wanderung']:[])];
- const W=340,LW=76,PR=8,RH=22,H=rows.length*RH+20,cw=(W-LW-PR)/12;
- const doy=d=>{const x=new Date(d+'T12:00'),s=new Date(y,0,1);return (x-s)/864e5};
- const yl=(y%4===0&&y%100!==0)||y%400===0?366:365;
- const X=d=>LW+Math.min(1,Math.max(0,doy(d)/yl))*(W-LW-PR);
- let g=`<svg class="jahr" viewBox="0 0 ${W} ${H}">`;
- for(let i=0;i<12;i++){g+=`<rect x="${LW+i*cw}" y="0" width="${cw}" height="${rows.length*RH}" style="fill:${i%2?'transparent':'color-mix(in srgb,var(--ink) 4%,transparent)'}"/><text x="${LW+i*cw+cw/2}" y="${H-5}" text-anchor="middle" font-size="9" style="fill:var(--mute)">${'JFMAMJJASOND'[i]}</text>`}
- rows.forEach((t,r)=>{const cy=r*RH+RH/2;g+=`<text x="0" y="${cy+3.5}" font-size="10.5" font-weight="600" style="fill:var(--ink2)">${TYP[t].l}</text>`;
-  for(const e of E.filter(e=>e.typ===t)){const x=X(e.datum);
-   if(t==='behandlung'&&(e.dauer||0)>1)g+=`<rect x="${x}" y="${cy-4}" width="${Math.max(4,X(addDays(e.datum,e.dauer))-x)}" height="8" rx="4" fill="${TYP[t].c}" opacity=".85"><title>${esc(e.mittel)} · ${fmt(e.datum)}</title></rect>`;
-   else{const col=t==='varroa'?{ok:'#2F7D4F',warn:'#C77A12',bad:'#BE3A2B'}[varroaLevel(e)]:TYP[t].c;const rr=t==='ernte'?Math.min(8,3+(e.kg||0)/4):t==='fuetterung'?Math.min(7,3+(e.kg||0)/5):3.6;
-    g+=`<circle cx="${x}" cy="${cy}" r="${rr}" fill="${col}" ${t==='ernte'||t==='fuetterung'?'fill-opacity=".8"':''}><title>${esc(evText(e).join(' – '))} · ${fmt(e.datum)}</title></circle>`}}});
- if(y===new Date().getFullYear()){const x=X(today());g+=`<line x1="${x}" x2="${x}" y1="0" y2="${rows.length*RH}" stroke="#E5A12A" stroke-width="1.5" stroke-dasharray="2 3"/>`}
- g+='</svg>';
- const sum=t=>E.filter(e=>e.typ===t);const kg=t=>n1(sum(t).reduce((s,e)=>s+(e.kg||0),0));
- const i=years.indexOf(y);
- return `<div class="card chart"><div class="row"><h3>Jahresübersicht</h3><div class="ynav"><button data-act="yv" data-id="${v.id}" data-y="${years[i-1]??''}" ${i>0?'':'disabled'} aria-label="Vorjahr">${ic('chevL')}</button><b>${y}</b><button data-act="yv" data-id="${v.id}" data-y="${years[i+1]??''}" ${i<years.length-1?'':'disabled'} aria-label="Folgejahr">${ic('chevR')}</button></div></div>${g}
- <div class="small" style="margin-top:4px">${E.length?`${sum('durchsicht').length} ${sum('durchsicht').length===1?'Durchsicht':'Durchsichten'} · ${sum('behandlung').length} ${sum('behandlung').length===1?'Behandlung':'Behandlungen'} · ${kg('ernte')} kg Honig · ${kg('fuetterung')} kg Futter`:'Keine Einträge in diesem Jahr'}</div></div>`;
+ const i=years.indexOf(y),cnt=t=>E.filter(e=>e.typ===t).length,kg=t=>E.filter(e=>e.typ===t).reduce((s,e)=>s+(e.kg||0),0);
+ const MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+ const ORD=['durchsicht','varroa','behandlung','fuetterung','ernte','wanderung','notiz'];
+ const byM=Array.from({length:12},(_,m)=>E.filter(e=>+e.datum.slice(5,7)===m+1));
+ const mx=Math.max(1,...byM.map(x=>x.length)),curM=y===new Date().getFullYear()?new Date().getMonth():-1;
+ const bars=`<div class="jbars">${byM.map((x,m)=>`<div class="jb${m===curM?' now':''}"><div class="jst">${ORD.filter(t=>x.some(e=>e.typ===t)).map(t=>`<i style="flex:${x.filter(e=>e.typ===t).length};background:${TYP[t].c}"></i>`).join('')}</div><span>${'JFMAMJJASOND'[m]}</span></div>`).join('')}</div>`;
+ // Höhe pro Monat setzen
+ let k=0;const barsH=bars.replace(/<div class="jst">/g,()=>`<div class="jst" style="height:${Math.round(byM[k++].length/mx*100)}%">`);
+ const chip=(t,txt,col)=>`<span class="jc"><span class="jci" style="${tint(col||TYP[t].c)}">${ic(TYP[t].i)}</span>${txt}</span>`;
+ const rows=byM.map((x,m)=>{if(!x.length)return '';const c=[];
+  for(const t of ORD){const X=x.filter(e=>e.typ===t);if(!X.length)continue;
+   if(t==='durchsicht')c.push(chip(t,X.length===1?'Durchsicht':X.length+'× Durchsicht'));
+   else if(t==='varroa'){const w=X.map(e=>({e,l:varroaLevel(e)})).sort((a,b)=>({bad:2,warn:1,ok:0}[b.l]-{bad:2,warn:1,ok:0}[a.l]))[0];c.push(chip(t,varroaText(w.e).replace(/ \(.*\)/,''),{ok:'#2F7D4F',warn:'#C77A12',bad:'#BE3A2B'}[w.l]))}
+   else if(t==='behandlung')c.push(chip(t,[...new Set(X.map(e=>e.mittel.split(' ')[0].replace('-Lösung','')))].join(', ')));
+   else if(t==='fuetterung')c.push(chip(t,n1(X.reduce((s,e)=>s+(e.kg||0),0))+' kg Futter'));
+   else if(t==='ernte')c.push(chip(t,n1(X.reduce((s,e)=>s+(e.kg||0),0))+' kg Honig'));
+   else if(t==='wanderung')c.push(chip(t,'nach '+esc(X[X.length-1].nach)));
+   else c.push(chip(t,X.length===1?'Notiz':X.length+' Notizen'))}
+  return `<div class="jm"><b>${MN[m]}</b><div class="jcs">${c.join('')}</div></div>`}).filter(Boolean).reverse().join('');
+ const K=(n,l)=>`<div><b>${n}</b><span>${l}</span></div>`;
+ return `<div class="card chart"><div class="row"><h3>Jahresübersicht</h3><div class="ynav"><button data-act="yv" data-id="${v.id}" data-y="${years[i-1]??''}" ${i>0?'':'disabled'} aria-label="Vorjahr">${ic('chevL')}</button><b>${y}</b><button data-act="yv" data-id="${v.id}" data-y="${years[i+1]??''}" ${i<years.length-1?'':'disabled'} aria-label="Folgejahr">${ic('chevR')}</button></div></div>
+ ${E.length?`<div class="jk">${K(cnt('durchsicht'),cnt('durchsicht')===1?'Durchsicht':'Durchsichten')}${K(cnt('behandlung'),cnt('behandlung')===1?'Behandlung':'Behandlungen')}${K(n1(kg('ernte'))+'<small> kg</small>','Honig')}${K(n1(kg('fuetterung'))+'<small> kg</small>','Futter')}</div>
+ ${barsH}<div class="jms">${rows}</div>`:`<p class="small" style="margin:10px 0 2px">Keine Einträge in ${y}.</p>`}</div>`;
 }
 
 /* ---------- 6. Völker-Vergleich ---------- */
