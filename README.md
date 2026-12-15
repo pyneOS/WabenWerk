@@ -1,6 +1,6 @@
-<p align="center"><img src="logo.svg" alt="Wabenwerk" width="520"></p>
+<p align="center"><img src="logo.svg" alt="WabenWerk" width="520"></p>
 
-# Wabenwerk – die digitale Stockkarte für Imker
+# WabenWerk – die digitale Stockkarte für Imker
 
 Offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbs-Imker. Kein Konto, keine Cloud: alle Daten bleiben auf dem eigenen Gerät.
 

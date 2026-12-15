@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f5a623">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Wabenwerk – digitale Stockkarte für Imker</title>
+<title>WabenWerk – digitale Stockkarte für Imker</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -203,7 +203,7 @@ function viewHome(){
  const y=new Date().getFullYear(),m=new Date().getMonth();
  const honig=S.log.filter(e=>e.typ==='ernte'&&e.datum.startsWith(y)).reduce((s,e)=>s+(e.kg||0),0);
  const beh=S.log.filter(e=>e.typ==='behandlung'&&e.datum.startsWith(y)).length;
- let h=`<div class="brand"><img src="icon.svg" alt="">Waben<span>werk</span></div><h1>Meine Völker</h1><p class="sub">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</p>
+ let h=`<div class="brand"><img src="icon.svg" alt="">Waben<span>Werk</span></div><h1>Meine Völker</h1><p class="sub">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</p>
  <div class="tip"><b>${TIPS[m][0]} · Was jetzt ansteht</b><p>${TIPS[m][1]}</p>
  <svg width="120" height="120" viewBox="0 0 100 100"><g fill="#3b2400">${[[30,30],[60,30],[45,56],[75,56],[15,56],[30,82],[60,82]].map(([x,yy])=>`<polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i+Math.PI/6;return (x+14*Math.cos(a)).toFixed(1)+','+(yy+14*Math.sin(a)).toFixed(1)}).join(' ')}"/>`).join('')}</g></svg></div>`;
  if(!S.voelker.length){
@@ -297,7 +297,7 @@ function viewMehr(){
   <div class="li" data-act="wipe" style="color:var(--bad)"><span>🗑 Alle Daten löschen</span><span class="chev">›</span></div>
  </div>
  <p class="hint">Alle Daten bleiben nur auf diesem Gerät (kein Konto, keine Cloud). Exportiere regelmäßig eine Sicherung.</p>
- <h2>Info</h2><div class="card small">Wabenwerk · Prototyp ${new Date().getFullYear()}<br>Varroa-Ampel nutzt Richtwerte für den natürlichen Milbenfall (Mai 3, Juni–August 10, September 5 Milben/Tag; Befall ≥ 3 % bei Auswaschung). Regionale Empfehlungen der Bieneninstitute haben Vorrang.<br>Königinnen-Farben: internationaler Farbcode (1/6 weiß, 2/7 gelb, 3/8 rot, 4/9 grün, 5/0 blau).</div>
+ <h2>Info</h2><div class="card small">WabenWerk · Prototyp ${new Date().getFullYear()}<br>Varroa-Ampel nutzt Richtwerte für den natürlichen Milbenfall (Mai 3, Juni–August 10, September 5 Milben/Tag; Befall ≥ 3 % bei Auswaschung). Regionale Empfehlungen der Bieneninstitute haben Vorrang.<br>Königinnen-Farben: internationaler Farbcode (1/6 weiß, 2/7 gelb, 3/8 rot, 4/9 grün, 5/0 blau).</div>
  <input type="file" id="imp" accept="application/json,.json" hidden>`;
 }
 
