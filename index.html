@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
+try{if(sessionStorage.wwSplash)document.documentElement.classList.add('nosplash')}catch(e){}
 (function(){var m=matchMedia('(prefers-color-scheme: dark)');
 window.THEME={get pref(){return localStorage.getItem('wabenwerk-theme')||'system'},
  apply:function(anim){var d=this.pref==='dark'||(this.pref==='system'&&m.matches),r=document.documentElement;
@@ -190,6 +191,7 @@ svg.spark{width:100%;height:110px;display:block;margin-top:6px}
 .banner{background:var(--warnl);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:20vh;background:linear-gradient(180deg,#FBF4E6 0%,#F6E6C4 60%,#EED7A6 100%);transition:opacity .55s ease;overflow:hidden}
 #splash.out{opacity:0;pointer-events:none}
+.nosplash #splash{display:none}
 :root{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:ease}
 .tsw{view-transition-name:tsw}::view-transition-group(tsw){animation:none}::view-transition-old(tsw){display:none}::view-transition-new(tsw){animation:none}
@@ -1409,7 +1411,7 @@ addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 render();
 document.addEventListener('change',e=>{if(e.target.matches('.tsw input'))THEME.set(e.target.checked?'dark':'light')});
 document.addEventListener('themechange',()=>{document.querySelectorAll('.tsw input').forEach(i=>i.checked=THEME.dark);const r=document.querySelector(`#themeSeg input[value=${THEME.pref}]`);if(r)r.checked=true});
-(()=>{const sp=$('#splash');$('#spm').innerHTML=`<div class="mlight" style="height:100%">${meadow(400,260,34,11,false)}</div><div class="mdark" style="height:100%">${meadow(400,260,34,11,true)}</div>`;$('#spb').innerHTML=beeSvg(true);
+(()=>{const sp=$('#splash');if(sessionStorage.wwSplash){sp.remove();return}sessionStorage.wwSplash=1;$('#spm').innerHTML=`<div class="mlight" style="height:100%">${meadow(400,260,34,11,false)}</div><div class="mdark" style="height:100%">${meadow(400,260,34,11,true)}</div>`;$('#spb').innerHTML=beeSvg(true);
  const hide=()=>{if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(()=>sp.remove(),700)};
  sp.addEventListener('click',hide);setTimeout(hide,matchMedia('(prefers-reduced-motion:reduce)').matches?600:2600)})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>{syncReminders();bgSync();pruefeTermine()}).catch(()=>{});
