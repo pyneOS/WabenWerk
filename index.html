@@ -184,7 +184,7 @@ function status(v){
   const d=daysSince(ds.datum);
   if(schwarmzeit&&d>9)chips.push(['bad',`Durchsicht fällig (${d} T.)`]);
   else chips.push(['',`Durchsicht vor ${d===0?'heute':d===1?'1 Tag':d+' Tagen'}`.replace('vor heute','heute')]);
-  if(ds.weisel==='bestiftet'||ds.weisel==='verdeckelt')chips.push(['bad','Schwarmstimmung']);
+  if(d<=21&&(ds.weisel==='bestiftet'||ds.weisel==='verdeckelt'))chips.push(['bad','Schwarmstimmung']);
   if(ds.koenigin==='nein'&&ds.stifte==='nein')chips.push(['warn','weisellos?']);
   if(ds.futter==='knapp')chips.push(['warn','Futter knapp']);
  }else chips.push(['','noch keine Durchsicht']);
