@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
+<meta name="theme-color" content="#f5a623">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Stockkarte – Imker-App</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e5e5ea;--honey:#f5a623;--honeyd:#b26a00;--honeyl:#fff4e0;--ok:#248a3d;--okl:#e3f5e8;--warn:#b25000;--warnl:#fff1e0;--bad:#d70015;--badl:#ffe5e8;--r:18px}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#98989d;--line:#38383a;--honeyl:#3a2a10;--okl:#12301a;--warnl:#3a2510;--badl:#3a1418;--honeyd:#ffb340}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 96px)}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 4px}
+h2{font-size:22px;letter-spacing:-.01em;margin:28px 0 10px}
+h3{font-size:17px;margin:0}
+.sub{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tip{background:linear-gradient(135deg,#ffd27a,#f5a623);color:#3b2400;border-radius:var(--r);padding:18px;margin:8px 0 16px;position:relative;overflow:hidden}
+.tip b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-bottom:4px}
+.tip p{margin:0;font-size:16px}
+.tip svg{position:absolute;right:-18px;bottom:-22px;opacity:.18}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.stat{background:var(--card);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--mute)}
+.stand{font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:20px 4px 8px}
+.volk{display:flex;gap:14px;align-items:center;cursor:pointer}
+.volk:active{transform:scale(.99)}
+.hive{width:46px;height:46px;border-radius:12px;background:var(--honeyl);display:grid;place-items:center;flex:none;position:relative}
+.qdot{position:absolute;right:-3px;top:-3px;width:16px;height:16px;border-radius:50%;border:2px solid var(--card)}
+.volk .info{flex:1;min-width:0}
+.volk .meta{color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--mute);white-space:nowrap}
+.chip.ok{background:var(--okl);color:var(--ok)}.chip.warn{background:var(--warnl);color:var(--warn)}.chip.bad{background:var(--badl);color:var(--bad)}
+.chev{color:var(--mute);font-size:22px}
+.btn{appearance:none;border:0;background:var(--honey);color:#2b1a00;font:600 16px/1 inherit;padding:14px 18px;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sec{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost{background:none;color:var(--honeyd);padding:8px 4px}
+.btn.danger{background:var(--badl);color:var(--bad)}
+.btn.wide{width:100%}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.act{background:var(--card);border:0;border-radius:14px;padding:14px 6px;font:600 13px inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.act span{font-size:24px}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--honeyd);font-weight:500;cursor:pointer;background:none;border:0;font-size:17px;padding:4px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tl{position:relative}
+.ev{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:17px;background:var(--bg)}
+.ev .bd{flex:1;min-width:0}
+.ev .dt{font-size:13px;color:var(--mute)}
+.ev .tx{font-size:15px}
+.ev .nt{font-size:14px;color:var(--mute);font-style:italic;margin-top:2px}
+.ev .x{background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer;padding:4px}
+.empty{text-align:center;color:var(--mute);padding:28px 12px}
+.empty .big{font-size:52px;margin-bottom:6px}
+.fab{position:fixed;right:max(20px,calc(50% - 300px));bottom:calc(env(safe-area-inset-bottom) + 84px);width:58px;height:58px;border-radius:50%;border:0;background:var(--honey);color:#2b1a00;font-size:30px;box-shadow:0 6px 20px rgba(245,166,35,.45);cursor:pointer;z-index:5}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav.tabs a{flex:1;max-width:200px;text-align:center;padding:8px 0 6px;color:var(--mute);text-decoration:none;font-size:11px;font-weight:500}
+nav.tabs a span{display:block;font-size:22px;line-height:1.2;filter:grayscale(1);opacity:.6}
+nav.tabs a.on{color:var(--honeyd)}nav.tabs a.on span{filter:none;opacity:1}
+dialog{border:0;padding:0;width:100%;max-width:640px;max-height:92vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog[open]{animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sh{padding:8px 16px calc(env(safe-area-inset-bottom) + 16px)}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.shh h3{font-size:20px}
+.fld{background:var(--card);border-radius:14px;padding:4px 14px;margin-bottom:12px}
+.fld label.l{display:block;font-size:13px;color:var(--mute);padding-top:10px}
+.fld input[type=text],.fld input[type=number],.fld input[type=date],.fld select,.fld textarea{width:100%;border:0;background:none;color:var(--ink);font:17px inherit;padding:6px 0 10px;outline:none}
+.fld textarea{resize:vertical;min-height:60px}
+.fld .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld+.hint{margin-top:-6px}
+.hint{font-size:13px;color:var(--mute);margin:0 4px 12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 12px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:8px 12px;border-radius:10px;background:var(--bg);font-size:15px;cursor:pointer;user-select:none}
+.seg input:checked+label{background:var(--honey);color:#2b1a00;font-weight:600}
+.checks label{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:16px}
+.checks input{width:20px;height:20px;accent-color:var(--honey)}
+table{width:100%;min-width:720px;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.scroll{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.list .li{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.list .li:last-child{border-bottom:0}
+.small{font-size:13px;color:var(--mute)}
+svg.spark{width:100%;height:90px;display:block}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:15px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.printhead{display:none}
+@media print{
+ nav.tabs,.fab,.noprint,dialog{display:none!important}
+ body,html{background:#fff;color:#000}
+ main{max-width:none;padding:0}
+ .card{box-shadow:none;padding:0}
+ .printhead{display:block;margin-bottom:12px}
+ .scroll{overflow:visible;margin:0;padding:0}
+ table{font-size:10pt}
+ th,td{border:1px solid #999}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<button class="fab" id="fab" aria-label="Neues Volk" hidden>+</button>
+<nav class="tabs">
+ <a href="#/" data-tab="home"><span>🐝</span>Völker</a>
+ <a href="#/buch" data-tab="buch"><span>📒</span>Bestandsbuch</a>
+ <a href="#/mehr" data-tab="mehr"><span>⚙️</span>Mehr</a>
+</nav>
+<dialog id="sheet"><form class="sh" id="sf" method="dialog"></form></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ---------- Daten ---------- */
+const KEY='stockkarte-v1';
+const blank=()=>({voelker:[],log:[],cfg:{name:'',adresse:''}});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function today(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+const fmt=d=>new Date(d+'T12:00').toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'});
+const fmtL=d=>new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'});
+const daysSince=d=>Math.round((new Date(today()+'T12:00')-new Date(d+'T12:00'))/864e5);
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null};
+const n1=v=>v.toLocaleString('de-DE',{maximumFractionDigits:1});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+/* ---------- Fachlogik ---------- */
+// Internationaler Farbcode der Königinnen-Markierung nach Endziffer des Jahrgangs
+const QCOL=[['blau','#0a84ff'],['weiß','#f2f2f2'],['gelb','#ffd60a'],['rot','#ff3b30'],['grün','#34c759']];
+const qcol=y=>QCOL[((y%5)+5)%5];
+// Richtwerte natürlicher Milbenfall (Milben/Tag) je Monat – Orientierung, regionale Empfehlungen beachten
+const VTH=[1,1,1,1,3,10,10,10,5,1,1,1];
+function varroaLevel(e){
+ const m=new Date(e.datum+'T12:00').getMonth();
+ if(e.methode==='gemuell'){const t=VTH[m];const v=e.proTag;return v>=t?'bad':v>=t/2?'warn':'ok'}
+ const p=e.prozent;return p>=3?'bad':p>=2?'warn':'ok';
+}
+const varroaText=e=>e.methode==='gemuell'?`${n1(e.proTag)} Milben/Tag (Gemüll, ${e.tage} T.)`:`${n1(e.prozent)} % Befall (${e.methode==='puder'?'Puderzucker':'Auswaschung'})`;
+const WEISEL={keine:'keine Weiselzellen',napf:'Spielnäpfchen',bestiftet:'Weiselzellen bestiftet',verdeckelt:'Weiselzellen verdeckelt'};
+const SANFT=['','sehr sanft','sanft','nervös','stechlustig'];
+const FUTTER={knapp:'Futter knapp',ok:'Futter ok',reich:'Futter reichlich'};
+const MITTEL=['Ameisensäure 60 % ad us. vet.','Ameisensäure 85 % ad us. vet.','Oxalsäure-Lösung (Träufeln)','Oxalsäure (Sprühen/Verdampfen)','Milchsäure 15 % ad us. vet.','Thymol (z. B. Gel/Plättchen)','Anderes'];
+const TIPS=[
+ ['Januar','Winterruhe. Fluglöcher frei halten, Stockwaage oder Gewicht prüfen, Material für die Saison vorbereiten.'],
+ ['Februar','Totenfall am Flugloch beobachten. Bei leichten Völkern Futterteig nachlegen, Beuten nicht öffnen.'],
+ ['März','Reinigungsflüge. An warmen Tagen (>12 °C) kurze Frühjahrsdurchsicht: Königin, Brut, Futter. Varroa-Windel einlegen.'],
+ ['April','Volksentwicklung. Honigraum geben, Drohnenrahmen einhängen und regelmäßig ausschneiden.'],
+ ['Mai','Schwarmzeit! Alle 7–9 Tage auf Weiselzellen kontrollieren, Ableger bilden, Frühtracht ernten.'],
+ ['Juni','Schwarmkontrolle fortsetzen, Varroa-Gemüll prüfen (Richtwert >10 Milben/Tag). Frühjahrshonig schleudern.'],
+ ['Juli','Sommerernte, danach sofort Varroa-Behandlung (z. B. Ameisensäure) und Auffüttern beginnen.'],
+ ['August','Zweite Ameisensäure-Behandlung, Einfüttern auf ca. 15–20 kg Wintervorrat. Räuberei vermeiden.'],
+ ['September','Behandlungserfolg mit Gemüllwindel kontrollieren, Fütterung abschließen, Mäusegitter anbringen.'],
+ ['Oktober','Völker einwintern, Totenfall beobachten. Material reinigen, Wachs einschmelzen.'],
+ ['November','Winterruhe. Nach dem ersten Frost auf Brutfreiheit achten – Vorbereitung der Restentmilbung.'],
+ ['Dezember','Brutfreie Völker mit Oxalsäure restentmilben (Träufeln/Sprühen). Behandlung im Bestandsbuch eintragen.']
+];
+const typIcon={durchsicht:'🔎',varroa:'🦠',behandlung:'💊',fuetterung:'🍯',ernte:'🫙',notiz:'📝'};
+const volkLog=id=>S.log.filter(e=>e.voelker.includes(id)).sort((a,b)=>b.datum.localeCompare(a.datum)||b.t-a.t);
+const volkName=id=>(S.voelker.find(v=>v.id===id)||{}).name||'(gelöscht)';
+
+function status(v){
+ const L=volkLog(v.id),chips=[];
+ const ds=L.find(e=>e.typ==='durchsicht');
+ const m=new Date().getMonth()+1;
+ const schwarmzeit=m>=4&&m<=7;
+ if(ds){
+  const d=daysSince(ds.datum);
+  if(schwarmzeit&&d>9)chips.push(['bad',`Durchsicht fällig (${d} T.)`]);
+  else chips.push(['',`Durchsicht vor ${d===0?'heute':d===1?'1 Tag':d+' Tagen'}`.replace('vor heute','heute')]);
+  if(ds.weisel==='bestiftet'||ds.weisel==='verdeckelt')chips.push(['bad','Schwarmstimmung']);
+  if(ds.koenigin==='nein'&&ds.stifte==='nein')chips.push(['warn','weisellos?']);
+  if(ds.futter==='knapp')chips.push(['warn','Futter knapp']);
+ }else chips.push(['','noch keine Durchsicht']);
+ const va=L.find(e=>e.typ==='varroa');
+ if(va&&daysSince(va.datum)<=60){const lv=varroaLevel(va);chips.push([lv,lv==='bad'?'Varroa: behandeln':lv==='warn'?'Varroa: beobachten':'Varroa ok'])}
+ if(v.qjahr&&new Date().getFullYear()-v.qjahr>=3)chips.push(['warn','Königin '+(new Date().getFullYear()-v.qjahr)+' J.']);
+ return chips;
+}
+
+/* ---------- Ansichten ---------- */
+const hiveSvg='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b26a00" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12l2 4H4z"/><rect x="4" y="8" width="16" height="5" rx="1"/><rect x="4" y="13" width="16" height="7" rx="1"/><path d="M10 18h4"/></svg>';
+function chipsHtml(c){return '<div class="chips">'+c.map(([k,t])=>`<span class="chip ${k}">${esc(t)}</span>`).join('')+'</div>'}
+function qdot(v){if(!v.qjahr)return '';const[n,c]=qcol(v.qjahr);return `<span class="qdot" style="background:${c}" title="Königin ${v.qjahr} (${n})"></span>`}
+
+function viewHome(){
+ const y=new Date().getFullYear(),m=new Date().getMonth();
+ const honig=S.log.filter(e=>e.typ==='ernte'&&e.datum.startsWith(y)).reduce((s,e)=>s+(e.kg||0),0);
+ const beh=S.log.filter(e=>e.typ==='behandlung'&&e.datum.startsWith(y)).length;
+ let h=`<h1>Meine Völker</h1><p class="sub">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</p>
+ <div class="tip"><b>${TIPS[m][0]} · Was jetzt ansteht</b><p>${TIPS[m][1]}</p>
+ <svg width="120" height="120" viewBox="0 0 100 100"><g fill="#3b2400">${[[30,30],[60,30],[45,56],[75,56],[15,56],[30,82],[60,82]].map(([x,yy])=>`<polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i+Math.PI/6;return (x+14*Math.cos(a)).toFixed(1)+','+(yy+14*Math.sin(a)).toFixed(1)}).join(' ')}"/>`).join('')}</g></svg></div>`;
+ if(!S.voelker.length){
+  return h+`<div class="card empty"><div class="big">🐝</div><h3>Noch keine Völker</h3><p>Lege dein erstes Volk an – oder sieh dir die App mit Beispieldaten an.</p>
+  <div style="display:grid;gap:8px"><button class="btn" data-act="newVolk">Volk anlegen</button><button class="btn sec" data-act="demo">Beispieldaten laden</button></div></div>`;
+ }
+ h+=`<div class="stats"><div class="stat"><b>${S.voelker.length}</b><span>Völker</span></div><div class="stat"><b>${n1(honig)}</b><span>kg Honig ${y}</span></div><div class="stat"><b>${beh}</b><span>Behandlungen</span></div></div>`;
+ const stands=[...new Set(S.voelker.map(v=>v.stand||'Ohne Stand'))];
+ for(const st of stands){
+  h+=`<div class="stand">📍 ${esc(st)}</div>`;
+  for(const v of S.voelker.filter(v=>(v.stand||'Ohne Stand')===st)){
+   h+=`<div class="card volk" data-act="open" data-id="${v.id}"><div class="hive">${hiveSvg}${qdot(v)}</div><div class="info"><h3>${esc(v.name)}</h3>${chipsHtml(status(v))}</div><div class="chev">›</div></div>`;
+  }
+ }
+ return h;
+}
+
+function spark(L){
+ const pts=L.filter(e=>e.typ==='varroa'&&e.methode==='gemuell').slice(0,12).reverse();
+ if(pts.length<2)return '';
+ const W=300,H=80,max=Math.max(10,...pts.map(p=>p.proTag));
+ const x=i=>8+i*(W-16)/(pts.length-1),yy=v=>H-6-(v/max)*(H-14);
+ const path=pts.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+yy(p.proTag).toFixed(1)).join(' ');
+ const col={ok:'#34c759',warn:'#ff9f0a',bad:'#ff3b30'};
+ return `<div class="card"><div class="row"><h3>Varroa-Verlauf</h3><span class="small">Milben/Tag</span></div>
+ <svg class="spark" viewBox="0 0 ${W} ${H+10}"><line x1="0" x2="${W}" y1="${yy(10)}" y2="${yy(10)}" stroke="#ff3b30" stroke-dasharray="4 4" opacity=".5"/><text x="${W-4}" y="${yy(10)-4}" text-anchor="end" font-size="10" fill="#ff3b30" opacity=".8">Sommer-Richtwert 10</text>
+ <path d="${path}" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ ${pts.map((p,i)=>`<circle cx="${x(i)}" cy="${yy(p.proTag)}" r="4.5" fill="${col[varroaLevel(p)]}"/><text x="${x(i)}" y="${H+8}" font-size="9" text-anchor="middle" fill="#8e8e93">${fmt(p.datum).slice(0,5)}</text>`).join('')}</svg></div>`;
+}
+
+function evText(e){
+ switch(e.typ){
+  case 'durchsicht':{const p=[];
+   if(e.koenigin==='ja')p.push('Königin gesehen');if(e.stifte==='ja')p.push('Stifte');else if(e.stifte==='nein')p.push('keine Stifte');
+   if(e.weisel)p.push(WEISEL[e.weisel]);if(e.waben)p.push(e.waben+' Waben besetzt');if(e.sanft)p.push(SANFT[e.sanft]);if(e.futter)p.push(FUTTER[e.futter]);
+   return ['Durchsicht',p.join(' · ')]}
+  case 'varroa':return ['Varroa-Kontrolle',varroaText(e)];
+  case 'behandlung':return ['Behandlung',`${e.mittel} · ${e.menge||''} ${e.einheit||''}`.trim()+(e.charge?` · Ch. ${e.charge}`:'')];
+  case 'fuetterung':return ['Fütterung',`${n1(e.kg)} kg ${e.art}`];
+  case 'ernte':return ['Ernte',`${n1(e.kg)} kg${e.sorte?' '+e.sorte:''}`];
+  default:return ['Notiz',''];
+ }
+}
+
+function viewVolk(id){
+ const v=S.voelker.find(v=>v.id===id);if(!v){location.hash='#/';return ''}
+ const L=volkLog(id);const y=new Date().getFullYear();
+ const ernte=L.filter(e=>e.typ==='ernte'&&e.datum.startsWith(y)).reduce((s,e)=>s+e.kg,0);
+ const q=v.qjahr?qcol(v.qjahr):null;
+ let h=`<div class="row"><button class="back" data-act="home">‹ Völker</button><button class="btn ghost" data-act="editVolk" data-id="${id}">Bearbeiten</button></div>
+ <h1>${esc(v.name)}</h1><p class="sub">📍 ${esc(v.stand||'Ohne Stand')}${v.beute?' · '+esc(v.beute):''}</p>
+ <div class="card"><div class="row"><div><div class="small">Königin</div><b>${q?`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${q[1]};box-shadow:0 0 0 1px #0002;margin-right:6px"></span>Jahrgang ${v.qjahr} (${q[0]})`:'unbekannt'}</b></div>
+ <div style="text-align:right"><div class="small">Honig ${y}</div><b>${n1(ernte)} kg</b></div></div>${chipsHtml(status(v))}${v.notiz?`<p class="small" style="margin:10px 0 0">${esc(v.notiz)}</p>`:''}</div>
+ <div class="actions">
+  <button class="act" data-act="add" data-typ="durchsicht" data-id="${id}"><span>🔎</span>Durchsicht</button>
+  <button class="act" data-act="add" data-typ="varroa" data-id="${id}"><span>🦠</span>Varroa</button>
+  <button class="act" data-act="add" data-typ="behandlung" data-id="${id}"><span>💊</span>Behandlung</button>
+  <button class="act" data-act="add" data-typ="fuetterung" data-id="${id}"><span>🍯</span>Fütterung</button>
+  <button class="act" data-act="add" data-typ="ernte" data-id="${id}"><span>🫙</span>Ernte</button>
+  <button class="act" data-act="add" data-typ="notiz" data-id="${id}"><span>📝</span>Notiz</button>
+ </div>${spark(L)}<h2>Stockkarte</h2>`;
+ if(!L.length)return h+`<div class="card empty"><div class="big">📋</div>Noch keine Einträge. Starte mit einer Durchsicht.</div>`;
+ h+='<div class="card tl">'+L.map(e=>{const[t,s]=evText(e);const lv=e.typ==='varroa'?varroaLevel(e):'';
+  return `<div class="ev"><div class="ic" ${lv?`style="background:var(--${lv}l)"`:''}>${typIcon[e.typ]}</div><div class="bd"><div class="dt">${fmtL(e.datum)}${e.voelker.length>1?' · '+e.voelker.length+' Völker':''}</div><div class="tx"><b>${t}</b>${s?' – '+esc(s):''}</div>${e.notiz?`<div class="nt">${esc(e.notiz)}</div>`:''}</div><button class="x noprint" data-act="del" data-eid="${e.id}" aria-label="Eintrag löschen">×</button></div>`}).join('')+'</div>';
+ return h;
+}
+
+function behRows(){return S.log.filter(e=>e.typ==='behandlung').sort((a,b)=>a.datum.localeCompare(b.datum))}
+function viewBuch(){
+ const R=behRows();
+ let h=`<div class="printhead"><h2 style="margin:0">Bestandsbuch über Tierarzneimittel (Bienen)</h2><div>Tierhalter: ${esc(S.cfg.name||'—')}, ${esc(S.cfg.adresse||'—')}</div><div>Stand: ${fmt(today())}</div></div>
+ <div class="noprint"><h1>Bestandsbuch</h1><p class="sub">Tierarzneimittel-Anwendungen – Nachweis nach Art. 108 VO (EU) 2019/6, 5 Jahre aufbewahren.</p></div>`;
+ if(!R.length)return h+`<div class="card empty"><div class="big">📒</div>Noch keine Behandlungen. Trage eine Behandlung bei einem Volk ein – sie erscheint automatisch hier.</div>`;
+ if(!S.cfg.name)h+=`<div class="card noprint" style="background:var(--warnl)"><b>Name & Anschrift fehlen</b><p class="small" style="margin:4px 0 8px">Für den Ausdruck bitte unter „Mehr“ eintragen.</p><button class="btn sec" data-act="go" data-to="#/mehr">Jetzt eintragen</button></div>`;
+ h+=`<div class="card"><div class="scroll"><table><thead><tr><th>Datum</th><th>Arzneimittel</th><th>Charge</th><th>Menge</th><th>Völker</th><th>Bezugsquelle</th><th>Dauer</th><th>Wartezeit</th><th>Tierarzt</th><th>Anwender</th></tr></thead><tbody>`+
+ R.map(e=>`<tr><td>${fmt(e.datum)}</td><td>${esc(e.mittel)}</td><td>${esc(e.charge||'–')}</td><td>${esc((e.menge||'')+' '+(e.einheit||''))}</td><td>${e.voelker.map(i=>esc(volkName(i))).join(', ')}</td><td>${esc(e.quelle||'–')}</td><td>${e.dauer?e.dauer+' T.':'–'}</td><td>${e.wartezeit??0} T.</td><td>${esc(e.tierarzt||'–')}</td><td>${esc(e.anwender||'–')}</td></tr>`).join('')+
+ `</tbody></table></div></div><div class="noprint" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" data-act="print">🖨 Drucken / PDF</button><button class="btn sec" data-act="csv">CSV export</button></div>
+ <p class="hint noprint" style="margin-top:12px">Hinweis: Prototyp. Die Angaben ersetzen keine Prüfung durch Veterinäramt oder Bienengesundheitsdienst.</p>`;
+ return h;
+}
+
+function viewMehr(){
+ return `<h1>Mehr</h1><p class="sub">Einstellungen & Daten</p>
+ <h2>Tierhalter</h2><div class="fld"><label class="l">Name</label><input type="text" id="cfgName" value="${esc(S.cfg.name)}" placeholder="Vor- und Nachname"></div>
+ <div class="fld"><label class="l">Anschrift</label><input type="text" id="cfgAdr" value="${esc(S.cfg.adresse)}" placeholder="Straße, PLZ Ort"></div>
+ <p class="hint">Erscheint im Kopf des Bestandsbuchs.</p>
+ <h2>Daten</h2><div class="card list">
+  <div class="li" data-act="export"><span>💾 Sicherung exportieren</span><span class="chev">›</span></div>
+  <div class="li" data-act="import"><span>📂 Sicherung importieren</span><span class="chev">›</span></div>
+  <div class="li" data-act="demo"><span>🐝 Beispieldaten laden</span><span class="chev">›</span></div>
+  <div class="li" data-act="wipe" style="color:var(--bad)"><span>🗑 Alle Daten löschen</span><span class="chev">›</span></div>
+ </div>
+ <p class="hint">Alle Daten bleiben nur auf diesem Gerät (kein Konto, keine Cloud). Exportiere regelmäßig eine Sicherung.</p>
+ <h2>Info</h2><div class="card small">Stockkarte · Prototyp ${new Date().getFullYear()}<br>Varroa-Ampel nutzt Richtwerte für den natürlichen Milbenfall (Mai 3, Juni–August 10, September 5 Milben/Tag; Befall ≥ 3 % bei Auswaschung). Regionale Empfehlungen der Bieneninstitute haben Vorrang.<br>Königinnen-Farben: internationaler Farbcode (1/6 weiß, 2/7 gelb, 3/8 rot, 4/9 grün, 5/0 blau).</div>
+ <input type="file" id="imp" accept="application/json,.json" hidden>`;
+}
+
+/* ---------- Formulare ---------- */
+const seg=(name,opts,val)=>'<div class="seg">'+opts.map(([v,t],i)=>`<input type="radio" id="${name}${i}" name="${name}" value="${v}" ${String(val)===String(v)?'checked':''}><label for="${name}${i}">${t}</label>`).join('')+'</div>';
+const dateF=()=>`<div class="fld"><label class="l">Datum</label><input type="date" name="datum" value="${today()}" max="${today()}" required></div>`;
+const noteF=()=>`<div class="fld"><label class="l">Notiz</label><textarea name="notiz" placeholder="optional"></textarea></div>`;
+function sheet(title,body,onSave){
+ const f=$('#sf');
+ f.innerHTML=`<div class="grab"></div><div class="shh"><button type="button" class="btn ghost" data-close>Abbrechen</button><h3>${title}</h3><button class="btn ghost" style="font-weight:700" value="ok">Sichern</button></div>${body}`;
+ f.onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(f));d._all=new FormData(f);if(onSave(d)!==false){$('#sheet').close();render()}};
+ f.querySelector('[data-close]').onclick=()=>$('#sheet').close();
+ $('#sheet').showModal();
+ f.querySelectorAll('[data-show]').forEach(sel=>{const upd=()=>f.querySelectorAll('[data-when]').forEach(x=>x.hidden=!x.dataset.when.split(' ').includes(f.querySelector(`[name=${sel.dataset.show}]:checked`)?.value));sel.addEventListener('change',upd);upd()});
+}
+function volkForm(v){
+ const y=new Date().getFullYear();
+ const stands=[...new Set(S.voelker.map(x=>x.stand).filter(Boolean))];
+ sheet(v?'Volk bearbeiten':'Neues Volk',`
+  <div class="fld"><label class="l">Name / Nummer</label><input type="text" name="name" value="${esc(v?.name||'Volk '+(S.voelker.length+1))}" required></div>
+  <div class="fld"><label class="l">Bienenstand</label><input type="text" name="stand" list="stands" value="${esc(v?.stand||stands[0]||'')}" placeholder="z. B. Garten"><datalist id="stands">${stands.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
+  <div class="fld"><label class="l">Beute</label><input type="text" name="beute" value="${esc(v?.beute||'')}" placeholder="z. B. Zander, Dadant, Segeberger"></div>
+  <div class="fld"><label class="l">Königin – Jahrgang</label>${seg('qjahr',[[y,y],[y-1,y-1],[y-2,y-2],[y-3,y-3],['','unbekannt']],v?v.qjahr??'':y)}</div>
+  <div class="fld"><label class="l">Notiz</label><textarea name="notiz" placeholder="Herkunft, Rasse, Besonderheiten">${esc(v?.notiz||'')}</textarea></div>
+  ${v?`<button type="button" class="btn danger wide" id="delVolk">Volk löschen</button>`:''}`,d=>{
+  const o={name:d.name.trim(),stand:d.stand.trim(),beute:d.beute.trim(),qjahr:d.qjahr?+d.qjahr:null,notiz:d.notiz.trim()};
+  if(v)Object.assign(v,o);else{const n={id:uid(),...o};S.voelker.push(n);location.hash='#/volk/'+n.id}
+  save();toast(v?'Gespeichert':'Volk angelegt');
+ });
+ if(v)$('#delVolk').onclick=()=>{if(confirm(`„${v.name}“ und alle Einträge löschen? Behandlungen anderer Völker bleiben erhalten.`)){S.voelker=S.voelker.filter(x=>x.id!==v.id);S.log=S.log.map(e=>({...e,voelker:e.voelker.filter(i=>i!==v.id)})).filter(e=>e.voelker.length);save();$('#sheet').close();location.hash='#/';toast('Volk gelöscht')}};
+}
+function addForm(typ,vid){
+ let body='',title='';
+ const volkChecks=()=>`<div class="fld checks"><label class="l">Behandelte Völker</label>${S.voelker.map(v=>`<label><input type="checkbox" name="v" value="${v.id}" ${v.id===vid?'checked':''}> ${esc(v.name)} <span class="small">${esc(v.stand||'')}</span></label>`).join('')}</div>`;
+ if(typ==='durchsicht'){title='Durchsicht';body=dateF()+`
+  <div class="fld"><label class="l">Königin gesehen</label>${seg('koenigin',[['ja','Ja'],['nein','Nein']],'')}<label class="l">Stifte (Eier)</label>${seg('stifte',[['ja','Ja'],['nein','Nein']],'')}</div>
+  <div class="fld"><label class="l">Weiselzellen</label>${seg('weisel',[['keine','Keine'],['napf','Spielnäpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}</div>
+  <div class="fld"><div class="two"><div><label class="l">Besetzte Waben</label><input type="number" name="waben" min="0" max="40" inputmode="numeric" placeholder="z. B. 8"></div><div><label class="l">Honigräume</label><input type="number" name="hr" min="0" max="5" inputmode="numeric" placeholder="0"></div></div></div>
+  <div class="fld"><label class="l">Sanftmut</label>${seg('sanft',[[1,'sehr sanft'],[2,'sanft'],[3,'nervös'],[4,'stechlustig']],'')}<label class="l">Futter</label>${seg('futter',[['knapp','knapp'],['ok','ok'],['reich','reichlich']],'')}</div>`+noteF()}
+ else if(typ==='varroa'){title='Varroa-Kontrolle';body=dateF()+`
+  <div class="fld"><label class="l">Methode</label>${seg('methode',[['gemuell','Gemüllwindel'],['auswaschung','Auswaschung'],['puder','Puderzucker']],'gemuell').replace('class="seg"','class="seg" data-show="methode"')}</div>
+  <div class="fld" data-when="gemuell"><div class="two"><div><label class="l">Gezählte Milben</label><input type="number" name="milben" min="0" inputmode="numeric" placeholder="z. B. 21"></div><div><label class="l">Tage Windel</label><input type="number" name="tage" min="1" value="3" inputmode="numeric"></div></div></div>
+  <div class="fld" data-when="auswaschung puder"><div class="two"><div><label class="l">Milben</label><input type="number" name="milben2" min="0" inputmode="numeric" placeholder="z. B. 6"></div><div><label class="l">Bienen (≈ 300 = 50 g)</label><input type="number" name="bienen" min="1" value="300" inputmode="numeric"></div></div></div>`+noteF()}
+ else if(typ==='behandlung'){title='Behandlung';body=dateF()+volkChecks()+`
+  <div class="fld"><label class="l">Tierarzneimittel</label><select name="mittel">${MITTEL.map(m=>`<option>${m}</option>`).join('')}</select>
+  <div class="two"><div><label class="l">Menge je Volk</label><input type="text" name="menge" inputmode="decimal" placeholder="z. B. 130"></div><div><label class="l">Einheit</label><select name="einheit"><option>ml</option><option>g</option><option>Stück</option></select></div></div>
+  <label class="l">Chargen-Nr.</label><input type="text" name="charge" placeholder="vom Etikett"></div>
+  <div class="fld"><label class="l">Bezugsquelle (Name, Anschrift)</label><input type="text" name="quelle" placeholder="z. B. Apotheke, Imkerbedarf"><div class="two"><div><label class="l">Dauer (Tage)</label><input type="number" name="dauer" min="0" inputmode="numeric" placeholder="z. B. 7"></div><div><label class="l">Wartezeit (Tage)</label><input type="number" name="wartezeit" min="0" value="0" inputmode="numeric"></div></div>
+  <label class="l">Tierarzt (falls verschrieben)</label><input type="text" name="tierarzt" placeholder="optional"><label class="l">Anwender</label><input type="text" name="anwender" value="${esc(S.cfg.name)}"></div>
+  <p class="hint">Wird automatisch ins Bestandsbuch übernommen.</p>`+noteF()}
+ else if(typ==='fuetterung'){title='Fütterung';body=dateF()+volkChecks().replace('Behandelte Völker','Gefütterte Völker')+`<div class="fld"><label class="l">Futter</label>${seg('art',[['Zuckerwasser 3:2','Zuckerwasser 3:2'],['Sirup','Sirup'],['Futterteig','Futterteig']],'Sirup')}<label class="l">Menge (kg)</label><input type="text" name="kg" inputmode="decimal" placeholder="z. B. 5" required></div>`+noteF()}
+ else if(typ==='ernte'){title='Ernte';body=dateF()+`<div class="fld"><label class="l">Menge (kg)</label><input type="text" name="kg" inputmode="decimal" placeholder="z. B. 12,5" required><label class="l">Sorte</label>${seg('sorte',[['Frühtracht','Frühtracht'],['Raps','Raps'],['Sommertracht','Sommertracht'],['Linde','Linde'],['Wald','Wald']],'')}</div>`+noteF()}
+ else{title='Notiz';body=dateF()+`<div class="fld"><label class="l">Notiz</label><textarea name="notiz" required placeholder="z. B. Ableger gebildet, Schwarm eingefangen"></textarea></div>`}
+ sheet(title,body,d=>{
+  const e={id:uid(),t:Date.now(),typ,datum:d.datum,voelker:[vid],notiz:(d.notiz||'').trim()};
+  if(typ==='behandlung'||typ==='fuetterung'){e.voelker=d._all.getAll('v');if(!e.voelker.length){alert('Bitte mindestens ein Volk wählen.');return false}}
+  if(typ==='durchsicht')Object.assign(e,{koenigin:d.koenigin||'',stifte:d.stifte||'',weisel:d.weisel||'',waben:num(d.waben),hr:num(d.hr),sanft:d.sanft?+d.sanft:0,futter:d.futter||''});
+  if(typ==='varroa'){e.methode=d.methode;if(d.methode==='gemuell'){const m=num(d.milben),t=num(d.tage)||1;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,tage:t,proTag:m/t})}else{const m=num(d.milben2),b=num(d.bienen)||300;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,bienen:b,prozent:m/b*100})}}
+  if(typ==='behandlung')Object.assign(e,{mittel:d.mittel,menge:d.menge.trim(),einheit:d.einheit,charge:d.charge.trim(),quelle:d.quelle.trim(),dauer:num(d.dauer),wartezeit:num(d.wartezeit)??0,tierarzt:d.tierarzt.trim(),anwender:d.anwender.trim()});
+  if(typ==='fuetterung'){e.art=d.art;e.kg=num(d.kg);if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
+  if(typ==='ernte'){e.kg=num(d.kg);e.sorte=d.sorte||'';if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
+  S.log.push(e);save();
+  if(typ==='varroa'){const lv=varroaLevel(e);toast(lv==='bad'?'⚠️ Über Richtwert – Behandlung prüfen':lv==='warn'?'Varroa beobachten':'Varroa im grünen Bereich')}else toast('Eingetragen');
+ });
+}
+
+/* ---------- Beispieldaten ---------- */
+function demo(){
+ if(S.voelker.length&&!confirm('Beispieldaten zu deinen Daten hinzufügen?'))return;
+ const y=new Date().getFullYear(),D=(m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+ const V=[{id:uid(),name:'Volk 1 „Linde“',stand:'Garten',beute:'Zander',qjahr:y-1,notiz:'Carnica, sehr sanft'},{id:uid(),name:'Volk 2',stand:'Garten',beute:'Zander',qjahr:y,notiz:'Umgeweiselt im Juni'},{id:uid(),name:'Volk 3 „Waldrand“',stand:'Waldrand',beute:'Dadant',qjahr:y-3,notiz:''}];
+ const L=[];let t=1;const add=(vs,o)=>L.push({id:uid(),t:t++,voelker:vs,notiz:'',...o});
+ const [a,b,c]=V.map(v=>v.id);
+ add([a],{typ:'durchsicht',datum:D(4,12),koenigin:'ja',stifte:'ja',weisel:'keine',waben:7,sanft:1,futter:'ok'});
+ add([a],{typ:'durchsicht',datum:D(5,8),koenigin:'',stifte:'ja',weisel:'napf',waben:12,sanft:1,futter:'ok',notiz:'Honigraum gegeben'});
+ add([b],{typ:'durchsicht',datum:D(5,9),koenigin:'',stifte:'ja',weisel:'bestiftet',waben:11,sanft:2,futter:'ok',notiz:'Ableger gebildet'});
+ add([a],{typ:'ernte',datum:D(5,28),kg:14,sorte:'Raps'});add([b],{typ:'ernte',datum:D(5,28),kg:9.5,sorte:'Raps'});add([c],{typ:'ernte',datum:D(7,20),kg:18,sorte:'Wald'});
+ add([a],{typ:'varroa',datum:D(6,20),methode:'gemuell',milben:12,tage:3,proTag:4});
+ add([a],{typ:'ernte',datum:D(7,15),kg:11,sorte:'Linde'});
+ add([a],{typ:'varroa',datum:D(7,18),methode:'gemuell',milben:36,tage:3,proTag:12});
+ add([c],{typ:'varroa',datum:D(7,22),methode:'auswaschung',milben:8,bienen:300,prozent:8/3});
+ add([a,b,c],{typ:'behandlung',datum:D(7,25),mittel:'Ameisensäure 60 % ad us. vet.',menge:'130',einheit:'ml',charge:'AS2406-17',quelle:'Imkerbedarf Muster, Hauptstr. 1',dauer:7,wartezeit:0,tierarzt:'',anwender:'Demo Imker'});
+ add([a,b,c],{typ:'fuetterung',datum:D(8,5),art:'Sirup',kg:10});
+ add([a],{typ:'varroa',datum:D(8,10),methode:'gemuell',milben:15,tage:3,proTag:5});
+ add([a,b,c],{typ:'behandlung',datum:D(8,25),mittel:'Ameisensäure 60 % ad us. vet.',menge:'130',einheit:'ml',charge:'AS2406-17',quelle:'Imkerbedarf Muster, Hauptstr. 1',dauer:7,wartezeit:0,tierarzt:'',anwender:'Demo Imker'});
+ add([a,b,c],{typ:'fuetterung',datum:D(9,2),art:'Sirup',kg:8});
+ add([a],{typ:'varroa',datum:D(9,15),methode:'gemuell',milben:3,tage:3,proTag:1});
+ add([a],{typ:'durchsicht',datum:D(9,15),koenigin:'ja',stifte:'ja',weisel:'keine',waben:9,sanft:1,futter:'reich',notiz:'Eingewintert'});
+ add([c],{typ:'durchsicht',datum:D(9,16),koenigin:'nein',stifte:'nein',weisel:'keine',waben:6,sanft:3,futter:'knapp',notiz:'Keine Brut gesehen – nachschauen'});
+ add([a,b,c],{typ:'behandlung',datum:D(12,10)<=today()?D(12,10):D(1,10),mittel:'Oxalsäure-Lösung (Träufeln)',menge:'30',einheit:'ml',charge:'OX2511-03',quelle:'Apotheke am Markt',dauer:1,wartezeit:0,tierarzt:'',anwender:'Demo Imker'});
+ S.voelker.push(...V);S.log.push(...L);if(!S.cfg.name)S.cfg={name:'Demo Imker',adresse:'Musterweg 5, 12345 Musterstadt'};
+ save();location.hash='#/';render();toast('Beispieldaten geladen');
+}
+
+/* ---------- Router & Events ---------- */
+function render(){
+ const h=location.hash||'#/';let html,tab='home';
+ if(h.startsWith('#/volk/'))html=viewVolk(h.slice(7));
+ else if(h==='#/buch'){html=viewBuch();tab='buch'}
+ else if(h==='#/mehr'){html=viewMehr();tab='mehr'}
+ else html=viewHome();
+ $('#app').innerHTML=html;
+ document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
+ $('#fab').hidden=!(tab==='home'&&!h.startsWith('#/volk/')&&S.voelker.length);
+ if(tab==='mehr'){
+  const sv=()=>{S.cfg.name=$('#cfgName').value.trim();S.cfg.adresse=$('#cfgAdr').value.trim();save()};
+  $('#cfgName').onchange=sv;$('#cfgAdr').onchange=sv;
+  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){S={...blank(),...d};save();render();toast('Sicherung geladen')}}catch(e){alert('Keine gültige Sicherungsdatei.')}};
+ }
+}
+function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('[data-act]');if(!el)return;
+ const a=el.dataset.act;
+ if(a==='open')location.hash='#/volk/'+el.dataset.id;
+ else if(a==='home')location.hash='#/';
+ else if(a==='go')location.hash=el.dataset.to;
+ else if(a==='newVolk')volkForm();
+ else if(a==='editVolk')volkForm(S.voelker.find(v=>v.id===el.dataset.id));
+ else if(a==='add')addForm(el.dataset.typ,el.dataset.id);
+ else if(a==='del'){if(confirm('Eintrag löschen?')){S.log=S.log.filter(e=>e.id!==el.dataset.eid);save();render()}}
+ else if(a==='demo')demo();
+ else if(a==='print')window.print();
+ else if(a==='csv'){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Datum','Arzneimittel','Charge','Menge','Einheit','Völker','Bezugsquelle','Dauer (Tage)','Wartezeit (Tage)','Tierarzt','Anwender']].concat(behRows().map(e=>[e.datum,e.mittel,e.charge,e.menge,e.einheit,e.voelker.map(volkName).join(', '),e.quelle,e.dauer??'',e.wartezeit??0,e.tierarzt,e.anwender]));download(`bestandsbuch-${today()}.csv`,'﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv')}
+ else if(a==='export')download(`stockkarte-sicherung-${today()}.json`,JSON.stringify(S,null,1),'application/json');
+ else if(a==='import')$('#imp').click();
+ else if(a==='wipe'){if(confirm('Wirklich ALLE Völker und Einträge löschen?')&&confirm('Sicher? Das lässt sich nicht rückgängig machen.')){S=blank();save();location.hash='#/';render()}}
+});
+$('#fab').onclick=()=>volkForm();
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.close()});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
