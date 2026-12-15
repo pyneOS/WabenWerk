@@ -11,35 +11,65 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e5e5ea;--honey:#f5a623;--honeyd:#b26a00;--honeyl:#fff4e0;--ok:#248a3d;--okl:#e3f5e8;--warn:#b25000;--warnl:#fff1e0;--bad:#d70015;--badl:#ffe5e8;--r:18px}
+:root{--bg:#fbf7ef;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e5e5ea;--honey:#f5a623;--honeyd:#b26a00;--honeyl:#fff4e0;--ok:#248a3d;--okl:#e3f5e8;--warn:#b25000;--warnl:#fff1e0;--bad:#d70015;--badl:#ffe5e8;--r:18px}
 @media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#98989d;--line:#38383a;--honeyl:#3a2a10;--okl:#12301a;--warnl:#3a2510;--badl:#3a1418;--honeyd:#ffb340}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 96px)}
+main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 150px)}
 h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 4px}
 h2{font-size:22px;letter-spacing:-.01em;margin:28px 0 10px}
 h3{font-size:17px;margin:0}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--ink)}.brand img{width:28px;height:28px}.brand span{color:#f29a0e;margin-left:-8px}
 .sub{color:var(--mute);margin:0 0 16px}
 .card{background:var(--card);border-radius:var(--r);padding:16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.tip{background:linear-gradient(135deg,#ffd27a,#f5a623);color:#3b2400;border-radius:var(--r);padding:18px;margin:8px 0 16px;position:relative;overflow:hidden}
-.tip b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-bottom:4px}
-.tip p{margin:0;font-size:16px}
-.tip svg{position:absolute;right:-18px;bottom:-22px;opacity:.18}
+.hero{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(165deg,#6fc0ff 0%,#a9dcff 42%,#ffeec4 100%);color:#1f1400;padding:20px 18px 104px;margin:10px 0 16px;box-shadow:0 14px 34px rgba(60,130,200,.22)}
+.hero .date{font-size:14px;font-weight:600;opacity:.7}
+.hero h1{font-size:30px;margin:2px 0 0}
+.hero .sunb{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff9d6 0 30%,rgba(255,226,120,.85) 45%,rgba(255,226,120,0) 70%)}
+.hero .glass{position:relative;z-index:2;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:12px 14px;margin-top:14px}
+.hero .glass b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#9a5b00;margin-bottom:3px}
+.hero .glass p{margin:0;font-size:15.5px}
+.hero .meadow{position:absolute;left:0;right:0;bottom:0;height:110px;z-index:1}
+.hero .hb{position:absolute;right:26px;top:40px;width:52px;z-index:2;animation:hover 2.6s ease-in-out infinite}
+.meadow svg{width:100%;height:100%;display:block}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes hover{50%{transform:translate(-8px,-7px) rotate(-5deg)}}
+.wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap .09s linear infinite alternate}
+@keyframes flap{to{transform:scaleY(.6)}}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:18vh;background:linear-gradient(180deg,#5ab4ff 0%,#9fd8ff 40%,#ffe9b5 78%,#ffd98a 100%);transition:opacity .6s ease,transform .6s ease;overflow:hidden}
+#splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#splash .sun{position:absolute;top:9%;right:10%;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#fffbe0 0 28%,rgba(255,224,110,.9) 42%,rgba(255,224,110,0) 70%);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+#splash .cloud{position:absolute;height:34px;width:110px;border-radius:40px;background:rgba(255,255,255,.85);filter:blur(1px);animation:drift 14s linear infinite}
+#splash .cloud::before{content:"";position:absolute;width:56px;height:56px;border-radius:50%;background:inherit;left:22px;top:-26px}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(60px)}}
+#splash .logo{width:108px;height:108px;border-radius:26px;box-shadow:0 20px 44px rgba(178,106,0,.38);animation:pop .8s cubic-bezier(.2,1.5,.4,1) both}
+#splash .name{font-weight:800;font-size:42px;letter-spacing:-.03em;color:#241600;margin-top:18px;animation:rise .7s .2s both}
+#splash .name span{color:#e8890a}
+#splash .claim{color:#4f3b14;font-weight:500;font-size:16px;margin-top:2px;animation:rise .7s .35s both}
+#splash .meadow{position:absolute;left:0;right:0;bottom:0;height:40%}
+#splash .flybee{position:absolute;left:0;top:0;width:58px;offset-path:path('M -70 560 C 60 470, 120 300, 210 360 S 330 520, 300 330 S 190 140, 470 170');offset-rotate:0deg;animation:fly 3.4s cubic-bezier(.45,.05,.4,1) .2s both}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
-.stat{background:var(--card);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:24px;letter-spacing:-.02em}
+.stat{background:var(--card);border-radius:16px;box-shadow:0 6px 16px rgba(120,80,0,.05);padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em;background:linear-gradient(135deg,#e8890a,#b25d00);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:12px;color:var(--mute)}
 .stand{font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:20px 4px 8px}
 .volk{display:flex;gap:14px;align-items:center;cursor:pointer}
 .volk:active{transform:scale(.99)}
-.hive{width:46px;height:46px;border-radius:12px;background:var(--honeyl);display:grid;place-items:center;flex:none;position:relative}
+.hive{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#fff1cf,#ffd88a);display:grid;place-items:center;flex:none;position:relative}
 .qdot{position:absolute;right:-3px;top:-3px;width:16px;height:16px;border-radius:50%;border:2px solid var(--card)}
 .volk .info{flex:1;min-width:0}
+.volk{box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(120,80,0,.06)}.volk.lv-bad{box-shadow:inset 4px 0 0 #ff3b30,0 6px 18px rgba(120,80,0,.06)}.volk.lv-warn{box-shadow:inset 4px 0 0 #ff9f0a,0 6px 18px rgba(120,80,0,.06)}
+.archiv{opacity:.6}
 .volk .meta{color:var(--mute);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--mute);white-space:nowrap}
-.chip.ok{background:var(--okl);color:var(--ok)}.chip.warn{background:var(--warnl);color:var(--warn)}.chip.bad{background:var(--badl);color:var(--bad)}
+.chip.info{background:#e3f0ff;color:#0a62c9}.chip.ok{background:var(--okl);color:var(--ok)}.chip.warn{background:var(--warnl);color:var(--warn)}.chip.bad{background:var(--badl);color:var(--bad)}
 .chev{color:var(--mute);font-size:22px}
 .btn{appearance:none;border:0;background:var(--honey);color:#2b1a00;font:600 16px/1 inherit;padding:14px 18px;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.sec{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
@@ -48,13 +78,21 @@ h3{font-size:17px;margin:0}
 .btn.wide{width:100%}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .act{background:var(--card);border:0;border-radius:14px;padding:14px 6px;font:600 13px inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
-.act span{font-size:24px}
+.act{box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 16px rgba(120,80,0,.05)}
+.act span,.ev .ic{font-size:22px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.ev .ic{width:36px;height:36px;font-size:17px;border-radius:11px}
+[data-typ=durchsicht] span,.ic.t-durchsicht{background:linear-gradient(140deg,#dff0ff,#a9d4ff)}
+[data-typ=varroa] span,.ic.t-varroa{background:linear-gradient(140deg,#ffe3e3,#ffb0b0)}
+[data-typ=behandlung] span,.ic.t-behandlung{background:linear-gradient(140deg,#efe4ff,#cdb2ff)}
+[data-typ=fuetterung] span,.ic.t-fuetterung{background:linear-gradient(140deg,#fff3cf,#ffd66e)}
+[data-typ=ernte] span,.ic.t-ernte{background:linear-gradient(140deg,#ffe8c4,#ffbf66)}
+[data-typ=notiz] span,.ic.t-notiz{background:linear-gradient(140deg,#e2f7da,#a9e594)}
 .back{display:inline-flex;align-items:center;gap:4px;color:var(--honeyd);font-weight:500;cursor:pointer;background:none;border:0;font-size:17px;padding:4px 0}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .tl{position:relative}
 .ev{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ev:last-child{border-bottom:0}
-.ev .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:17px;background:var(--bg)}
+.ev .ic{flex:none}
 .ev .bd{flex:1;min-width:0}
 .ev .dt{font-size:13px;color:var(--mute)}
 .ev .tx{font-size:15px}
@@ -67,7 +105,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var
 nav.tabs a{flex:1;max-width:200px;text-align:center;padding:8px 0 6px;color:var(--mute);text-decoration:none;font-size:11px;font-weight:500}
 nav.tabs a span{display:block;font-size:22px;line-height:1.2;filter:grayscale(1);opacity:.6}
 nav.tabs a.on{color:var(--honeyd)}nav.tabs a.on span{filter:none;opacity:1}
-dialog{border:0;padding:0;width:100%;max-width:640px;max-height:92vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog{border:0;padding:0;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.35)}
 dialog[open]{animation:up .25s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -99,6 +137,7 @@ svg.spark{width:100%;height:90px;display:block}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:15px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .printhead{display:none}
+.yrs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.yrs button{border:0;background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;font:600 14px inherit;cursor:pointer}.yrs button.on{background:var(--honey);color:#2b1a00}
 @media print{
  nav.tabs,.fab,.noprint,dialog{display:none!important}
  body,html{background:#fff;color:#000}
@@ -112,6 +151,9 @@ svg.spark{width:100%;height:90px;display:block}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="sun"></div><div class="cloud" style="top:16%;left:8%"></div><div class="cloud" style="top:27%;left:58%;transform:scale(.7);animation-duration:18s"></div>
+<img class="logo" src="icon.svg" alt=""><div class="name">Waben<span>Werk</span></div><div class="claim">Die digitale Stockkarte für Imker</div>
+<div class="meadow" id="spm"></div><div class="flybee" id="spb"></div></div>
 <main id="app"></main>
 <button class="fab" id="fab" aria-label="Neues Volk" hidden>+</button>
 <nav class="tabs">
@@ -173,25 +215,52 @@ const TIPS=[
 ];
 const typIcon={durchsicht:'🔎',varroa:'🦠',behandlung:'💊',fuetterung:'🍯',ernte:'🫙',notiz:'📝'};
 const volkLog=id=>S.log.filter(e=>e.voelker.includes(id)).sort((a,b)=>b.datum.localeCompare(a.datum)||b.t-a.t);
-const volkName=id=>(S.voelker.find(v=>v.id===id)||{}).name||'(gelöscht)';
+const volkName=(id,e,k)=>(S.voelker.find(v=>v.id===id)||{}).name||e?.namen?.[k]||'(gelöscht)';
 
 function status(v){
+ if(v.aufgeloest)return [['','aufgelöst am '+fmt(v.aufgeloest)]];
  const L=volkLog(v.id),chips=[];
  const ds=L.find(e=>e.typ==='durchsicht');
- const m=new Date().getMonth()+1;
- const schwarmzeit=m>=4&&m<=7;
+ const m=new Date().getMonth()+1,schwarmzeit=m>=4&&m<=7;
+ const lb=L.find(e=>e.typ==='behandlung'&&e.dauer>1&&daysSince(e.datum)<e.dauer&&daysSince(e.datum)>=0);
+ if(lb)chips.push(['info',`${lb.mittel.split(' ')[0]} läuft · Tag ${daysSince(lb.datum)+1}/${lb.dauer}`]);
  if(ds){
   const d=daysSince(ds.datum);
   if(schwarmzeit&&d>9)chips.push(['bad',`Durchsicht fällig (${d} T.)`]);
-  else chips.push(['',`Durchsicht vor ${d===0?'heute':d===1?'1 Tag':d+' Tagen'}`.replace('vor heute','heute')]);
+  else chips.push(['',d===0?'Durchsicht heute':d===1?'Durchsicht gestern':`Durchsicht vor ${d} Tagen`]);
   if(d<=21&&(ds.weisel==='bestiftet'||ds.weisel==='verdeckelt'))chips.push(['bad','Schwarmstimmung']);
-  if(ds.koenigin==='nein'&&ds.stifte==='nein')chips.push(['warn','weisellos?']);
-  if(ds.futter==='knapp')chips.push(['warn','Futter knapp']);
+  if(d<=30&&ds.koenigin==='nein'&&ds.stifte==='nein')chips.push(['warn','weisellos?']);
+  if(ds.futter==='knapp'&&!L.some(e=>e.typ==='fuetterung'&&e.datum>=ds.datum))chips.push(['warn','Futter knapp']);
  }else chips.push(['','noch keine Durchsicht']);
  const va=L.find(e=>e.typ==='varroa');
- if(va&&daysSince(va.datum)<=60){const lv=varroaLevel(va);chips.push([lv,lv==='bad'?'Varroa: behandeln':lv==='warn'?'Varroa: beobachten':'Varroa ok'])}
+ if(va&&daysSince(va.datum)<=60){const lv=varroaLevel(va);
+  if(lv!=='ok'&&L.some(e=>e.typ==='behandlung'&&e.datum>=va.datum))chips.push(['ok','Varroa behandelt']);
+  else chips.push([lv,lv==='bad'?'Varroa: behandeln':lv==='warn'?'Varroa: beobachten':'Varroa ok'])}
  if(v.qjahr&&new Date().getFullYear()-v.qjahr>=3)chips.push(['warn','Königin '+(new Date().getFullYear()-v.qjahr)+' J.']);
  return chips;
+}
+const aktiv=()=>S.voelker.filter(v=>!v.aufgeloest);
+
+/* ---------- Wiese & Biene ---------- */
+function beeSvg(flip){return `<svg viewBox="-70 -70 140 110" style="width:100%;display:block${flip?';transform:scaleX(-1)':''}"><ellipse class="wing" cx="-6" cy="-28" rx="20" ry="28" fill="#e9f6ff" stroke="#2b1a00" stroke-width="2" opacity=".95" transform="rotate(-25 -6 -28)"/><ellipse class="wing" cx="16" cy="-26" rx="17" ry="24" fill="#e9f6ff" stroke="#2b1a00" stroke-width="2" opacity=".9" style="animation-delay:-.05s" transform="rotate(20 16 -26)"/><path d="M44 0 L58 0 L44 6 Z" fill="#2b1a00"/><ellipse cx="4" cy="0" rx="42" ry="27" fill="#2b1a00"/><path d="M-14 -25 h12 v50 h-12z M10 -26 h12 v52 h-12z" fill="#ffc83d"/><circle cx="-30" cy="-5" r="4" fill="#fff"/><path d="M-36 -20 q-8 -16 -2 -24 M-28 -24 q-2 -16 6 -22" stroke="#2b1a00" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`}
+function meadow(w,h,n,seed,dark){
+ let s=seed*9301+49297;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ const C=['#ff5c93','#b07bff','#ffffff','#ffd23f','#ff4b3a','#4f8dff','#ff9a3d','#ff8fc7'];
+ const id='m'+seed+w;
+ const flower=(x,y,z)=>{x=+x;y=+y;const c=C[Math.floor(r()*C.length)],sz=(4+r()*4)*z,st=(16+r()*30)*z,k=r()<.25?'tulip':r()<.5?'round':'daisy';
+  let head='';const hy=y-st;
+  if(k==='tulip')head=`<path d="M${x-sz} ${hy} q${sz} ${sz*2.2} ${sz*2} 0 l-${sz*.5} ${sz*.6} l-${sz*.5} -${sz*.9} l-${sz*.5} ${sz*.9}z" fill="${c}"/>`;
+  else{for(let i=0;i<(k==='daisy'?8:5);i++){const a=i/(k==='daisy'?8:5)*Math.PI*2;head+=`<ellipse cx="${(x+Math.cos(a)*sz*.8).toFixed(1)}" cy="${(hy+Math.sin(a)*sz*.8).toFixed(1)}" rx="${(sz*.62).toFixed(1)}" ry="${(sz*(k==='daisy'?.36:.62)).toFixed(1)}" transform="rotate(${(a*57.3).toFixed(0)} ${(x+Math.cos(a)*sz*.8).toFixed(1)} ${(hy+Math.sin(a)*sz*.8).toFixed(1)})" fill="${c}"/>`}
+   head+=`<circle cx="${x}" cy="${hy}" r="${(sz*.45).toFixed(1)}" fill="${c==='#ffd23f'?'#a35a00':'#ffcf33'}"/>`}
+  return `<g class="fl" style="animation-delay:-${(r()*3).toFixed(2)}s;animation-duration:${(2.4+r()*2).toFixed(2)}s"><path d="M${x} ${y} q${(r()*8-4).toFixed(1)} ${(-st/2).toFixed(1)} 0 ${-st}" stroke="#3f8f35" stroke-width="${(1.6*z).toFixed(1)}" fill="none"/><path d="M${x} ${y-st*.4} q${6*z} ${-4*z} ${9*z} ${-1*z} q${-4*z} ${4*z} ${-9*z} ${1*z}" fill="#4fa83f"/>${head}</g>`};
+ const grass=(x,y,z)=>`<path d="M${x} ${y} q${(r()*6-3).toFixed(1)} ${-8*z} ${(r()*8-4).toFixed(1)} ${-(10+r()*10)*z}" stroke="${r()<.5?'#5fae45':'#7cc95a'}" stroke-width="${1.4*z}" fill="none" stroke-linecap="round"/>`;
+ let g=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6e88a"/><stop offset="1" stop-color="#6cbb4f"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86d062"/><stop offset="1" stop-color="#3f8f35"/></linearGradient></defs>`;
+ g+=`<path d="M0 ${h*.42} C ${w*.22} ${h*.18}, ${w*.5} ${h*.55}, ${w*.72} ${h*.3} S ${w*.95} ${h*.3}, ${w} ${h*.36} V ${h} H 0Z" fill="url(#${id}a)"/>`;
+ for(let i=0;i<n*.6;i++){const x=r()*w;g+=flower(x.toFixed(1),(h*.5+r()*h*.12).toFixed(1)*1,.65)}
+ g+=`<path d="M0 ${h*.66} C ${w*.3} ${h*.5}, ${w*.6} ${h*.78}, ${w} ${h*.58} V ${h} H 0Z" fill="url(#${id}b)"/>`;
+ for(let i=0;i<n*1.6;i++)g+=grass((r()*w).toFixed(1),(h*.7+r()*h*.3).toFixed(1),1);
+ for(let i=0;i<n;i++){const x=r()*w;g+=flower(x.toFixed(1),(h*.78+r()*h*.22).toFixed(1)*1,1)}
+ return g+'</svg>';
 }
 
 /* ---------- Ansichten ---------- */
@@ -203,21 +272,25 @@ function viewHome(){
  const y=new Date().getFullYear(),m=new Date().getMonth();
  const honig=S.log.filter(e=>e.typ==='ernte'&&e.datum.startsWith(y)).reduce((s,e)=>s+(e.kg||0),0);
  const beh=S.log.filter(e=>e.typ==='behandlung'&&e.datum.startsWith(y)).length;
- let h=`<div class="brand"><img src="icon.svg" alt="">Waben<span>Werk</span></div><h1>Meine Völker</h1><p class="sub">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</p>
- <div class="tip"><b>${TIPS[m][0]} · Was jetzt ansteht</b><p>${TIPS[m][1]}</p>
- <svg width="120" height="120" viewBox="0 0 100 100"><g fill="#3b2400">${[[30,30],[60,30],[45,56],[75,56],[15,56],[30,82],[60,82]].map(([x,yy])=>`<polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i+Math.PI/6;return (x+14*Math.cos(a)).toFixed(1)+','+(yy+14*Math.sin(a)).toFixed(1)}).join(' ')}"/>`).join('')}</g></svg></div>`;
- if(!S.voelker.length){
+ const hr=new Date().getHours(),gr=hr<5?'Gute Nacht':hr<11?'Guten Morgen':hr<18?'Hallo':'Guten Abend';
+ const vn=(S.cfg.name||'').trim().split(' ')[0];
+ let h=`<div class="brand"><img src="icon.svg" alt="">Waben<span>Werk</span></div>
+ <div class="hero"><div class="sunb"></div><div class="date">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</div><h1>${gr}${vn&&vn!=='Demo'?', '+esc(vn):''}</h1>
+ <div class="hb">${beeSvg(true)}</div><div class="glass"><b>${TIPS[m][0]} · Was jetzt ansteht</b><p>${TIPS[m][1]}</p></div><div class="meadow">${meadow(400,110,16,m+3)}</div></div>`;
+ if(!aktiv().length&&!S.voelker.length){
   return h+`<div class="card empty"><div class="big">🐝</div><h3>Noch keine Völker</h3><p>Lege dein erstes Volk an – oder sieh dir die App mit Beispieldaten an.</p>
   <div style="display:grid;gap:8px"><button class="btn" data-act="newVolk">Volk anlegen</button><button class="btn sec" data-act="demo">Beispieldaten laden</button></div></div>`;
  }
- h+=`<div class="stats"><div class="stat"><b>${S.voelker.length}</b><span>Völker</span></div><div class="stat"><b>${n1(honig)}</b><span>kg Honig ${y}</span></div><div class="stat"><b>${beh}</b><span>Behandlungen</span></div></div>`;
- const stands=[...new Set(S.voelker.map(v=>v.stand||'Ohne Stand'))];
+ h+=`<div class="stats"><div class="stat"><b>${aktiv().length}</b><span>Völker</span></div><div class="stat"><b>${n1(honig)}</b><span>kg Honig ${y}</span></div><div class="stat"><b>${beh}</b><span>Behandlungen</span></div></div>`;
+ const stands=[...new Set(aktiv().map(v=>v.stand||'Ohne Stand'))];
  for(const st of stands){
   h+=`<div class="stand">📍 ${esc(st)}</div>`;
-  for(const v of S.voelker.filter(v=>(v.stand||'Ohne Stand')===st)){
-   h+=`<div class="card volk" data-act="open" data-id="${v.id}"><div class="hive">${hiveSvg}${qdot(v)}</div><div class="info"><h3>${esc(v.name)}</h3>${chipsHtml(status(v))}</div><div class="chev">›</div></div>`;
+  for(const v of aktiv().filter(v=>(v.stand||'Ohne Stand')===st)){const cs=status(v);const lv=cs.some(c=>c[0]==='bad')?'lv-bad':cs.some(c=>c[0]==='warn')?'lv-warn':'';
+   h+=`<div class="card volk ${lv}" data-act="open" data-id="${v.id}"><div class="hive">${hiveSvg}${qdot(v)}</div><div class="info"><h3>${esc(v.name)}</h3>${chipsHtml(cs)}</div><div class="chev">›</div></div>`;
   }
  }
+ const arch=S.voelker.filter(v=>v.aufgeloest);
+ if(arch.length){h+=`<div class="stand">🗂 Aufgelöste Völker</div>`+arch.map(v=>`<div class="card volk archiv" data-act="open" data-id="${v.id}"><div class="hive">${hiveSvg}</div><div class="info"><h3>${esc(v.name)}</h3><div class="small">aufgelöst am ${fmt(v.aufgeloest)}</div></div><div class="chev">›</div></div>`).join('')}
  return h;
 }
 
@@ -254,7 +327,7 @@ function viewVolk(id){
  const ernte=L.filter(e=>e.typ==='ernte'&&e.datum.startsWith(y)).reduce((s,e)=>s+e.kg,0);
  const q=v.qjahr?qcol(v.qjahr):null;
  let h=`<div class="row"><button class="back" data-act="home">‹ Völker</button><button class="btn ghost" data-act="editVolk" data-id="${id}">Bearbeiten</button></div>
- <h1>${esc(v.name)}</h1><p class="sub">📍 ${esc(v.stand||'Ohne Stand')}${v.beute?' · '+esc(v.beute):''}</p>
+ <h1>${esc(v.name)}</h1>${v.aufgeloest?`<div class="card" style="background:var(--warnl)"><b>Volk aufgelöst am ${fmt(v.aufgeloest)}</b><div class="small">Die Einträge bleiben für das Bestandsbuch erhalten.</div></div>`:''}<p class="sub">📍 ${esc(v.stand||'Ohne Stand')}${v.beute?' · '+esc(v.beute):''}</p>
  <div class="card"><div class="row"><div><div class="small">Königin</div><b>${q?`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${q[1]};box-shadow:0 0 0 1px #0002;margin-right:6px"></span>Jahrgang ${v.qjahr} (${q[0]})`:'unbekannt'}</b></div>
  <div style="text-align:right"><div class="small">Honig ${y}</div><b>${n1(ernte)} kg</b></div></div>${chipsHtml(status(v))}${v.notiz?`<p class="small" style="margin:10px 0 0">${esc(v.notiz)}</p>`:''}</div>
  <div class="actions">
@@ -267,19 +340,23 @@ function viewVolk(id){
  </div>${spark(L)}<h2>Stockkarte</h2>`;
  if(!L.length)return h+`<div class="card empty"><div class="big">📋</div>Noch keine Einträge. Starte mit einer Durchsicht.</div>`;
  h+='<div class="card tl">'+L.map(e=>{const[t,s]=evText(e);const lv=e.typ==='varroa'?varroaLevel(e):'';
-  return `<div class="ev"><div class="ic" ${lv?`style="background:var(--${lv}l)"`:''}>${typIcon[e.typ]}</div><div class="bd"><div class="dt">${fmtL(e.datum)}${e.voelker.length>1?' · '+e.voelker.length+' Völker':''}</div><div class="tx"><b>${t}</b>${s?' – '+esc(s):''}</div>${e.notiz?`<div class="nt">${esc(e.notiz)}</div>`:''}</div><button class="x noprint" data-act="del" data-eid="${e.id}" aria-label="Eintrag löschen">×</button></div>`}).join('')+'</div>';
+  return `<div class="ev"><div class="ic t-${e.typ}" ${lv?`style="background:var(--${lv}l)"`:''}>${typIcon[e.typ]}</div><div class="bd"><div class="dt">${fmtL(e.datum)}${e.voelker.length>1?' · '+e.voelker.length+' Völker':''}</div><div class="tx"><b>${t}</b>${s?' – '+esc(s):''}</div>${e.notiz?`<div class="nt">${esc(e.notiz)}</div>`:''}</div><button class="x noprint" data-act="del" data-eid="${e.id}" aria-label="Eintrag löschen">×</button></div>`}).join('')+'</div>';
  return h;
 }
 
+let BJ='alle';
 function behRows(){return S.log.filter(e=>e.typ==='behandlung').sort((a,b)=>a.datum.localeCompare(b.datum))}
 function viewBuch(){
- const R=behRows();
- let h=`<div class="printhead"><h2 style="margin:0">Bestandsbuch über Tierarzneimittel (Bienen)</h2><div>Tierhalter: ${esc(S.cfg.name||'—')}, ${esc(S.cfg.adresse||'—')}</div><div>Stand: ${fmt(today())}</div></div>
+ const ALL=behRows(),years=[...new Set(ALL.map(e=>e.datum.slice(0,4)))].sort().reverse();
+ if(BJ!=='alle'&&!years.includes(BJ))BJ='alle';
+ const R=BJ==='alle'?ALL:ALL.filter(e=>e.datum.startsWith(BJ));
+ let h=`<div class="printhead"><h2 style="margin:0">Bestandsbuch über Tierarzneimittel (Bienen)</h2><div>Tierhalter: ${esc(S.cfg.name||'—')}, ${esc(S.cfg.adresse||'—')}</div><div>${BJ==="alle"?"Alle Jahre":"Jahr "+BJ} · Stand: ${fmt(today())}</div></div>
  <div class="noprint"><h1>Bestandsbuch</h1><p class="sub">Tierarzneimittel-Anwendungen – Nachweis nach Art. 108 VO (EU) 2019/6, 5 Jahre aufbewahren.</p></div>`;
+ if(years.length>1)h+=`<div class="yrs noprint">${['alle',...years].map(y=>`<button data-act="bj" data-y="${y}" class="${BJ===y?'on':''}">${y==='alle'?'Alle':y}</button>`).join('')}</div>`;
  if(!R.length)return h+`<div class="card empty"><div class="big">📒</div>Noch keine Behandlungen. Trage eine Behandlung bei einem Volk ein – sie erscheint automatisch hier.</div>`;
  if(!S.cfg.name)h+=`<div class="card noprint" style="background:var(--warnl)"><b>Name & Anschrift fehlen</b><p class="small" style="margin:4px 0 8px">Für den Ausdruck bitte unter „Mehr“ eintragen.</p><button class="btn sec" data-act="go" data-to="#/mehr">Jetzt eintragen</button></div>`;
  h+=`<div class="card"><div class="scroll"><table><thead><tr><th>Datum</th><th>Arzneimittel</th><th>Charge</th><th>Menge</th><th>Völker</th><th>Bezugsquelle</th><th>Dauer</th><th>Wartezeit</th><th>Tierarzt</th><th>Anwender</th></tr></thead><tbody>`+
- R.map(e=>`<tr><td>${fmt(e.datum)}</td><td>${esc(e.mittel)}</td><td>${esc(e.charge||'–')}</td><td>${esc((e.menge||'')+' '+(e.einheit||''))}</td><td>${e.voelker.map(i=>esc(volkName(i))).join(', ')}</td><td>${esc(e.quelle||'–')}</td><td>${e.dauer?e.dauer+' T.':'–'}</td><td>${e.wartezeit??0} T.</td><td>${esc(e.tierarzt||'–')}</td><td>${esc(e.anwender||'–')}</td></tr>`).join('')+
+ R.map(e=>`<tr><td>${fmt(e.datum)}</td><td>${esc(e.mittel)}</td><td>${esc(e.charge||'–')}</td><td>${esc((e.menge||'')+' '+(e.einheit||''))}</td><td>${e.voelker.map((i,k)=>esc(volkName(i,e,k))).join(', ')}</td><td>${esc(e.quelle||'–')}</td><td>${e.dauer?e.dauer+' T.':'–'}</td><td>${e.wartezeit??0} T.</td><td>${esc(e.tierarzt||'–')}</td><td>${esc(e.anwender||'–')}</td></tr>`).join('')+
  `</tbody></table></div></div><div class="noprint" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" data-act="print">🖨 Drucken / PDF</button><button class="btn sec" data-act="csv">CSV export</button></div>
  <p class="hint noprint" style="margin-top:12px">Hinweis: Prototyp. Die Angaben ersetzen keine Prüfung durch Veterinäramt oder Bienengesundheitsdienst.</p>`;
  return h;
@@ -320,18 +397,24 @@ function volkForm(v){
   <div class="fld"><label class="l">Name / Nummer</label><input type="text" name="name" value="${esc(v?.name||'Volk '+(S.voelker.length+1))}" required></div>
   <div class="fld"><label class="l">Bienenstand</label><input type="text" name="stand" list="stands" value="${esc(v?.stand||stands[0]||'')}" placeholder="z. B. Garten"><datalist id="stands">${stands.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
   <div class="fld"><label class="l">Beute</label><input type="text" name="beute" value="${esc(v?.beute||'')}" placeholder="z. B. Zander, Dadant, Segeberger"></div>
-  <div class="fld"><label class="l">Königin – Jahrgang</label>${seg('qjahr',[[y,y],[y-1,y-1],[y-2,y-2],[y-3,y-3],['','unbekannt']],v?v.qjahr??'':y)}</div>
+  <div class="fld"><label class="l">Königin – Jahrgang</label>${seg('qjahr',[[y,y],[y-1,y-1],[y-2,y-2],[y-3,y-3],...(v?.qjahr&&v.qjahr<y-3?[[v.qjahr,v.qjahr]]:[]),['','unbekannt']],v?v.qjahr??'':y)}</div>
   <div class="fld"><label class="l">Notiz</label><textarea name="notiz" placeholder="Herkunft, Rasse, Besonderheiten">${esc(v?.notiz||'')}</textarea></div>
-  ${v?`<button type="button" class="btn danger wide" id="delVolk">Volk löschen</button>`:''}`,d=>{
+  ${v?(v.aufgeloest?`<div style="display:grid;gap:8px"><button type="button" class="btn sec wide" id="reVolk">Wieder aktivieren</button><button type="button" class="btn danger wide" id="delVolk">Endgültig löschen</button></div>`:`<button type="button" class="btn danger wide" id="arVolk">Volk auflösen</button><p class="hint" style="margin-top:8px">Aufgelöste Völker bleiben im Archiv, damit Bestandsbuch und Stockkarte erhalten bleiben.</p>`):''}`,d=>{
   const o={name:d.name.trim(),stand:d.stand.trim(),beute:d.beute.trim(),qjahr:d.qjahr?+d.qjahr:null,notiz:d.notiz.trim()};
   if(v)Object.assign(v,o);else{const n={id:uid(),...o};S.voelker.push(n);location.hash='#/volk/'+n.id}
   save();toast(v?'Gespeichert':'Volk angelegt');
  });
- if(v)$('#delVolk').onclick=()=>{if(confirm(`„${v.name}“ und alle Einträge löschen? Behandlungen anderer Völker bleiben erhalten.`)){S.voelker=S.voelker.filter(x=>x.id!==v.id);S.log=S.log.map(e=>({...e,voelker:e.voelker.filter(i=>i!==v.id)})).filter(e=>e.voelker.length);save();$('#sheet').close();location.hash='#/';toast('Volk gelöscht')}};
+ if(v&&$('#arVolk'))$('#arVolk').onclick=()=>{if(confirm(`„${v.name}“ auflösen (z. B. abgestorben, verkauft, vereinigt)?`)){v.aufgeloest=today();save();$('#sheet').close();render();toast('Volk aufgelöst')}};
+ if(v&&$('#reVolk'))$('#reVolk').onclick=()=>{delete v.aufgeloest;save();$('#sheet').close();render();toast('Volk wieder aktiv')};
+ if(v&&$('#delVolk'))$('#delVolk').onclick=()=>{if(confirm(`„${v.name}“ endgültig löschen? Einträge im Bestandsbuch bleiben erhalten.`)){
+  S.log.forEach(e=>{if(e.typ==='behandlung'&&!e.namen)e.namen=e.voelker.map(i=>volkName(i))});
+  S.voelker=S.voelker.filter(x=>x.id!==v.id);
+  S.log=S.log.map(e=>e.typ==='behandlung'?e:{...e,voelker:e.voelker.filter(i=>i!==v.id)}).filter(e=>e.voelker.length);
+  save();$('#sheet').close();location.hash='#/';toast('Volk gelöscht')}};
 }
 function addForm(typ,vid){
  let body='',title='';
- const volkChecks=()=>`<div class="fld checks"><label class="l">Behandelte Völker</label>${S.voelker.map(v=>`<label><input type="checkbox" name="v" value="${v.id}" ${v.id===vid?'checked':''}> ${esc(v.name)} <span class="small">${esc(v.stand||'')}</span></label>`).join('')}</div>`;
+ const volkChecks=()=>`<div class="fld checks"><label class="l">Behandelte Völker</label>${aktiv().map(v=>`<label><input type="checkbox" name="v" value="${v.id}" ${v.id===vid?'checked':''}> ${esc(v.name)} <span class="small">${esc(v.stand||'')}</span></label>`).join('')}</div>`;
  if(typ==='durchsicht'){title='Durchsicht';body=dateF()+`
   <div class="fld"><label class="l">Königin gesehen</label>${seg('koenigin',[['ja','Ja'],['nein','Nein']],'')}<label class="l">Stifte (Eier)</label>${seg('stifte',[['ja','Ja'],['nein','Nein']],'')}</div>
   <div class="fld"><label class="l">Weiselzellen</label>${seg('weisel',[['keine','Keine'],['napf','Spielnäpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}</div>
@@ -356,7 +439,7 @@ function addForm(typ,vid){
   if(typ==='behandlung'||typ==='fuetterung'){e.voelker=d._all.getAll('v');if(!e.voelker.length){alert('Bitte mindestens ein Volk wählen.');return false}}
   if(typ==='durchsicht')Object.assign(e,{koenigin:d.koenigin||'',stifte:d.stifte||'',weisel:d.weisel||'',waben:num(d.waben),hr:num(d.hr),sanft:d.sanft?+d.sanft:0,futter:d.futter||''});
   if(typ==='varroa'){e.methode=d.methode;if(d.methode==='gemuell'){const m=num(d.milben),t=num(d.tage)||1;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,tage:t,proTag:m/t})}else{const m=num(d.milben2),b=num(d.bienen)||300;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,bienen:b,prozent:m/b*100})}}
-  if(typ==='behandlung')Object.assign(e,{mittel:d.mittel,menge:d.menge.trim(),einheit:d.einheit,charge:d.charge.trim(),quelle:d.quelle.trim(),dauer:num(d.dauer),wartezeit:num(d.wartezeit)??0,tierarzt:d.tierarzt.trim(),anwender:d.anwender.trim()});
+  if(typ==='behandlung')Object.assign(e,{namen:e.voelker.map(i=>volkName(i)),mittel:d.mittel,menge:d.menge.trim(),einheit:d.einheit,charge:d.charge.trim(),quelle:d.quelle.trim(),dauer:num(d.dauer),wartezeit:num(d.wartezeit)??0,tierarzt:d.tierarzt.trim(),anwender:d.anwender.trim()});
   if(typ==='fuetterung'){e.art=d.art;e.kg=num(d.kg);if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
   if(typ==='ernte'){e.kg=num(d.kg);e.sorte=d.sorte||'';if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
   S.log.push(e);save();
@@ -421,7 +504,8 @@ document.addEventListener('click',ev=>{
  else if(a==='del'){if(confirm('Eintrag löschen?')){S.log=S.log.filter(e=>e.id!==el.dataset.eid);save();render()}}
  else if(a==='demo')demo();
  else if(a==='print')window.print();
- else if(a==='csv'){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Datum','Arzneimittel','Charge','Menge','Einheit','Völker','Bezugsquelle','Dauer (Tage)','Wartezeit (Tage)','Tierarzt','Anwender']].concat(behRows().map(e=>[e.datum,e.mittel,e.charge,e.menge,e.einheit,e.voelker.map(volkName).join(', '),e.quelle,e.dauer??'',e.wartezeit??0,e.tierarzt,e.anwender]));download(`bestandsbuch-${today()}.csv`,'﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv')}
+ else if(a==='bj'){BJ=el.dataset.y;render()}
+ else if(a==='csv'){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Datum','Arzneimittel','Charge','Menge','Einheit','Völker','Bezugsquelle','Dauer (Tage)','Wartezeit (Tage)','Tierarzt','Anwender']].concat(behRows().map(e=>[e.datum,e.mittel,e.charge,e.menge,e.einheit,e.voelker.map((i,k)=>volkName(i,e,k)).join(', '),e.quelle,e.dauer??'',e.wartezeit??0,e.tierarzt,e.anwender]));download(`bestandsbuch-${today()}.csv`,'﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv')}
  else if(a==='export')download(`wabenwerk-sicherung-${today()}.json`,JSON.stringify(S,null,1),'application/json');
  else if(a==='import')$('#imp').click();
  else if(a==='wipe'){if(confirm('Wirklich ALLE Völker und Einträge löschen?')&&confirm('Sicher? Das lässt sich nicht rückgängig machen.')){S=blank();save();location.hash='#/';render()}}
@@ -430,6 +514,9 @@ $('#fab').onclick=()=>volkForm();
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.close()});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 render();
+(()=>{const sp=$('#splash');$('#spm').innerHTML=meadow(400,300,30,11);$('#spb').innerHTML=beeSvg(true);
+ const hide=()=>{if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(()=>sp.remove(),700)};
+ sp.addEventListener('click',hide);setTimeout(hide,matchMedia('(prefers-reduced-motion:reduce)').matches?600:2600)})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
