@@ -29,6 +29,6 @@ Prototyp. Varroa-Richtwerte dienen nur der Orientierung – regionale Empfehlung
 
 ## Credits
 - Button „Durchsicht starten“ (Form) adaptiert von [Uiverse.io](https://uiverse.io) (satyamchaudharydev), MIT-Lizenz.
-- Hell/Dunkel-Schalter adaptiert von [Uiverse.io](https://uiverse.io) (satyamchaudharydev), MIT-Lizenz.
+- Icons: [Lucide](https://lucide.dev) (ISC-Lizenz), Bienenbeute, Honigglas und Wabe eigene Zeichnungen im selben Stil.
 - Bibliotheken in `vendor/`: qrcode-generator (MIT), jsQR (Apache-2.0), Leaflet (BSD-2-Clause) – siehe `vendor/README.txt`.
 - Wetter: [Open-Meteo](https://open-meteo.com) (CC BY 4.0), Karten: © OpenStreetMap-Mitwirkende.
