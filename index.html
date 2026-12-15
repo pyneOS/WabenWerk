@@ -135,6 +135,7 @@ h3{font-size:16px;margin:0;font-weight:600}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:6}
 nav.tabs a{flex:1;max-width:200px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;color:var(--mute);text-decoration:none;font-size:11px;font-weight:500}
 nav.tabs a.on{color:var(--honeyd)}
+nav.tabs a[hidden]{display:none}
 nav.tabs svg.i{width:24px;height:24px}
 dialog{border:0;padding:0;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;margin:auto auto 0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(20,16,12,.4)}
@@ -368,7 +369,7 @@ svg.jahr{width:100%;display:block;margin-top:8px}
 'use strict';
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
-const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off'};
+const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off',honig:true};
 const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],cfg:{...CFG0,created:Date.now()}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
@@ -679,6 +680,8 @@ function viewMehr(){
  <h2>Meldungen & Behörden</h2><div class="fld"><label class="l">Registriernummer (Veterinäramt)</label><input type="text" id="cfgReg" value="${esc(S.cfg.regnr)}" placeholder="optional, z. B. 09 162 000 0001">
   <div class="two"><div><label class="l">TSK-Stichtag</label><input type="text" id="cfgStich" value="${esc(S.cfg.tskStichtag)}" placeholder="TT.MM." inputmode="decimal"></div><div><label class="l">Meldefrist</label><input type="text" id="cfgFrist" value="${esc(S.cfg.tskFrist)}" placeholder="TT.MM." inputmode="decimal"></div></div></div>
  <p class="hint">Stichtag und Frist der Tierseuchenkasse unterscheiden sich je nach Bundesland – bitte prüfen und anpassen. Die App erinnert rechtzeitig und erstellt den Meldetext.${(()=>{const k=tsk();return k.done?` Meldung ${k.Y} erledigt am ${fmt(k.done)}.`:''})()}</p>
+ <h2>Honig & Verkauf</h2><div class="fld">${seg('honigMod',[['1','Anzeigen'],['0','Ausblenden']],S.cfg.honig?'1':'0').replace('class="seg"','class="seg" id="honigSeg"')}</div>
+ <p class="hint">Tab „Honig“ mit Abfüllung, Etiketten und Verkaufsbuch. Ausgeblendet bleiben deine Daten erhalten.</p>
  <h2>Bienenstände & Etiketten</h2><div class="group">${L('go','map','#2F7D4F','Bienenstände & Karte').replace('data-act="go"','data-act="go" data-to="#/staende"')}${L('labels','qr','#57534E','QR-Etiketten für alle Völker drucken')}</div>
  <h2>Erinnerungen</h2><div class="fld">${seg('remind',[['notify','Benachrichtigung'],['calendar','Kalender'],['off','Aus']],S.cfg.remind).replace('class="seg"','class="seg" id="remSeg"')}
   <div id="remInfo" class="small" style="margin-top:10px"></div></div>
@@ -1318,12 +1321,12 @@ function render(){
  else if(h==='#/buch'){html=viewBuch();tab='buch'}
  else if(h==='#/mehr'){html=viewMehr();tab='mehr'}
  else if(h==='#/suche'){html=viewSuche();tab='suche'}
- else if(h==='#/honig'){html=viewHonig();tab='honig'}
+ else if(h==='#/honig'&&S.cfg.honig){html=viewHonig();tab='honig'}
  else if(h==='#/vergleich')html=viewVergleich();
  else if(h==='#/staende')html=viewStaende();
  else html=viewHome();
  $('#app').innerHTML=html;
- document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
+ document.querySelectorAll('nav.tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.tab===tab);if(a.dataset.tab==='honig')a.hidden=!S.cfg.honig});
  if(h.startsWith('#/volk/')&&$('#tl')){fillTL();$('#skq').oninput=e=>{SK.q=e.target.value;fillTL()}}
  fillWx();if(h==='#/staende')fillMap();
  if(tab==='suche'){fillSearch();const q=$('#gq');q.oninput=e=>{GQ=e.target.value;fillSearch()};if(!GQ)q.focus()}
@@ -1333,6 +1336,7 @@ function render(){
   $('#cfgName').onchange=sv;$('#cfgAdr').onchange=sv;
   $('#cfgReg').onchange=e=>{S.cfg.regnr=e.target.value.trim();save()};
   const dm=(el,k)=>{el.onchange=()=>{const v=el.value.trim();if(v&&!ddmm(v)){alert('Bitte als TT.MM. eingeben, z. B. 01.01.');el.value=S.cfg[k];return}S.cfg[k]=v;save()}};dm($('#cfgStich'),'tskStichtag');dm($('#cfgFrist'),'tskFrist');
+  $('#honigSeg').onchange=e=>{S.cfg.honig=e.target.value==='1';save();render();toast(S.cfg.honig?'Honig-Tab eingeblendet':'Honig-Tab ausgeblendet')};
   $('#bkSeg').onchange=e=>{S.cfg.backupDays=+e.target.value;save()};
   $('#remSeg').onchange=e=>setRemind(e.target.value);remInfo();
   $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){const b=blank();S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Keine gültige Sicherungsdatei.')}};
