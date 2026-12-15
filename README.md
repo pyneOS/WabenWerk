@@ -25,6 +25,9 @@ Offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbs-Imker. Kein Konto, ke
 - **Ableger & Schwärme** – legen neue Völker an, mit Stammbaum (Herkunft & Nachkommen)
 - **Königinnenzucht** – Zuchtkalender für Umlarven, Nachschaffung, Weiselzelle oder zugesetzte Königin mit Erinnerungen
 - **Honig-Lose & Etiketten** – Abfüllung aus Ernten mit Losnummer und MHD, Etiketten mit Pflichtangaben (10 pro A4, Druck/PDF)
+- **Vorbestellungen** – reservierte Gläser mit Abholtermin, beim Abholen direkt ins Verkaufsbuch
+- **Material-Lager** – Zargen, Rähmchen, Mittelwände, Gläser … mit Mindestmenge und Warnung, Gläser/Deckel werden beim Abfüllen abgebucht
+- **Volk-Steckbrief** – schöne Karte als Bild zum Teilen
 - **Verkaufsbuch** – Verkäufe mit Lagerbestand, Umsatz pro Jahr und CSV-Export
 - Hell-/Dunkelmodus
 

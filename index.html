@@ -236,6 +236,11 @@ html.nt *,html.nt *::before,html.nt *::after{transition:none!important}
 .actions.five,.actions.eight{grid-template-columns:repeat(4,1fr)}
 .actions.eight .act{font-size:12px;padding:12px 2px 10px;gap:6px}.actions.eight .ti2{width:34px;height:34px;border-radius:10px}
 .seg.big label{padding:14px 6px;font-size:16px;border-radius:12px}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px}.mrow+.mrow{border-top:1px solid var(--line)}.mrow .t{flex:1;min-width:0;cursor:pointer}.mrow .t .s{font-size:13px;color:var(--mute)}
+.mst{display:flex;align-items:center;gap:4px}.mst button{width:36px;height:36px;border-radius:10px;border:0;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);font:600 20px var(--ff);cursor:pointer}
+.mst b{min-width:52px;text-align:center;font-size:18px;line-height:1.05}.mst b small{display:block;font-size:10.5px;font-weight:600;color:var(--mute)}.mst b.low{color:var(--warn)}
+.res .chk{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);background:none;color:transparent;display:grid;place-items:center;cursor:pointer;padding:0}.res .chk svg.i{width:16px;height:16px;stroke-width:2.6}.res .chk:active{background:var(--okl);color:var(--ok);border-color:var(--ok)}
+.res .t{cursor:pointer}
 .tour{margin:0 4px 12px}.tour .row{display:flex;justify-content:space-between;align-items:center;font-size:14px}.tour .row b{display:flex;align-items:center;gap:5px}.tour .row b svg.i{width:16px;height:16px}.tour .row span{color:var(--mute);font-weight:600}
 .tbar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin-top:8px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--honey);border-radius:99px;transition:width .4s}
 .tnav{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:4px;position:sticky;bottom:0;padding:10px 0 4px;background:linear-gradient(transparent,var(--bg) 30%)}.tnav .btn svg.i{width:18px;height:18px}
@@ -402,10 +407,10 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
 const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off',honig:true};
-const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],cfg:{...CFG0,created:Date.now()}});
+const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],cfg:{...CFG0,created:Date.now()}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
-S.staende=S.staende||{};S.lose=S.lose||[];S.verkauf=S.verkauf||[];S.cfg={...CFG0,created:Date.now(),...S.cfg};
+S.staende=S.staende||{};S.lose=S.lose||[];S.verkauf=S.verkauf||[];S.material=S.material||[];S.reserv=S.reserv||[];S.cfg={...CFG0,created:Date.now(),...S.cfg};
 const store=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const save=()=>{S.cfg.mod=Date.now();store();syncReminders()};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -602,7 +607,8 @@ function viewHome(){
  }
  const todo=[];for(const v of aktiv())for(const c of status(v))if(c[0]==='bad'||c[0]==='warn')todo.push([v,c]);
  todo.sort((a,b)=>(a[1][0]==='bad'?0:1)-(b[1][0]==='bad'?0:1));
- if(todo.length)h+=`<h2>Zu erledigen <span>${todo.length}</span></h2><div class="group">`+todo.map(([v,[k,t]])=>`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile" style="background:var(--${k}l);color:var(--${k})">${ic('alert')}</div><div class="t"><h3>${esc(t)}</h3><div class="s">${esc(v.name)}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
+ const lowM=matLow();
+ if(todo.length||lowM.length)h+=`<h2>Zu erledigen <span>${todo.length+(lowM.length?1:0)}</span></h2><div class="group">`+(lowM.length?`<div class="rowi" data-act="go" data-to="#/material"><div class="tile" style="background:var(--warnl);color:var(--warn)">${ic('package')}</div><div class="t"><h3>Material knapp</h3><div class="s">${lowM.map(m=>esc(m.name)+' ('+(m.bestand??0)+')').join(', ')}</div></div>${ic('chevR','chev')}</div>`:'')+todo.map(([v,[k,t]])=>`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile" style="background:var(--${k}l);color:var(--${k})">${ic('alert')}</div><div class="t"><h3>${esc(t)}</h3><div class="s">${esc(v.name)}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
  h+=tskCard()+backupBanner();
  const stands=[...new Set(aktiv().map(v=>v.stand||'Ohne Stand'))];
  for(const st of stands){
@@ -618,7 +624,7 @@ function viewHome(){
   (S.cfg.remind==='calendar'?`<button class="linkb" data-act="ics">${ic('cal')}Termine in den Kalender übernehmen</button>`:S.cfg.remind==='notify'?`<button class="linkb" data-act="go" data-to="#/mehr" style="color:var(--mute)">${ic('bell')}Benachrichtigungen sind an</button>`:`<button class="linkb" data-act="go" data-to="#/mehr">${ic('bell')}Erinnerungen einrichten</button>`);
  h+=`<h2>Wetter & Saison</h2>`+wxCard(allStands().find(s=>S.staende[s]?.lat!=null&&standVoelker(s).length)||allStands().find(s=>standVoelker(s).length))+TIP;
  const LR=(act,icon,c,t,sub)=>`<div class="lrow" data-act="${act}"><span class="ti2" style="${tint(c)}">${ic(icon)}</span><span class="t">${t}${sub?`<small class="small" style="display:block">${sub}</small>`:''}</span>${ic('chevR','chev')}</div>`;
- h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#2557C9','Völker vergleichen','Ertrag, Sanftmut, Varroa, Schwarmneigung').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${LR('go','map','#2F7D4F','Bienenstände & Karte','Standorte, Trachten, Wanderung').replace('data-act="go"','data-act="go" data-to="#/staende"')}${LR('labels','qr','#78716C','QR-Etiketten drucken','Für alle Beuten')}</div>`;
+ h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#2557C9','Völker vergleichen','Ertrag, Sanftmut, Varroa, Schwarmneigung').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${LR('go','map','#2F7D4F','Bienenstände & Karte','Standorte, Trachten, Wanderung').replace('data-act="go"','data-act="go" data-to="#/staende"')}${LR('go','package','#0F7C74','Material-Lager',S.material.length?`${S.material.length} Artikel${matLow().length?' · '+matLow().length+' knapp':''}`:'Zargen, Rähmchen, Gläser …').replace('data-act="go"','data-act="go" data-to="#/material"')}${LR('labels','qr','#78716C','QR-Etiketten drucken','Für alle Beuten')}</div>`;
  const arch=S.voelker.filter(v=>v.aufgeloest);
  if(arch.length)h+=`<h2>Archiv</h2><div class="group">`+arch.map(v=>`<div class="rowi archiv" data-act="open" data-id="${v.id}"><div class="tile">${ic('archive')}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">aufgelöst am ${fmt(v.aufgeloest)}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
  return h;
@@ -694,7 +700,7 @@ function viewVolk(id){
  const ds=L.find(e=>e.typ==='durchsicht'),va=L.find(e=>e.typ==='varroa');
  const cs=status(v).filter(c=>!c[1].startsWith('Durchsicht')&&!c[1].startsWith('noch')&&!c[1].startsWith('Königin '));
  const vcol={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'};
- let h=`<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button><div style="display:flex;gap:14px;align-items:center"><button class="btn ghost" data-act="qr" data-id="${id}" aria-label="QR-Code">${ic('qr')}</button><button class="btn ghost" data-act="editVolk" data-id="${id}">Bearbeiten</button></div></div>
+ let h=`<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button><div style="display:flex;gap:14px;align-items:center"><button class="btn ghost" data-act="steckbrief" data-id="${id}" aria-label="Steckbrief teilen">${ic('share')}</button><button class="btn ghost" data-act="qr" data-id="${id}" aria-label="QR-Code">${ic('qr')}</button><button class="btn ghost" data-act="editVolk" data-id="${id}">Bearbeiten</button></div></div>
  <h1>${esc(v.name)}</h1><p class="sub">${ic('pin')}${esc(v.stand||'Ohne Stand')}${v.beute?' · '+esc(v.beute):''}${v.aufgeloest?'':` · <a href="#" data-act="wandern" data-id="${id}" style="color:var(--honeyd)">wandern</a>`}</p>
  ${v.aufgeloest?`<div class="banner"><b>Aufgelöst am ${fmt(v.aufgeloest)}.</b> Einträge bleiben für das Bestandsbuch erhalten.</div>`:''}
  <div class="kgrid">
@@ -965,9 +971,10 @@ function demo(){
  add([dd],{typ:'zucht',datum:D(5,20),zm:'nachschaffung',ergebnis:'eilage',ende:D(6,18)});
  add([dd],{typ:'durchsicht',datum:D(6,18),koenigin:'ja',stifte:'ja',brut:'geschlossen',brutw:3,weisel:'keine',waben:6,sanft:2,futter:'ok',notiz:'Junge Königin in Eilage'});
  S.voelker.push(...V);S.log.push(...L);
+ if(!S.material.length){matSeed();const B={'Zargen':12,'Böden':4,'Deckel (Beute)':4,'Absperrgitter':3,'Futterzargen':2,'Rähmchen':85,'Mittelwände':30,'Gläser 500 g':140,'Gläser 250 g':60,'Glasdeckel':200,'Etiketten':150,'Gewährverschlüsse':180,'Futtersirup':45,'Ameisensäure 60 %':2,'Oxalsäure':1};S.material.forEach(m=>m.bestand=B[m.name]??null)}
  const er=L.filter(e=>e.typ==='ernte'),l1={id:uid(),t:1,nr:nextLosNr(y),bez:'Rapshonig',abf:D(6,3),mhd:D(6,3).replace(String(y),String(y+2)),glas:500,anzahl:46,preis:7.5,kg:23.5,ernten:er.filter(e=>e.sorte==='Raps').map(e=>e.id),notiz:'cremig gerührt'};
  S.lose.push(l1);const l2={id:uid(),t:2,nr:nextLosNr(y),bez:'Sommertrachthonig',abf:D(7,28),mhd:D(7,28).replace(String(y),String(y+2)),glas:500,anzahl:58,preis:8,kg:29,ernten:er.filter(e=>e.sorte!=='Raps').map(e=>e.id),notiz:''};S.lose.push(l2);
- [[D(6,10),l1,6,'Nachbarin Müller'],[D(6,22),l1,12,'Hofladen Sommer'],[D(8,14),l2,4,''],[D(9,5),l2,10,'Hofladen Sommer'],[D(11,28),l1,8,'Weihnachtsmarkt'],[D(12,6),l2,15,'Weihnachtsmarkt']].forEach(([d,l,n,k],i)=>{if(d<=today())S.verkauf.push({id:uid(),t:i,datum:d,los:l.id,anzahl:n,preis:l.preis,kaeufer:k,notiz:''})});if(!S.cfg.name)Object.assign(S.cfg,{name:'Demo Imker',adresse:'Musterweg 5, 12345 Musterstadt'});
+ [[D(6,10),l1,6,'Nachbarin Müller'],[D(6,22),l1,12,'Hofladen Sommer'],[D(8,14),l2,4,''],[D(9,5),l2,10,'Hofladen Sommer'],[D(11,28),l1,8,'Weihnachtsmarkt'],[D(12,6),l2,15,'Weihnachtsmarkt']].forEach(([d,l,n,k],i)=>{if(d<=today())S.verkauf.push({id:uid(),t:i,datum:d,los:l.id,anzahl:n,preis:l.preis,kaeufer:k,notiz:''})});S.reserv.push({id:uid(),t:1,datum:today(),kunde:'Familie Schneider',los:l2.id,anzahl:3,abholung:addDays(today(),3),abgeholt:'',notiz:''},{id:uid(),t:2,datum:today(),kunde:'Hofladen Sommer',los:l1.id,anzahl:10,abholung:addDays(today(),9),abgeholt:'',notiz:'Für den Wochenmarkt'});if(!S.cfg.name)Object.assign(S.cfg,{name:'Demo Imker',adresse:'Musterweg 5, 12345 Musterstadt'});
  save();location.hash='#/';render();toast('Beispieldaten geladen');
 }
 
@@ -998,6 +1005,7 @@ function termine(){
   for(const z of zuchtAktiv(v.id))for(const [o,l] of ZPLAN[z.zm].s){const d=addDays(z.datum,o);if(d>=T)out.push({d,t:'Zucht: '+l,v,k:'zucht'})}
   if(ds&&!zuchtAktiv(v.id).length&&ds.koenigin!=='ja'&&ds.stifte!=='ja'&&(ds.stifte==='nein'||ds.brut==='keine'||ds.brut==='buckel')&&daysSince(ds.datum)<=45){const d=addDays(ds.datum,7);out.push({d:d<T?T:d,t:'Weiselrichtigkeit prüfen',v,k:'durchsicht'})}
  }
+ if(S.cfg.honig)for(const r of S.reserv.filter(r=>!r.abgeholt&&r.abholung)){const over=r.abholung<T?daysSince(r.abholung):0;out.push({d:over?T:r.abholung,t:`Abholung: ${r.kunde} (${r.anzahl} ${r.anzahl===1?'Glas':'Gläser'})`,k:'ernte',go:'#/honig',over})}
  const k=tsk();if(k.show)out.push({d:k.frist,t:'Seuchenkasse: Völkerzahl melden',k:'tsk'});
  return out.sort((a,b)=>a.d.localeCompare(b.d)||a.t.localeCompare(b.t));
 }
@@ -1005,7 +1013,7 @@ function termRow(x){
  const dd=new Date(x.d+'T12:00'),n=daysUntil(x.d);
  const when=x.over?`überfällig seit ${x.over} T.`:n===0?'heute':n===1?'morgen':`in ${n} Tagen`;
  const col=x.k==='tsk'?'#6D3FC0':TYP[x.k]?.c||'#A86E12';
- return `<div class="rowi" ${x.v?`data-act="open" data-id="${x.v.id}"`:x.k==='tsk'?'data-act="go" data-to="#/mehr"':''}><div class="dtile" style="${tint(col)}"><b>${dd.getDate()}</b><span>${MON[dd.getMonth()]}</span></div><div class="t"><h3>${esc(x.t)}</h3><div class="s">${x.v?esc(x.v.name)+' · ':''}<span style="${x.over||n===0?'color:var(--warn);font-weight:600':''}">${when}</span></div></div>${ic('chevR','chev')}</div>`;
+ return `<div class="rowi" ${x.v?`data-act="open" data-id="${x.v.id}"`:x.k==='tsk'?'data-act="go" data-to="#/mehr"':x.go?`data-act="go" data-to="${x.go}"`:''}><div class="dtile" style="${tint(col)}"><b>${dd.getDate()}</b><span>${MON[dd.getMonth()]}</span></div><div class="t"><h3>${esc(x.t)}</h3><div class="s">${x.v?esc(x.v.name)+' · ':''}<span style="${x.over||n===0?'color:var(--warn);font-weight:600':''}">${when}</span></div></div>${ic('chevR','chev')}</div>`;
 }
 function icsExport(){
  const T=termine(),st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
@@ -1374,11 +1382,12 @@ let HY=new Date().getFullYear();
 function viewHonig(){
  const years=[...new Set([new Date().getFullYear(),...S.verkauf.map(v=>+v.datum.slice(0,4))])].sort().reverse();
  const V=S.verkauf.filter(v=>v.datum.startsWith(HY)).sort((a,b)=>b.datum.localeCompare(a.datum)||b.t-a.t);
+ const RO=S.reserv.filter(r=>!r.abgeholt).sort((a,b)=>(a.abholung||'9').localeCompare(b.abholung||'9')),resN=RO.reduce((s,r)=>s+r.anzahl,0);
  const lager=S.lose.reduce((s,l)=>s+losBestand(l),0),stk=V.reduce((s,v)=>s+v.anzahl,0),ums=V.reduce((s,v)=>s+v.anzahl*v.preis,0);
  const ernte=S.log.filter(e=>e.typ==='ernte'&&e.datum.startsWith(new Date().getFullYear())).reduce((s,e)=>s+(e.kg||0),0);
  const frei=S.log.filter(e=>e.typ==='ernte'&&e.datum>=addDays(today(),-365)&&!S.lose.some(l=>(l.ernten||[]).includes(e.id)));
  let h=`<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Waben<b>Werk</b></span></div></div><h1>Honig</h1><p class="sub">Abfüllung, Etiketten und Verkauf</p>
- <div class="kgrid"><div><div class="l">${ic('jar')}Im Lager</div><div class="v">${lager}<small>Gläser</small></div></div><div><div class="l">${ic('spark')}Ernte ${new Date().getFullYear()}</div><div class="v">${n1(ernte)}<small>kg</small></div></div>
+ <div class="kgrid"><div><div class="l">${ic('jar')}Im Lager</div><div class="v">${lager}<small>Gläser</small></div>${resN?`<div class="small" style="margin-top:2px;color:var(--honeyd);font-weight:600">davon ${resN} reserviert</div>`:''}</div><div><div class="l">${ic('spark')}Ernte ${new Date().getFullYear()}</div><div class="v">${n1(ernte)}<small>kg</small></div></div>
  <div><div class="l">${ic('chart')}Verkauft ${HY}</div><div class="v">${stk}<small>Gläser</small></div></div><div><div class="l">${ic('flag')}Umsatz ${HY}</div><div class="v" style="font-size:22px">${eur(ums)}</div></div></div>
  <div class="two2"><button class="btn" data-act="verkauf" ${S.lose.length?'':'disabled'}>${ic('plus')}Verkauf</button><button class="btn sec" data-act="los">${ic('jar')}Abfüllen</button></div>`;
  if(frei.length)h+=`<div class="banner" style="background:var(--honeyl);color:var(--honeyd);display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${n1(frei.reduce((s,e)=>s+(e.kg||0),0))} kg</b> geernteter Honig noch nicht abgefüllt.</span><button class="btn sec" style="padding:8px 12px;font-size:14px" data-act="los">Abfüllen</button></div>`;
@@ -1386,6 +1395,9 @@ function viewHonig(){
  const L=S.lose.slice().sort((a,b)=>b.abf.localeCompare(a.abf));
  h+=L.length?`<div class="group">`+L.map(l=>{const b=losBestand(l),p=l.anzahl?b/l.anzahl:0;return `<div class="rowi" data-act="losOpen" data-id="${l.id}"><div class="tile">${ic('jar')}</div><div class="t"><h3>${esc(l.bez)}</h3><div class="s">${esc(l.nr)} · ${GLAS.find(g=>g[0]===l.glas)?.[1]||l.glas+' g'} · ${eur(l.preis)}</div><div class="lbar"><i style="width:${p*100}%"></i></div><div class="lcount"><b>${b}</b> von ${l.anzahl} Gläsern im Lager</div></div>${ic('chevR','chev')}</div>`}).join('')+'</div>'
   :`<div class="card empty"><div class="ei">${ic('jar')}</div><h3>Noch kein Honig abgefüllt</h3>Lege ein Los an – aus deinen Ernten oder mit freier Menge. Danach kannst du Etiketten drucken und Verkäufe erfassen.</div>`;
+ h+=`<h2>Vorbestellungen <span>${RO.length?RO.length+' offen':''}</span></h2>`+(RO.length?`<div class="group">${RO.map(r=>{const l=S.lose.find(x=>x.id===r.los),od=r.abholung&&r.abholung<today();
+  return `<div class="rowi res"><button class="chk" data-act="resDone" data-id="${r.id}" aria-label="Abgeholt">${ic('check')}</button><div class="t" data-act="resEdit" data-id="${r.id}"><h3>${esc(r.kunde)}</h3><div class="s">${r.anzahl} × ${esc(l?l.bez+' '+(GLAS.find(g=>g[0]===l.glas)?.[1]||''):'Honig')}${r.abholung?` · <span style="${od?'color:var(--warn);font-weight:600':''}">${od?'fällig seit':'Abholung'} ${fmt(r.abholung)}</span>`:''}</div></div><b class="sum">${l?eur(r.anzahl*l.preis):''}</b></div>`}).join('')}</div>`:'')+
+  `<button class="linkb" data-act="resNew" ${S.lose.length?'':'disabled'}>${ic('plus')}Vorbestellung erfassen</button>`;
  h+=`<h2>Verkaufsbuch <span>${V.length?V.length+' Verkäufe':''}</span></h2>`;
  if(years.length>1)h+=`<div class="yrs">${years.map(y=>`<button data-act="hy" data-y="${y}" class="${HY===y?'on':''}">${y}</button>`).join('')}</div>`;
  h+=V.length?`<div class="group">`+V.map(v=>`<div class="rowi" data-act="verkaufEdit" data-id="${v.id}"><div class="dtile" style="${tint('#2F7D4F')}"><b>${+v.datum.slice(8)}</b><span>${MON[+v.datum.slice(5,7)-1]}</span></div><div class="t"><h3>${v.anzahl} × ${esc(S.lose.find(x=>x.id===v.los)?.bez||'(gelöscht)')}</h3><div class="s">${v.kaeufer?esc(v.kaeufer)+' · ':''}${esc(S.lose.find(x=>x.id===v.los)?.nr||'')} · ${eur(v.preis)}/Glas</div></div><b class="sum">${eur(v.anzahl*v.preis)}</b></div>`).join('')+'</div>'
@@ -1413,7 +1425,8 @@ function losForm(l){
   if(d.mhd<=d.abf){alert('Das Mindesthaltbarkeitsdatum muss nach dem Abfülldatum liegen.');return false}
   if(S.lose.some(x=>x!==l&&x.nr===d.nr.trim())){alert('Diese Los-Nummer gibt es schon.');return false}
   const o={nr:d.nr.trim(),bez:d.bez.trim()||'Honig',abf:d.abf,mhd:d.mhd,glas:+d.glas||500,anzahl,preis,kg,ernten:er,notiz:d.notiz.trim()};
-  if(l)Object.assign(l,o);else S.lose.push({id:uid(),t:Date.now(),...o});
+  let ab=[];if(l)Object.assign(l,o);else{S.lose.push({id:uid(),t:Date.now(),...o});for(const m of S.material)if(m.abf&&(m.abf==='alle'||+m.abf===o.glas)&&m.bestand!=null){m.bestand=Math.max(0,m.bestand-anzahl);ab.push(m.name)}}
+  if(ab.length){save();toast(`Los ${o.nr} angelegt · Material abgebucht (${ab.length})`);return}
   save();toast(l?'Los gespeichert':`Los ${o.nr} angelegt`);
  });
  const f=$('#sf'),upd=()=>{const ch=[...f.querySelectorAll('[name=er]:checked')];if(!ch.length)return;
@@ -1481,6 +1494,94 @@ function verkaufCsv(){
  download(`honig-verkauf-${HY}.csv`,'﻿'+R.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv');
 }
 
+/* ---------- Material-Lager ---------- */
+const MATK=[['beute','Beuten & Zargen','hive'],['wabe','Rähmchen & Wachs','comb'],['glas','Gläser & Etiketten','jar'],['futter','Futter & Mittel','drop'],['sonst','Sonstiges','package']];
+const matLow=()=>S.material.filter(m=>m.min>0&&m.bestand!=null&&m.bestand<=m.min);
+function viewMaterial(){
+ const low=matLow();
+ let h=`<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button><button class="btn ghost" data-act="matNew">${ic('plus')}Artikel</button></div><h1>Material-Lager</h1><p class="sub">Bestand im Blick – Warnung, wenn die Mindestmenge erreicht ist</p>`;
+ if(!S.material.length)return h+`<div class="card empty"><div class="ei">${ic('package')}</div><h3>Noch kein Material erfasst</h3><p style="margin:0 0 16px">Starte mit einer Standardliste (Zargen, Rähmchen, Mittelwände, Gläser, Deckel, Futter …) und passe die Mengen an.</p><div style="display:grid;gap:8px"><button class="btn" data-act="matSeed">${ic('listcheck')}Standardliste anlegen</button><button class="btn sec" data-act="matNew">${ic('plus')}Eigenen Artikel anlegen</button></div></div>`;
+ if(low.length)h+=`<div class="banner" style="background:var(--warnl);color:var(--warn)"><b>${low.length} ${low.length===1?'Artikel':'Artikel'} knapp:</b> ${low.map(m=>esc(m.name)).join(', ')}</div>`;
+ for(const [k,l,i] of MATK){const M=S.material.filter(m=>(m.kat||'sonst')===k).sort((a,b)=>a.name.localeCompare(b.name,'de'));if(!M.length)continue;
+  h+=`<h2><span style="display:flex;align-items:center;gap:6px">${ic(i)}${l}</span></h2><div class="group">${M.map(m=>{const lo=m.min>0&&m.bestand!=null&&m.bestand<=m.min;
+   return `<div class="mrow"><div class="t" data-act="matEdit" data-id="${m.id}"><h3>${esc(m.name)}</h3><div class="s">${m.min?`Mindestens ${m.min} ${esc(m.einheit||'Stück')}`:'ohne Mindestmenge'}${m.abf?` · ${m.abf==='alle'?'pro Glas':'pro '+m.abf+'-g-Glas'} abgebucht`:''}</div></div>
+   <div class="mst"><button data-act="matD" data-id="${m.id}" data-d="-1" aria-label="weniger">−</button><b class="${lo?'low':''}">${m.bestand??'–'}<small>${esc(m.einheit||'Stk')}</small></b><button data-act="matD" data-id="${m.id}" data-d="1" aria-label="mehr">+</button></div></div>`}).join('')}</div>`}
+ return h+`<p class="hint">Antippen zum Bearbeiten. Gläser, Deckel und Etiketten können beim Abfüllen eines Loses automatisch abgebucht werden.</p>`;
+}
+function matSeed(){const A=(name,kat,min,einheit='Stück',abf='')=>S.material.push({id:uid(),name,kat,bestand:null,min,einheit,abf});
+ A('Zargen','beute',4);A('Böden','beute',1);A('Deckel (Beute)','beute',1);A('Absperrgitter','beute',2);A('Futterzargen','beute',1);
+ A('Rähmchen','wabe',40);A('Mittelwände','wabe',40);
+ A('Gläser 500 g','glas',60,'Stück','500');A('Gläser 250 g','glas',30,'Stück','250');A('Glasdeckel','glas',60,'Stück','alle');A('Etiketten','glas',60,'Stück','alle');A('Gewährverschlüsse','glas',60,'Stück','alle');
+ A('Futtersirup','futter',30,'kg');A('Ameisensäure 60 %','futter',1,'l');A('Oxalsäure','futter',1,'Pack');
+ save();render();toast('Standardliste angelegt – Mengen eintragen')}
+function matForm(m){
+ sheet(m?'Material bearbeiten':'Neuer Artikel',`<div class="fld"><label class="l">Bezeichnung</label><input type="text" name="name" value="${esc(m?.name||'')}" placeholder="z. B. Zargen Zander" required>
+  <label class="l">Kategorie</label>${segG(2,'kat',MATK.map(([k,l])=>[k,l]),m?.kat||'beute').replace('data-clear','')}</div>
+  <div class="fld"><div class="two"><div><label class="l">Bestand</label><input type="number" name="bestand" min="0" inputmode="decimal" value="${m?.bestand??''}" placeholder="–"></div><div><label class="l">Mindestmenge</label><input type="number" name="min" min="0" inputmode="decimal" value="${m?.min||''}" placeholder="0"></div></div>
+   <label class="l">Einheit</label>${seg('einheit',[['Stück','Stück'],['kg','kg'],['l','Liter'],['Pack','Pack']],m?.einheit||'Stück')}</div>
+  <div class="fld"><label class="l">Beim Abfüllen abbuchen</label><select name="abf"><option value="">Nein</option><option value="alle" ${m?.abf==='alle'?'selected':''}>Bei jedem Glas (Deckel, Etiketten …)</option>${GLAS.map(([g,t])=>`<option value="${g}" ${String(m?.abf)===String(g)?'selected':''}>Nur bei Gläsern ${t}</option>`).join('')}</select></div>
+  ${m?`<button type="button" class="btn danger wide" id="matDel">Artikel löschen</button>`:''}`,d=>{
+  const o={name:d.name.trim(),kat:d.kat||'sonst',bestand:d.bestand===''?null:num(d.bestand),min:num(d.min)||0,einheit:d.einheit||'Stück',abf:d.abf||''};if(!o.name)return false;
+  if(m)Object.assign(m,o);else S.material.push({id:uid(),...o});save();toast('Gespeichert')});
+ if(m)$('#matDel').onclick=()=>{if(confirm(`„${m.name}“ löschen?`)){S.material=S.material.filter(x=>x!==m);save();$('#sheet').close();render()}};
+}
+/* ---------- Vorbestellungen ---------- */
+function resForm(r){
+ const L=S.lose.filter(l=>losBestand(l)>0||l.id===r?.los).sort((a,b)=>b.abf.localeCompare(a.abf));if(!L.length){alert('Kein Honig im Lager.');return}
+ const kunden=[...new Set([...S.verkauf.map(x=>x.kaeufer),...S.reserv.map(x=>x.kunde)].filter(Boolean))];
+ sheet(r?'Vorbestellung':'Neue Vorbestellung',`<div class="fld"><label class="l">Kunde</label><input type="text" name="kunde" list="kdl2" value="${esc(r?.kunde||'')}" placeholder="z. B. Frau Müller" required><datalist id="kdl2">${kunden.map(k=>`<option value="${esc(k)}">`).join('')}</datalist></div>
+  <div class="fld"><label class="l">Honig</label><select name="los">${L.map(l=>`<option value="${l.id}" ${l.id===r?.los?'selected':''}>${esc(l.bez)} · ${esc(l.nr)} · ${GLAS.find(g=>g[0]===l.glas)?.[1]||l.glas+' g'} (${losBestand(l)} da)</option>`).join('')}</select>
+   <div class="two"><div><label class="l">Anzahl Gläser</label><div class="stepper"><button type="button" data-d="-1">−</button><input type="number" name="anzahl" min="1" value="${r?.anzahl||1}" inputmode="numeric" required><button type="button" data-d="1">+</button></div></div><div><label class="l">Abholung</label><input type="date" name="abholung" value="${r?.abholung||''}"></div></div></div>
+  ${noteF()}${r?`<button type="button" class="btn danger wide" id="resDel">Vorbestellung löschen</button>`:''}`,d=>{
+  const n=num(d.anzahl);if(!n||n<1){alert('Bitte Anzahl angeben.');return false}
+  const o={kunde:d.kunde.trim(),los:d.los,anzahl:n,abholung:d.abholung||'',notiz:(d.notiz||'').trim()};
+  if(r)Object.assign(r,o);else S.reserv.push({id:uid(),t:Date.now(),datum:today(),abgeholt:'',...o});save();toast(r?'Gespeichert':`Für ${o.kunde} reserviert`)});
+ const f=$('#sf');if(r?.notiz)f.notiz.value=r.notiz;
+ f.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{f.anzahl.value=Math.max(1,(+f.anzahl.value||0)+ +b.dataset.d)});
+ if(r)$('#resDel').onclick=()=>{if(confirm('Vorbestellung löschen?')){S.reserv=S.reserv.filter(x=>x!==r);save();$('#sheet').close();render()}};
+}
+/* ---------- Volk-Steckbrief ---------- */
+async function steckbrief(id){
+ const v=S.voelker.find(x=>x.id===id);if(!v)return;const L=volkLog(id),y=new Date().getFullYear();
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const F=(w,sz)=>`${w} ${sz}px -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Arial,sans-serif`;
+ const rr=(x,y0,w,h,r)=>{g.beginPath();g.roundRect(x,y0,w,h,r)};
+ const wrap=(t,x,y0,mw,lh,dry,max=99)=>{const ws=String(t).split(' '),ls=[];let line='';for(const w of ws){const tt=line?line+' '+w:w;if(g.measureText(tt).width>mw&&line){ls.push(line);line=w}else line=tt}ls.push(line);
+  if(ls.length>max){ls.length=max;let l=ls[max-1]+' …';while(g.measureText(l).width>mw&&l.length>2)l=l.slice(0,-3).trimEnd()+' …';ls[max-1]=l}
+  for(const l of ls){if(!dry)g.fillText(l,x,y0);y0+=lh}return y0};
+ let bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#FBF4E6');bg.addColorStop(1,'#F0DAA8');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.strokeStyle='rgba(201,133,26,.13)';g.lineWidth=3;const hx=(cx,cy,r)=>{g.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i+Math.PI/6;g[i?'lineTo':'moveTo'](cx+r*Math.cos(a),cy+r*Math.sin(a))}g.closePath();g.stroke()};
+ for(let r=0;r<5;r++)for(let q=0;q<11;q++)hx(q*104+(r%2?52:0),r*90-20,58);
+ // Wiese unten
+ g.fillStyle='#9CB86F';g.beginPath();g.moveTo(0,H-100);g.bezierCurveTo(300,H-140,700,H-80,W,H-125);g.lineTo(W,H);g.lineTo(0,H);g.fill();g.fillStyle='#7E9F57';g.beginPath();g.moveTo(0,H-62);g.bezierCurveTo(350,H-100,650,H-40,W,H-75);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+ const fc=['#F2B6C8','#FFFFFF','#F6D27A','#C9B6F2','#F29A6B'];for(let i=0;i<26;i++){const x=20+i*41+(i*37%23),yy=H-88-(i*53%26)+Math.sin(i)*5;g.fillStyle=fc[i%5];for(let k=0;k<5;k++){g.beginPath();g.arc(x+9*Math.cos(k*1.26),yy+9*Math.sin(k*1.26),6,0,7);g.fill()}g.fillStyle='#E5A12A';g.beginPath();g.arc(x,yy,5,0,7);g.fill()}
+ // Kopf
+ try{const im=new Image();im.src='icon.svg';await im.decode();g.drawImage(im,72,70,96,96)}catch(e){}
+ g.fillStyle='#1F1A14';g.font=F(700,40);g.fillText('Waben',190,132);const ww=g.measureText('Waben').width;g.fillStyle='#C9851A';g.fillText('Werk',190+ww,132);
+ g.fillStyle='#7A6A52';g.font=F(600,28);g.textAlign='right';g.fillText('VOLK-STECKBRIEF',W-72,128);g.textAlign='left';
+ // Titel
+ g.fillStyle='#1C1917';g.font=F(800,v.name.length>16?70:84);let yy=wrap(v.name,72,290,W-144,v.name.length>16?78:92,false,2);
+ g.fillStyle='#57534E';g.font=F(500,36);g.fillText([v.stand,v.beute].filter(Boolean).join(' · ')||' ',72,yy+4);
+ if(v.notiz){g.font=F(500,30);g.fillStyle='#8C6A2E';yy=wrap(v.notiz,72,yy+52,W-144,40,false,1)-40}
+ // Kacheln
+ const ds=L.filter(e=>e.typ==='durchsicht'),sa=ds.slice(0,6).filter(e=>e.sanft>0),va=L.find(e=>e.typ==='varroa'),mom=v.mutter&&S.voelker.find(x=>x.id===v.mutter);
+ const q=v.qjahr?qcol(v.qjahr):null,honig=L.filter(e=>e.typ==='ernte'&&e.datum.startsWith(y)).reduce((s,e)=>s+(e.kg||0),0);
+ const T=[['KÖNIGIN',q?`${v.qjahr} · ${q[0]}`:'unbekannt',q?q[1]:null],(v.herkunft||mom)?['HERKUNFT',v.herkunft?(HK[v.herkunft]+(mom?' aus '+mom.name:'')):'aus '+mom.name]:['VOLKSSTÄRKE',ds[0]?.waben?ds[0].waben+' Waben':'–'],['SANFTMUT',sa.length?SANFT[Math.round(sa.reduce((s,e)=>s+e.sanft,0)/sa.length)]:'–'],['HONIG '+y,n1(honig)+' kg'],['VARROA',va?varroaText(va).replace(/ \(.*\)/,''):'keine Messung',va?{ok:'#2F7D4F',warn:'#C77A12',bad:'#BE3A2B'}[varroaLevel(va)]:null],['DURCHSICHTEN '+y,String(ds.filter(e=>e.datum.startsWith(y)).length)]];
+ const tw=(W-144-24)/2,th=136;let ty=yy+46;
+ T.forEach(([l,val,dot],i)=>{const x=72+(i%2)*(tw+24),y0=ty+Math.floor(i/2)*(th+20);g.fillStyle='rgba(255,255,255,.88)';rr(x,y0,tw,th,28);g.fill();
+  g.fillStyle='#8C857C';g.font=F(700,24);g.fillText(l,x+30,y0+46);let tx=x+30;if(dot){g.fillStyle=dot;g.beginPath();g.arc(tx+13,y0+89,13,0,7);g.fill();g.strokeStyle='rgba(0,0,0,.15)';g.lineWidth=2;g.stroke();tx+=40}
+  g.fillStyle='#1C1917';g.font=F(700,40);if(g.measureText(val).width>tw-60-(tx-x-30)){g.font=F(700,29);wrap(val,tx,y0+86,tw-60-(tx-x-30),34,false,2)}else g.fillText(val,tx,y0+102)});
+ ty+=3*(th+20)+8;
+ const last=ds[0],mxL=Math.max(1,Math.floor((H-150-ty-86)/44)+1);if(last&&mxL>=1&&ty<H-260){const tx=dsTags(last).map(x=>x[1]).join(' · ')||'–';g.font=F(500,32);const hh=wrap(tx,0,0,W-204,44,true,mxL)+86;g.fillStyle='rgba(255,255,255,.88)';rr(72,ty,W-144,hh,28);g.fill();g.fillStyle='#8C857C';g.font=F(700,24);g.fillText('LETZTE DURCHSICHT · '+fmt(last.datum),102,ty+50);g.fillStyle='#1C1917';g.font=F(500,32);wrap(tx,102,ty+100,W-204,44,false,mxL)}
+ g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=6;g.fillStyle='#FFFFFF';g.font=F(600,28);g.fillText(S.cfg.name&&S.cfg.name!=='Demo Imker'?'Imkerei '+S.cfg.name:'',72,H-40);g.textAlign='right';g.fillStyle='rgba(255,255,255,.9)';g.font=F(500,24);g.fillText('erstellt mit WabenWerk',W-72,H-40);g.textAlign='left';g.shadowBlur=0;
+ const blob=await new Promise(r=>c.toBlob(r,'image/png')),url=URL.createObjectURL(blob),name=`steckbrief-${v.name.replace(/[^\wäöüÄÖÜß-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')}.png`;
+ sheet('Steckbrief',`<img src="${url}" alt="Steckbrief ${esc(v.name)}" style="width:100%;border-radius:16px;box-shadow:var(--sh);display:block;margin-bottom:14px">
+  <div class="two"><button type="button" class="btn sec" id="sbSave">${ic('down')}Speichern</button><button type="button" class="btn" id="sbShare">${ic('share')}Teilen</button></div>
+  <p class="hint" style="margin-top:10px">Zum Beispiel für den Verkauf eines Ablegers, den Imkerverein oder als Erinnerung.</p>`,null);
+ $('#sbSave').onclick=()=>{const a=document.createElement('a');a.href=url;a.download=name;a.click()};
+ $('#sbShare').onclick=async()=>{const file=new File([blob],name,{type:'image/png'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:v.name})}catch(e){}}else $('#sbSave').click()};
+}
+
 /* ---------- Router & Events ---------- */
 function render(){
  const h=location.hash||'#/';let html,tab='home';
@@ -1491,6 +1592,7 @@ function render(){
  else if(h==='#/honig'&&S.cfg.honig){html=viewHonig();tab='honig'}
  else if(h==='#/vergleich')html=viewVergleich();
  else if(h==='#/staende')html=viewStaende();
+ else if(h==='#/material')html=viewMaterial();
  else html=viewHome();
  $('#app').innerHTML=html;
  document.querySelectorAll('nav.tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.tab===tab);if(a.dataset.tab==='honig')a.hidden=!S.cfg.honig});
@@ -1506,7 +1608,7 @@ function render(){
   $('#honigSeg').onchange=e=>{S.cfg.honig=e.target.value==='1';save();render();toast(S.cfg.honig?'Honig-Tab eingeblendet':'Honig-Tab ausgeblendet')};
   $('#bkSeg').onchange=e=>{S.cfg.backupDays=+e.target.value;save()};
   $('#remSeg').onchange=e=>setRemind(e.target.value);remInfo();
-  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){const b=blank();S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Keine gültige Sicherungsdatei.')}};
+  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){const b=blank();S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Keine gültige Sicherungsdatei.')}};
  }
 }
 function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -1537,6 +1639,16 @@ document.addEventListener('click',ev=>{
  else if(a==='bkLater'){S.cfg.backupSnooze=Date.now()+7*864e5;store();render()}
  else if(a==='scan')scanStart();
  else if(a==='tour')tourStart(el.dataset.stand);
+ else if(a==='matNew')matForm();
+ else if(a==='matEdit')matForm(S.material.find(m=>m.id===el.dataset.id));
+ else if(a==='matSeed')matSeed();
+ else if(a==='matD'){const m=S.material.find(x=>x.id===el.dataset.id);if(m){m.bestand=Math.max(0,(m.bestand||0)+ +el.dataset.d);save();const sy=scrollY;render();scrollTo(0,sy)}}
+ else if(a==='resNew')resForm();
+ else if(a==='resEdit')resForm(S.reserv.find(r=>r.id===el.dataset.id));
+ else if(a==='resDone'){const r=S.reserv.find(x=>x.id===el.dataset.id),l=r&&S.lose.find(x=>x.id===r.los);if(!r)return;
+  if(!confirm(`${r.anzahl} ${r.anzahl===1?'Glas':'Gläser'} an ${r.kunde} übergeben${l?' und ins Verkaufsbuch eintragen':''}?`))return;
+  r.abgeholt=today();if(l)S.verkauf.push({id:uid(),t:Date.now(),datum:today(),los:l.id,anzahl:r.anzahl,preis:l.preis,kaeufer:r.kunde,notiz:'Vorbestellung'});save();render();toast(l?`Abgeholt · ${eur(r.anzahl*l.preis)} verbucht`:'Als abgeholt markiert')}
+ else if(a==='steckbrief')steckbrief(el.dataset.id);
  else if(a==='quick')addForm('durchsicht',el.dataset.id,null,true);
  else if(a==='zEnde'){const z=S.log.find(x=>x.id===el.dataset.eid),r=el.dataset.r;if(!z)return;const v=S.voelker.find(x=>x.id===z.voelker[0]);
   if(r==='fehl'&&!confirm('Zucht als nicht erfolgreich beenden?'))return;
