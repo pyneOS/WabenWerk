@@ -347,13 +347,13 @@ svg.jahr{width:100%;display:block;margin-top:8px}
 'use strict';
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
-const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0};
+const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off'};
 const blank=()=>({voelker:[],log:[],staende:{},cfg:{...CFG0,created:Date.now()}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
 S.staende=S.staende||{};S.cfg={...CFG0,created:Date.now(),...S.cfg};
 const store=()=>localStorage.setItem(KEY,JSON.stringify(S));
-const save=()=>{S.cfg.mod=Date.now();store()};
+const save=()=>{S.cfg.mod=Date.now();store();syncReminders()};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -522,7 +522,7 @@ function viewHome(){
  if(todo.length)h+=`<h2>Zu erledigen <span>${todo.length}</span></h2><div class="group">`+todo.map(([v,[k,t]])=>`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile" style="background:var(--${k}l);color:var(--${k})">${ic('alert')}</div><div class="t"><h3>${esc(t)}</h3><div class="s">${esc(v.name)}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
  const TT=termine(),T14=TT.filter(x=>daysUntil(x.d)<=14),TS=T14.length?T14:TT.slice(0,2);
  h+=`<h2>Termine <span>${T14.length?'nächste 14 Tage':TS.length?'demnächst':''}</span></h2>`+(TS.length?`<div class="group">${TS.slice(0,6).map(termRow).join('')}${TT.length>TS.slice(0,6).length?`<div class="lrow small" data-act="allTermine" style="justify-content:center;color:var(--honeyd);font-weight:600">Alle ${TT.length} Termine anzeigen</div>`:''}</div>`:`<div class="card small" style="margin-bottom:12px">Keine anstehenden Termine.</div>`)+
-  `<button class="linkb" data-act="ics">${ic('bell')}Termine in den Kalender übernehmen</button>`;
+  (S.cfg.remind==='calendar'?`<button class="linkb" data-act="ics">${ic('cal')}Termine in den Kalender übernehmen</button>`:S.cfg.remind==='notify'?`<button class="linkb" data-act="go" data-to="#/mehr" style="color:var(--mute)">${ic('bell')}Benachrichtigungen sind an</button>`:`<button class="linkb" data-act="go" data-to="#/mehr">${ic('bell')}Erinnerungen einrichten</button>`);
  const stands=[...new Set(aktiv().map(v=>v.stand||'Ohne Stand'))];
  for(const st of stands){
   const vs=aktiv().filter(v=>(v.stand||'Ohne Stand')===st);
@@ -656,7 +656,11 @@ function viewMehr(){
  <h2>Meldungen & Behörden</h2><div class="fld"><label class="l">Registriernummer (Veterinäramt)</label><input type="text" id="cfgReg" value="${esc(S.cfg.regnr)}" placeholder="optional, z. B. 09 162 000 0001">
   <div class="two"><div><label class="l">TSK-Stichtag</label><input type="text" id="cfgStich" value="${esc(S.cfg.tskStichtag)}" placeholder="TT.MM." inputmode="decimal"></div><div><label class="l">Meldefrist</label><input type="text" id="cfgFrist" value="${esc(S.cfg.tskFrist)}" placeholder="TT.MM." inputmode="decimal"></div></div></div>
  <p class="hint">Stichtag und Frist der Tierseuchenkasse unterscheiden sich je nach Bundesland – bitte prüfen und anpassen. Die App erinnert rechtzeitig und erstellt den Meldetext.${(()=>{const k=tsk();return k.done?` Meldung ${k.Y} erledigt am ${fmt(k.done)}.`:''})()}</p>
- <h2>Bienenstände & Etiketten</h2><div class="group">${L('go','map','#2F7D4F','Bienenstände & Karte').replace('data-act="go"','data-act="go" data-to="#/staende"')}${L('labels','qr','#57534E','QR-Etiketten für alle Völker drucken')}${L('ics','bell','#C77A12','Termine in den Kalender übernehmen')}</div>
+ <h2>Bienenstände & Etiketten</h2><div class="group">${L('go','map','#2F7D4F','Bienenstände & Karte').replace('data-act="go"','data-act="go" data-to="#/staende"')}${L('labels','qr','#57534E','QR-Etiketten für alle Völker drucken')}</div>
+ <h2>Erinnerungen</h2><div class="fld">${seg('remind',[['notify','Benachrichtigung'],['calendar','Kalender'],['off','Aus']],S.cfg.remind).replace('class="seg"','class="seg" id="remSeg"')}
+  <div id="remInfo" class="small" style="margin-top:10px"></div></div>
+ ${S.cfg.remind==='notify'?`<div class="group">${L('notifyTest','bell','#C77A12','Test-Benachrichtigung senden')}</div>`:S.cfg.remind==='calendar'?`<div class="group">${L('ics','cal','#C77A12','Termine in den Kalender übernehmen')}</div>`:''}
+ <p class="hint">Schwarmkontrolle, Varroa-Kontrolle, Behandlungsende, Wartezeit und Seuchenkassen-Meldung.</p>
  <h2>Sicherung</h2><div class="group">
   ${L('export','share','#2F7D4F','Sicherung erstellen'+(S.cfg.lastBackup?`<small class="small" style="display:block">zuletzt am ${new Date(S.cfg.lastBackup).toLocaleDateString('de-DE')}</small>`:''))}${L('import','up','#2557C9','Sicherung importieren')}
  </div>
@@ -1115,8 +1119,53 @@ function tskCard(){
 
 function backupBanner(){const b=backupDue();if(!b)return '';
  return `<div class="card bkb"><div class="tipc"><div class="ti" style="${tint('#2557C9')}">${ic('share')}</div><div style="flex:1"><b style="color:#2557C9">Sicherung</b><p>${b.never?'Du hast noch keine Sicherung erstellt.':`Letzte Sicherung vor ${b.days} Tagen.`} Deine Daten liegen nur auf diesem Gerät.</p></div></div><div class="two" style="margin-top:12px"><button class="btn sec" data-act="bkLater">Später</button><button class="btn" data-act="export">${ic('share')}Jetzt sichern</button></div></div>`}
-function allTermine(){const T=termine();sheet('Alle Termine',T.length?`<div class="group">${T.map(termRow).join('')}</div><button type="button" class="btn sec wide" data-act="ics">${ic('bell')}In den Kalender übernehmen</button><p class="hint" style="margin-top:10px">Termine werden als Kalenderdatei mit Erinnerung um 8 Uhr exportiert. Nach Änderungen einfach erneut übernehmen.</p>`:'<p class="small">Keine anstehenden Termine.</p>',()=>{});
+function allTermine(){const T=termine();sheet('Alle Termine',T.length?`<div class="group">${T.map(termRow).join('')}</div>${S.cfg.remind==='calendar'?`<button type="button" class="btn sec wide" data-act="ics">${ic('cal')}In den Kalender übernehmen</button><p class="hint" style="margin-top:10px">Kalenderdatei mit Erinnerung um 8 Uhr. Nach Änderungen erneut übernehmen.</p>`:''}`:'<p class="small">Keine anstehenden Termine.</p>',()=>{});
  $('#sf').querySelectorAll('[data-act]').forEach(el=>el.addEventListener('click',()=>{if(el.dataset.act!=='ics')$('#sheet').close()}))}
+
+
+/* ---------- Benachrichtigungen ---------- */
+const NOTE_OK=()=>'Notification' in window&&'serviceWorker' in navigator;
+async function syncReminders(){
+ try{if(!('caches' in window))return;const base=location.origin+location.pathname.replace(/index\.html$/,'');
+  const items=termine().map(x=>({id:`${x.d}|${x.t}|${x.v?.id||''}`,d:x.d,t:x.t,v:x.v?.name||'',vid:x.v?.id||''}));
+  const c=await caches.open('wabenwerk-data');await c.put('termine.json',new Response(JSON.stringify({mode:S.cfg.remind,base,items}),{headers:{'content-type':'application/json'}}));
+ }catch(e){}
+}
+async function bgSync(){
+ try{const reg=await navigator.serviceWorker.ready;if(!('periodicSync' in reg))return 'none';
+  const st=await navigator.permissions.query({name:'periodic-background-sync'}).catch(()=>({state:'denied'}));
+  if(st.state!=='granted')return 'denied';
+  if(S.cfg.remind==='notify')await reg.periodicSync.register('wabenwerk-termine',{minInterval:12*36e5});else await reg.periodicSync.unregister('wabenwerk-termine');
+  return 'ok'}catch(e){return 'none'}
+}
+async function pruefeTermine(){
+ if(S.cfg.remind!=='notify'||!NOTE_OK()||Notification.permission!=='granted')return;
+ await syncReminders();const reg=await navigator.serviceWorker.ready;reg.active?.postMessage('pruefen');
+}
+async function setRemind(m){
+ if(m==='notify'){
+  if(!NOTE_OK()){alert('Dieser Browser unterstützt keine Benachrichtigungen. Nutze stattdessen „Kalender“.');render();return}
+  const p=await Notification.requestPermission();
+  if(p!=='granted'){alert('Benachrichtigungen wurden nicht erlaubt. Du kannst sie in den Website-Einstellungen des Browsers freigeben.');render();return}
+ }
+ S.cfg.remind=m;save();await bgSync();render();
+ if(m==='notify'){toast('Benachrichtigungen an');pruefeTermine()}
+}
+async function remInfo(){
+ const el=$('#remInfo');if(!el)return;const m=S.cfg.remind;
+ if(m==='off'){el.textContent='Keine Erinnerungen.';return}
+ if(m==='calendar'){el.textContent='Termine als Kalenderdatei übernehmen – dein Kalender erinnert um 8 Uhr. Nach neuen Einträgen erneut übernehmen.';return}
+ const perm=NOTE_OK()?Notification.permission:'n/a',bg=await bgSync();
+ const inst=matchMedia('(display-mode: standalone)').matches;
+ el.innerHTML=(perm==='granted'?'✓ Benachrichtigungen erlaubt. ':'⚠ Benachrichtigungen nicht erlaubt. ')+
+  (bg==='ok'?'✓ Erinnerung auch im Hintergrund (etwa einmal täglich).':
+   `Erinnerung kommt beim Öffnen der App.${inst?'':' Tipp: Als App auf dem Startbildschirm installieren'}${bg==='denied'&&!inst?' – dann klappt es auf Android auch im Hintergrund.':bg==='denied'?' Hintergrund-Erinnerungen sind in diesem Browser gesperrt.':inst?'':'.'}`);
+}
+async function notifyTest(){
+ if(!NOTE_OK()||Notification.permission!=='granted'){alert('Benachrichtigungen sind nicht erlaubt.');return}
+ const reg=await navigator.serviceWorker.ready;const T=termine()[0];
+ await reg.showNotification('🐝 WabenWerk',{body:T?`Nächster Termin: ${T.t}${T.v?' – '+T.v.name:''} (${fmt(T.d)})`:'So sehen deine Erinnerungen aus.',icon:'icon-192.png',badge:'icon-192.png',tag:'wabenwerk-test',data:{url:location.href}});
+}
 
 /* ---------- Router & Events ---------- */
 function render(){
@@ -1140,6 +1189,7 @@ function render(){
   $('#cfgReg').onchange=e=>{S.cfg.regnr=e.target.value.trim();save()};
   const dm=(el,k)=>{el.onchange=()=>{const v=el.value.trim();if(v&&!ddmm(v)){alert('Bitte als TT.MM. eingeben, z. B. 01.01.');el.value=S.cfg[k];return}S.cfg[k]=v;save()}};dm($('#cfgStich'),'tskStichtag');dm($('#cfgFrist'),'tskFrist');
   $('#bkSeg').onchange=e=>{S.cfg.backupDays=+e.target.value;save()};
+  $('#remSeg').onchange=e=>setRemind(e.target.value);remInfo();
   $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){const b=blank();S={...b,...d,staende:d.staende||{},cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Keine gültige Sicherungsdatei.')}};
  }
 }
@@ -1172,6 +1222,7 @@ document.addEventListener('click',ev=>{
  else if(a==='yv'&&el.dataset.y){YV[el.dataset.id]=+el.dataset.y;const sy=scrollY;render();scrollTo(0,sy)}
  else if(a==='vy'){VY=+el.dataset.y;render()}
  else if(a==='ics')icsExport();
+ else if(a==='notifyTest')notifyTest();
  else if(a==='allTermine')allTermine();
  else if(a==='tskCopy')copyText(tskText(tsk()));
  else if(a==='tskDone'){const k=tsk();if(confirm(`Meldung ${k.Y} (${aktiv().length} Völker) als erledigt markieren?`)){S.cfg.tskGemeldet={...S.cfg.tskGemeldet,[k.Y]:today()};save();render();toast('Als gemeldet markiert')}}
@@ -1186,7 +1237,8 @@ document.addEventListener('themechange',()=>{document.querySelectorAll('.tsw inp
 (()=>{const sp=$('#splash');$('#spm').innerHTML=`<div class="mlight" style="height:100%">${meadow(400,260,34,11,false)}</div><div class="mdark" style="height:100%">${meadow(400,260,34,11,true)}</div>`;$('#spb').innerHTML=beeSvg(true);
  const hide=()=>{if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(()=>sp.remove(),700)};
  sp.addEventListener('click',hide);setTimeout(hide,matchMedia('(prefers-reduced-motion:reduce)').matches?600:2600)})();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>{syncReminders();bgSync();pruefeTermine()}).catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pruefeTermine()});
 </script>
 </body>
 </html>
