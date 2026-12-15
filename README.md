@@ -20,6 +20,8 @@ Offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbs-Imker. Kein Konto, ke
 - **Bestandsbuch als PDF** mit Unterschriftsfeldern
 - **Sicherung** über das Teilen-Menü (z. B. iCloud Drive) mit Erinnerung
 - **Tierseuchenkasse** – Erinnerung an die jährliche Meldung und fertiger Meldetext
+- **Honig-Lose & Etiketten** – Abfüllung aus Ernten mit Losnummer und MHD, Etiketten mit Pflichtangaben (10 pro A4, Druck/PDF)
+- **Verkaufsbuch** – Verkäufe mit Lagerbestand, Umsatz pro Jahr und CSV-Export
 - Hell-/Dunkelmodus
 
 ## Status
