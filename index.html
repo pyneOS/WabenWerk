@@ -93,6 +93,8 @@ h3{font-size:17px;margin:0}
 .ev{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ev:last-child{border-bottom:0}
 .ev .ic{flex:none}
+.ev[data-act]{cursor:pointer;border-radius:12px;transition:background .15s}.ev[data-act]:active{background:var(--bg)}
+tr[data-act]{cursor:pointer}tr[data-act]:active td{background:var(--bg)}
 .ev .bd{flex:1;min-width:0}
 .ev .dt{font-size:13px;color:var(--mute)}
 .ev .tx{font-size:15px}
@@ -339,8 +341,9 @@ function viewVolk(id){
   <button class="act" data-act="add" data-typ="notiz" data-id="${id}"><span>📝</span>Notiz</button>
  </div>${spark(L)}<h2>Stockkarte</h2>`;
  if(!L.length)return h+`<div class="card empty"><div class="big">📋</div>Noch keine Einträge. Starte mit einer Durchsicht.</div>`;
+ h+='<p class="hint" style="margin:-2px 4px 10px">Tippe auf einen Eintrag, um ihn zu bearbeiten.</p>';
  h+='<div class="card tl">'+L.map(e=>{const[t,s]=evText(e);const lv=e.typ==='varroa'?varroaLevel(e):'';
-  return `<div class="ev"><div class="ic t-${e.typ}" ${lv?`style="background:var(--${lv}l)"`:''}>${typIcon[e.typ]}</div><div class="bd"><div class="dt">${fmtL(e.datum)}${e.voelker.length>1?' · '+e.voelker.length+' Völker':''}</div><div class="tx"><b>${t}</b>${s?' – '+esc(s):''}</div>${e.notiz?`<div class="nt">${esc(e.notiz)}</div>`:''}</div><button class="x noprint" data-act="del" data-eid="${e.id}" aria-label="Eintrag löschen">×</button></div>`}).join('')+'</div>';
+  return `<div class="ev" data-act="edit" data-eid="${e.id}"><div class="ic t-${e.typ}" ${lv?`style="background:var(--${lv}l)"`:''}>${typIcon[e.typ]}</div><div class="bd"><div class="dt">${fmtL(e.datum)}${e.voelker.length>1?' · '+e.voelker.length+' Völker':''}</div><div class="tx"><b>${t}</b>${s?' – '+esc(s):''}</div>${e.notiz?`<div class="nt">${esc(e.notiz)}</div>`:''}</div><button class="x noprint" data-act="del" data-eid="${e.id}" aria-label="Eintrag löschen">×</button></div>`}).join('')+'</div>';
  return h;
 }
 
@@ -356,7 +359,7 @@ function viewBuch(){
  if(!R.length)return h+`<div class="card empty"><div class="big">📒</div>Noch keine Behandlungen. Trage eine Behandlung bei einem Volk ein – sie erscheint automatisch hier.</div>`;
  if(!S.cfg.name)h+=`<div class="card noprint" style="background:var(--warnl)"><b>Name & Anschrift fehlen</b><p class="small" style="margin:4px 0 8px">Für den Ausdruck bitte unter „Mehr“ eintragen.</p><button class="btn sec" data-act="go" data-to="#/mehr">Jetzt eintragen</button></div>`;
  h+=`<div class="card"><div class="scroll"><table><thead><tr><th>Datum</th><th>Arzneimittel</th><th>Charge</th><th>Menge</th><th>Völker</th><th>Bezugsquelle</th><th>Dauer</th><th>Wartezeit</th><th>Tierarzt</th><th>Anwender</th></tr></thead><tbody>`+
- R.map(e=>`<tr><td>${fmt(e.datum)}</td><td>${esc(e.mittel)}</td><td>${esc(e.charge||'–')}</td><td>${esc((e.menge||'')+' '+(e.einheit||''))}</td><td>${e.voelker.map((i,k)=>esc(volkName(i,e,k))).join(', ')}</td><td>${esc(e.quelle||'–')}</td><td>${e.dauer?e.dauer+' T.':'–'}</td><td>${e.wartezeit??0} T.</td><td>${esc(e.tierarzt||'–')}</td><td>${esc(e.anwender||'–')}</td></tr>`).join('')+
+ R.map(e=>`<tr data-act="edit" data-eid="${e.id}"><td>${fmt(e.datum)}</td><td>${esc(e.mittel)}</td><td>${esc(e.charge||'–')}</td><td>${esc((e.menge||'')+' '+(e.einheit||''))}</td><td>${e.voelker.map((i,k)=>esc(volkName(i,e,k))).join(', ')}</td><td>${esc(e.quelle||'–')}</td><td>${e.dauer?e.dauer+' T.':'–'}</td><td>${e.wartezeit??0} T.</td><td>${esc(e.tierarzt||'–')}</td><td>${esc(e.anwender||'–')}</td></tr>`).join('')+
  `</tbody></table></div></div><div class="noprint" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" data-act="print">🖨 Drucken / PDF</button><button class="btn sec" data-act="csv">CSV export</button></div>
  <p class="hint noprint" style="margin-top:12px">Hinweis: Prototyp. Die Angaben ersetzen keine Prüfung durch Veterinäramt oder Bienengesundheitsdienst.</p>`;
  return h;
@@ -412,9 +415,10 @@ function volkForm(v){
   S.log=S.log.map(e=>e.typ==='behandlung'?e:{...e,voelker:e.voelker.filter(i=>i!==v.id)}).filter(e=>e.voelker.length);
   save();$('#sheet').close();location.hash='#/';toast('Volk gelöscht')}};
 }
-function addForm(typ,vid){
+function addForm(typ,vid,old){
  let body='',title='';
- const volkChecks=()=>`<div class="fld checks"><label class="l">Behandelte Völker</label>${aktiv().map(v=>`<label><input type="checkbox" name="v" value="${v.id}" ${v.id===vid?'checked':''}> ${esc(v.name)} <span class="small">${esc(v.stand||'')}</span></label>`).join('')}</div>`;
+ const vl=S.voelker.filter(v=>!v.aufgeloest||old?.voelker.includes(v.id));
+ const volkChecks=()=>`<div class="fld checks"><label class="l">Behandelte Völker</label>${vl.map(v=>`<label><input type="checkbox" name="v" value="${v.id}" ${(old?old.voelker.includes(v.id):v.id===vid)?'checked':''}> ${esc(v.name)} <span class="small">${esc(v.stand||'')}</span></label>`).join('')}</div>`;
  if(typ==='durchsicht'){title='Durchsicht';body=dateF()+`
   <div class="fld"><label class="l">Königin gesehen</label>${seg('koenigin',[['ja','Ja'],['nein','Nein']],'')}<label class="l">Stifte (Eier)</label>${seg('stifte',[['ja','Ja'],['nein','Nein']],'')}</div>
   <div class="fld"><label class="l">Weiselzellen</label>${seg('weisel',[['keine','Keine'],['napf','Spielnäpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}</div>
@@ -434,17 +438,30 @@ function addForm(typ,vid){
  else if(typ==='fuetterung'){title='Fütterung';body=dateF()+volkChecks().replace('Behandelte Völker','Gefütterte Völker')+`<div class="fld"><label class="l">Futter</label>${seg('art',[['Zuckerwasser 3:2','Zuckerwasser 3:2'],['Sirup','Sirup'],['Futterteig','Futterteig']],'Sirup')}<label class="l">Menge (kg)</label><input type="text" name="kg" inputmode="decimal" placeholder="z. B. 5" required></div>`+noteF()}
  else if(typ==='ernte'){title='Ernte';body=dateF()+`<div class="fld"><label class="l">Menge (kg)</label><input type="text" name="kg" inputmode="decimal" placeholder="z. B. 12,5" required><label class="l">Sorte</label>${seg('sorte',[['Frühtracht','Frühtracht'],['Raps','Raps'],['Sommertracht','Sommertracht'],['Linde','Linde'],['Wald','Wald']],'')}</div>`+noteF()}
  else{title='Notiz';body=dateF()+`<div class="fld"><label class="l">Notiz</label><textarea name="notiz" required placeholder="z. B. Ableger gebildet, Schwarm eingefangen"></textarea></div>`}
+ if(old){title+=' bearbeiten';body+=`<button type="button" class="btn danger wide" id="delEntry">Eintrag löschen</button>`}
  sheet(title,body,d=>{
-  const e={id:uid(),t:Date.now(),typ,datum:d.datum,voelker:[vid],notiz:(d.notiz||'').trim()};
+  const e={id:old?old.id:uid(),t:old?old.t:Date.now(),typ,datum:d.datum,voelker:old?old.voelker:[vid],notiz:(d.notiz||'').trim()};
   if(typ==='behandlung'||typ==='fuetterung'){e.voelker=d._all.getAll('v');if(!e.voelker.length){alert('Bitte mindestens ein Volk wählen.');return false}}
   if(typ==='durchsicht')Object.assign(e,{koenigin:d.koenigin||'',stifte:d.stifte||'',weisel:d.weisel||'',waben:num(d.waben),hr:num(d.hr),sanft:d.sanft?+d.sanft:0,futter:d.futter||''});
   if(typ==='varroa'){e.methode=d.methode;if(d.methode==='gemuell'){const m=num(d.milben),t=num(d.tage)||1;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,tage:t,proTag:m/t})}else{const m=num(d.milben2),b=num(d.bienen)||300;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,bienen:b,prozent:m/b*100})}}
-  if(typ==='behandlung')Object.assign(e,{namen:e.voelker.map(i=>volkName(i)),mittel:d.mittel,menge:d.menge.trim(),einheit:d.einheit,charge:d.charge.trim(),quelle:d.quelle.trim(),dauer:num(d.dauer),wartezeit:num(d.wartezeit)??0,tierarzt:d.tierarzt.trim(),anwender:d.anwender.trim()});
+  if(typ==='behandlung')Object.assign(e,{namen:e.voelker.map(i=>{const v=S.voelker.find(x=>x.id===i);return v?v.name:(old?.namen?.[old.voelker.indexOf(i)]||'(gelöscht)')}),mittel:d.mittel,menge:d.menge.trim(),einheit:d.einheit,charge:d.charge.trim(),quelle:d.quelle.trim(),dauer:num(d.dauer),wartezeit:num(d.wartezeit)??0,tierarzt:d.tierarzt.trim(),anwender:d.anwender.trim()});
   if(typ==='fuetterung'){e.art=d.art;e.kg=num(d.kg);if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
   if(typ==='ernte'){e.kg=num(d.kg);e.sorte=d.sorte||'';if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
+  if(old){S.log[S.log.findIndex(x=>x.id===old.id)]=e;save();toast('Änderung gespeichert');return}
   S.log.push(e);save();
   if(typ==='varroa'){const lv=varroaLevel(e);toast(lv==='bad'?'⚠️ Über Richtwert – Behandlung prüfen':lv==='warn'?'Varroa beobachten':'Varroa im grünen Bereich')}else toast('Eingetragen');
  });
+ if(old){
+  const f=$('#sf');
+  const set=(n,v)=>{if(v==null||v==='')return;const els=f.querySelectorAll(`[name="${n}"]`);if(!els.length)return;const el=els[0];
+   if(el.type==='radio')els.forEach(x=>x.checked=String(x.value)===String(v));
+   else if(el.tagName==='SELECT'){if(![...el.options].some(o=>o.value===String(v)))el.add(new Option(v,v));el.value=String(v)}
+   else el.value=(el.type==='number'||typeof v!=='number')?String(v):String(v).replace('.',',')};
+  ['datum','notiz','koenigin','stifte','weisel','waben','hr','sanft','futter','methode','tage','bienen','mittel','menge','einheit','charge','quelle','dauer','wartezeit','tierarzt','anwender','art','kg','sorte'].forEach(n=>set(n,old[n]));
+  if(typ==='varroa')set(old.methode==='gemuell'?'milben':'milben2',old.milben);
+  f.querySelector('[name=methode]:checked')?.dispatchEvent(new Event('change',{bubbles:true}));
+  $('#delEntry').onclick=()=>{if(confirm(typ==='behandlung'?'Behandlung löschen? Sie verschwindet auch aus dem Bestandsbuch.':'Eintrag löschen?')){S.log=S.log.filter(x=>x.id!==old.id);save();$('#sheet').close();render();toast('Eintrag gelöscht')}};
+ }
 }
 
 /* ---------- Beispieldaten ---------- */
@@ -501,6 +518,7 @@ document.addEventListener('click',ev=>{
  else if(a==='newVolk')volkForm();
  else if(a==='editVolk')volkForm(S.voelker.find(v=>v.id===el.dataset.id));
  else if(a==='add')addForm(el.dataset.typ,el.dataset.id);
+ else if(a==='edit'){const e=S.log.find(x=>x.id===el.dataset.eid);if(e)addForm(e.typ,e.voelker[0],e)}
  else if(a==='del'){if(confirm('Eintrag löschen?')){S.log=S.log.filter(e=>e.id!==el.dataset.eid);save();render()}}
  else if(a==='demo')demo();
  else if(a==='print')window.print();
