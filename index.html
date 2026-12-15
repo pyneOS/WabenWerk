@@ -236,6 +236,10 @@ html.nt *,html.nt *::before,html.nt *::after{transition:none!important}
 .actions.five,.actions.eight{grid-template-columns:repeat(4,1fr)}
 .actions.eight .act{font-size:12px;padding:12px 2px 10px;gap:6px}.actions.eight .ti2{width:34px;height:34px;border-radius:10px}
 .seg.big label{padding:14px 6px;font-size:16px;border-radius:12px}
+.tour{margin:0 4px 12px}.tour .row{display:flex;justify-content:space-between;align-items:center;font-size:14px}.tour .row b{display:flex;align-items:center;gap:5px}.tour .row b svg.i{width:16px;height:16px}.tour .row span{color:var(--mute);font-weight:600}
+.tbar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin-top:8px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--honey);border-radius:99px;transition:width .4s}
+.tnav{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:4px;position:sticky;bottom:0;padding:10px 0 4px;background:linear-gradient(transparent,var(--bg) 30%)}.tnav .btn svg.i{width:18px;height:18px}
+.tourb{margin-top:-2px}.tsum{text-align:center;padding:22px 16px;margin-bottom:12px}.tsum .ei{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--okl);color:var(--ok)}.tsum .ei svg.i{width:28px;height:28px}.tsum h3{font-size:18px;margin:0}.tsum p{margin:4px 0 0}
 .qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 4px 10px}
 .qgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qsteps{padding:4px 14px}.qst{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:16px;font-weight:500}.qst+.qst{border-top:1px solid var(--line)}
@@ -607,6 +611,7 @@ function viewHome(){
   for(const v of vs){const cs=status(v),w=worst(cs);const base=cs.find(c=>c[1].startsWith('Durchsicht')||c[1].startsWith('noch'));
    h+=`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile">${ic('hive')}${qdot(v)}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">${esc(base?base[1]:'')}${v.beute?' · '+esc(v.beute):''}</div>${w?`<span class="pill ${w[0]}" style="margin-top:6px">${esc(w[1].replace('Varroa: ','Varroa '))}</span>`:''}</div>${ic('chevR','chev')}</div>`}
   h+='</div>';
+  if(vs.length>1)h+=`<button class="linkb tourb" data-act="tour" data-stand="${esc(st==='Ohne Stand'?'':st)}">${ic('listcheck')}Stand durchsehen · ${vs.length} Völker nacheinander</button>`;
  }
  const TT=termine(),T14=TT.filter(x=>daysUntil(x.d)<=14),TS=T14.length?T14:TT.slice(0,2);
  h+=`<h2>Termine <span>${T14.length?'nächste 14 Tage':TS.length?'demnächst':''}</span></h2>`+(TS.length?`<div class="group">${TS.slice(0,6).map(termRow).join('')}${TT.length>TS.slice(0,6).length?`<div class="lrow small" data-act="allTermine" style="justify-content:center;color:var(--honeyd);font-weight:600">Alle ${TT.length} Termine anzeigen</div>`:''}</div>`:`<div class="card small" style="margin-bottom:12px">Keine anstehenden Termine.</div>`)+
@@ -619,6 +624,14 @@ function viewHome(){
  return h;
 }
 
+function tourStart(stand){const q=aktiv().filter(v=>(v.stand||'')===stand).sort((a,b)=>a.name.localeCompare(b.name,'de',{numeric:true})).map(v=>v.id);if(q.length)tourStep({stand,q,done:[]},0)}
+function tourStep(t,i){t.i=i;if(i<t.q.length){addForm('durchsicht',t.q[i],null,true,t);return}
+ render();const sk=t.q.length-t.done.length;
+ sheet('Stand fertig',`<div class="card tsum"><div class="ei">${ic('ccheck')}</div><h3>${esc(t.stand||'Ohne Stand')} durchgesehen</h3><p class="small">${t.done.length} von ${t.q.length} ${t.q.length===1?'Volk':'Völkern'} eingetragen${sk?` · ${sk} übersprungen`:''}</p></div>
+  <div class="group">${t.q.map(id=>{const v=S.voelker.find(x=>x.id===id);if(!v)return '';const c=status(v).filter(x=>x[0]==='bad'||x[0]==='warn');const ok=t.done.includes(id);
+   return `<div class="rowi" data-act="open" data-id="${id}"><div class="tile" style="${ok?tint('#2F7D4F'):'background:var(--bg);color:var(--mute)'}">${ic(ok?'check':'x')}</div><div class="t"><h3>${esc(v.name)}</h3>${c.length?pillsHtml(c):`<div class="s">${ok?'alles in Ordnung':'übersprungen'}</div>`}</div>${ic('chevR','chev')}</div>`}).join('')}</div>`,null);
+ $('#sf').querySelectorAll('[data-act=open]').forEach(el=>el.addEventListener('click',()=>$('#sheet').close()));
+}
 function zuchtCard(v){
  return zuchtAktiv(v.id).map(z=>{const P=ZPLAN[z.zm],d=daysSince(z.datum),nx=zuchtNext(z);
   const step=(o,l,first)=>{const st=o<d?'done':o===nx[0]&&!first?'next':o<=d?'done':'';const dd=addDays(z.datum,o),n=o-d;
@@ -826,7 +839,7 @@ function volkForm(v){
   S.log=S.log.map(e=>e.typ==='behandlung'?e:{...e,voelker:e.voelker.filter(i=>i!==v.id)}).filter(e=>e.voelker.length);
   save();$('#sheet').close();location.hash='#/';toast('Volk gelöscht')}};
 }
-function addForm(typ,vid,old,quick){
+function addForm(typ,vid,old,quick,tour){
  let body='',title='';
  const vl=S.voelker.filter(v=>!v.aufgeloest||old?.voelker.includes(v.id));
  const volkChecks=()=>`<div class="fld checks"><label class="l">Behandelte Völker</label>${vl.map(v=>`<label><input type="checkbox" name="v" value="${v.id}" ${(old?old.voelker.includes(v.id):v.id===vid)?'checked':''}> ${esc(v.name)} <span class="small">${esc(v.stand||'')}</span></label>`).join('')}</div>`;
@@ -835,12 +848,13 @@ function addForm(typ,vid,old,quick){
  if(typ==='durchsicht'&&quick){title='Schnell-Durchsicht';const last=volkLog(vid).find(e=>e.typ==='durchsicht');
   const B=(n,c,...a)=>segG(c,...a).replace(`class="seg g${c}"`,`class="seg g${c} big"`);
   const stp=(n,l)=>`<div class="qst"><span>${l}</span><div class="stepper"><button type="button" data-d="-1" aria-label="weniger">−</button><input type="number" name="${n}" min="0" inputmode="numeric" placeholder="–"><button type="button" data-d="1" aria-label="mehr">+</button></div></div>`;
-  body=`<div class="qtop"><span class="small">${last?'Vorausgefüllt mit der Durchsicht vom '+fmt(last.datum):'Erste Durchsicht'}</span><button type="button" class="linkb" id="qFull" style="margin:0">${ic('mic')}Ausführlich</button></div>`+dateF()+`
+  if(tour)title=esc(S.voelker.find(x=>x.id===vid)?.name||'Durchsicht');
+  body=(tour?`<div class="tour"><div class="row"><b>${ic('pin')}${esc(tour.stand||'Ohne Stand')}</b><span>Volk ${tour.i+1} von ${tour.q.length}</span></div><div class="tbar"><i style="width:${(tour.i+1)/tour.q.length*100}%"></i></div></div>`:'')+`<div class="qtop"><span class="small">${last?'Vorausgefüllt mit der Durchsicht vom '+fmt(last.datum):'Erste Durchsicht'}</span>${tour?'':`<button type="button" class="linkb" id="qFull" style="margin:0">${ic('mic')}Ausführlich</button>`}</div>`+dateF()+`
   <div class="qgrid2"><div class="fld"><label class="l">Königin</label>${B('koenigin',2,'koenigin',[['ja','✓ Ja'],['nein','✗ Nein']],'')}</div><div class="fld"><label class="l">Stifte</label>${B('stifte',2,'stifte',[['ja','✓ Ja'],['nein','✗ Nein']],'')}</div></div>
   <div class="fld"><label class="l">Brut</label>${B('brut',2,'brut',[['geschlossen','Geschlossen'],['lueckig','Lückig'],['keine','Keine Brut'],['buckel','Buckelbrut']],'')}</div>
   <div class="fld"><label class="l">Weiselzellen</label>${B('weisel',2,'weisel',[['keine','Keine'],['napf','Näpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}</div>
   <div class="fld qsteps">${stp('waben','Besetzte Waben')}${stp('brutw','Brutwaben')}${stp('hr','Honigräume')}</div>
-  <div class="fld"><label class="l">Sanftmut</label>${B('sanft',2,'sanft',[[1,'Sehr sanft'],[2,'Sanft'],[3,'Nervös'],[4,'Stechlustig']],'')}<label class="l">Futter</label>${B('futter',3,'futter',[['knapp','Knapp'],['ok','Ok'],['reich','Reichlich']],'')}</div>`+noteF()}
+  <div class="fld"><label class="l">Sanftmut</label>${B('sanft',2,'sanft',[[1,'Sehr sanft'],[2,'Sanft'],[3,'Nervös'],[4,'Stechlustig']],'')}<label class="l">Futter</label>${B('futter',3,'futter',[['knapp','Knapp'],['ok','Ok'],['reich','Reichlich']],'')}</div>`+noteF()+(tour?`<div class="tnav"><button type="button" class="btn sec" id="tSkip">Überspringen</button><button class="btn" value="ok">${tour.i+1<tour.q.length?'Speichern & weiter':'Speichern & fertig'}${ic('chevR')}</button></div>`:'')}
  else if(typ==='ableger'&&!old){title='Ableger bilden';body=dateF()+`<div class="card small" style="margin-bottom:12px">Aus <b style="color:var(--ink)">${esc(MV.name)}</b> wird ein neues Volk angelegt und im Stammbaum verknüpft.</div>
   <div class="fld"><label class="l">Name des Ablegers</label><input type="text" name="name" value="Volk ${S.voelker.length+1}" required>${standF(MV.stand)}</div>
   <div class="fld"><div class="two"><div><label class="l">Brutwaben</label><input type="number" name="brutw" min="0" inputmode="numeric" placeholder="z. B. 2"></div><div><label class="l">Futterwaben</label><input type="number" name="futterw" min="0" inputmode="numeric" placeholder="z. B. 1"></div></div>
@@ -898,13 +912,15 @@ function addForm(typ,vid,old,quick){
   if(typ==='wanderung')Object.assign(e,{von:old.von,nach:old.nach,zeugnis:!!d.zeugnis});
   if(old){S.log[S.log.findIndex(x=>x.id===old.id)]=e;save();toast('Änderung gespeichert');return}
   S.log.push(e);save();
+  if(tour){tour.done.push(vid);setTimeout(()=>tourStep(tour,tour.i+1),60);return}
   if(typ==='varroa'){const lv=varroaLevel(e);toast(lv==='bad'?'Über Richtwert – Behandlung prüfen':lv==='warn'?'Varroa beobachten':'Varroa im grünen Bereich')}else toast('Eingetragen');
  });
  if(typ==='durchsicht')bindDictat($('#sf'));
  if(quick&&typ==='durchsicht'){const f=$('#sf'),last=volkLog(vid).find(e=>e.typ==='durchsicht');
   if(last)['brut','brutw','waben','hr','sanft','futter'].forEach(n=>setField(f,n,last[n]));
   f.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+ +b.dataset.d)});
-  $('#qFull').onclick=()=>{$('#sheet').close();addForm('durchsicht',vid)}}
+  if(tour)$('#tSkip').onclick=()=>{$('#sheet').close();tourStep(tour,tour.i+1)};
+  else $('#qFull').onclick=()=>{$('#sheet').close();addForm('durchsicht',vid)}}
  if(old){
   const f=$('#sf');
   const set=(n,v)=>{if(v==null||v==='')return;const els=f.querySelectorAll(`[name="${n}"]`);if(!els.length)return;const el=els[0];
@@ -1520,6 +1536,7 @@ document.addEventListener('click',ev=>{
  else if(a==='export')backup();
  else if(a==='bkLater'){S.cfg.backupSnooze=Date.now()+7*864e5;store();render()}
  else if(a==='scan')scanStart();
+ else if(a==='tour')tourStart(el.dataset.stand);
  else if(a==='quick')addForm('durchsicht',el.dataset.id,null,true);
  else if(a==='zEnde'){const z=S.log.find(x=>x.id===el.dataset.eid),r=el.dataset.r;if(!z)return;const v=S.voelker.find(x=>x.id===z.voelker[0]);
   if(r==='fehl'&&!confirm('Zucht als nicht erfolgreich beenden?'))return;

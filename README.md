@@ -21,6 +21,7 @@ Offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbs-Imker. Kein Konto, ke
 - **Sicherung** über das Teilen-Menü (z. B. iCloud Drive) mit Erinnerung
 - **Tierseuchenkasse** – Erinnerung an die jährliche Meldung und fertiger Meldetext
 - **Schnell-Durchsicht** – große Tasten, mit den Werten der letzten Durchsicht vorausgefüllt
+- **Stand-Durchsicht am Stück** – alle Völker eines Stands nacheinander, mit Fortschritt und Zusammenfassung
 - **Ableger & Schwärme** – legen neue Völker an, mit Stammbaum (Herkunft & Nachkommen)
 - **Königinnenzucht** – Zuchtkalender für Umlarven, Nachschaffung, Weiselzelle oder zugesetzte Königin mit Erinnerungen
 - **Honig-Lose & Etiketten** – Abfüllung aus Ernten mit Losnummer und MHD, Etiketten mit Pflichtangaben (10 pro A4, Druck/PDF)
