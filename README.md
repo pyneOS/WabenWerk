@@ -11,7 +11,16 @@ Offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbs-Imker. Kein Konto, ke
 - **Bestandsbuch über Tierarzneimittel** (Art. 108 VO (EU) 2019/6) – automatisch geführt, Druck/PDF und CSV-Export
 - **Hinweise** – Schwarmstimmung, weisellos?, Futter knapp, Durchsicht fällig
 - **Saisontipp** für jeden Monat
-- Sicherung als JSON exportieren/importieren
+- **Termine & Kalender** – Schwarmkontrolle, Varroa-Kontrolle, Behandlungsende, Wartezeit; Export als .ics mit Erinnerung
+- **Durchsicht diktieren** – Spracheingabe füllt Königin, Stifte, Weiselzellen, Waben, Sanftmut und Futter automatisch aus
+- **Wetter am Bienenstand** (Open-Meteo) – Durchsicht-, Flug- und Behandlungswetter
+- **QR-Etiketten & Scanner** – Code an die Beute, scannen öffnet die Stockkarte
+- **Jahresübersicht** pro Volk und **Völker-Vergleich** mit Nachzucht-Empfehlung
+- **Bienenstände & Karte** (OpenStreetMap) mit Trachten und **Wanderung**
+- **Bestandsbuch als PDF** mit Unterschriftsfeldern
+- **Sicherung** über das Teilen-Menü (z. B. iCloud Drive) mit Erinnerung
+- **Tierseuchenkasse** – Erinnerung an die jährliche Meldung und fertiger Meldetext
+- Hell-/Dunkelmodus
 
 ## Status
 Prototyp. Varroa-Richtwerte dienen nur der Orientierung – regionale Empfehlungen der Bieneninstitute haben Vorrang.
@@ -19,3 +28,5 @@ Prototyp. Varroa-Richtwerte dienen nur der Orientierung – regionale Empfehlung
 ## Credits
 - Button „Durchsicht starten“ (Form) adaptiert von [Uiverse.io](https://uiverse.io) (satyamchaudharydev), MIT-Lizenz.
 - Hell/Dunkel-Schalter adaptiert von [Uiverse.io](https://uiverse.io) (satyamchaudharydev), MIT-Lizenz.
+- Bibliotheken in `vendor/`: qrcode-generator (MIT), jsQR (Apache-2.0), Leaflet (BSD-2-Clause) – siehe `vendor/README.txt`.
+- Wetter: [Open-Meteo](https://open-meteo.com) (CC BY 4.0), Karten: © OpenStreetMap-Mitwirkende.

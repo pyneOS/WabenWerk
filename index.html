@@ -24,10 +24,10 @@ THEME.apply(false);m.addEventListener('change',function(){if(THEME.pref==='syste
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{--bg:#F5F2ED;--card:#FFFFFF;--ink:#1C1917;--ink2:#57534E;--mute:#8C857C;--line:#ECE6DE;--brand:#1F1A14;--brand2:#2E261D;--honey:#E5A12A;--honeyd:#A86E12;--honeyl:#FBF1DC;--ok:#2F7D4F;--okl:#E6F2EA;--warn:#B45309;--warnl:#FCF0E1;--bad:#BE3A2B;--badl:#FBE8E5;--info:#2557C9;--infol:#E8EEFB;--r:16px;--sh:0 1px 2px rgba(28,25,23,.04),0 4px 14px rgba(28,25,23,.05)}
+:root{--ff:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;--bg:#F5F2ED;--card:#FFFFFF;--ink:#1C1917;--ink2:#57534E;--mute:#8C857C;--line:#ECE6DE;--brand:#1F1A14;--brand2:#2E261D;--honey:#E5A12A;--honeyd:#A86E12;--honeyl:#FBF1DC;--ok:#2F7D4F;--okl:#E6F2EA;--warn:#B45309;--warnl:#FCF0E1;--bad:#BE3A2B;--badl:#FBE8E5;--info:#2557C9;--infol:#E8EEFB;--r:16px;--sh:0 1px 2px rgba(28,25,23,.04),0 4px 14px rgba(28,25,23,.05)}
 :root[data-theme=dark]{--bg:#0E0C0A;--card:#1A1714;--ink:#F3EFE8;--ink2:#C9C2B8;--mute:#9A9288;--line:#2B2621;--honeyl:#33270F;--okl:#14281C;--warnl:#33230F;--badl:#371A16;--infol:#17213A;--honeyd:#F0B54A;--sh:none}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--ff);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
 main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 110px)}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1{font-size:28px;line-height:1.15;letter-spacing:-.025em;margin:6px 0 2px;font-weight:700}
@@ -92,7 +92,7 @@ h3{font-size:16px;margin:0;font-weight:600}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .dotl{width:8px;height:8px;border-radius:50%;flex:none}
 .archiv{opacity:.55}
-.btn{appearance:none;border:0;background:var(--brand);color:#fff;font:600 16px/1 inherit;padding:14px 18px;border-radius:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{appearance:none;border:0;background:var(--brand);color:#fff;font:600 16px/1 var(--ff);padding:14px 18px;border-radius:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn svg.i{width:18px;height:18px}
 .btn.sec{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn.ghost{background:none;color:var(--honeyd);padding:8px 2px;font-weight:500}
@@ -100,7 +100,7 @@ h3{font-size:16px;margin:0;font-weight:600}
 .btn.wide{width:100%}
 [data-theme=dark] .btn{background:var(--honey);color:#1F1A14}
 .navbar{display:flex;justify-content:space-between;align-items:center;height:44px}
-.back{display:inline-flex;align-items:center;gap:2px;color:var(--honeyd);font:500 17px inherit;cursor:pointer;background:none;border:0;padding:0;margin-left:-6px}
+.back{display:inline-flex;align-items:center;gap:2px;color:var(--honeyd);font:500 17px var(--ff);cursor:pointer;background:none;border:0;padding:0;margin-left:-6px}
 .back svg.i{width:22px;height:22px}
 .kgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin-bottom:12px}
 .kgrid>div{background:var(--card);padding:13px 14px}
@@ -109,7 +109,7 @@ h3{font-size:16px;margin:0;font-weight:600}
 .kgrid .v{font-size:19px;font-weight:650;letter-spacing:-.01em;margin-top:2px;display:flex;align-items:center;gap:7px}
 .kgrid .v small{font-size:13px;font-weight:500;color:var(--mute)}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin:0 0 12px}
-.act{background:var(--card);border:0;padding:14px 4px 12px;font:500 13px inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer}
+.act{background:var(--card);border:0;padding:14px 4px 12px;font:500 13px var(--ff);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer}
 .act:active{background:var(--bg)}
 .ti2{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
 .ti2 svg.i{width:20px;height:20px}
@@ -144,7 +144,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.9,.3,1)}
 .shh .btn.ghost[value=ok]{font-weight:700}
 .fld{background:var(--card);border-radius:14px;padding:2px 14px;margin-bottom:12px;box-shadow:var(--sh)}
 .fld label.l{display:block;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding-top:11px}
-.fld input[type=text],.fld input[type=number],.fld input[type=date],.fld select,.fld textarea{width:100%;border:0;background:none;color:var(--ink);font:17px inherit;padding:5px 0 11px;outline:none;border-bottom:1px solid transparent}
+.fld input[type=text],.fld input[type=number],.fld input[type=date],.fld select,.fld textarea{width:100%;border:0;background:none;color:var(--ink);font:17px var(--ff);padding:5px 0 11px;outline:none;border-bottom:1px solid transparent}
 .fld input:focus,.fld textarea:focus,.fld select:focus{border-bottom-color:var(--honey)}
 .fld textarea{resize:vertical;min-height:56px}
 .fld .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -164,7 +164,7 @@ tbody tr:last-child td{border-bottom:0}
 .scroll{overflow-x:auto}
 .tcard{padding:4px 8px}
 .yrs{display:inline-flex;gap:2px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:10px;padding:2px;margin:0 0 12px}
-.yrs button{border:0;background:none;color:var(--ink2);padding:6px 14px;border-radius:8px;font:600 13px inherit;cursor:pointer}
+.yrs button{border:0;background:none;color:var(--ink2);padding:6px 14px;border-radius:8px;font:600 13px var(--ff);cursor:pointer}
 .yrs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .lrow{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;position:relative}
 .lrow+.lrow::before{content:"";position:absolute;top:0;right:0;left:54px;border-top:1px solid var(--line)}
@@ -213,7 +213,7 @@ html.nt .tsw .sl,html.nt .tsw .sl::before{transition:left .4s,background .4s,box
 .bentry dd{margin:1px 0 0;font-size:15px}
 @media (min-width:760px){.tcard{display:block}.blist{display:none}}
 /* Button – Form adaptiert von Uiverse.io (satyamchaudharydev, MIT-Lizenz) */
-.cta{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(135deg,#352B20,#1F1A14);color:#fff;font:650 16px inherit;box-shadow:0 2px 8px rgba(31,26,20,.12);transition:transform .2s ease,box-shadow .2s;cursor:pointer;margin:0 0 10px;text-align:left}
+.cta{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(135deg,#352B20,#1F1A14);color:#fff;font:650 16px var(--ff);box-shadow:0 2px 8px rgba(31,26,20,.12);transition:transform .2s ease,box-shadow .2s;cursor:pointer;margin:0 0 10px;text-align:left}
 .cta .lead{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(229,161,42,.16);color:#F3C66B;flex:none}
 .cta .lead svg.i{width:19px;height:19px}
 .cta .tx{flex:1;line-height:1.2}.cta .tx small{display:block;font-weight:500;font-size:12.5px;color:#C9BBA5;margin-top:2px}
@@ -227,21 +227,90 @@ html.nt .tsw .sl,html.nt .tsw .sl::before{transition:left .4s,background .4s,box
 .actions.five .ti2{width:34px;height:34px;border-radius:10px}
 .search{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:12px;padding:0 12px;margin:0 0 10px}
 .search svg.i{width:18px;height:18px;color:var(--mute)}
-.search input{flex:1;border:0;background:none;font:16px inherit;color:var(--ink);padding:11px 0;outline:none;min-width:0}
+.search input{flex:1;border:0;background:none;font:16px var(--ff);color:var(--ink);padding:11px 0;outline:none;min-width:0}
 .search input::-webkit-search-cancel-button{opacity:.5}
 .search{transition:box-shadow .2s}.search:focus-within{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--honey) 45%,transparent)}
 .tools{display:flex;gap:8px;align-items:center}
 .tools .search{flex:1}
-.sortb{border:0;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink2);border-radius:12px;height:42px;padding:0 12px;font:600 13px inherit;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;margin-bottom:10px}
+.sortb{border:0;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink2);border-radius:12px;height:42px;padding:0 12px;font:600 13px var(--ff);display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;margin-bottom:10px}
 .sortb svg.i{width:16px;height:16px}
 .fchips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}
 .fchips::-webkit-scrollbar{display:none}
-.fchips button{border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2);padding:7px 12px;border-radius:99px;font:600 13px inherit;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:5px}
+.fchips button{border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2);padding:7px 12px;border-radius:99px;font:600 13px var(--ff);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:5px}
 .fchips button.on{background:color-mix(in srgb,var(--honey) 14%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--honey) 50%,transparent)}
 
 .fchips button i{width:7px;height:7px;border-radius:50%;display:inline-block}
 mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .qs{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ---------- Werkzeuge ---------- */
+.iconbtn.ghosti{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);box-shadow:none}
+[data-theme=dark] .iconbtn.ghosti{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+.iconbtn.ghosti svg.i{width:19px;height:19px}
+.dtile{width:40px;height:44px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
+.dtile b{font-size:17px}.dtile span{font-size:10.5px;font-weight:600;text-transform:uppercase;margin-top:2px;letter-spacing:.04em}
+.linkb{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--honeyd);font:600 14px var(--ff);padding:2px 4px 14px;cursor:pointer}
+.linkb svg.i{width:17px;height:17px}
+.wx{padding:14px 16px}
+.wx.empty-wx{display:flex;align-items:center;gap:12px;cursor:pointer}
+.wx.empty-wx .t{flex:1}.wx.empty-wx .chev{color:#C4BCB1;width:18px;height:18px}
+.wxi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--infol);color:var(--info);flex:none}
+.wxi.big{width:52px;height:52px;border-radius:14px}.wxi.big svg.i{width:30px;height:30px}
+.wxh{display:flex;align-items:center;gap:12px}
+.wxt{flex:1;min-width:0}.wxt .small svg.i{width:13px;height:13px;vertical-align:-2px;margin-right:2px}
+.temp{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1}.temp span{font-size:14px;font-weight:500;color:var(--ink2);margin-left:6px;letter-spacing:0}
+.wxm{display:grid;gap:3px;font-size:12.5px;color:var(--ink2);text-align:right}.wxm svg.i{width:13px;height:13px;vertical-align:-2px;margin-right:3px;color:var(--mute)}
+.wx .pills .pill{white-space:normal;text-align:left;line-height:1.3}
+.wxdays{display:flex;gap:14px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.wxdays>div{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--ink2)}.wxdays>div svg.i{width:17px;height:17px;color:var(--info)}
+.wxdays small{color:var(--mute)}.wxdays a{margin-left:auto;font-size:11px;color:var(--mute);text-decoration:none}
+.dict{margin-bottom:12px}.dict .btn svg.i{width:19px;height:19px}
+.dict #dictOut{margin:8px 4px 0;line-height:1.6}
+#micBtn.rec{background:var(--badl);color:var(--bad);box-shadow:none;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.7}}
+.qrbox{text-align:center;padding:8px 0}
+.qrimg{width:220px;height:220px;margin:0 auto;background:#fff;border-radius:16px;padding:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.qrimg svg{width:100%;height:100%;display:block}
+#labels{display:none}
+#scan{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#000}
+#scan::backdrop{background:#000}
+.scanwrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.scanwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scanframe{position:absolute;left:50%;top:42%;width:64vw;max-width:280px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:24px;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 0 100vmax rgba(0,0,0,.45)}
+.scanmsg{position:relative;color:#fff;font-weight:600;margin-bottom:14px;text-align:center;padding:0 20px}
+.scanwrap .btn{position:relative}
+svg.jahr{width:100%;display:block;margin-top:8px}
+.ynav{display:flex;align-items:center;gap:4px}.ynav b{font-size:14px;min-width:38px;text-align:center}
+.ynav button{border:0;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink2);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;cursor:pointer}
+.ynav button:disabled{opacity:.3}.ynav svg.i{width:15px;height:15px}
+.cmp{padding:6px 14px}
+.cr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0}
+.cr+.cr{border-top:1px solid var(--line)}
+.cn{font-weight:600;font-size:14.5px;min-width:0}.cn span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cn em{display:block;font-style:normal;font-size:11.5px;color:var(--ok);font-weight:600}
+.cb{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}.cb i{display:block;height:100%;border-radius:99px}
+.cv{font-size:13px;color:var(--ink2);text-align:right;white-space:nowrap}
+.mapc{padding:0;overflow:hidden}#map{height:260px;background:var(--bg)}
+.mk{background:none;border:0}
+.mk>div{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#E5A12A;box-shadow:0 3px 8px rgba(0,0,0,.3);display:grid;place-items:center;border:2px solid #fff}
+.mk>div span{transform:rotate(45deg);font:700 13px system-ui;color:#1F1A14}
+.mk>b{position:absolute;top:38px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px system-ui;background:rgba(255,255,255,.92);color:#1F1A14;padding:2px 6px;border-radius:6px}
+.leaflet-container{font:inherit}
+.locbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.locbtns .btn{padding:11px 10px;font-size:14px}.locbtns svg.i{width:16px;height:16px}
+.geoopt{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 4px;border-bottom:1px solid var(--line);font:500 15px var(--ff);color:var(--ink);cursor:pointer}
+.geoopt span{display:block;font-size:12.5px;color:var(--mute)}
+.checkrow{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}.checkrow input{width:20px;height:20px;accent-color:var(--brand)}
+.printfoot,.printnote{display:none}
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ .printfoot{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px;break-inside:avoid}
+ .printfoot div{font-size:9pt;color:#333}.printfoot span{display:block;border-bottom:1px solid #000;height:34px;margin-bottom:4px}
+ .printnote{display:block;font-size:8pt;color:#666;margin-top:14px}
+ body.printlabels>*:not(#labels){display:none!important}
+ body.printlabels #labels{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6mm}
+ .lbl{display:flex;align-items:center;gap:4mm;border:1px dashed #999;border-radius:3mm;padding:3mm;break-inside:avoid}
+ .lbl svg{width:28mm;height:28mm;flex:none}
+ .lbl b{display:block;font-size:11pt;color:#000}.lbl span{display:block;font-size:9pt;color:#333}.lbl small{display:block;font-size:7pt;color:#888;margin-top:2mm}
+}
 .printhead{display:none}
 @media print{:root[data-theme=dark]{--bg:#F5F2ED;--card:#FFFFFF;--ink:#1C1917;--ink2:#57534E;--mute:#8C857C;--line:#ECE6DE;--brand:#1F1A14;--brand2:#2E261D;--honey:#E5A12A;--honeyd:#A86E12;--honeyl:#FBF1DC;--ok:#2F7D4F;--okl:#E6F2EA;--warn:#B45309;--warnl:#FCF0E1;--bad:#BE3A2B;--badl:#FBE8E5;--info:#2557C9;--infol:#E8EEFB;--r:16px;--sh:0 1px 2px rgba(28,25,23,.04),0 4px 14px rgba(28,25,23,.05);color-scheme:light}
  nav.tabs,.noprint,dialog,#splash{display:none!important}
@@ -272,10 +341,13 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 'use strict';
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
-const blank=()=>({voelker:[],log:[],cfg:{name:'',adresse:''}});
+const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0};
+const blank=()=>({voelker:[],log:[],staende:{},cfg:{...CFG0,created:Date.now()}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
-const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+S.staende=S.staende||{};S.cfg={...CFG0,created:Date.now(),...S.cfg};
+const store=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const save=()=>{S.cfg.mod=Date.now();store()};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -356,7 +428,23 @@ const IC={
  jar:'<path d="M8.5 3h7v3h-7z"/><path d="M7 6h10a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1z"/><path d="M6 11h12"/>',
  note:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
- chevR:'<path d="M9 5l7 7-7 7"/>',chevL:'<path d="M15 5l-7 7 7 7"/>',
+ chevR:'<path d="M9 5l7 7-7 7"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+ qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>',
+ scan:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/>',
+ cloud:'<path d="M7 18.5h10a4 4 0 0 0 .6-8A5.5 5.5 0 0 0 7 9.5a4.5 4.5 0 0 0 0 9z"/>',
+ rain:'<path d="M7 15.5h10a3.6 3.6 0 0 0 .5-7.2A5 5 0 0 0 7.4 7.7 4 4 0 0 0 7 15.5zM9 18.5l-1 2M13 18.5l-1 2M17 18.5l-1 2"/>',
+ snow:'<path d="M7 14.5h10a3.6 3.6 0 0 0 .5-7.2A5 5 0 0 0 7.4 6.7 4 4 0 0 0 7 14.5zM9 18v.01M12 20v.01M15 18v.01"/>',
+ storm:'<path d="M7 14.5h10a3.6 3.6 0 0 0 .5-7.2A5 5 0 0 0 7.4 6.7 4 4 0 0 0 7 14.5zM12.5 14l-2 3.5h3l-2 3.5"/>',
+ fog:'<path d="M4 9h16M6 13h12M4 17h16"/>',
+ wind:'<path d="M3 9h11a2.5 2.5 0 1 0-2.5-2.5M3 15h15a2.5 2.5 0 1 1-2.5 2.5M3 12h7"/>',
+ map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',
+ truck:'<path d="M3 6.5h11v10H3zM14 10h4l3 3.2v3.3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
+ chart:'<path d="M4 20h16M7 20v-6M12 20V8M17 20v-9"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>',
+ share:'<path d="M12 15V3.5M8 7.5l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',chevL:'<path d="M15 5l-7 7 7 7"/>',
  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
  crown:'<path d="M4 8l4 4 4-6 4 6 4-4-1.5 10h-13z"/>',
  cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
@@ -376,7 +464,7 @@ const IC={
  archive:'<rect x="3.5" y="4" width="17" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/>'
 };
 const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
-const TYP={durchsicht:{l:'Durchsicht',i:'search',c:'#2557C9'},varroa:{l:'Varroa',i:'mite',c:'#BE3A2B'},behandlung:{l:'Behandlung',i:'flask',c:'#6D3FC0'},fuetterung:{l:'Fütterung',i:'drop',c:'#C77A12'},ernte:{l:'Ernte',i:'jar',c:'#A86E12'},notiz:{l:'Notiz',i:'note',c:'#57534E'}};
+const TYP={durchsicht:{l:'Durchsicht',i:'search',c:'#2557C9'},varroa:{l:'Varroa',i:'mite',c:'#BE3A2B'},behandlung:{l:'Behandlung',i:'flask',c:'#6D3FC0'},fuetterung:{l:'Fütterung',i:'drop',c:'#C77A12'},ernte:{l:'Ernte',i:'jar',c:'#A86E12'},notiz:{l:'Notiz',i:'note',c:'#57534E'},wanderung:{l:'Wanderung',i:'truck',c:'#2F7D4F'}};
 const tint=c=>`background:color-mix(in srgb,${c} 13%,var(--card));color:${c}`;
 const tIcon=(typ)=>`<span class="ti2" style="${tint(TYP[typ].c)}">${ic(TYP[typ].i)}</span>`;
 
@@ -412,11 +500,12 @@ function viewHome(){
  const beh=S.log.filter(e=>e.typ==='behandlung'&&e.datum.startsWith(y)).length;
  const hr=new Date().getHours(),gr=hr<5?'Gute Nacht':hr<11?'Guten Morgen':hr<18?'Guten Tag':'Guten Abend';
  const vn=(S.cfg.name||'').trim().split(' ')[0];
- let h=`<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Waben<b>Werk</b></span></div><div class="topr"><label class="tsw" title="Hell / Dunkel"><input type="checkbox" aria-label="Dunkelmodus" ${THEME.dark?'checked':''}><span class="sl"></span></label>${S.voelker.length?`<button class="iconbtn" data-act="newVolk" aria-label="Volk hinzufügen">${ic('plus')}</button>`:''}</div></div>
+ let h=`<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Waben<b>Werk</b></span></div><div class="topr">${S.voelker.length?`<button class="iconbtn ghosti" data-act="scan" aria-label="QR-Code scannen">${ic('scan')}</button>`:''}<label class="tsw" title="Hell / Dunkel"><input type="checkbox" aria-label="Dunkelmodus" ${THEME.dark?'checked':''}><span class="sl"></span></label>${S.voelker.length?`<button class="iconbtn" data-act="newVolk" aria-label="Volk hinzufügen">${ic('plus')}</button>`:''}</div></div>
  <div class="hero">${honeycomb}<div class="date">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</div><h1>${gr}${vn&&vn!=='Demo'?', '+esc(vn):''}</h1>
  <div class="hb">${beeSvg(true)}</div>
  <div class="kpis"><div><b>${aktiv().length}</b><span>Völker</span></div><div><b>${n1(honig)}<small> kg</small></b><span>Honig ${y}</span></div><div><b>${beh}</b><span>Behandlungen</span></div></div>
  <div class="meadow mlight">${meadow(400,86,18,m+3,false)}</div><div class="meadow mdark">${meadow(400,86,18,m+3,true)}</div></div>
+ ${S.voelker.length?wxCard(allStands().find(s=>S.staende[s]?.lat!=null&&standVoelker(s).length)||allStands().find(s=>standVoelker(s).length)):''}${tskCard()}${backupBanner()}
  <div class="card tipc"><div class="ti">${ic('cal')}</div><div><b>${TIPS[m][0]}</b><p>${TIPS[m][1]}</p></div></div>`;
  if(!S.voelker.length){
   return h+`<div class="card empty"><div class="ei">${ic('hive')}</div><h3>Noch keine Völker</h3><p style="margin:0 0 16px">Lege dein erstes Volk an oder sieh dir die App mit Beispieldaten an.</p>
@@ -425,14 +514,19 @@ function viewHome(){
  const todo=[];for(const v of aktiv())for(const c of status(v))if(c[0]==='bad'||c[0]==='warn')todo.push([v,c]);
  todo.sort((a,b)=>(a[1][0]==='bad'?0:1)-(b[1][0]==='bad'?0:1));
  if(todo.length)h+=`<h2>Zu erledigen <span>${todo.length}</span></h2><div class="group">`+todo.map(([v,[k,t]])=>`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile" style="background:var(--${k}l);color:var(--${k})">${ic('alert')}</div><div class="t"><h3>${esc(t)}</h3><div class="s">${esc(v.name)}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
+ const TT=termine(),T14=TT.filter(x=>daysUntil(x.d)<=14),TS=T14.length?T14:TT.slice(0,2);
+ h+=`<h2>Termine <span>${T14.length?'nächste 14 Tage':TS.length?'demnächst':''}</span></h2>`+(TS.length?`<div class="group">${TS.slice(0,6).map(termRow).join('')}${TT.length>TS.slice(0,6).length?`<div class="lrow small" data-act="allTermine" style="justify-content:center;color:var(--honeyd);font-weight:600">Alle ${TT.length} Termine anzeigen</div>`:''}</div>`:`<div class="card small" style="margin-bottom:12px">Keine anstehenden Termine.</div>`)+
+  `<button class="linkb" data-act="ics">${ic('bell')}Termine in den Kalender übernehmen</button>`;
  const stands=[...new Set(aktiv().map(v=>v.stand||'Ohne Stand'))];
  for(const st of stands){
   const vs=aktiv().filter(v=>(v.stand||'Ohne Stand')===st);
-  h+=`<h2><span style="display:flex;align-items:center;gap:5px">${ic('pin')}${esc(st)}</span><span>${vs.length} ${vs.length===1?'Volk':'Völker'}</span></h2><div class="group">`;
+  h+=`<h2 ${st!=='Ohne Stand'?`data-act="standEdit" data-stand="${esc(st)}" style="cursor:pointer"`:''}><span style="display:flex;align-items:center;gap:5px">${ic('pin')}${esc(st)}</span><span>${vs.length} ${vs.length===1?'Volk':'Völker'}</span></h2><div class="group">`;
   for(const v of vs){const cs=status(v),w=worst(cs);const base=cs.find(c=>c[1].startsWith('Durchsicht')||c[1].startsWith('noch'));
    h+=`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile">${ic('hive')}${qdot(v)}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">${esc(base?base[1]:'')}${v.beute?' · '+esc(v.beute):''}</div>${w?`<span class="pill ${w[0]}" style="margin-top:6px">${esc(w[1].replace('Varroa: ','Varroa '))}</span>`:''}</div>${ic('chevR','chev')}</div>`}
   h+='</div>';
  }
+ const LR=(act,icon,c,t,sub)=>`<div class="lrow" data-act="${act}"><span class="ti2" style="${tint(c)}">${ic(icon)}</span><span class="t">${t}${sub?`<small class="small" style="display:block">${sub}</small>`:''}</span>${ic('chevR','chev')}</div>`;
+ h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#2557C9','Völker vergleichen','Ertrag, Sanftmut, Varroa, Schwarmneigung').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${LR('go','map','#2F7D4F','Bienenstände & Karte','Standorte, Trachten, Wanderung').replace('data-act="go"','data-act="go" data-to="#/staende"')}${LR('labels','qr','#1F1A14','QR-Etiketten drucken','Für alle Beuten')}</div>`;
  const arch=S.voelker.filter(v=>v.aufgeloest);
  if(arch.length)h+=`<h2>Archiv</h2><div class="group">`+arch.map(v=>`<div class="rowi archiv" data-act="open" data-id="${v.id}"><div class="tile">${ic('archive')}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">aufgelöst am ${fmt(v.aufgeloest)}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
  return h;
@@ -463,6 +557,7 @@ function evText(e){
   case 'behandlung':return ['Behandlung',`${e.mittel} · ${e.menge||''} ${e.einheit||''}`.trim()+(e.charge?` · Ch. ${e.charge}`:'')];
   case 'fuetterung':return ['Fütterung',`${n1(e.kg)} kg ${e.art}`];
   case 'ernte':return ['Ernte',`${n1(e.kg)} kg${e.sorte?' '+e.sorte:''}`];
+  case 'wanderung':{const vs=[...new Set(Object.values(e.von||{}).map(x=>x||'ohne Stand'))];return ['Wanderung',`${vs.join(', ')} → ${e.nach}${e.zeugnis?' · Gesundheitsbescheinigung':''}`]}
   default:return ['Notiz',''];
  }
 }
@@ -475,8 +570,8 @@ function viewVolk(id){
  const ds=L.find(e=>e.typ==='durchsicht'),va=L.find(e=>e.typ==='varroa');
  const cs=status(v).filter(c=>!c[1].startsWith('Durchsicht')&&!c[1].startsWith('noch')&&!c[1].startsWith('Königin '));
  const vcol={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'};
- let h=`<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button><button class="btn ghost" data-act="editVolk" data-id="${id}">Bearbeiten</button></div>
- <h1>${esc(v.name)}</h1><p class="sub">${ic('pin')}${esc(v.stand||'Ohne Stand')}${v.beute?' · '+esc(v.beute):''}</p>
+ let h=`<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button><div style="display:flex;gap:14px;align-items:center"><button class="btn ghost" data-act="qr" data-id="${id}" aria-label="QR-Code">${ic('qr')}</button><button class="btn ghost" data-act="editVolk" data-id="${id}">Bearbeiten</button></div></div>
+ <h1>${esc(v.name)}</h1><p class="sub">${ic('pin')}${esc(v.stand||'Ohne Stand')}${v.beute?' · '+esc(v.beute):''}${v.aufgeloest?'':` · <a href="#" data-act="wandern" data-id="${id}" style="color:var(--honeyd)">wandern</a>`}</p>
  ${v.aufgeloest?`<div class="banner"><b>Aufgelöst am ${fmt(v.aufgeloest)}.</b> Einträge bleiben für das Bestandsbuch erhalten.</div>`:''}
  <div class="kgrid">
   <div><div class="l">${ic('crown')}Königin</div><div class="v">${q?`<span class="dotl" style="width:11px;height:11px;background:${q[1]};box-shadow:0 0 0 1px rgba(0,0,0,.18)"></span>${v.qjahr}<small>${q[0]}</small>`:'<small>unbekannt</small>'}</div></div>
@@ -487,8 +582,8 @@ function viewVolk(id){
  ${cs.length?`<div style="margin:0 0 12px">${pillsHtml(cs)}</div>`:''}
  ${v.notiz?`<p class="small" style="margin:-2px 4px 14px">${esc(v.notiz)}</p>`:''}
  <button class="cta" data-act="add" data-typ="durchsicht" data-id="${id}"><span class="lead">${ic('search')}</span><span class="tx">Durchsicht starten<small>${ds?'Letzte '+(daysSince(ds.datum)===0?'heute':daysSince(ds.datum)===1?'gestern':'vor '+daysSince(ds.datum)+' Tagen'):'Noch keine Durchsicht erfasst'}</small></span>${ic('arrowc','arr')}</button>
- <div class="actions five">${Object.keys(TYP).filter(t=>t!=='durchsicht').map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}</div>
- ${spark(L)}<h2>Stockkarte <span id="skc"></span></h2>`;
+ <div class="actions five">${Object.keys(TYP).filter(t=>t!=='durchsicht'&&t!=='wanderung').map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}</div>
+ ${v.stand&&!v.aufgeloest?wxCard(v.stand):''}${spark(L)}${jahrCard(v,L)}<h2>Stockkarte <span id="skc"></span></h2>`;
  if(!L.length)return h+`<div class="card empty"><div class="ei">${ic('note')}</div><h3>Noch keine Einträge</h3>Starte mit einer Durchsicht.</div>`;
  if(SK.id!==id)SK={q:'',typ:'alle',asc:false,id};
  const typs=Object.keys(TYP).filter(t=>L.some(e=>e.typ===t));
@@ -531,7 +626,7 @@ function viewBuch(){
  const ALL=behRows(),years=[...new Set(ALL.map(e=>e.datum.slice(0,4)))].sort().reverse();
  if(BJ!=='alle'&&!years.includes(BJ))BJ='alle';
  const R=BJ==='alle'?ALL:ALL.filter(e=>e.datum.startsWith(BJ));
- let h=`<div class="printhead"><h2 style="margin:0;color:#000;font-size:16px;text-transform:none;letter-spacing:0">Bestandsbuch über Tierarzneimittel (Bienen)</h2><div>Tierhalter: ${esc(S.cfg.name||'—')}, ${esc(S.cfg.adresse||'—')}</div><div>${BJ==="alle"?"Alle Jahre":"Jahr "+BJ} · Stand: ${fmt(today())}</div></div>
+ let h=`<div class="printhead"><h2 style="margin:0;color:#000;font-size:16px;text-transform:none;letter-spacing:0">Bestandsbuch über Tierarzneimittel (Bienen)</h2><div>Tierhalter: ${esc(S.cfg.name||'—')}, ${esc(S.cfg.adresse||'—')}${S.cfg.regnr?' · Registriernummer: '+esc(S.cfg.regnr):''}</div><div>${BJ==="alle"?"Alle Jahre":"Jahr "+BJ} · Stand: ${fmt(today())}</div></div>
  <div class="noprint"><div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Waben<b>Werk</b></span></div></div><h1>Bestandsbuch</h1><p class="sub">Tierarzneimittel nach Art. 108 VO (EU) 2019/6 · 5 Jahre aufbewahren</p></div>`;
  if(years.length>1)h+=`<div class="yrs noprint">${['alle',...years].map(y=>`<button data-act="bj" data-y="${y}" class="${BJ===y?'on':''}">${y==='alle'?'Alle':y}</button>`).join('')}</div>`;
  if(!R.length)return h+`<div class="card empty"><div class="ei">${ic('book')}</div><h3>Noch keine Behandlungen</h3>Trage eine Behandlung bei einem Volk ein. Sie erscheint automatisch hier.</div>`;
@@ -539,8 +634,9 @@ function viewBuch(){
  h+=`<div class="card tcard"><div class="scroll"><table><thead><tr><th>Datum</th><th>Arzneimittel</th><th>Charge</th><th>Menge</th><th>Völker</th><th>Bezugsquelle</th><th>Dauer</th><th>Wartezeit</th><th>Tierarzt</th><th>Anwender</th></tr></thead><tbody>`+
  R.map(e=>`<tr data-act="edit" data-eid="${e.id}"><td>${fmt(e.datum)}</td><td><b>${esc(e.mittel)}</b></td><td>${esc(e.charge||'–')}</td><td>${esc((e.menge||'')+' '+(e.einheit||''))}</td><td>${e.voelker.map((i,k)=>esc(volkName(i,e,k))).join(', ')}</td><td>${esc(e.quelle||'–')}</td><td>${e.dauer?e.dauer+' T.':'–'}</td><td>${e.wartezeit??0} T.</td><td>${esc(e.tierarzt||'–')}</td><td>${esc(e.anwender||'–')}</td></tr>`).join('')+
  `</tbody></table></div></div><div class="blist noprint">${R.map(e=>`<div class="card bentry" data-act="edit" data-eid="${e.id}"><div class="bh">${tIcon('behandlung')}<div style="flex:1;min-width:0"><div class="small">${fmtL(e.datum)}</div><h3>${esc(e.mittel)}</h3></div>${ic('chevR','chev')}</div><dl><div><dt>Charge</dt><dd>${esc(e.charge||'–')}</dd></div><div><dt>Menge je Volk</dt><dd>${esc(((e.menge||'')+' '+(e.einheit||'')).trim()||'–')}</dd></div><div><dt>Dauer</dt><dd>${e.dauer?e.dauer+' Tage':'–'}</dd></div><div><dt>Wartezeit</dt><dd>${e.wartezeit??0} Tage</dd></div><div class="full"><dt>Völker</dt><dd>${e.voelker.map((i,k)=>esc(volkName(i,e,k))).join(', ')}</dd></div><div class="full"><dt>Bezugsquelle</dt><dd>${esc(e.quelle||'–')}</dd></div>${e.tierarzt?`<div class="full"><dt>Tierarzt</dt><dd>${esc(e.tierarzt)}</dd></div>`:''}<div class="full"><dt>Anwender</dt><dd>${esc(e.anwender||'–')}</dd></div></dl></div>`).join('')}</div><p class="hint noprint">${R.length} ${R.length===1?'Eintrag':'Einträge'} · antippen zum Bearbeiten</p>
- <div class="noprint" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" data-act="print">${ic('print')}Drucken / PDF</button><button class="btn sec" data-act="csv">${ic('file')}CSV-Export</button></div>
- <p class="hint noprint" style="margin-top:14px">Prototyp. Ersetzt keine Prüfung durch Veterinäramt oder Bienengesundheitsdienst.</p>`;
+ <div class="printfoot"><div><span></span>Ort, Datum</div><div><span></span>Unterschrift Tierhalter</div><div><span></span>Unterschrift Tierarzt (falls verschrieben)</div></div><p class="printnote">Bestandsbuch nach Art. 108 VO (EU) 2019/6 · erstellt mit WabenWerk am ${fmt(today())}</p>
+ <div class="noprint" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" data-act="print">${ic('print')}PDF / Drucken</button><button class="btn sec" data-act="csv">${ic('file')}CSV-Export</button></div>
+ <p class="hint noprint" style="margin-top:10px">PDF: Im Druckmenü „Als PDF sichern“ wählen (iPhone: Vorschau mit zwei Fingern aufziehen, dann teilen). Mit Unterschriftsfeldern für Tierhalter und Tierarzt.</p><p class="hint noprint" style="margin-top:4px">Prototyp. Ersetzt keine Prüfung durch Veterinäramt oder Bienengesundheitsdienst.</p>`;
  return h;
 }
 
@@ -551,10 +647,16 @@ function viewMehr(){
  <p class="hint">Erscheint im Kopf des Bestandsbuchs.</p>
  <h2>Darstellung</h2><div class="fld">${seg('theme',[['system','System'],['light','Hell'],['dark','Dunkel']],THEME.pref).replace('class="seg"','class="seg" id="themeSeg"')}</div>
  <p class="hint">„System“ folgt automatisch der Einstellung deines Handys.</p>
- <h2>Daten</h2><div class="group">
-  ${L('export','down','#2F7D4F','Sicherung exportieren')}${L('import','up','#2557C9','Sicherung importieren')}${L('demo','spark','#C77A12','Beispieldaten laden')}${L('wipe','trash','#BE3A2B','Alle Daten löschen','red')}
+ <h2>Meldungen & Behörden</h2><div class="fld"><label class="l">Registriernummer (Veterinäramt)</label><input type="text" id="cfgReg" value="${esc(S.cfg.regnr)}" placeholder="optional, z. B. 09 162 000 0001">
+  <div class="two"><div><label class="l">TSK-Stichtag</label><input type="text" id="cfgStich" value="${esc(S.cfg.tskStichtag)}" placeholder="TT.MM." inputmode="decimal"></div><div><label class="l">Meldefrist</label><input type="text" id="cfgFrist" value="${esc(S.cfg.tskFrist)}" placeholder="TT.MM." inputmode="decimal"></div></div></div>
+ <p class="hint">Stichtag und Frist der Tierseuchenkasse unterscheiden sich je nach Bundesland – bitte prüfen und anpassen. Die App erinnert rechtzeitig und erstellt den Meldetext.${(()=>{const k=tsk();return k.done?` Meldung ${k.Y} erledigt am ${fmt(k.done)}.`:''})()}</p>
+ <h2>Bienenstände & Etiketten</h2><div class="group">${L('go','map','#2F7D4F','Bienenstände & Karte').replace('data-act="go"','data-act="go" data-to="#/staende"')}${L('labels','qr','#1F1A14','QR-Etiketten für alle Völker drucken')}${L('ics','bell','#C77A12','Termine in den Kalender übernehmen')}</div>
+ <h2>Sicherung</h2><div class="group">
+  ${L('export','share','#2F7D4F','Sicherung erstellen'+(S.cfg.lastBackup?`<small class="small" style="display:block">zuletzt am ${new Date(S.cfg.lastBackup).toLocaleDateString('de-DE')}</small>`:''))}${L('import','up','#2557C9','Sicherung importieren')}
  </div>
- <p class="hint">Alle Daten bleiben nur auf diesem Gerät, ohne Konto und ohne Cloud. Exportiere regelmäßig eine Sicherung.</p>
+ <div class="fld"><label class="l">An Sicherung erinnern</label>${seg('bkd',[[0,'Nie'],[7,'Wöchentlich'],[30,'Monatlich'],[90,'Vierteljährlich']],S.cfg.backupDays).replace('class="seg"','class="seg" id="bkSeg"')}</div>
+ <p class="hint">Alle Daten bleiben nur auf diesem Gerät, ohne Konto. Auf dem iPhone im Teilen-Menü „In Dateien sichern“ → iCloud Drive wählen, dann ist die Sicherung in der Cloud.</p>
+ <h2>Daten</h2><div class="group">${L('demo','spark','#C77A12','Beispieldaten laden')}${L('wipe','trash','#BE3A2B','Alle Daten löschen','red')}</div>
  <h2>Info</h2><div class="card small" style="line-height:1.55"><b style="color:var(--ink)">WabenWerk</b> · Prototyp ${new Date().getFullYear()}<br>Varroa-Ampel nach Richtwerten für den natürlichen Milbenfall (Mai 3, Juni–August 10, September 5 Milben/Tag; Befall ab 3 % bei Auswaschung). Regionale Empfehlungen der Bieneninstitute haben Vorrang.<br>Königinnen-Farben nach internationalem Farbcode (1/6 weiß, 2/7 gelb, 3/8 rot, 4/9 grün, 5/0 blau).</div>
  <input type="file" id="imp" accept="application/json,.json" hidden>`;
 }
@@ -599,7 +701,7 @@ function addForm(typ,vid,old){
  let body='',title='';
  const vl=S.voelker.filter(v=>!v.aufgeloest||old?.voelker.includes(v.id));
  const volkChecks=()=>`<div class="fld checks"><label class="l">Behandelte Völker</label>${vl.map(v=>`<label><input type="checkbox" name="v" value="${v.id}" ${(old?old.voelker.includes(v.id):v.id===vid)?'checked':''}> ${esc(v.name)} <span class="small">${esc(v.stand||'')}</span></label>`).join('')}</div>`;
- if(typ==='durchsicht'){title='Durchsicht';body=dateF()+`
+ if(typ==='durchsicht'){title='Durchsicht';body=`<div class="dict"><button type="button" class="btn sec wide" id="micBtn">${ic('mic')}<span>Durchsicht diktieren</span></button><div id="dictOut" class="small"></div></div>`+dateF()+`
   <div class="fld"><label class="l">Königin gesehen</label>${seg('koenigin',[['ja','Ja'],['nein','Nein']],'')}<label class="l">Stifte (Eier)</label>${seg('stifte',[['ja','Ja'],['nein','Nein']],'')}</div>
   <div class="fld"><label class="l">Weiselzellen</label>${seg('weisel',[['keine','Keine'],['napf','Spielnäpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}</div>
   <div class="fld"><div class="two"><div><label class="l">Besetzte Waben</label><input type="number" name="waben" min="0" max="40" inputmode="numeric" placeholder="z. B. 8"></div><div><label class="l">Honigräume</label><input type="number" name="hr" min="0" max="5" inputmode="numeric" placeholder="0"></div></div></div>
@@ -617,6 +719,7 @@ function addForm(typ,vid,old){
   <p class="hint">Wird automatisch ins Bestandsbuch übernommen.</p>`+noteF()}
  else if(typ==='fuetterung'){title='Fütterung';body=dateF()+volkChecks().replace('Behandelte Völker','Gefütterte Völker')+`<div class="fld"><label class="l">Futter</label>${seg('art',[['Zuckerwasser 3:2','Zuckerwasser 3:2'],['Sirup','Sirup'],['Futterteig','Futterteig']],'Sirup')}<label class="l">Menge (kg)</label><input type="text" name="kg" inputmode="decimal" placeholder="z. B. 5" required></div>`+noteF()}
  else if(typ==='ernte'){title='Ernte';body=dateF()+`<div class="fld"><label class="l">Menge (kg)</label><input type="text" name="kg" inputmode="decimal" placeholder="z. B. 12,5" required><label class="l">Sorte</label>${seg('sorte',[['Frühtracht','Frühtracht'],['Raps','Raps'],['Sommertracht','Sommertracht'],['Linde','Linde'],['Wald','Wald']],'')}</div>`+noteF()}
+ else if(typ==='wanderung'){title='Wanderung';body=dateF()+`<div class="card small" style="margin-bottom:14px">${esc(evText(old).join(': '))}<br>${old.voelker.map((i,k)=>esc(volkName(i,old,k))).join(', ')}</div><div class="fld"><label class="checkrow"><input type="checkbox" name="zeugnis" value="1" ${old.zeugnis?'checked':''}> Gesundheitsbescheinigung liegt vor</label></div>`+noteF()}
  else{title='Notiz';body=dateF()+`<div class="fld"><label class="l">Notiz</label><textarea name="notiz" required placeholder="z. B. Ableger gebildet, Schwarm eingefangen"></textarea></div>`}
  if(old){title+=' bearbeiten';body+=`<button type="button" class="btn danger wide" id="delEntry">Eintrag löschen</button>`}
  sheet(title,body,d=>{
@@ -627,10 +730,12 @@ function addForm(typ,vid,old){
   if(typ==='behandlung')Object.assign(e,{namen:e.voelker.map(i=>{const v=S.voelker.find(x=>x.id===i);return v?v.name:(old?.namen?.[old.voelker.indexOf(i)]||'(gelöscht)')}),mittel:d.mittel,menge:d.menge.trim(),einheit:d.einheit,charge:d.charge.trim(),quelle:d.quelle.trim(),dauer:num(d.dauer),wartezeit:num(d.wartezeit)??0,tierarzt:d.tierarzt.trim(),anwender:d.anwender.trim()});
   if(typ==='fuetterung'){e.art=d.art;e.kg=num(d.kg);if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
   if(typ==='ernte'){e.kg=num(d.kg);e.sorte=d.sorte||'';if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
+  if(typ==='wanderung')Object.assign(e,{von:old.von,nach:old.nach,zeugnis:!!d.zeugnis});
   if(old){S.log[S.log.findIndex(x=>x.id===old.id)]=e;save();toast('Änderung gespeichert');return}
   S.log.push(e);save();
   if(typ==='varroa'){const lv=varroaLevel(e);toast(lv==='bad'?'Über Richtwert – Behandlung prüfen':lv==='warn'?'Varroa beobachten':'Varroa im grünen Bereich')}else toast('Eingetragen');
  });
+ if(typ==='durchsicht')bindDictat($('#sf'));
  if(old){
   const f=$('#sf');
   const set=(n,v)=>{if(v==null||v==='')return;const els=f.querySelectorAll(`[name="${n}"]`);if(!els.length)return;const el=els[0];
@@ -639,6 +744,7 @@ function addForm(typ,vid,old){
    else el.value=(el.type==='number'||typeof v!=='number')?String(v):String(v).replace('.',',')};
   ['datum','notiz','koenigin','stifte','weisel','waben','hr','sanft','futter','methode','tage','bienen','mittel','menge','einheit','charge','quelle','dauer','wartezeit','tierarzt','anwender','art','kg','sorte'].forEach(n=>set(n,old[n]));
   if(typ==='varroa')set(old.methode==='gemuell'?'milben':'milben2',old.milben);
+  if(typ==='wanderung'&&old.notiz)set('notiz',old.notiz);
   f.querySelector('[name=methode]:checked')?.dispatchEvent(new Event('change',{bubbles:true}));
   $('#delEntry').onclick=()=>{if(confirm(typ==='behandlung'?'Behandlung löschen? Sie verschwindet auch aus dem Bestandsbuch.':'Eintrag löschen?')){S.log=S.log.filter(x=>x.id!==old.id);save();$('#sheet').close();render();toast('Eintrag gelöscht')}};
  }
@@ -668,9 +774,342 @@ function demo(){
  add([a],{typ:'durchsicht',datum:D(9,15),koenigin:'ja',stifte:'ja',weisel:'keine',waben:9,sanft:1,futter:'reich',notiz:'Eingewintert'});
  add([c],{typ:'durchsicht',datum:D(9,16),koenigin:'nein',stifte:'nein',weisel:'keine',waben:6,sanft:3,futter:'knapp',notiz:'Keine Brut gesehen – nachschauen'});
  add([a,b,c],{typ:'behandlung',datum:D(12,10)<=today()?D(12,10):D(1,10),mittel:'Oxalsäure-Lösung (Träufeln)',menge:'30',einheit:'ml',charge:'OX2511-03',quelle:'Apotheke am Markt',dauer:1,wartezeit:0,tierarzt:'',anwender:'Demo Imker'});
- S.voelker.push(...V);S.log.push(...L);if(!S.cfg.name)S.cfg={name:'Demo Imker',adresse:'Musterweg 5, 12345 Musterstadt'};
+ S.staende.Garten=S.staende.Garten||{lat:51.3127,lon:9.4797,tracht:'Obst, Linde, Robinie',notiz:''};S.staende.Waldrand=S.staende.Waldrand||{lat:51.3354,lon:9.5321,tracht:'Wald, Brombeere',notiz:'Zufahrt über Forstweg'};
+ S.voelker.push(...V);S.log.push(...L);if(!S.cfg.name)Object.assign(S.cfg,{name:'Demo Imker',adresse:'Musterweg 5, 12345 Musterstadt'});
  save();location.hash='#/';render();toast('Beispieldaten geladen');
 }
+
+/* ---------- Hilfen ---------- */
+const addDays=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const daysUntil=d=>-daysSince(d);
+const LS={};function loadScript(src){return LS[src]||(LS[src]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete LS[src];ko(new Error(src))};document.head.appendChild(s)}))}
+function loadCss(href){if(!document.querySelector(`link[href="${href}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l)}}
+const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const allStands=()=>[...new Set([...aktiv().map(v=>v.stand).filter(Boolean),...Object.keys(S.staende)])].sort((a,b)=>a.localeCompare(b,'de'));
+const standVoelker=st=>aktiv().filter(v=>(v.stand||'')===st);
+const copyText=t=>navigator.clipboard?.writeText(t).then(()=>toast('Kopiert'),()=>prompt('Text kopieren:',t))??prompt('Text kopieren:',t);
+
+/* ---------- 1. Termine & Kalender ---------- */
+function termine(){
+ const T=today(),m=new Date().getMonth()+1,out=[];
+ for(const v of aktiv()){
+  const L=volkLog(v.id),ds=L.find(e=>e.typ==='durchsicht'),va=L.find(e=>e.typ==='varroa');
+  if(m>=4&&m<=7){const d=ds?addDays(ds.datum,9):T;if(d>=T)out.push({d,t:'Schwarmkontrolle',v,k:'durchsicht'})}
+  if(m>=3&&m<=10)out.push({d:va?(addDays(va.datum,28)<T?T:addDays(va.datum,28)):T,t:'Varroa-Kontrolle',v,k:'varroa',over:va&&addDays(va.datum,28)<T?daysSince(addDays(va.datum,28)):0});
+  for(const b of L.filter(e=>e.typ==='behandlung')){
+   const end=addDays(b.datum,b.dauer||0);
+   if((b.dauer||0)>1&&end>=T)out.push({d:end,t:`Behandlung endet (${b.mittel.split(' ')[0]})`,v,k:'behandlung'});
+   const bm=+b.datum.slice(5,7);
+   if((b.dauer||0)>1&&bm>=6&&bm<=9){const kd=addDays(end,14);if(kd>=T&&!L.some(e=>e.typ==='varroa'&&e.datum>=end))out.push({d:kd,t:'Behandlungserfolg prüfen (Gemüll)',v,k:'varroa'})}
+   if((b.wartezeit||0)>0){const w=addDays(b.datum,b.wartezeit);if(w>=T)out.push({d:w,t:'Wartezeit endet – Honig wieder nutzbar',v,k:'ernte'})}
+  }
+  if(ds&&ds.koenigin==='nein'&&ds.stifte==='nein'&&daysSince(ds.datum)<=45){const d=addDays(ds.datum,7);out.push({d:d<T?T:d,t:'Weiselrichtigkeit prüfen',v,k:'durchsicht'})}
+ }
+ const k=tsk();if(k.show)out.push({d:k.frist,t:'Seuchenkasse: Völkerzahl melden',k:'tsk'});
+ return out.sort((a,b)=>a.d.localeCompare(b.d)||a.t.localeCompare(b.t));
+}
+function termRow(x){
+ const dd=new Date(x.d+'T12:00'),n=daysUntil(x.d);
+ const when=x.over?`überfällig seit ${x.over} T.`:n===0?'heute':n===1?'morgen':`in ${n} Tagen`;
+ const col=x.k==='tsk'?'#6D3FC0':TYP[x.k]?.c||'#A86E12';
+ return `<div class="rowi" ${x.v?`data-act="open" data-id="${x.v.id}"`:x.k==='tsk'?'data-act="go" data-to="#/mehr"':''}><div class="dtile" style="${tint(col)}"><b>${dd.getDate()}</b><span>${MON[dd.getMonth()]}</span></div><div class="t"><h3>${esc(x.t)}</h3><div class="s">${x.v?esc(x.v.name)+' · ':''}<span style="${x.over||n===0?'color:var(--warn);font-weight:600':''}">${when}</span></div></div>${ic('chevR','chev')}</div>`;
+}
+function icsExport(){
+ const T=termine(),st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const e=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WabenWerk//DE','CALSCALE:GREGORIAN','X-WR-CALNAME:WabenWerk'];
+ for(const x of T){const d=x.d.replace(/-/g,''),d2=addDays(x.d,1).replace(/-/g,'');
+  lines.push('BEGIN:VEVENT',`UID:${d}-${x.k}-${x.v?.id||'all'}-${encodeURIComponent(x.t).slice(0,30)}@wabenwerk`,`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${d2}`,`SUMMARY:${e('🐝 '+x.t+(x.v?' – '+x.v.name:''))}`,`DESCRIPTION:${e('Aus WabenWerk'+(x.v?' · Stand: '+(x.v.stand||'–'):''))}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:WabenWerk','TRIGGER;RELATED=START:PT8H','END:VALARM','END:VEVENT')}
+ lines.push('END:VCALENDAR');
+ if(!T.length){toast('Keine anstehenden Termine');return}
+ download(`wabenwerk-termine-${today()}.ics`,lines.join('\r\n'),'text/calendar');toast(`${T.length} ${T.length===1?'Termin':'Termine'} exportiert`);
+}
+
+/* ---------- 2. Diktat ---------- */
+const NUMW={ein:1,eine:1,eins:1,zwei:2,drei:3,vier:4,'fünf':5,sechs:6,sieben:7,acht:8,neun:9,zehn:10,elf:11,'zwölf':12,dreizehn:13,vierzehn:14,'fünfzehn':15,sechzehn:16,siebzehn:17,achtzehn:18,neunzehn:19,zwanzig:20};
+const NUMRE='(\\d+|'+Object.keys(NUMW).sort((a,b)=>b.length-a.length).join('|')+')';
+const toNum=s=>/^\d+$/.test(s)?+s:NUMW[s];
+function parseDictat(txt){
+ const t=' '+txt.toLowerCase().replace(/[„“"]/g,'')+' ',r={};let m;
+ if(/königin (nicht|fehlt)|keine königin|weisellos|königin nicht gesehen/.test(t))r.koenigin='nein';else if(/königin/.test(t))r.koenigin='ja';
+ if(/keine (stifte|eier)|(stifte|eier) (nicht|keine|fehlen)/.test(t))r.stifte='nein';else if(/stifte|eier\b/.test(t))r.stifte='ja';
+ if(/keine (weisel|schwarm)zellen/.test(t))r.weisel='keine';
+ else if(/verdeckelte (weisel|schwarm)zelle|(weisel|schwarm)zellen?[^.,;]{0,20}verdeckelt/.test(t))r.weisel='verdeckelt';
+ else if(/bestiftete (weisel|schwarm)zelle|(weisel|schwarm)zellen?[^.,;]{0,20}(bestiftet|stifte|mit ei)|(weisel|schwarm)zelle/.test(t))r.weisel='bestiftet';
+ else if(/spielnäpfchen|näpfchen/.test(t))r.weisel='napf';
+ if(m=t.match(new RegExp(NUMRE+'\\s+(besetzte\\s+|belegte\\s+)?waben')))r.waben=toNum(m[1]);
+ if(m=t.match(new RegExp(NUMRE+'\\s+honigr(ä|a)um')))r.hr=toNum(m[1]);else if(/honigraum (gegeben|aufgesetzt|drauf)/.test(t))r.hr=1;
+ if(/sehr (sanft|ruhig|friedlich)/.test(t))r.sanft=1;else if(/stechlustig|aggressiv|stechfreudig|stechen/.test(t))r.sanft=4;else if(/nervös|unruhig|laufen/.test(t))r.sanft=3;else if(/sanft|ruhig|friedlich/.test(t))r.sanft=2;
+ if(/futter (ist )?(knapp|wenig)|wenig futter|kaum futter|futter fehlt/.test(t))r.futter='knapp';else if(/viel futter|futter (ist )?(reichlich|viel)|reichlich futter/.test(t))r.futter='reich';else if(/futter (ist )?(ok|okay|gut|ausreichend|genug)|genug futter/.test(t))r.futter='ok';
+ return r;
+}
+function setField(f,n,v){const els=f.querySelectorAll(`[name="${n}"]`);if(!els.length||v==null||v==='')return;if(els[0].type==='radio')els.forEach(x=>x.checked=String(x.value)===String(v));else els[0].value=v}
+function dictatLabel(r){const p=[];if(r.koenigin)p.push(r.koenigin==='ja'?'Königin ✓':'keine Königin');if(r.stifte)p.push(r.stifte==='ja'?'Stifte ✓':'keine Stifte');if(r.weisel)p.push(WEISEL[r.weisel]);if(r.waben)p.push(r.waben+' Waben');if(r.hr!=null)p.push(r.hr+' Honigraum');if(r.sanft)p.push(SANFT[r.sanft]);if(r.futter)p.push(FUTTER[r.futter]);return p}
+function bindDictat(f){
+ const btn=f.querySelector('#micBtn'),out=f.querySelector('#dictOut'),ta=f.querySelector('[name=notiz]');if(!btn)return;
+ const apply=()=>{const r=parseDictat(ta.value);Object.entries(r).forEach(([k,v])=>setField(f,k,v));const p=dictatLabel(r);out.innerHTML=p.length?'Erkannt: '+p.map(x=>`<span class="pill ok" style="margin:2px 2px 0 0">${esc(x)}</span>`).join(''):''};
+ ta.addEventListener('change',apply);
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){btn.onclick=()=>{ta.focus();out.innerHTML='Tippe auf das <b>Mikrofon der Tastatur</b> und sprich, z. B. „Königin gesehen, Stifte, neun Waben, sanft, Futter knapp“. Die Felder werden danach automatisch ausgefüllt.'};return}
+ let rec=null,base='';
+ btn.onclick=()=>{
+  if(rec){rec.stop();return}
+  rec=new SR();rec.lang='de-DE';rec.continuous=true;rec.interimResults=true;base=ta.value?ta.value.trim()+' ':'';
+  btn.classList.add('rec');btn.lastChild.textContent='Zuhören … zum Beenden tippen';
+  rec.onresult=ev=>{let fin='',tmp='';for(const res of ev.results)(res.isFinal?fin+=res[0].transcript:tmp+=res[0].transcript);ta.value=(base+fin).trim();out.innerHTML=tmp?`<i>${esc(tmp)}</i>`:'';};
+  rec.onerror=ev=>{out.textContent=ev.error==='not-allowed'?'Mikrofon nicht erlaubt. In den Einstellungen des Browsers freigeben.':'Diktat nicht verfügbar ('+ev.error+').'};
+  rec.onend=()=>{rec=null;btn.classList.remove('rec');btn.lastChild.textContent='Durchsicht diktieren';apply()};
+  try{rec.start()}catch(e){rec=null;btn.classList.remove('rec')}
+ };
+}
+
+/* ---------- 3. Wetter ---------- */
+const wxIcon=c=>c>=95?'storm':c>=71&&c<=86?'snow':c>=51?'rain':c>=45?'fog':c>=2?'cloud':'sun';
+const WXT=c=>c>=95?'Gewitter':c>=71&&c<=86?'Schnee':c>=61?'Regen':c>=51?'Niesel':c>=45?'Nebel':c>=3?'bedeckt':c>=1?'leicht bewölkt':'sonnig';
+async function wetter(lat,lon,force){
+ const key='wabenwerk-wx-'+(+lat).toFixed(2)+','+(+lon).toFixed(2);let c=null;try{c=JSON.parse(localStorage.getItem(key))}catch(e){}
+ if(c&&!force&&Date.now()-c.t<30*6e4)return c;
+ try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3`;
+  const r=await fetch(u);if(!r.ok)throw 0;const d=await r.json();c={t:Date.now(),d};localStorage.setItem(key,JSON.stringify(c));return c}
+ catch(e){if(c){c.stale=1;return c}throw e}
+}
+function wxUrteil(d){
+ const okH=(i)=>d.hourly.temperature_2m[i]>=15&&d.hourly.wind_speed_10m[i]<25&&(d.hourly.precipitation_probability[i]??0)<40&&d.hourly.weather_code[i]<51;
+ const cur=d.current,curOk=cur.temperature_2m>=15&&cur.wind_speed_10m<25&&cur.weather_code<51&&!cur.precipitation;
+ const now=new Date(cur.time),hrs=d.hourly.time;let next=null;
+ for(let i=0;i<hrs.length;i++){const h=new Date(hrs[i]);if(h<=now)continue;const hh=h.getHours();if(hh<9||hh>18)continue;if(okH(i)){next=h;break}}
+ let ds;if(curOk&&now.getHours()>=8&&now.getHours()<=19)ds=['ok','Gutes Durchsichtwetter'];
+ else if(next){const tag=next.toDateString()===now.toDateString()?'heute':next.getDate()===new Date(now.getTime()+864e5).getDate()?'morgen':'übermorgen';ds=['warn',`Durchsicht besser ${tag} ab ${next.getHours()} Uhr`]}
+ else ds=['','Kein Durchsichtwetter in Sicht'];
+ const m=now.getMonth()+1,tx=d.daily.temperature_2m_max[0],tn=d.daily.temperature_2m_min[0];let beh=null;
+ if(m>=7&&m<=9)beh=tx>30?['bad','Ameisensäure: zu heiß (über 30 °C)']:tx>25?['warn','Ameisensäure: grenzwertig warm']:tx<12?['warn','Ameisensäure: zu kühl für gute Wirkung']:['ok','Ameisensäure: Temperatur passt (12–25 °C)'];
+ else if(m>=11||m<=1)beh=tx>8?['warn','Oxalsäure: eher zu warm – Bienen nicht in der Traube']:tn<-5?['warn','Oxalsäure: sehr kalt – milderen Tag abwarten']:['ok','Oxalsäure-Träufeln: Temperatur passt (Wintertraube)'];
+ const flug=cur.temperature_2m>=12&&cur.weather_code<51;
+ return {ds,beh,flug};
+}
+function wxCard(st){
+ if(!st)return '';
+ const c=S.staende[st];
+ if(!c||c.lat==null)return `<div class="card wx empty-wx" data-act="standEdit" data-stand="${esc(st)}"><div class="wxi">${ic('sun')}</div><div class="t"><b>Wetter am Bienenstand</b><div class="small">Standort für „${esc(st)}“ festlegen, um Durchsicht- und Behandlungswetter zu sehen.</div></div>${ic('chevR','chev')}</div>`;
+ return `<div class="card wx" id="wx" data-stand="${esc(st)}"><div class="small">Wetter wird geladen …</div></div>`;
+}
+async function fillWx(){
+ const box=$('#wx');if(!box)return;const st=box.dataset.stand,c=S.staende[st];
+ try{const w=await wetter(c.lat,c.lon),d=w.d,cur=d.current,u=wxUrteil(d);if(!box.isConnected)return;
+  box.innerHTML=`<div class="wxh"><div class="wxi big">${ic(wxIcon(cur.weather_code))}</div><div class="wxt"><div class="small">${ic('pin')}${esc(st)}${w.stale?' · offline, Stand '+new Date(w.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):''}</div><div class="temp">${Math.round(cur.temperature_2m)}°<span>${WXT(cur.weather_code)}</span></div></div><div class="wxm"><div>${ic('wind')}${Math.round(cur.wind_speed_10m)} km/h</div><div>${ic('rain')}${d.daily.precipitation_probability_max[0]??0} %</div><div>${Math.round(d.daily.temperature_2m_min[0])}° / ${Math.round(d.daily.temperature_2m_max[0])}°</div></div></div>
+  <div class="pills" style="margin-top:10px">${pillsHtml([u.ds,...(u.beh?[u.beh]:[]),u.flug?['ok','Flugwetter']:['','kein Flugwetter']]).replace(/^<div class="pills">|<\/div>$/g,'')}</div>
+  <div class="wxdays">${[1,2].map(i=>`<div><span>${i===1?'Morgen':new Date(d.daily.time[i]+'T12:00').toLocaleDateString('de-DE',{weekday:'short'})}</span>${ic(wxIcon(Math.max(...d.hourly.weather_code.slice(i*24+9,i*24+18))))}<b>${Math.round(d.daily.temperature_2m_max[i])}°</b><small>${Math.round(d.daily.temperature_2m_min[i])}°</small></div>`).join('')}<a class="small" href="https://open-meteo.com/" target="_blank" rel="noopener">Daten: Open-Meteo</a></div>`;
+ }catch(e){if(box.isConnected)box.innerHTML=`<div class="small">${ic('pin')}${esc(st)} · Wetter gerade nicht verfügbar (offline?).</div>`}
+}
+
+/* ---------- 4. QR-Codes & Scanner ---------- */
+const volkUrl=id=>location.origin+location.pathname.replace(/index\.html$/,'')+'#/volk/'+id;
+async function qrSvg(text){await loadScript('vendor/qrcode.js');const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
+async function qrSheet(id){
+ const v=S.voelker.find(x=>x.id===id);if(!v)return;
+ sheet('QR-Code',`<div class="qrbox"><div id="qrimg" class="qrimg"></div><h3 style="margin:12px 0 2px">${esc(v.name)}</h3><div class="small">${esc(v.stand||'')}${v.beute?' · '+esc(v.beute):''}</div></div>
+  <div style="display:grid;gap:8px;margin-top:16px"><button type="button" class="btn wide" id="qrPrint">${ic('print')}Etikett drucken</button><button type="button" class="btn sec wide" id="qrAll">Etiketten für alle Völker</button></div>
+  <p class="hint" style="margin-top:12px">Etikett an die Beute kleben. Scannen mit dem Scan-Symbol oben auf der Startseite öffnet direkt die Stockkarte – auch in der installierten App. Die Handy-Kamera öffnet den Link im Browser.</p>`,()=>{});
+ $('#qrimg').innerHTML=await qrSvg(volkUrl(id));
+ $('#qrPrint').onclick=()=>printLabels([id]);$('#qrAll').onclick=()=>printLabels(aktiv().map(v=>v.id));
+}
+async function printLabels(ids){
+ if(!ids.length){toast('Keine Völker');return}
+ const box=document.createElement('div');box.id='labels';
+ box.innerHTML=(await Promise.all(ids.map(async id=>{const v=S.voelker.find(x=>x.id===id);return `<div class="lbl">${await qrSvg(volkUrl(id))}<div><b>${esc(v.name)}</b><span>${esc(v.stand||'')}${v.qjahr?' · Kgn. '+v.qjahr:''}</span><small>WabenWerk</small></div></div>`}))).join('');
+ document.body.appendChild(box);document.body.classList.add('printlabels');$('#sheet').open&&$('#sheet').close();
+ const done=()=>{document.body.classList.remove('printlabels');box.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+ setTimeout(()=>{window.print();setTimeout(()=>{if(!matchMedia('print').matches)done()},1500)},100);
+}
+async function scanStart(){
+ let dlg=$('#scan');if(!dlg){dlg=document.createElement('dialog');dlg.id='scan';document.body.appendChild(dlg)}
+ dlg.innerHTML=`<div class="scanwrap"><video playsinline muted></video><div class="scanframe"></div><div class="scanmsg">QR-Code einer Beute in den Rahmen halten</div><button class="btn sec" id="scanX">Schließen</button></div>`;
+ dlg.showModal();let stream=null,run=true;
+ const stop=()=>{run=false;stream?.getTracks().forEach(t=>t.stop());dlg.open&&dlg.close()};
+ $('#scanX').onclick=stop;dlg.oncancel=stop;
+ const hitUrl=txt=>{const m=String(txt).match(/#\/volk\/([\w]+)/);if(m&&S.voelker.some(v=>v.id===m[1])){stop();location.hash='#/volk/'+m[1];toast('Volk geöffnet');return true}
+  dlg.querySelector('.scanmsg').textContent='Code erkannt, aber kein Volk aus dieser App';return false};
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false})}
+ catch(e){dlg.querySelector('.scanmsg').textContent='Kamera nicht verfügbar oder nicht erlaubt.';return}
+ const vid=dlg.querySelector('video');vid.srcObject=stream;await vid.play().catch(()=>{});
+ let det=null;if('BarcodeDetector' in window){try{det=new BarcodeDetector({formats:['qr_code']})}catch(e){}}
+ if(!det)await loadScript('vendor/jsQR.js');
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ const tick=async()=>{if(!run)return;
+  if(vid.readyState>=2){
+   if(det){try{const r=await det.detect(vid);if(r[0]&&hitUrl(r[0].rawValue))return}catch(e){}}
+   else{const w=Math.min(640,vid.videoWidth),h=Math.round(vid.videoHeight*w/vid.videoWidth);cv.width=w;cv.height=h;cx.drawImage(vid,0,0,w,h);const r=jsQR(cx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});if(r&&hitUrl(r.data))return}
+  }
+  setTimeout(()=>requestAnimationFrame(tick),120)};
+ tick();
+}
+
+/* ---------- 5. Jahresübersicht ---------- */
+const YV={};
+function jahrCard(v,L){
+ const years=[...new Set([new Date().getFullYear(),...L.map(e=>+e.datum.slice(0,4))])].sort();
+ const y=YV[v.id]??new Date().getFullYear();
+ const E=L.filter(e=>e.datum.startsWith(y));
+ const rows=['durchsicht','varroa','behandlung','fuetterung','ernte',...(E.some(e=>e.typ==='wanderung')?['wanderung']:[])];
+ const W=340,LW=74,RH=22,H=rows.length*RH+20,cw=(W-LW)/12;
+ const doy=d=>{const x=new Date(d+'T12:00'),s=new Date(y,0,1);return (x-s)/864e5};
+ const yl=(y%4===0&&y%100!==0)||y%400===0?366:365;
+ const X=d=>LW+Math.min(1,Math.max(0,doy(d)/yl))*(W-LW);
+ let g=`<svg class="jahr" viewBox="0 0 ${W} ${H}">`;
+ for(let i=0;i<12;i++){g+=`<rect x="${LW+i*cw}" y="0" width="${cw}" height="${rows.length*RH}" style="fill:${i%2?'transparent':'color-mix(in srgb,var(--ink) 4%,transparent)'}"/><text x="${LW+i*cw+cw/2}" y="${H-5}" text-anchor="middle" font-size="9" style="fill:var(--mute)">${'JFMAMJJASOND'[i]}</text>`}
+ rows.forEach((t,r)=>{const cy=r*RH+RH/2;g+=`<text x="0" y="${cy+3.5}" font-size="10.5" font-weight="600" style="fill:var(--ink2)">${TYP[t].l}</text>`;
+  for(const e of E.filter(e=>e.typ===t)){const x=X(e.datum);
+   if(t==='behandlung'&&(e.dauer||0)>1)g+=`<rect x="${x}" y="${cy-4}" width="${Math.max(4,X(addDays(e.datum,e.dauer))-x)}" height="8" rx="4" fill="${TYP[t].c}" opacity=".85"><title>${esc(e.mittel)} · ${fmt(e.datum)}</title></rect>`;
+   else{const col=t==='varroa'?{ok:'#2F7D4F',warn:'#C77A12',bad:'#BE3A2B'}[varroaLevel(e)]:TYP[t].c;const rr=t==='ernte'?Math.min(8,3+(e.kg||0)/4):t==='fuetterung'?Math.min(7,3+(e.kg||0)/5):3.6;
+    g+=`<circle cx="${x}" cy="${cy}" r="${rr}" fill="${col}" ${t==='ernte'||t==='fuetterung'?'fill-opacity=".8"':''}><title>${esc(evText(e).join(' – '))} · ${fmt(e.datum)}</title></circle>`}}});
+ if(y===new Date().getFullYear()){const x=X(today());g+=`<line x1="${x}" x2="${x}" y1="0" y2="${rows.length*RH}" stroke="#E5A12A" stroke-width="1.5" stroke-dasharray="2 3"/>`}
+ g+='</svg>';
+ const sum=t=>E.filter(e=>e.typ===t);const kg=t=>n1(sum(t).reduce((s,e)=>s+(e.kg||0),0));
+ const i=years.indexOf(y);
+ return `<div class="card chart"><div class="row"><h3>Jahresübersicht</h3><div class="ynav"><button data-act="yv" data-id="${v.id}" data-y="${years[i-1]??''}" ${i>0?'':'disabled'} aria-label="Vorjahr">${ic('chevL')}</button><b>${y}</b><button data-act="yv" data-id="${v.id}" data-y="${years[i+1]??''}" ${i<years.length-1?'':'disabled'} aria-label="Folgejahr">${ic('chevR')}</button></div></div>${g}
+ <div class="small" style="margin-top:4px">${E.length?`${sum('durchsicht').length} Durchsichten · ${sum('behandlung').length} Behandlungen · ${kg('ernte')} kg Honig · ${kg('fuetterung')} kg Futter`:'Keine Einträge in diesem Jahr'}</div></div>`;
+}
+
+/* ---------- 6. Völker-Vergleich ---------- */
+let VY=new Date().getFullYear();
+function viewVergleich(){
+ const years=[...new Set([new Date().getFullYear(),...S.log.map(e=>+e.datum.slice(0,4))])].sort().reverse();
+ const V=aktiv(),y=String(VY);
+ const M=V.map(v=>{const E=volkLog(v.id).filter(e=>e.datum.startsWith(y));
+  const ds=E.filter(e=>e.typ==='durchsicht'),sa=ds.filter(e=>e.sanft>0),va=E.filter(e=>e.typ==='varroa');
+  const vs=va.map(e=>{const mm=new Date(e.datum+'T12:00').getMonth();return {e,s:e.methode==='gemuell'?e.proTag/VTH[mm]:e.prozent/3}}).sort((a,b)=>b.s-a.s)[0];
+  return {v,honig:E.filter(e=>e.typ==='ernte').reduce((s,e)=>s+(e.kg||0),0),hasHonig:E.some(e=>e.typ==='ernte'),
+   sanft:sa.length?sa.reduce((s,e)=>s+e.sanft,0)/sa.length:null,varroa:vs?vs.s:null,vtext:vs?varroaText(vs.e).replace(/ \(.*\)/,''):'',
+   schwarm:ds.length?ds.filter(e=>e.weisel==='bestiftet'||e.weisel==='verdeckelt').length:null,n:ds.length}});
+ const metr=[
+  {k:'honig',l:'Honigertrag',u:x=>n1(x.honig)+' kg',better:'hi',has:x=>x.hasHonig},
+  {k:'sanft',l:'Sanftmut (Ø)',u:x=>SANFT[Math.round(x.sanft)]+` (${n1(x.sanft)})`,better:'lo',has:x=>x.sanft!=null,bar:x=>5-x.sanft},
+  {k:'varroa',l:'Varroa (höchster Wert)',u:x=>x.vtext,better:'lo',has:x=>x.varroa!=null,bar:x=>x.varroa},
+  {k:'schwarm',l:'Schwarmstimmung',u:x=>x.schwarm?x.schwarm+'× Weiselzellen':'keine',better:'lo',has:x=>x.schwarm!=null&&x.n>=2,bar:x=>x.schwarm}];
+ const score=new Map(V.map(v=>[v.id,[]]));
+ let sec='';
+ for(const mt of metr){const D=M.filter(mt.has);if(!D.length)continue;
+  const val=x=>x[mt.k],vals=D.map(val),hi=Math.max(...vals),lo=Math.min(...vals);
+  const best=mt.better==='hi'?hi:lo;
+  if(D.length>1&&hi!==lo)D.forEach(x=>score.get(x.v.id).push(mt.better==='hi'?(val(x)-lo)/(hi-lo):(hi-val(x))/(hi-lo)));
+  const bv=x=>mt.bar?mt.bar(x):val(x),bmax=Math.max(...D.map(bv),0.0001);
+  sec+=`<h2>${mt.l}</h2><div class="card cmp">`+D.sort((a,b)=>mt.better==='hi'?val(b)-val(a):val(a)-val(b)).map(x=>`<div class="cr"><div class="cn"><span>${esc(x.v.name)}</span>${D.length>1&&val(x)===best&&hi!==lo?'<em>★ bestes</em>':''}</div><div class="cb"><i style="width:${Math.max(3,bv(x)/bmax*100)}%;background:${mt.k==='varroa'?(x.varroa>=1?'#BE3A2B':x.varroa>=.5?'#C77A12':'#2F7D4F'):'var(--honey)'}"></i></div><div class="cv">${esc(mt.u(x))}</div></div>`).join('')+'</div>'}
+ const ranked=V.map(v=>{const s=score.get(v.id);return {v,s:s.length?s.reduce((a,b)=>a+b,0)/s.length:null,n:s.length}}).filter(x=>x.s!=null&&x.n>=2).sort((a,b)=>b.s-a.s);
+ let h=`<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button></div><h1>Völker-Vergleich</h1><p class="sub">Ertrag, Sanftmut, Varroa und Schwarmneigung im Überblick</p>
+ ${years.length>1?`<div class="yrs">${years.map(x=>`<button data-act="vy" data-y="${x}" class="${VY===x?'on':''}">${x}</button>`).join('')}</div>`:''}`;
+ if(V.length<2)return h+`<div class="card empty"><div class="ei">${ic('chart')}</div><h3>Mindestens zwei Völker nötig</h3>Lege ein weiteres Volk an, um sie zu vergleichen.</div>`;
+ if(!sec)return h+`<div class="card empty"><div class="ei">${ic('chart')}</div><h3>Noch keine Daten für ${y}</h3>Durchsichten, Varroa-Kontrollen und Ernten erscheinen hier automatisch.</div>`;
+ if(ranked.length)h+=`<div class="card tipc"><div class="ti">${ic('crown')}</div><div><b>Nachzucht-Empfehlung ${y}</b><p><strong style="color:var(--ink)">${esc(ranked[0].v.name)}</strong> schneidet über alle Merkmale am besten ab.${ranked.length>1?' Danach: '+ranked.slice(1,3).map(x=>esc(x.v.name)).join(', ')+'.':''}</p><p class="small" style="margin-top:6px">Grobe Orientierung aus deinen Einträgen – je mehr Durchsichten, desto aussagekräftiger.</p></div></div>`;
+ return h+sec;
+}
+
+/* ---------- 7. Standorte & Wanderung ---------- */
+function viewStaende(){
+ const st=allStands(),wo=st.filter(s=>S.staende[s]?.lat!=null);
+ let h=`<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button><button class="btn ghost" data-act="standEdit" data-stand="">Neuer Stand</button></div><h1>Bienenstände</h1><p class="sub">Standorte, Trachten und Wanderungen</p>`;
+ h+=wo.length?`<div class="card mapc"><div id="map"></div></div>`:`<div class="card tipc"><div class="ti">${ic('map')}</div><div><b>Karte</b><p>Lege bei einem Stand den Standort fest, dann erscheint er hier auf der Karte – und du bekommst das Wetter am Stand.</p></div></div>`;
+ if(st.length)h+=`<div class="group">`+st.map(s=>{const vs=standVoelker(s),m=S.staende[s]||{};return `<div class="rowi" data-act="standEdit" data-stand="${esc(s)}"><div class="tile" style="${m.lat!=null?'':'background:var(--bg);color:var(--mute)'}">${ic('pin')}</div><div class="t"><h3>${esc(s)}</h3><div class="s">${vs.length} ${vs.length===1?'Volk':'Völker'}${m.tracht?' · '+esc(m.tracht):''}${m.lat==null?' · kein Standort':''}</div></div>${ic('chevR','chev')}</div>`}).join('')+'</div>';
+ h+=`<button class="btn wide" data-act="wandern">${ic('truck')}Völker wandern</button>`;
+ const W=S.log.filter(e=>e.typ==='wanderung').sort((a,b)=>b.datum.localeCompare(a.datum));
+ if(W.length)h+=`<h2>Wanderungen</h2><div class="card tl">${W.slice(0,20).map(e=>evRow(e,[],true)).join('')}</div>`;
+ h+=`<p class="hint" style="margin-top:14px">Wanderung in einen anderen Landkreis: In der Regel ist eine amtstierärztliche Gesundheitsbescheinigung (höchstens 9 Monate alt) nötig, und der neue Standort ist dem zuständigen Veterinäramt anzuzeigen (Bienenseuchen-Verordnung). Vorgaben vor Ort prüfen.</p>`;
+ return h;
+}
+async function fillMap(){
+ const el=$('#map');if(!el)return;
+ loadCss('vendor/leaflet.css');try{await loadScript('vendor/leaflet.js')}catch(e){el.innerHTML='<div class="small" style="padding:14px">Karte nicht verfügbar.</div>';return}
+ if(!el.isConnected)return;
+ const map=L.map(el,{zoomControl:false,attributionControl:true});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+ const pts=[];
+ for(const s of allStands()){const m=S.staende[s];if(m?.lat==null)continue;const n=standVoelker(s).length;pts.push([m.lat,m.lon]);
+  L.marker([m.lat,m.lon],{icon:L.divIcon({className:'mk',html:`<div><span>${n}</span></div><b>${esc(s)}</b>`,iconSize:[34,34],iconAnchor:[17,34]})}).addTo(map).on('click',()=>standForm(s))}
+ if(pts.length===1)map.setView(pts[0],13);else map.fitBounds(pts,{padding:[40,40],maxZoom:14});
+}
+function standForm(name){
+ const isNew=!name,m={...(S.staende[name]||{})};
+ sheet(isNew?'Neuer Bienenstand':'Bienenstand',`
+  <div class="fld"><label class="l">Name</label><input type="text" name="name" value="${esc(name||'')}" placeholder="z. B. Garten, Rapsfeld Nord" required></div>
+  <div class="fld"><label class="l">Standort</label><div class="two"><input type="text" name="lat" inputmode="decimal" placeholder="Breite" value="${m.lat??''}"><input type="text" name="lon" inputmode="decimal" placeholder="Länge" value="${m.lon??''}"></div>
+   <div class="locbtns"><button type="button" class="btn sec" id="gpsBtn">${ic('pin')}Mein Standort</button><button type="button" class="btn sec" id="geoBtn">${ic('search')}Ort suchen</button></div>
+   <div id="geoBox" hidden><div class="search" style="margin:8px 0 6px"><input type="search" id="geoQ" placeholder="Ort oder PLZ"></div><div id="geoRes"></div></div>
+   ${m.lat!=null?`<a class="small" style="display:inline-block;margin-top:8px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lon}">In Karten-App öffnen / Route</a>`:''}</div>
+  <div class="fld"><label class="l">Trachtpflanzen</label><input type="text" name="tracht" value="${esc(m.tracht||'')}" placeholder="z. B. Raps, Obst, Linde, Robinie"><label class="l">Notiz</label><textarea name="notiz" placeholder="Zufahrt, Eigentümer, Schlüssel …">${esc(m.notiz||'')}</textarea></div>
+  ${!isNew?`<p class="hint">${standVoelker(name).length} Völker an diesem Stand.</p>`:''}
+  ${!isNew&&!standVoelker(name).length?`<button type="button" class="btn danger wide" id="delStand">Stand löschen</button>`:''}`,d=>{
+  const nn=d.name.trim();if(!nn){alert('Bitte einen Namen eingeben.');return false}
+  if(nn!==name&&allStands().includes(nn)&&!confirm(`„${nn}“ gibt es schon. Zusammenführen?`))return false;
+  const lat=num(d.lat),lon=num(d.lon);
+  if((d.lat||d.lon)&&(lat==null||lon==null||Math.abs(lat)>90||Math.abs(lon)>180)){alert('Bitte gültige Koordinaten eingeben (z. B. 48.137 und 11.575).');return false}
+  if(name&&nn!==name){S.voelker.forEach(v=>{if(v.stand===name)v.stand=nn});delete S.staende[name]}
+  S.staende[nn]={...(S.staende[nn]||{}),lat,lon,tracht:d.tracht.trim(),notiz:d.notiz.trim()};
+  save();toast('Gespeichert');
+ });
+ const f=$('#sf');
+ $('#gpsBtn').onclick=()=>{if(!navigator.geolocation){alert('Standort nicht verfügbar.');return}toast('Standort wird ermittelt …');
+  navigator.geolocation.getCurrentPosition(p=>{f.lat.value=p.coords.latitude.toFixed(5);f.lon.value=p.coords.longitude.toFixed(5);toast('Standort übernommen')},()=>alert('Standort konnte nicht ermittelt werden. Bitte Freigabe prüfen.'),{enableHighAccuracy:true,timeout:15000})};
+ $('#geoBtn').onclick=()=>{$('#geoBox').hidden=false;$('#geoQ').focus()};
+ let gt;$('#geoQ').oninput=e=>{clearTimeout(gt);const q=e.target.value.trim();if(q.length<2){$('#geoRes').innerHTML='';return}
+  gt=setTimeout(async()=>{try{const r=await(await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=de&countryCode=DE`)).json();
+   $('#geoRes').innerHTML=(r.results||[]).map(x=>`<button type="button" class="geoopt" data-lat="${x.latitude}" data-lon="${x.longitude}">${esc(x.name)}<span>${esc([x.postcodes?.[0],x.admin2||x.admin1].filter(Boolean).join(' · '))}</span></button>`).join('')||'<div class="small">Nichts gefunden.</div>';
+   $('#geoRes').querySelectorAll('.geoopt').forEach(b=>b.onclick=()=>{f.lat.value=(+b.dataset.lat).toFixed(5);f.lon.value=(+b.dataset.lon).toFixed(5);$('#geoBox').hidden=true;toast('Ort übernommen')})}catch(err){$('#geoRes').innerHTML='<div class="small">Suche offline nicht möglich.</div>'}},350)};
+ if($('#delStand'))$('#delStand').onclick=()=>{if(confirm(`Stand „${name}“ löschen?`)){delete S.staende[name];save();$('#sheet').close();render();toast('Stand gelöscht')}};
+}
+function wanderForm(pre){
+ const st=allStands(),V=aktiv();
+ sheet('Völker wandern',`${dateF()}
+  <div class="fld checks"><label class="l">Welche Völker?</label>${V.map(v=>`<label><input type="checkbox" name="v" value="${v.id}" ${pre===v.id||pre===v.stand?'checked':''}> ${esc(v.name)} <span class="small">${esc(v.stand||'ohne Stand')}</span></label>`).join('')}</div>
+  <div class="fld"><label class="l">Neuer Standort</label><input type="text" name="nach" list="wst" required placeholder="z. B. Rapsfeld Nord"><datalist id="wst">${st.map(s=>`<option value="${esc(s)}">`).join('')}</datalist>
+   <label class="checkrow"><input type="checkbox" name="zeugnis" value="1"> Gesundheitsbescheinigung liegt vor</label></div>
+  <p class="hint">In einen anderen Landkreis meist mit amtstierärztlicher Gesundheitsbescheinigung (max. 9 Monate alt) und Anzeige beim Veterinäramt.</p>`+noteF(),d=>{
+  const ids=d._all.getAll('v'),nach=d.nach.trim();if(!ids.length){alert('Bitte mindestens ein Volk wählen.');return false}if(!nach){alert('Bitte Ziel angeben.');return false}
+  const von={};ids.forEach(i=>{const v=S.voelker.find(x=>x.id===i);von[i]=v.stand||'';v.stand=nach});
+  S.log.push({id:uid(),t:Date.now(),typ:'wanderung',datum:d.datum,voelker:ids,von,nach,zeugnis:!!d.zeugnis,notiz:(d.notiz||'').trim()});
+  save();toast(`${ids.length} ${ids.length===1?'Volk':'Völker'} nach „${nach}“ gewandert`);
+ });
+}
+
+/* ---------- 9. Sicherung ---------- */
+async function backup(){
+ const data=JSON.stringify(S,null,1),name=`wabenwerk-sicherung-${today()}.json`;
+ const done=()=>{S.cfg.lastBackup=Date.now();store();if((location.hash||'#/')==='#/'||location.hash==='#/mehr')render();toast('Sicherung erstellt')};
+ try{const file=new File([data],name,{type:'application/json'});
+  if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'WabenWerk-Sicherung'});done();return}}
+ catch(e){if(e.name==='AbortError')return}
+ download(name,data,'application/json');done();
+}
+function backupDue(){
+ const c=S.cfg;if(!c.backupDays||!S.log.length)return null;
+ if(c.backupSnooze&&Date.now()<c.backupSnooze)return null;
+ if((c.mod||0)<=(c.lastBackup||0))return null;
+ const ref=c.lastBackup||c.created||Date.now(),days=Math.floor((Date.now()-ref)/864e5);
+ return days>=c.backupDays?{days,never:!c.lastBackup}:null;
+}
+
+/* ---------- 10. Seuchenkasse & Meldungen ---------- */
+function ddmm(s,def){const m=String(s||'').match(/^(\d{1,2})\.(\d{1,2})\.?$/);return m?[+m[2],+m[1]]:def}
+function tsk(){
+ const T=today(),y=new Date().getFullYear(),[sm,sd]=ddmm(S.cfg.tskStichtag,[1,1]),[fm,fd]=ddmm(S.cfg.tskFrist,[1,15]);
+ const D=(Y,m,d)=>`${Y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+ let Y=y;if(T>D(y,fm,fd))Y=y+1;
+ const stich=D(Y,sm,sd),frist=D(Y,fm,fd)<stich?D(Y+1,fm,fd):D(Y,fm,fd);
+ const show=!S.cfg.tskGemeldet?.[Y]&&S.voelker.length>0&&T>=addDays(stich,-31);
+ return {Y,stich,frist,show,done:S.cfg.tskGemeldet?.[Y]};
+}
+function tskText(k){
+ const by={};aktiv().forEach(v=>{const s=v.stand||'ohne Stand';by[s]=(by[s]||0)+1});
+ return `Meldung Bienenvölker – Stichtag ${fmt(k.stich)}\nTierhalter: ${S.cfg.name||'–'}\nAnschrift: ${S.cfg.adresse||'–'}${S.cfg.regnr?'\nRegistriernummer: '+S.cfg.regnr:''}\nAnzahl Bienenvölker: ${aktiv().length}\nStandorte: ${Object.entries(by).map(([s,n])=>`${s} (${n})`).join(', ')}`;
+}
+function tskCard(){
+ const k=tsk();if(!k.show)return '';const n=daysUntil(k.frist);
+ return `<div class="card tsk"><div class="tipc"><div class="ti" style="${tint('#6D3FC0')}">${ic('flag')}</div><div style="flex:1"><b style="color:#6D3FC0">Tierseuchenkasse ${k.Y}</b><p>Völkerzahl zum Stichtag <strong style="color:var(--ink)">${fmt(k.stich)}</strong> melden: aktuell <strong style="color:var(--ink)">${aktiv().length} Völker</strong>. Frist ${fmt(k.frist)}${n>=0?` (in ${n} Tagen)`:''}.</p></div></div>
+ <div class="two" style="margin-top:12px"><button class="btn sec" data-act="tskCopy">${ic('file')}Meldetext kopieren</button><button class="btn" data-act="tskDone">${ic('check')}Gemeldet</button></div></div>`;
+}
+
+function backupBanner(){const b=backupDue();if(!b)return '';
+ return `<div class="card bkb"><div class="tipc"><div class="ti" style="${tint('#2557C9')}">${ic('share')}</div><div style="flex:1"><b style="color:#2557C9">Sicherung</b><p>${b.never?'Du hast noch keine Sicherung erstellt.':`Letzte Sicherung vor ${b.days} Tagen.`} Deine Daten liegen nur auf diesem Gerät.</p></div></div><div class="two" style="margin-top:12px"><button class="btn sec" data-act="bkLater">Später</button><button class="btn" data-act="export">${ic('share')}Jetzt sichern</button></div></div>`}
+function allTermine(){const T=termine();sheet('Alle Termine',T.length?`<div class="group">${T.map(termRow).join('')}</div><button type="button" class="btn sec wide" data-act="ics">${ic('bell')}In den Kalender übernehmen</button><p class="hint" style="margin-top:10px">Termine werden als Kalenderdatei mit Erinnerung um 8 Uhr exportiert. Nach Änderungen einfach erneut übernehmen.</p>`:'<p class="small">Keine anstehenden Termine.</p>',()=>{});
+ $('#sf').querySelectorAll('[data-act]').forEach(el=>el.addEventListener('click',()=>{if(el.dataset.act!=='ics')$('#sheet').close()}))}
 
 /* ---------- Router & Events ---------- */
 function render(){
@@ -679,16 +1118,22 @@ function render(){
  else if(h==='#/buch'){html=viewBuch();tab='buch'}
  else if(h==='#/mehr'){html=viewMehr();tab='mehr'}
  else if(h==='#/suche'){html=viewSuche();tab='suche'}
+ else if(h==='#/vergleich')html=viewVergleich();
+ else if(h==='#/staende')html=viewStaende();
  else html=viewHome();
  $('#app').innerHTML=html;
  document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
  if(h.startsWith('#/volk/')&&$('#tl')){fillTL();$('#skq').oninput=e=>{SK.q=e.target.value;fillTL()}}
+ fillWx();if(h==='#/staende')fillMap();
  if(tab==='suche'){fillSearch();const q=$('#gq');q.oninput=e=>{GQ=e.target.value;fillSearch()};if(!GQ)q.focus()}
  if(tab==='mehr'){
   $('#themeSeg')?.addEventListener('change',e=>THEME.set(e.target.value));
   const sv=()=>{S.cfg.name=$('#cfgName').value.trim();S.cfg.adresse=$('#cfgAdr').value.trim();save()};
   $('#cfgName').onchange=sv;$('#cfgAdr').onchange=sv;
-  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){S={...blank(),...d};save();render();toast('Sicherung geladen')}}catch(e){alert('Keine gültige Sicherungsdatei.')}};
+  $('#cfgReg').onchange=e=>{S.cfg.regnr=e.target.value.trim();save()};
+  const dm=(el,k)=>{el.onchange=()=>{const v=el.value.trim();if(v&&!ddmm(v)){alert('Bitte als TT.MM. eingeben, z. B. 01.01.');el.value=S.cfg[k];return}S.cfg[k]=v;save()}};dm($('#cfgStich'),'tskStichtag');dm($('#cfgFrist'),'tskFrist');
+  $('#bkSeg').onchange=e=>{S.cfg.backupDays=+e.target.value;save()};
+  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){const b=blank();S={...b,...d,staende:d.staende||{},cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Keine gültige Sicherungsdatei.')}};
  }
 }
 function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -710,7 +1155,19 @@ document.addEventListener('click',ev=>{
  else if(a==='sksort'){SK.asc=!SK.asc;el.innerHTML=ic(SK.asc?'sortUp':'sort')+(SK.asc?'Älteste':'Neueste');fillTL()}
  else if(a==='gqset'){GQ=el.dataset.q;$('#gq').value=GQ;fillSearch()}
  else if(a==='csv'){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Datum','Arzneimittel','Charge','Menge','Einheit','Völker','Bezugsquelle','Dauer (Tage)','Wartezeit (Tage)','Tierarzt','Anwender']].concat(behRows().map(e=>[e.datum,e.mittel,e.charge,e.menge,e.einheit,e.voelker.map((i,k)=>volkName(i,e,k)).join(', '),e.quelle,e.dauer??'',e.wartezeit??0,e.tierarzt,e.anwender]));download(`bestandsbuch-${today()}.csv`,'﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv')}
- else if(a==='export')download(`wabenwerk-sicherung-${today()}.json`,JSON.stringify(S,null,1),'application/json');
+ else if(a==='export')backup();
+ else if(a==='bkLater'){S.cfg.backupSnooze=Date.now()+7*864e5;store();render()}
+ else if(a==='scan')scanStart();
+ else if(a==='qr')qrSheet(el.dataset.id);
+ else if(a==='labels')printLabels(aktiv().map(v=>v.id));
+ else if(a==='standEdit')standForm(el.dataset.stand);
+ else if(a==='wandern'){ev.preventDefault();wanderForm(el.dataset.id)}
+ else if(a==='yv'&&el.dataset.y){YV[el.dataset.id]=+el.dataset.y;const sy=scrollY;render();scrollTo(0,sy)}
+ else if(a==='vy'){VY=+el.dataset.y;render()}
+ else if(a==='ics')icsExport();
+ else if(a==='allTermine')allTermine();
+ else if(a==='tskCopy')copyText(tskText(tsk()));
+ else if(a==='tskDone'){const k=tsk();if(confirm(`Meldung ${k.Y} (${aktiv().length} Völker) als erledigt markieren?`)){S.cfg.tskGemeldet={...S.cfg.tskGemeldet,[k.Y]:today()};save();render();toast('Als gemeldet markiert')}}
  else if(a==='import')$('#imp').click();
  else if(a==='wipe'){if(confirm('Wirklich ALLE Völker und Einträge löschen?')&&confirm('Sicher? Das lässt sich nicht rückgängig machen.')){S=blank();save();location.hash='#/';render()}}
 });
