@@ -233,7 +233,21 @@ html.nt *,html.nt *::before,html.nt *::after{transition:none!important}
 .cta:hover .arr,.cta:active .arr{transform:translateX(3px)}
 .cta:active{transform:scale(.985)}
 [data-theme=dark] .cta{background:linear-gradient(135deg,#3B3228,#2B241C);border-color:rgba(229,161,42,.22);box-shadow:none}
-.actions.five{grid-template-columns:repeat(5,1fr)}
+.actions.five,.actions.eight{grid-template-columns:repeat(4,1fr)}
+.actions.eight .act{font-size:12px;padding:12px 2px 10px;gap:6px}.actions.eight .ti2{width:34px;height:34px;border-radius:10px}
+.seg.big label{padding:14px 6px;font-size:16px;border-radius:12px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 4px 10px}
+.qgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qsteps{padding:4px 14px}.qst{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:16px;font-weight:500}.qst+.qst{border-top:1px solid var(--line)}
+.qst .stepper button{width:42px;height:42px;border-radius:12px;font-size:22px}.fld .qst .stepper input{width:54px;padding:4px 0;font-size:20px;font-weight:700;text-align:center;border:0}
+.zcard{border:1px solid color-mix(in srgb,#B8860B 30%,transparent)}.zh{display:flex;align-items:center;gap:12px}.zh b{display:block;font-size:15.5px}
+.zsteps{margin:14px 0 0 6px;position:relative}.zs{display:flex;gap:12px;position:relative;padding-bottom:12px}.zs:last-child{padding-bottom:0}
+.zs i{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:var(--card);margin-top:4px;position:relative;z-index:1}
+.zs:not(:last-child)::before{content:"";position:absolute;left:5px;top:12px;bottom:-2px;width:2px;background:var(--line)}
+.zs.done i{background:#B8860B;border-color:#B8860B}.zs.next i{border-color:#B8860B;box-shadow:0 0 0 4px color-mix(in srgb,#B8860B 22%,transparent)}
+.zs b{display:block;font-size:14.5px;font-weight:600}.zs span{font-size:13px;color:var(--mute)}.zs.done b{color:var(--mute);font-weight:500}.zs.next span{color:#B8860B;font-weight:600}
+.fam h3 svg.i{color:var(--mute);width:18px;height:18px}.fh{margin:8px 0 0;font-size:15px}.fh a,.fline a{color:var(--honeyd);font-weight:600;text-decoration:none}
+.fline{margin:6px 0 0;font-size:13.5px;color:var(--mute)}.fline span{margin:0 2px}.fk{margin:10px -14px -12px;border-top:1px solid var(--line)}
 .actions.five .act{font-size:11.5px;padding:12px 2px 10px;gap:6px}
 .actions.five .ti2{width:34px;height:34px;border-radius:10px}
 .search{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:12px;padding:0 12px;margin:0 0 10px}
@@ -434,6 +448,15 @@ const TIPS=[
  ['Dezember','Brutfreie Völker mit Oxalsäure restentmilben (Träufeln/Sprühen). Behandlung im Bestandsbuch eintragen.']
 ];
 const volkLog=id=>S.log.filter(e=>e.voelker.includes(id)).sort((a,b)=>b.datum.localeCompare(a.datum)||b.t-a.t);
+const KOEN={nachschaffen:'Nachschaffung',zelle:'Weiselzelle zugesetzt',koenigin:'Königin zugesetzt',alte:'mit alter Königin'};
+const HK={ableger:'Ableger',schwarm:'Schwarm',kauf:'Gekauft'};
+const ZPLAN={
+ umlarven:{l:'Umlarven',st:'Umgelarvt',s:[[1,'Annahme prüfen','Annahme'],[5,'Zellen verdeckelt','verdeckelt'],[10,'Zellen verschulen / Schlupfkäfig','verschulen'],[12,'Schlupf der Königinnen','Schlupf'],[19,'Begattungsflüge (bei gutem Wetter)','Begattung'],[26,'Eilage kontrollieren','Eilage']]},
+ nachschaffung:{l:'Nachschaffung',st:'Weisellos – Nachschaffung beginnt',s:[[9,'Weiselzellen prüfen, bis auf 1–2 ausbrechen','Zellen prüfen'],[13,'Schlupf der Königin','Schlupf'],[20,'Begattungsflüge (bei gutem Wetter)','Begattung'],[28,'Eilage kontrollieren','Eilage']]},
+ zelle:{l:'Weiselzelle zugesetzt',st:'Reife Weiselzelle zugesetzt',s:[[2,'Schlupf prüfen','Schlupf'],[9,'Begattungsflüge (bei gutem Wetter)','Begattung'],[16,'Eilage kontrollieren','Eilage']]},
+ koenigin:{l:'Königin zugesetzt',st:'Begattete Königin zugesetzt',s:[[3,'Annahme prüfen, Käfig öffnen','Annahme'],[9,'Eilage kontrollieren','Eilage']]}};
+const zuchtAktiv=id=>S.log.filter(e=>e.typ==='zucht'&&e.voelker.includes(id)&&!e.ergebnis&&ZPLAN[e.zm]&&daysSince(e.datum)<=ZPLAN[e.zm].s.at(-1)[0]+10);
+const zuchtNext=e=>{const d=daysSince(e.datum),P=ZPLAN[e.zm].s;return P.find(x=>x[0]>=d)||P.at(-1)};
 const volkName=(id,e,k)=>(S.voelker.find(v=>v.id===id)||{}).name||e?.namen?.[k]||'(gelöscht)';
 
 function status(v){
@@ -443,13 +466,14 @@ function status(v){
  const m=new Date().getMonth()+1,schwarmzeit=m>=4&&m<=7;
  const lb=L.find(e=>e.typ==='behandlung'&&e.dauer>1&&daysSince(e.datum)<e.dauer&&daysSince(e.datum)>=0);
  if(lb)chips.push(['info',`${lb.mittel.split(' ')[0]} läuft · Tag ${daysSince(lb.datum)+1}/${lb.dauer}`]);
+ for(const z of zuchtAktiv(v.id)){const nx=zuchtNext(z),n=nx[0]-daysSince(z.datum);chips.push(['info',`Zucht: ${nx[2]} ${n<=0?'heute':n===1?'morgen':'in '+n+' T.'}`])}
  if(ds){
   const d=daysSince(ds.datum);
   if(schwarmzeit&&d>9)chips.push(['bad',`Durchsicht fällig (${d} T.)`]);
   else chips.push(['',d<=0?'Durchsicht heute':d===1?'Durchsicht gestern':`Durchsicht vor ${d} Tagen`]);
   if(d<=21&&(ds.weisel==='bestiftet'||ds.weisel==='verdeckelt'))chips.push(['bad','Schwarmstimmung']);
   if(d<=30&&ds.brut==='buckel')chips.push(['bad','Buckelbrut – drohnenbrütig?']);
-  else if(d<=30&&((ds.koenigin==='nein'&&ds.stifte==='nein')||(ds.brut==='keine'&&ds.stifte!=='ja'&&ds.koenigin!=='ja'&&m>=4&&m<=8)))chips.push(['warn','weisellos?']);
+  else if(d<=30&&!zuchtAktiv(v.id).length&&((ds.koenigin==='nein'&&ds.stifte==='nein')||(ds.brut==='keine'&&ds.stifte!=='ja'&&ds.koenigin!=='ja'&&m>=4&&m<=8)))chips.push(['warn','weisellos?']);
   if(d<=30&&ds.brut==='lueckig')chips.push(['warn','Brut lückig']);
   if(ds.futter==='knapp'&&!L.some(e=>e.typ==='fuetterung'&&e.datum>=ds.datum))chips.push(['warn','Futter knapp']);
  }else chips.push(['','noch keine Durchsicht']);
@@ -492,6 +516,10 @@ const IC={
  bell:'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
  share:'<path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>',
  pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+ split:'<path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/>',
+ fork:'<circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/>',
+ ccheck:'<circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/>',
+ swarm:'<ellipse cx="12" cy="14.5" rx="4" ry="5.5"/><path d="M8.3 12.5h7.4M8.3 16h7.4"/><path d="M10 9.5C7 9.5 4 8 4.5 5.5S9 4 10.5 9"/><path d="M14 9.5c3 0 6-1.5 5.5-4S15 4 13.5 9"/>',
  crown:'<path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/>',
  cal:'<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>',
  trash:'<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
@@ -521,7 +549,8 @@ const IC={
  comb:'<path d="m7.5 3 3 1.75v3.5L7.5 10l-3-1.75v-3.5z"/><path d="m16.5 3 3 1.75v3.5L16.5 10l-3-1.75v-3.5z"/><path d="m12 11 3 1.75v3.5L12 18l-3-1.75v-3.5z"/>'
 };
 const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
-const TYP={durchsicht:{l:'Durchsicht',i:'search',c:'#2557C9'},varroa:{l:'Varroa',i:'mite',c:'#BE3A2B'},behandlung:{l:'Behandlung',i:'flask',c:'#6D3FC0'},fuetterung:{l:'Fütterung',i:'drop',c:'#C77A12'},ernte:{l:'Ernte',i:'jar',c:'#A86E12'},notiz:{l:'Notiz',i:'note',c:'#57534E'},wanderung:{l:'Wanderung',i:'truck',c:'#2F7D4F'}};
+const TYP={durchsicht:{l:'Durchsicht',i:'search',c:'#2557C9'},varroa:{l:'Varroa',i:'mite',c:'#BE3A2B'},behandlung:{l:'Behandlung',i:'flask',c:'#6D3FC0'},fuetterung:{l:'Fütterung',i:'drop',c:'#C77A12'},ernte:{l:'Ernte',i:'jar',c:'#A86E12'},notiz:{l:'Notiz',i:'note',c:'#57534E'},wanderung:{l:'Wanderung',i:'truck',c:'#2F7D4F'},ableger:{l:'Ableger',i:'split',c:'#0F7C74'},schwarm:{l:'Schwarm',i:'swarm',c:'#B4561E'},zucht:{l:'Zucht',i:'crown',c:'#B8860B'}};
+const ACTS=['varroa','behandlung','fuetterung','ernte','ableger','schwarm','zucht','notiz'];
 const tint=c=>`background:color-mix(in srgb,${c} 13%,var(--card));color:${c}`;
 const tIcon=(typ)=>`<span class="ti2" style="${tint(TYP[typ].c)}">${ic(TYP[typ].i)}</span>`;
 
@@ -590,6 +619,26 @@ function viewHome(){
  return h;
 }
 
+function zuchtCard(v){
+ return zuchtAktiv(v.id).map(z=>{const P=ZPLAN[z.zm],d=daysSince(z.datum),nx=zuchtNext(z);
+  const step=(o,l,first)=>{const st=o<d?'done':o===nx[0]&&!first?'next':o<=d?'done':'';const dd=addDays(z.datum,o),n=o-d;
+   return `<div class="zs ${st}"><i></i><div><b>${l}</b><span>${fmt(dd)}${st==='next'?` · ${n<=0?'heute':n===1?'morgen':'in '+n+' Tagen'}`:''}</span></div></div>`};
+  return `<div class="card zcard"><div class="zh"><span class="ti2" style="${tint(TYP.zucht.c)}">${ic('crown')}</span><div style="flex:1;min-width:0"><b>Zuchtkalender · ${P.l}</b><span class="small">Tag ${d} seit ${fmt(z.datum)}${z.larven?' · '+z.larven+' Larven':''}</span></div><button class="btn ghost" data-act="edit" data-eid="${z.id}" style="padding:4px 0">Bearbeiten</button></div>
+  <div class="zsteps">${step(0,P.st,true)}${P.s.map(([o,l])=>step(o,l)).join('')}</div>
+  <div class="two" style="margin-top:12px"><button class="btn sec" data-act="zEnde" data-eid="${z.id}" data-r="fehl">Abbrechen</button><button class="btn" data-act="zEnde" data-eid="${z.id}" data-r="${z.zm==='umlarven'?'fertig':'eilage'}">${ic('check')}${z.zm==='umlarven'?'Abschließen':'In Eilage'}</button></div>
+  <p class="small" style="margin:8px 2px 0">Richtwerte – schlechtes Wetter verzögert die Begattung.</p></div>`}).join('');
+}
+function famCard(v){
+ const mom=v.mutter?S.voelker.find(x=>x.id===v.mutter):null,kids=S.voelker.filter(x=>x.mutter===v.id);
+ if(!v.mutter&&!v.herkunft&&!kids.length)return '';
+ const line=[];let a=mom,g=0;while(a&&g<5){line.unshift(a);a=a.mutter?S.voelker.find(x=>x.id===a.mutter):null;g++}
+ const lk=x=>`<a href="#/volk/${x.id}">${esc(x.name)}</a>`;
+ let h=`<div class="card fam"><h3 style="display:flex;align-items:center;gap:8px">${ic('fork')}Herkunft & Nachkommen</h3>`;
+ if(v.herkunft||v.mutter)h+=`<p class="fh"><b>${HK[v.herkunft]||'Herkunft'}</b>${v.mutter?` aus ${mom?lk(mom):'einem gelöschten Volk'}`:''}${v.gebildet?` · ${fmt(v.gebildet)}`:''}</p>`;
+ if(line.length>1)h+=`<p class="fline">${line.map(lk).join(' <span>›</span> ')} <span>›</span> <b>${esc(v.name)}</b></p>`;
+ if(kids.length)h+=`<div class="fk">${kids.map(k=>`<div class="rowi${k.aufgeloest?' archiv':''}" data-act="open" data-id="${k.id}"><div class="tile">${ic(k.herkunft==='schwarm'?'swarm':'split')}</div><div class="t"><h3>${esc(k.name)}</h3><div class="s">${HK[k.herkunft]||'Nachkomme'}${k.gebildet?' · '+fmt(k.gebildet):''}${k.aufgeloest?' · aufgelöst':''}</div></div>${ic('chevR','chev')}</div>`).join('')}</div>`;
+ return h+'</div>';
+}
 function spark(L){
  const pts=L.filter(e=>e.typ==='varroa'&&e.methode==='gemuell').slice(0,12).reverse();
  if(pts.length<2)return '';
@@ -617,6 +666,9 @@ function evText(e){
   case 'fuetterung':return ['Fütterung',`${n1(e.kg)} kg ${e.art}`];
   case 'ernte':return ['Ernte',`${n1(e.kg)} kg${e.sorte?' '+e.sorte:''}`];
   case 'wanderung':{const vs=[...new Set(Object.values(e.von||{}).map(x=>x||'ohne Stand'))];return ['Wanderung',`${vs.join(', ')} → ${e.nach}${e.zeugnis?' · Gesundheitsbescheinigung':''}`]}
+  case 'ableger':return ['Ableger gebildet',`${volkName(e.mutter)} → ${volkName(e.kind)}${e.koenigin?' · '+KOEN[e.koenigin]:''}${e.brutw?' · '+e.brutw+' Brutwaben':''}${e.futterw?' · '+e.futterw+' Futterwaben':''}`];
+  case 'schwarm':return ['Schwarm abgegangen',e.kind?`eingefangen als ${volkName(e.kind)}`:'nicht eingefangen'];
+  case 'zucht':return ['Königinnenzucht',`${ZPLAN[e.zm]?.l||''}${e.larven?' · '+e.larven+' Larven':''}${e.ergebnis==='eilage'?' · Königin in Eilage ✓':e.ergebnis==='fertig'?' · abgeschlossen':e.ergebnis==='fehl'?' · nicht erfolgreich':''}`];
   default:return ['Notiz',''];
  }
 }
@@ -640,10 +692,10 @@ function viewVolk(id){
  </div>
  ${cs.length?`<div style="margin:0 0 12px">${pillsHtml(cs)}</div>`:''}
  ${v.notiz?`<p class="small" style="margin:-2px 4px 14px">${esc(v.notiz)}</p>`:''}
- <button class="cta" data-act="add" data-typ="durchsicht" data-id="${id}"><span class="lead">${ic('search')}</span><span class="tx">Durchsicht starten<small>${ds?'Letzte '+(daysSince(ds.datum)<=0?'heute':daysSince(ds.datum)===1?'gestern':'vor '+daysSince(ds.datum)+' Tagen'):'Noch keine Durchsicht erfasst'}</small></span>${ic('arrowc','arr')}</button>
- <div class="actions five">${Object.keys(TYP).filter(t=>t!=='durchsicht'&&t!=='wanderung').map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}</div>
+ <button class="cta" data-act="quick" data-id="${id}"><span class="lead">${ic('search')}</span><span class="tx">Durchsicht starten<small>${ds?'Letzte '+(daysSince(ds.datum)<=0?'heute':daysSince(ds.datum)===1?'gestern':'vor '+daysSince(ds.datum)+' Tagen'):'Noch keine Durchsicht erfasst'}</small></span>${ic('arrowc','arr')}</button>
+ ${zuchtCard(v)}<div class="actions eight">${ACTS.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}</div>
  <h2>Stockkarte <span id="skc"></span></h2>`;
- const AN=`${L.length?`<h2>Auswertung</h2>${spark(L)}${jahrCard(v,L)}`:''}${v.stand&&!v.aufgeloest?wxCard(v.stand):''}`;
+ const AN=`${L.length?`<h2>Auswertung</h2>${spark(L)}${jahrCard(v,L)}`:''}${famCard(v)}${v.stand&&!v.aufgeloest?wxCard(v.stand):''}`;
  if(!L.length)return h+`<div class="card empty"><div class="ei">${ic('note')}</div><h3>Noch keine Einträge</h3>Starte mit einer Durchsicht.</div>`+AN;
  if(SK.id!==id)SK={q:'',typ:'alle',asc:false,id};
  const typs=Object.keys(TYP).filter(t=>L.some(e=>e.typ===t));
@@ -758,9 +810,11 @@ function volkForm(v){
   <div class="fld"><label class="l">Bienenstand</label><input type="text" name="stand" list="stands" value="${esc(v?.stand||stands[0]||'')}" placeholder="z. B. Garten"><datalist id="stands">${stands.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
   <div class="fld"><label class="l">Beute</label><input type="text" name="beute" value="${esc(v?.beute||'')}" placeholder="z. B. Zander, Dadant, Segeberger"></div>
   <div class="fld"><label class="l">Königin – Jahrgang</label>${seg('qjahr',[[y,y],[y-1,y-1],[y-2,y-2],[y-3,y-3],...(v?.qjahr&&v.qjahr<y-3?[[v.qjahr,v.qjahr]]:[]),['','unbekannt']],v?v.qjahr??'':y)}</div>
+  <div class="fld"><label class="l">Herkunft</label>${segG(3,'herkunft',[['ableger','Ableger'],['schwarm','Schwarm'],['kauf','Gekauft']],v?.herkunft||'')}
+   <label class="l">Muttervolk (optional)</label><select name="mutter"><option value="">–</option>${S.voelker.filter(x=>x!==v).map(x=>`<option value="${x.id}" ${v?.mutter===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
   <div class="fld"><label class="l">Notiz</label><textarea name="notiz" placeholder="Herkunft, Rasse, Besonderheiten">${esc(v?.notiz||'')}</textarea></div>
   ${v?(v.aufgeloest?`<div style="display:grid;gap:8px"><button type="button" class="btn sec wide" id="reVolk">Wieder aktivieren</button><button type="button" class="btn danger wide" id="delVolk">Endgültig löschen</button></div>`:`<button type="button" class="btn danger wide" id="arVolk">Volk auflösen</button><p class="hint" style="margin-top:8px">Aufgelöste Völker bleiben im Archiv, damit Bestandsbuch und Stockkarte erhalten bleiben.</p>`):''}`,d=>{
-  const o={name:d.name.trim(),stand:d.stand.trim(),beute:d.beute.trim(),qjahr:d.qjahr?+d.qjahr:null,notiz:d.notiz.trim()};
+  const o={name:d.name.trim(),stand:d.stand.trim(),beute:d.beute.trim(),qjahr:d.qjahr?+d.qjahr:null,notiz:d.notiz.trim(),herkunft:d.herkunft||'',mutter:d.mutter||''};if(!v&&(o.herkunft==='ableger'||o.herkunft==='schwarm'))o.gebildet=today();
   if(v)Object.assign(v,o);else{const n={id:uid(),...o};S.voelker.push(n);location.hash='#/volk/'+n.id}
   save();toast(v?'Gespeichert':'Volk angelegt');
  });
@@ -772,11 +826,36 @@ function volkForm(v){
   S.log=S.log.map(e=>e.typ==='behandlung'?e:{...e,voelker:e.voelker.filter(i=>i!==v.id)}).filter(e=>e.voelker.length);
   save();$('#sheet').close();location.hash='#/';toast('Volk gelöscht')}};
 }
-function addForm(typ,vid,old){
+function addForm(typ,vid,old,quick){
  let body='',title='';
  const vl=S.voelker.filter(v=>!v.aufgeloest||old?.voelker.includes(v.id));
  const volkChecks=()=>`<div class="fld checks"><label class="l">Behandelte Völker</label>${vl.map(v=>`<label><input type="checkbox" name="v" value="${v.id}" ${(old?old.voelker.includes(v.id):v.id===vid)?'checked':''}> ${esc(v.name)} <span class="small">${esc(v.stand||'')}</span></label>`).join('')}</div>`;
- if(typ==='durchsicht'){title='Durchsicht';body=`<div class="dict"><button type="button" class="btn sec wide" id="micBtn">${ic('mic')}<span>Durchsicht diktieren</span></button><div id="dictOut" class="small"></div></div>`+dateF()+`
+ const MV=S.voelker.find(x=>x.id===(old?.mutter||vid));
+ const standF=(def)=>`<label class="l">Bienenstand</label><input type="text" name="stand" list="stl" value="${esc(def||'')}" placeholder="z. B. Garten"><datalist id="stl">${allStands().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
+ if(typ==='durchsicht'&&quick){title='Schnell-Durchsicht';const last=volkLog(vid).find(e=>e.typ==='durchsicht');
+  const B=(n,c,...a)=>segG(c,...a).replace(`class="seg g${c}"`,`class="seg g${c} big"`);
+  const stp=(n,l)=>`<div class="qst"><span>${l}</span><div class="stepper"><button type="button" data-d="-1" aria-label="weniger">−</button><input type="number" name="${n}" min="0" inputmode="numeric" placeholder="–"><button type="button" data-d="1" aria-label="mehr">+</button></div></div>`;
+  body=`<div class="qtop"><span class="small">${last?'Vorausgefüllt mit der Durchsicht vom '+fmt(last.datum):'Erste Durchsicht'}</span><button type="button" class="linkb" id="qFull" style="margin:0">${ic('mic')}Ausführlich</button></div>`+dateF()+`
+  <div class="qgrid2"><div class="fld"><label class="l">Königin</label>${B('koenigin',2,'koenigin',[['ja','✓ Ja'],['nein','✗ Nein']],'')}</div><div class="fld"><label class="l">Stifte</label>${B('stifte',2,'stifte',[['ja','✓ Ja'],['nein','✗ Nein']],'')}</div></div>
+  <div class="fld"><label class="l">Brut</label>${B('brut',2,'brut',[['geschlossen','Geschlossen'],['lueckig','Lückig'],['keine','Keine Brut'],['buckel','Buckelbrut']],'')}</div>
+  <div class="fld"><label class="l">Weiselzellen</label>${B('weisel',2,'weisel',[['keine','Keine'],['napf','Näpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}</div>
+  <div class="fld qsteps">${stp('waben','Besetzte Waben')}${stp('brutw','Brutwaben')}${stp('hr','Honigräume')}</div>
+  <div class="fld"><label class="l">Sanftmut</label>${B('sanft',2,'sanft',[[1,'Sehr sanft'],[2,'Sanft'],[3,'Nervös'],[4,'Stechlustig']],'')}<label class="l">Futter</label>${B('futter',3,'futter',[['knapp','Knapp'],['ok','Ok'],['reich','Reichlich']],'')}</div>`+noteF()}
+ else if(typ==='ableger'&&!old){title='Ableger bilden';body=dateF()+`<div class="card small" style="margin-bottom:12px">Aus <b style="color:var(--ink)">${esc(MV.name)}</b> wird ein neues Volk angelegt und im Stammbaum verknüpft.</div>
+  <div class="fld"><label class="l">Name des Ablegers</label><input type="text" name="name" value="Volk ${S.voelker.length+1}" required>${standF(MV.stand)}</div>
+  <div class="fld"><div class="two"><div><label class="l">Brutwaben</label><input type="number" name="brutw" min="0" inputmode="numeric" placeholder="z. B. 2"></div><div><label class="l">Futterwaben</label><input type="number" name="futterw" min="0" inputmode="numeric" placeholder="z. B. 1"></div></div>
+   <label class="l">Königin</label>${segG(2,'koenigin',[['nachschaffen','Nachschaffen'],['zelle','Weiselzelle'],['koenigin','Begattete Kö.'],['alte','Alte Königin']],'nachschaffen').replace('data-clear','')}
+   <label class="checkrow"><input type="checkbox" name="zk" value="1" checked> Zuchtkalender anlegen</label></div>
+  <p class="hint">„Alte Königin“: Die Königin kommt mit in den Ableger, das Muttervolk zieht nach – der Zuchtkalender läuft dann beim Muttervolk.</p>`+noteF()}
+ else if(typ==='schwarm'&&!old){title='Schwarm';body=dateF()+`<div class="fld"><label class="l">Schwarm eingefangen?</label>${seg('fang',[['ja','Ja, neues Volk'],['nein','Nein']],'ja').replace('class="seg"','class="seg" data-show="fang"')}</div>
+  <div class="fld" data-when="ja"><label class="l">Name des Schwarms</label><input type="text" name="name" value="Volk ${S.voelker.length+1}">${standF(MV.stand)}</div>
+  <div class="fld"><label class="checkrow"><input type="checkbox" name="zk" value="1" checked> Nachschaffung im Restvolk verfolgen</label></div>
+  <p class="hint">Der Schwarm zieht mit der alten Königin aus. Das Restvolk zieht eine neue Königin nach – die App plant Weiselzellen-Kontrolle, Schlupf und Eilage.</p>`+noteF()}
+ else if(typ==='ableger'||typ==='schwarm'){title=TYP[typ].l;body=dateF()+`<div class="card small" style="margin-bottom:14px">${esc(evText(old).join(': '))}</div>`+noteF()}
+ else if(typ==='zucht'){title='Königinnenzucht';body=dateF().replace('<label class="l">Datum</label>','<label class="l">Start (Umlarven / weisellos)</label>')+`<div class="fld"><label class="l">Methode</label>${seg('zm',[['umlarven','Umlarven'],['nachschaffung','Nachschaffung'],['zelle','Weiselzelle'],['koenigin','Königin zugesetzt']],'nachschaffung').replace('class="seg"','class="seg" data-show="zm"')}
+   <div data-when="umlarven"><label class="l">Umgelarvte Larven</label><input type="number" name="larven" min="0" inputmode="numeric" placeholder="z. B. 20"></div></div>
+  <p class="hint">Die App erinnert an die wichtigen Tage: Annahme, Verdeckeln, Verschulen, Schlupf, Begattung und Eilage.</p>`+noteF()}
+ else if(typ==='durchsicht'){title='Durchsicht';body=`<div class="dict"><button type="button" class="btn sec wide" id="micBtn">${ic('mic')}<span>Durchsicht diktieren</span></button><div id="dictOut" class="small"></div></div>`+dateF()+`
   ${sech('crown','#C77A12','Königin & Weisel')}<div class="fld"><label class="l">Königin gesehen</label>${segG(2,'koenigin',[['ja','Ja'],['nein','Nein']],'')}<label class="l">Weiselzellen</label>${segG(2,'weisel',[['keine','Keine'],['napf','Spielnäpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}</div>
   ${sech('comb','#D9622B','Brut')}<div class="fld"><div class="two"><div><label class="l">Stifte (Eier)</label>${segG(2,'stifte',[['ja','Ja'],['nein','Nein']],'')}</div><div><label class="l">Brutwaben</label><input type="number" name="brutw" min="0" max="20" inputmode="numeric" placeholder="z. B. 5"></div></div>
    <label class="l">Brutbild</label>${segG(2,'brut',[['geschlossen','Geschlossen'],['lueckig','Lückig'],['keine','Keine Brut'],['buckel','Buckelbrut']],'')}
@@ -800,7 +879,16 @@ function addForm(typ,vid,old){
  else{title='Notiz';body=dateF()+`<div class="fld"><label class="l">Notiz</label><textarea name="notiz" required placeholder="z. B. Ableger gebildet, Schwarm eingefangen"></textarea></div>`}
  if(old){title+=' bearbeiten';body+=`<button type="button" class="btn danger wide" id="delEntry">Eintrag löschen</button>`}
  sheet(title,body,d=>{
+  if((typ==='ableger'||typ==='schwarm')&&!old){const M=S.voelker.find(x=>x.id===vid),y=new Date().getFullYear();let K=null;
+   if(typ==='ableger'||d.fang==='ja'){const nm=(d.name||'').trim();if(!nm){alert('Bitte einen Namen eingeben.');return false}
+    K={id:uid(),name:nm,stand:(d.stand||'').trim(),beute:M.beute||'',qjahr:typ==='schwarm'||d.koenigin==='alte'?M.qjahr:d.koenigin==='koenigin'?y:null,notiz:'',mutter:vid,herkunft:typ,gebildet:d.datum};S.voelker.push(K)}
+   if(typ==='schwarm'||d.koenigin==='alte')M.qjahr=null;
+   S.log.push({id:uid(),t:Date.now(),typ,datum:d.datum,voelker:K?[vid,K.id]:[vid],mutter:vid,kind:K?.id||'',koenigin:typ==='ableger'?d.koenigin:'',brutw:num(d.brutw),futterw:num(d.futterw),notiz:(d.notiz||'').trim()});
+   if(d.zk){const zv=typ==='schwarm'||d.koenigin==='alte'?vid:K.id,zm=typ==='schwarm'||d.koenigin==='nachschaffen'||d.koenigin==='alte'?'nachschaffung':d.koenigin;S.log.push({id:uid(),t:Date.now()+1,typ:'zucht',datum:d.datum,voelker:[zv],zm,notiz:''})}
+   save();toast(typ==='ableger'?`Ableger „${K.name}“ angelegt`:K?`Schwarm „${K.name}“ angelegt`:'Schwarm eingetragen');return}
   const e={id:old?old.id:uid(),t:old?old.t:Date.now(),typ,datum:d.datum,voelker:old?old.voelker:[vid],notiz:(d.notiz||'').trim()};
+  if(old&&(typ==='ableger'||typ==='schwarm')){S.log[S.log.findIndex(x=>x.id===old.id)]={...old,datum:d.datum,notiz:e.notiz};save();toast('Änderung gespeichert');return}
+  if(typ==='zucht')Object.assign(e,{zm:d.zm,larven:d.zm==='umlarven'?num(d.larven):null,ergebnis:old?.ergebnis||'',ende:old?.ende||''});
   if(typ==='behandlung'||typ==='fuetterung'){e.voelker=d._all.getAll('v');if(!e.voelker.length){alert('Bitte mindestens ein Volk wählen.');return false}}
   if(typ==='durchsicht')Object.assign(e,{koenigin:d.koenigin||'',stifte:d.stifte||'',weisel:d.weisel||'',brut:d.brut||'',brutw:num(d.brutw),drohn:d.drohn||'',waben:num(d.waben),hr:num(d.hr),sanft:d.sanft?+d.sanft:0,futter:d.futter||''});
   if(typ==='varroa'){e.methode=d.methode;if(d.methode==='gemuell'){const m=num(d.milben),t=num(d.tage)||1;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,tage:t,proTag:m/t})}else{const m=num(d.milben2),b=num(d.bienen)||300;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,bienen:b,prozent:m/b*100})}}
@@ -813,13 +901,17 @@ function addForm(typ,vid,old){
   if(typ==='varroa'){const lv=varroaLevel(e);toast(lv==='bad'?'Über Richtwert – Behandlung prüfen':lv==='warn'?'Varroa beobachten':'Varroa im grünen Bereich')}else toast('Eingetragen');
  });
  if(typ==='durchsicht')bindDictat($('#sf'));
+ if(quick&&typ==='durchsicht'){const f=$('#sf'),last=volkLog(vid).find(e=>e.typ==='durchsicht');
+  if(last)['brut','brutw','waben','hr','sanft','futter'].forEach(n=>setField(f,n,last[n]));
+  f.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+ +b.dataset.d)});
+  $('#qFull').onclick=()=>{$('#sheet').close();addForm('durchsicht',vid)}}
  if(old){
   const f=$('#sf');
   const set=(n,v)=>{if(v==null||v==='')return;const els=f.querySelectorAll(`[name="${n}"]`);if(!els.length)return;const el=els[0];
    if(el.type==='radio')els.forEach(x=>x.checked=String(x.value)===String(v));
    else if(el.tagName==='SELECT'){if(![...el.options].some(o=>o.value===String(v)))el.add(new Option(v,v));el.value=String(v)}
    else el.value=(el.type==='number'||typeof v!=='number')?String(v):String(v).replace('.',',')};
-  ['datum','notiz','koenigin','stifte','brut','brutw','drohn','weisel','waben','hr','sanft','futter','methode','tage','bienen','mittel','menge','einheit','charge','quelle','dauer','wartezeit','tierarzt','anwender','art','kg','sorte'].forEach(n=>set(n,old[n]));
+  ['datum','notiz','koenigin','stifte','brut','brutw','drohn','weisel','zm','larven','waben','hr','sanft','futter','methode','tage','bienen','mittel','menge','einheit','charge','quelle','dauer','wartezeit','tierarzt','anwender','art','kg','sorte'].forEach(n=>set(n,old[n]));
   if(typ==='varroa')set(old.methode==='gemuell'?'milben':'milben2',old.milben);
   if(typ==='wanderung'&&old.notiz)set('notiz',old.notiz);
   f.querySelector('[name=methode]:checked')?.dispatchEvent(new Event('change',{bubbles:true}));
@@ -852,6 +944,10 @@ function demo(){
  add([c],{typ:'durchsicht',datum:D(9,16),koenigin:'nein',stifte:'nein',brut:'keine',weisel:'keine',waben:6,sanft:3,futter:'knapp',notiz:'Keine Brut gesehen – nachschauen'});
  add([a,b,c],{typ:'behandlung',datum:D(12,10)<=today()?D(12,10):D(1,10),mittel:'Oxalsäure-Lösung (Träufeln)',menge:'30',einheit:'ml',charge:'OX2511-03',quelle:'Apotheke am Markt',dauer:1,wartezeit:0,tierarzt:'',anwender:'Demo Imker'});
  S.staende.Garten=S.staende.Garten||{lat:51.3127,lon:9.4797,tracht:'Obst, Linde, Robinie',notiz:''};S.staende.Waldrand=S.staende.Waldrand||{lat:51.3354,lon:9.5321,tracht:'Wald, Brombeere',notiz:'Zufahrt über Forstweg'};
+ const dd=uid();V.push({id:dd,name:'Volk 4 „Ableger Linde“',stand:'Garten',beute:'Zander',qjahr:y,notiz:'',mutter:a,herkunft:'ableger',gebildet:D(5,20)});
+ add([a,dd],{typ:'ableger',datum:D(5,20),mutter:a,kind:dd,koenigin:'nachschaffen',brutw:2,futterw:1});
+ add([dd],{typ:'zucht',datum:D(5,20),zm:'nachschaffung',ergebnis:'eilage',ende:D(6,18)});
+ add([dd],{typ:'durchsicht',datum:D(6,18),koenigin:'ja',stifte:'ja',brut:'geschlossen',brutw:3,weisel:'keine',waben:6,sanft:2,futter:'ok',notiz:'Junge Königin in Eilage'});
  S.voelker.push(...V);S.log.push(...L);
  const er=L.filter(e=>e.typ==='ernte'),l1={id:uid(),t:1,nr:nextLosNr(y),bez:'Rapshonig',abf:D(6,3),mhd:D(6,3).replace(String(y),String(y+2)),glas:500,anzahl:46,preis:7.5,kg:23.5,ernten:er.filter(e=>e.sorte==='Raps').map(e=>e.id),notiz:'cremig gerührt'};
  S.lose.push(l1);const l2={id:uid(),t:2,nr:nextLosNr(y),bez:'Sommertrachthonig',abf:D(7,28),mhd:D(7,28).replace(String(y),String(y+2)),glas:500,anzahl:58,preis:8,kg:29,ernten:er.filter(e=>e.sorte!=='Raps').map(e=>e.id),notiz:''};S.lose.push(l2);
@@ -883,7 +979,8 @@ function termine(){
    if((b.dauer||0)>1&&bm>=6&&bm<=9){const kd=addDays(end,14);if(kd>=T&&!L.some(e=>e.typ==='varroa'&&e.datum>=end))out.push({d:kd,t:'Behandlungserfolg prüfen (Gemüll)',v,k:'varroa'})}
    if((b.wartezeit||0)>0){const w=addDays(b.datum,b.wartezeit);if(w>=T)out.push({d:w,t:'Wartezeit endet – Honig wieder nutzbar',v,k:'ernte'})}
   }
-  if(ds&&ds.koenigin!=='ja'&&ds.stifte!=='ja'&&(ds.stifte==='nein'||ds.brut==='keine'||ds.brut==='buckel')&&daysSince(ds.datum)<=45){const d=addDays(ds.datum,7);out.push({d:d<T?T:d,t:'Weiselrichtigkeit prüfen',v,k:'durchsicht'})}
+  for(const z of zuchtAktiv(v.id))for(const [o,l] of ZPLAN[z.zm].s){const d=addDays(z.datum,o);if(d>=T)out.push({d,t:'Zucht: '+l,v,k:'zucht'})}
+  if(ds&&!zuchtAktiv(v.id).length&&ds.koenigin!=='ja'&&ds.stifte!=='ja'&&(ds.stifte==='nein'||ds.brut==='keine'||ds.brut==='buckel')&&daysSince(ds.datum)<=45){const d=addDays(ds.datum,7);out.push({d:d<T?T:d,t:'Weiselrichtigkeit prüfen',v,k:'durchsicht'})}
  }
  const k=tsk();if(k.show)out.push({d:k.frist,t:'Seuchenkasse: Völkerzahl melden',k:'tsk'});
  return out.sort((a,b)=>a.d.localeCompare(b.d)||a.t.localeCompare(b.t));
@@ -1035,7 +1132,7 @@ function jahrCard(v,L){
  const E=L.filter(e=>e.datum.startsWith(y));
  const i=years.indexOf(y),cnt=t=>E.filter(e=>e.typ===t).length,kg=t=>E.filter(e=>e.typ===t).reduce((s,e)=>s+(e.kg||0),0);
  const MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
- const ORD=['durchsicht','varroa','behandlung','fuetterung','ernte','wanderung','notiz'];
+ const ORD=['durchsicht','varroa','behandlung','fuetterung','ernte','ableger','schwarm','zucht','wanderung','notiz'];
  const byM=Array.from({length:12},(_,m)=>E.filter(e=>+e.datum.slice(5,7)===m+1));
  const mx=Math.max(1,...byM.map(x=>x.length)),curM=y===new Date().getFullYear()?new Date().getMonth():-1;
  const bars=`<div class="jbars">${byM.map((x,m)=>`<div class="jb${m===curM?' now':''}"><div class="jst">${ORD.filter(t=>x.some(e=>e.typ===t)).map(t=>`<i style="flex:${x.filter(e=>e.typ===t).length};background:${TYP[t].c}"></i>`).join('')}</div><span>${'JFMAMJJASOND'[m]}</span></div>`).join('')}</div>`;
@@ -1050,6 +1147,9 @@ function jahrCard(v,L){
    else if(t==='fuetterung')c.push(chip(t,n1(X.reduce((s,e)=>s+(e.kg||0),0))+' kg Futter'));
    else if(t==='ernte')c.push(chip(t,n1(X.reduce((s,e)=>s+(e.kg||0),0))+' kg Honig'));
    else if(t==='wanderung')c.push(chip(t,'nach '+esc(X[X.length-1].nach)));
+   else if(t==='ableger')c.push(chip(t,X.length===1?'Ableger':X.length+' Ableger'));
+   else if(t==='schwarm')c.push(chip(t,'Schwarm'));
+   else if(t==='zucht')c.push(chip(t,'Zucht'));
    else c.push(chip(t,X.length===1?'Notiz':X.length+' Notizen'))}
   return `<div class="jm"><b>${MN[m]}</b><div class="jcs">${c.join('')}</div></div>`}).filter(Boolean).reverse().join('');
  const K=(n,l)=>`<div><b>${n}</b><span>${l}</span></div>`;
@@ -1420,6 +1520,10 @@ document.addEventListener('click',ev=>{
  else if(a==='export')backup();
  else if(a==='bkLater'){S.cfg.backupSnooze=Date.now()+7*864e5;store();render()}
  else if(a==='scan')scanStart();
+ else if(a==='quick')addForm('durchsicht',el.dataset.id,null,true);
+ else if(a==='zEnde'){const z=S.log.find(x=>x.id===el.dataset.eid),r=el.dataset.r;if(!z)return;const v=S.voelker.find(x=>x.id===z.voelker[0]);
+  if(r==='fehl'&&!confirm('Zucht als nicht erfolgreich beenden?'))return;
+  z.ergebnis=r;z.ende=today();if(r==='eilage'&&v){v.qjahr=new Date().getFullYear()}save();render();toast(r==='eilage'?'Königin in Eilage – Jahrgang '+new Date().getFullYear()+' gesetzt':r==='fertig'?'Zucht abgeschlossen':'Zucht beendet')}
  else if(a==='theme')THEME.set(THEME.dark?'light':'dark');
  else if(a==='qr')qrSheet(el.dataset.id);
  else if(a==='labels')printLabels(aktiv().map(v=>v.id));
