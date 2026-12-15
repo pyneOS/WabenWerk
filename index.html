@@ -98,7 +98,10 @@ h3{font-size:16px;margin:0;font-weight:600}
 .btn.ghost{background:none;color:var(--honeyd);padding:8px 2px;font-weight:500}
 .btn.danger{background:var(--badl);color:var(--bad)}
 .btn.wide{width:100%}
-[data-theme=dark] .btn{background:var(--honey);color:#1F1A14}
+[data-theme=dark] .btn:not(.sec):not(.ghost):not(.danger){background:var(--honey);color:#1F1A14}
+.btn svg.i{flex:none}
+.navbar .btn.ghost svg.i{width:22px;height:22px}
+.card .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card .two .btn{padding:12px 10px;font-size:15px;min-width:0}
 .navbar{display:flex;justify-content:space-between;align-items:center;height:44px}
 .back{display:inline-flex;align-items:center;gap:2px;color:var(--honeyd);font:500 17px var(--ff);cursor:pointer;background:none;border:0;padding:0;margin-left:-6px}
 .back svg.i{width:22px;height:22px}
@@ -299,6 +302,9 @@ svg.jahr{width:100%;display:block;margin-top:8px}
 .geoopt{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 4px;border-bottom:1px solid var(--line);font:500 15px var(--ff);color:var(--ink);cursor:pointer}
 .geoopt span{display:block;font-size:12.5px;color:var(--mute)}
 .checkrow{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}.checkrow input{width:20px;height:20px;accent-color:var(--brand)}
+.tskn{text-align:right;line-height:1.1}.tskn b{display:block;font-size:26px;letter-spacing:-.02em}.tskn span{font-size:12px;color:var(--mute)}
+.tskd{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.tskd div{padding:9px 12px}.tskd div+div{border-left:1px solid var(--line)}.tskd span{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.tskd b{font-size:15px}
 .printfoot,.printnote{display:none}
 @media print{
  @page{size:A4 landscape;margin:12mm}
@@ -526,7 +532,7 @@ function viewHome(){
   h+='</div>';
  }
  const LR=(act,icon,c,t,sub)=>`<div class="lrow" data-act="${act}"><span class="ti2" style="${tint(c)}">${ic(icon)}</span><span class="t">${t}${sub?`<small class="small" style="display:block">${sub}</small>`:''}</span>${ic('chevR','chev')}</div>`;
- h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#2557C9','Völker vergleichen','Ertrag, Sanftmut, Varroa, Schwarmneigung').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${LR('go','map','#2F7D4F','Bienenstände & Karte','Standorte, Trachten, Wanderung').replace('data-act="go"','data-act="go" data-to="#/staende"')}${LR('labels','qr','#1F1A14','QR-Etiketten drucken','Für alle Beuten')}</div>`;
+ h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#2557C9','Völker vergleichen','Ertrag, Sanftmut, Varroa, Schwarmneigung').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${LR('go','map','#2F7D4F','Bienenstände & Karte','Standorte, Trachten, Wanderung').replace('data-act="go"','data-act="go" data-to="#/staende"')}${LR('labels','qr','#57534E','QR-Etiketten drucken','Für alle Beuten')}</div>`;
  const arch=S.voelker.filter(v=>v.aufgeloest);
  if(arch.length)h+=`<h2>Archiv</h2><div class="group">`+arch.map(v=>`<div class="rowi archiv" data-act="open" data-id="${v.id}"><div class="tile">${ic('archive')}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">aufgelöst am ${fmt(v.aufgeloest)}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
  return h;
@@ -650,7 +656,7 @@ function viewMehr(){
  <h2>Meldungen & Behörden</h2><div class="fld"><label class="l">Registriernummer (Veterinäramt)</label><input type="text" id="cfgReg" value="${esc(S.cfg.regnr)}" placeholder="optional, z. B. 09 162 000 0001">
   <div class="two"><div><label class="l">TSK-Stichtag</label><input type="text" id="cfgStich" value="${esc(S.cfg.tskStichtag)}" placeholder="TT.MM." inputmode="decimal"></div><div><label class="l">Meldefrist</label><input type="text" id="cfgFrist" value="${esc(S.cfg.tskFrist)}" placeholder="TT.MM." inputmode="decimal"></div></div></div>
  <p class="hint">Stichtag und Frist der Tierseuchenkasse unterscheiden sich je nach Bundesland – bitte prüfen und anpassen. Die App erinnert rechtzeitig und erstellt den Meldetext.${(()=>{const k=tsk();return k.done?` Meldung ${k.Y} erledigt am ${fmt(k.done)}.`:''})()}</p>
- <h2>Bienenstände & Etiketten</h2><div class="group">${L('go','map','#2F7D4F','Bienenstände & Karte').replace('data-act="go"','data-act="go" data-to="#/staende"')}${L('labels','qr','#1F1A14','QR-Etiketten für alle Völker drucken')}${L('ics','bell','#C77A12','Termine in den Kalender übernehmen')}</div>
+ <h2>Bienenstände & Etiketten</h2><div class="group">${L('go','map','#2F7D4F','Bienenstände & Karte').replace('data-act="go"','data-act="go" data-to="#/staende"')}${L('labels','qr','#57534E','QR-Etiketten für alle Völker drucken')}${L('ics','bell','#C77A12','Termine in den Kalender übernehmen')}</div>
  <h2>Sicherung</h2><div class="group">
   ${L('export','share','#2F7D4F','Sicherung erstellen'+(S.cfg.lastBackup?`<small class="small" style="display:block">zuletzt am ${new Date(S.cfg.lastBackup).toLocaleDateString('de-DE')}</small>`:''))}${L('import','up','#2557C9','Sicherung importieren')}
  </div>
@@ -951,10 +957,10 @@ function jahrCard(v,L){
  const y=YV[v.id]??new Date().getFullYear();
  const E=L.filter(e=>e.datum.startsWith(y));
  const rows=['durchsicht','varroa','behandlung','fuetterung','ernte',...(E.some(e=>e.typ==='wanderung')?['wanderung']:[])];
- const W=340,LW=74,RH=22,H=rows.length*RH+20,cw=(W-LW)/12;
+ const W=340,LW=76,PR=8,RH=22,H=rows.length*RH+20,cw=(W-LW-PR)/12;
  const doy=d=>{const x=new Date(d+'T12:00'),s=new Date(y,0,1);return (x-s)/864e5};
  const yl=(y%4===0&&y%100!==0)||y%400===0?366:365;
- const X=d=>LW+Math.min(1,Math.max(0,doy(d)/yl))*(W-LW);
+ const X=d=>LW+Math.min(1,Math.max(0,doy(d)/yl))*(W-LW-PR);
  let g=`<svg class="jahr" viewBox="0 0 ${W} ${H}">`;
  for(let i=0;i<12;i++){g+=`<rect x="${LW+i*cw}" y="0" width="${cw}" height="${rows.length*RH}" style="fill:${i%2?'transparent':'color-mix(in srgb,var(--ink) 4%,transparent)'}"/><text x="${LW+i*cw+cw/2}" y="${H-5}" text-anchor="middle" font-size="9" style="fill:var(--mute)">${'JFMAMJJASOND'[i]}</text>`}
  rows.forEach((t,r)=>{const cy=r*RH+RH/2;g+=`<text x="0" y="${cy+3.5}" font-size="10.5" font-weight="600" style="fill:var(--ink2)">${TYP[t].l}</text>`;
@@ -967,7 +973,7 @@ function jahrCard(v,L){
  const sum=t=>E.filter(e=>e.typ===t);const kg=t=>n1(sum(t).reduce((s,e)=>s+(e.kg||0),0));
  const i=years.indexOf(y);
  return `<div class="card chart"><div class="row"><h3>Jahresübersicht</h3><div class="ynav"><button data-act="yv" data-id="${v.id}" data-y="${years[i-1]??''}" ${i>0?'':'disabled'} aria-label="Vorjahr">${ic('chevL')}</button><b>${y}</b><button data-act="yv" data-id="${v.id}" data-y="${years[i+1]??''}" ${i<years.length-1?'':'disabled'} aria-label="Folgejahr">${ic('chevR')}</button></div></div>${g}
- <div class="small" style="margin-top:4px">${E.length?`${sum('durchsicht').length} Durchsichten · ${sum('behandlung').length} Behandlungen · ${kg('ernte')} kg Honig · ${kg('fuetterung')} kg Futter`:'Keine Einträge in diesem Jahr'}</div></div>`;
+ <div class="small" style="margin-top:4px">${E.length?`${sum('durchsicht').length} ${sum('durchsicht').length===1?'Durchsicht':'Durchsichten'} · ${sum('behandlung').length} ${sum('behandlung').length===1?'Behandlung':'Behandlungen'} · ${kg('ernte')} kg Honig · ${kg('fuetterung')} kg Futter`:'Keine Einträge in diesem Jahr'}</div></div>`;
 }
 
 /* ---------- 6. Völker-Vergleich ---------- */
@@ -1102,7 +1108,8 @@ function tskText(k){
 }
 function tskCard(){
  const k=tsk();if(!k.show)return '';const n=daysUntil(k.frist);
- return `<div class="card tsk"><div class="tipc"><div class="ti" style="${tint('#6D3FC0')}">${ic('flag')}</div><div style="flex:1"><b style="color:#6D3FC0">Tierseuchenkasse ${k.Y}</b><p>Völkerzahl zum Stichtag <strong style="color:var(--ink)">${fmt(k.stich)}</strong> melden: aktuell <strong style="color:var(--ink)">${aktiv().length} Völker</strong>. Frist ${fmt(k.frist)}${n>=0?` (in ${n} Tagen)`:''}.</p></div></div>
+ return `<div class="card tsk"><div class="tipc"><div class="ti" style="${tint('#7C4DDB')}">${ic('flag')}</div><div style="flex:1;min-width:0"><b style="color:#7C4DDB">Tierseuchenkasse ${k.Y}</b><p>Völkerzahl melden</p></div><div class="tskn"><b>${aktiv().length}</b><span>Völker</span></div></div>
+ <div class="tskd"><div><span>Stichtag</span><b>${fmt(k.stich)}</b></div><div><span>Frist</span><b>${fmt(k.frist)}</b></div><div><span>Noch</span><b>${n>=0?n+' Tage':'überfällig'}</b></div></div>
  <div class="two" style="margin-top:12px"><button class="btn sec" data-act="tskCopy">${ic('file')}Meldetext kopieren</button><button class="btn" data-act="tskDone">${ic('check')}Gemeldet</button></div></div>`;
 }
 
