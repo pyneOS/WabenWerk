@@ -400,6 +400,8 @@ function varroaLevel(e){
 }
 const varroaText=e=>e.methode==='gemuell'?`${n1(e.proTag)} Milben/Tag (Gemüll, ${e.tage} T.)`:`${n1(e.prozent)} % Befall (${e.methode==='puder'?'Puderzucker':'Auswaschung'})`;
 const WEISEL={keine:'keine Weiselzellen',napf:'Spielnäpfchen',bestiftet:'Weiselzellen bestiftet',verdeckelt:'Weiselzellen verdeckelt'};
+const BRUT={geschlossen:'Brutbild geschlossen',lueckig:'Brut lückig',keine:'keine Brut',buckel:'Buckelbrut'};
+const DROHN={eingehaengt:'Drohnenrahmen eingehängt',geschnitten:'Drohnenrahmen geschnitten'};
 const SANFT=['','sehr sanft','sanft','nervös','stechlustig'];
 const FUTTER={knapp:'Futter knapp',ok:'Futter ok',reich:'Futter reichlich'};
 const MITTEL=['Ameisensäure 60 % ad us. vet.','Ameisensäure 85 % ad us. vet.','Oxalsäure-Lösung (Träufeln)','Oxalsäure (Sprühen/Verdampfen)','Milchsäure 15 % ad us. vet.','Thymol (z. B. Gel/Plättchen)','Anderes'];
@@ -432,7 +434,9 @@ function status(v){
   if(schwarmzeit&&d>9)chips.push(['bad',`Durchsicht fällig (${d} T.)`]);
   else chips.push(['',d===0?'Durchsicht heute':d===1?'Durchsicht gestern':`Durchsicht vor ${d} Tagen`]);
   if(d<=21&&(ds.weisel==='bestiftet'||ds.weisel==='verdeckelt'))chips.push(['bad','Schwarmstimmung']);
-  if(d<=30&&ds.koenigin==='nein'&&ds.stifte==='nein')chips.push(['warn','weisellos?']);
+  if(d<=30&&ds.brut==='buckel')chips.push(['bad','Buckelbrut – drohnenbrütig?']);
+  else if(d<=30&&((ds.koenigin==='nein'&&ds.stifte==='nein')||(ds.brut==='keine'&&ds.stifte!=='ja'&&ds.koenigin!=='ja'&&m>=4&&m<=8)))chips.push(['warn','weisellos?']);
+  if(d<=30&&ds.brut==='lueckig')chips.push(['warn','Brut lückig']);
   if(ds.futter==='knapp'&&!L.some(e=>e.typ==='fuetterung'&&e.datum>=ds.datum))chips.push(['warn','Futter knapp']);
  }else chips.push(['','noch keine Durchsicht']);
  const va=L.find(e=>e.typ==='varroa');
@@ -580,6 +584,7 @@ function evText(e){
  switch(e.typ){
   case 'durchsicht':{const p=[];
    if(e.koenigin==='ja')p.push('Königin gesehen');if(e.stifte==='ja')p.push('Stifte');else if(e.stifte==='nein')p.push('keine Stifte');
+   if(e.brut)p.push(BRUT[e.brut]);if(e.brutw)p.push(e.brutw+' Brutwaben');if(e.drohn)p.push(DROHN[e.drohn]);
    if(e.weisel)p.push(WEISEL[e.weisel]);if(e.waben)p.push(e.waben+' Waben besetzt');if(e.sanft)p.push(SANFT[e.sanft]);if(e.futter)p.push(FUTTER[e.futter]);
    return ['Durchsicht',p.join(' · ')]}
   case 'varroa':return ['Varroa-Kontrolle',varroaText(e)];
@@ -708,7 +713,7 @@ function sheet(title,body,onSave){
  f.innerHTML=`<div class="grab"></div><div class="shh"><button type="button" class="btn ghost" data-close>${onSave?'Abbrechen':'Schließen'}</button><h3>${title}</h3>${onSave?'<button class="btn ghost" style="font-weight:700" value="ok">Sichern</button>':'<span style="width:80px"></span>'}</div>${body}`;
  f.onsubmit=ev=>{ev.preventDefault();if(!onSave){$('#sheet').close();return}const d=Object.fromEntries(new FormData(f));d._all=new FormData(f);if(onSave(d)!==false){$('#sheet').close();render()}};
  f.querySelector('[data-close]').onclick=()=>$('#sheet').close();
- $('#sheet').showModal();
+ $('#sheet').showModal();document.activeElement?.blur();
  f.querySelectorAll('[data-show]').forEach(sel=>{const upd=()=>f.querySelectorAll('[data-when]').forEach(x=>x.hidden=!x.dataset.when.split(' ').includes(f.querySelector(`[name=${sel.dataset.show}]:checked`)?.value));sel.addEventListener('change',upd);upd()});
 }
 function volkForm(v){
@@ -738,7 +743,10 @@ function addForm(typ,vid,old){
  const vl=S.voelker.filter(v=>!v.aufgeloest||old?.voelker.includes(v.id));
  const volkChecks=()=>`<div class="fld checks"><label class="l">Behandelte Völker</label>${vl.map(v=>`<label><input type="checkbox" name="v" value="${v.id}" ${(old?old.voelker.includes(v.id):v.id===vid)?'checked':''}> ${esc(v.name)} <span class="small">${esc(v.stand||'')}</span></label>`).join('')}</div>`;
  if(typ==='durchsicht'){title='Durchsicht';body=`<div class="dict"><button type="button" class="btn sec wide" id="micBtn">${ic('mic')}<span>Durchsicht diktieren</span></button><div id="dictOut" class="small"></div></div>`+dateF()+`
-  <div class="fld"><label class="l">Königin gesehen</label>${seg('koenigin',[['ja','Ja'],['nein','Nein']],'')}<label class="l">Stifte (Eier)</label>${seg('stifte',[['ja','Ja'],['nein','Nein']],'')}</div>
+  <div class="fld"><label class="l">Königin gesehen</label>${seg('koenigin',[['ja','Ja'],['nein','Nein']],'')}</div>
+  <div class="fld"><label class="l">Stifte (Eier)</label>${seg('stifte',[['ja','Ja'],['nein','Nein']],'')}<label class="l">Brutbild</label>${seg('brut',[['geschlossen','Geschlossen'],['lueckig','Lückig'],['keine','Keine Brut'],['buckel','Buckelbrut']],'')}
+   <div class="two"><div><label class="l">Brutwaben</label><input type="number" name="brutw" min="0" max="20" inputmode="numeric" placeholder="z. B. 5"></div><div></div></div>
+   <label class="l">Drohnenrahmen</label>${seg('drohn',[['eingehaengt','Eingehängt'],['geschnitten','Geschnitten']],'')}</div>
   <div class="fld"><label class="l">Weiselzellen</label>${seg('weisel',[['keine','Keine'],['napf','Spielnäpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}</div>
   <div class="fld"><div class="two"><div><label class="l">Besetzte Waben</label><input type="number" name="waben" min="0" max="40" inputmode="numeric" placeholder="z. B. 8"></div><div><label class="l">Honigräume</label><input type="number" name="hr" min="0" max="5" inputmode="numeric" placeholder="0"></div></div></div>
   <div class="fld"><label class="l">Sanftmut</label>${seg('sanft',[[1,'sehr sanft'],[2,'sanft'],[3,'nervös'],[4,'stechlustig']],'')}<label class="l">Futter</label>${seg('futter',[['knapp','knapp'],['ok','ok'],['reich','reichlich']],'')}</div>`+noteF()}
@@ -761,7 +769,7 @@ function addForm(typ,vid,old){
  sheet(title,body,d=>{
   const e={id:old?old.id:uid(),t:old?old.t:Date.now(),typ,datum:d.datum,voelker:old?old.voelker:[vid],notiz:(d.notiz||'').trim()};
   if(typ==='behandlung'||typ==='fuetterung'){e.voelker=d._all.getAll('v');if(!e.voelker.length){alert('Bitte mindestens ein Volk wählen.');return false}}
-  if(typ==='durchsicht')Object.assign(e,{koenigin:d.koenigin||'',stifte:d.stifte||'',weisel:d.weisel||'',waben:num(d.waben),hr:num(d.hr),sanft:d.sanft?+d.sanft:0,futter:d.futter||''});
+  if(typ==='durchsicht')Object.assign(e,{koenigin:d.koenigin||'',stifte:d.stifte||'',weisel:d.weisel||'',brut:d.brut||'',brutw:num(d.brutw),drohn:d.drohn||'',waben:num(d.waben),hr:num(d.hr),sanft:d.sanft?+d.sanft:0,futter:d.futter||''});
   if(typ==='varroa'){e.methode=d.methode;if(d.methode==='gemuell'){const m=num(d.milben),t=num(d.tage)||1;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,tage:t,proTag:m/t})}else{const m=num(d.milben2),b=num(d.bienen)||300;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,bienen:b,prozent:m/b*100})}}
   if(typ==='behandlung')Object.assign(e,{namen:e.voelker.map(i=>{const v=S.voelker.find(x=>x.id===i);return v?v.name:(old?.namen?.[old.voelker.indexOf(i)]||'(gelöscht)')}),mittel:d.mittel,menge:d.menge.trim(),einheit:d.einheit,charge:d.charge.trim(),quelle:d.quelle.trim(),dauer:num(d.dauer),wartezeit:num(d.wartezeit)??0,tierarzt:d.tierarzt.trim(),anwender:d.anwender.trim()});
   if(typ==='fuetterung'){e.art=d.art;e.kg=num(d.kg);if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
@@ -778,7 +786,7 @@ function addForm(typ,vid,old){
    if(el.type==='radio')els.forEach(x=>x.checked=String(x.value)===String(v));
    else if(el.tagName==='SELECT'){if(![...el.options].some(o=>o.value===String(v)))el.add(new Option(v,v));el.value=String(v)}
    else el.value=(el.type==='number'||typeof v!=='number')?String(v):String(v).replace('.',',')};
-  ['datum','notiz','koenigin','stifte','weisel','waben','hr','sanft','futter','methode','tage','bienen','mittel','menge','einheit','charge','quelle','dauer','wartezeit','tierarzt','anwender','art','kg','sorte'].forEach(n=>set(n,old[n]));
+  ['datum','notiz','koenigin','stifte','brut','brutw','drohn','weisel','waben','hr','sanft','futter','methode','tage','bienen','mittel','menge','einheit','charge','quelle','dauer','wartezeit','tierarzt','anwender','art','kg','sorte'].forEach(n=>set(n,old[n]));
   if(typ==='varroa')set(old.methode==='gemuell'?'milben':'milben2',old.milben);
   if(typ==='wanderung'&&old.notiz)set('notiz',old.notiz);
   f.querySelector('[name=methode]:checked')?.dispatchEvent(new Event('change',{bubbles:true}));
@@ -793,8 +801,8 @@ function demo(){
  const V=[{id:uid(),name:'Volk 1 „Linde“',stand:'Garten',beute:'Zander',qjahr:y-1,notiz:'Carnica, sehr sanft'},{id:uid(),name:'Volk 2',stand:'Garten',beute:'Zander',qjahr:y,notiz:'Umgeweiselt im Juni'},{id:uid(),name:'Volk 3 „Waldrand“',stand:'Waldrand',beute:'Dadant',qjahr:y-3,notiz:''}];
  const L=[];let t=1;const add=(vs,o)=>L.push({id:uid(),t:t++,voelker:vs,notiz:'',...o});
  const [a,b,c]=V.map(v=>v.id);
- add([a],{typ:'durchsicht',datum:D(4,12),koenigin:'ja',stifte:'ja',weisel:'keine',waben:7,sanft:1,futter:'ok'});
- add([a],{typ:'durchsicht',datum:D(5,8),koenigin:'',stifte:'ja',weisel:'napf',waben:12,sanft:1,futter:'ok',notiz:'Honigraum gegeben'});
+ add([a],{typ:'durchsicht',datum:D(4,12),koenigin:'ja',stifte:'ja',brut:'geschlossen',brutw:4,weisel:'keine',waben:7,sanft:1,futter:'ok'});
+ add([a],{typ:'durchsicht',datum:D(5,8),koenigin:'',stifte:'ja',brut:'geschlossen',brutw:7,drohn:'geschnitten',weisel:'napf',waben:12,sanft:1,futter:'ok',notiz:'Honigraum gegeben'});
  add([b],{typ:'durchsicht',datum:D(5,9),koenigin:'',stifte:'ja',weisel:'bestiftet',waben:11,sanft:2,futter:'ok',notiz:'Ableger gebildet'});
  add([a],{typ:'ernte',datum:D(5,28),kg:14,sorte:'Raps'});add([b],{typ:'ernte',datum:D(5,28),kg:9.5,sorte:'Raps'});add([c],{typ:'ernte',datum:D(7,20),kg:18,sorte:'Wald'});
  add([a],{typ:'varroa',datum:D(6,20),methode:'gemuell',milben:12,tage:3,proTag:4});
@@ -808,7 +816,7 @@ function demo(){
  add([a,b,c],{typ:'fuetterung',datum:D(9,2),art:'Sirup',kg:8});
  add([a],{typ:'varroa',datum:D(9,15),methode:'gemuell',milben:3,tage:3,proTag:1});
  add([a],{typ:'durchsicht',datum:D(9,15),koenigin:'ja',stifte:'ja',weisel:'keine',waben:9,sanft:1,futter:'reich',notiz:'Eingewintert'});
- add([c],{typ:'durchsicht',datum:D(9,16),koenigin:'nein',stifte:'nein',weisel:'keine',waben:6,sanft:3,futter:'knapp',notiz:'Keine Brut gesehen – nachschauen'});
+ add([c],{typ:'durchsicht',datum:D(9,16),koenigin:'nein',stifte:'nein',brut:'keine',weisel:'keine',waben:6,sanft:3,futter:'knapp',notiz:'Keine Brut gesehen – nachschauen'});
  add([a,b,c],{typ:'behandlung',datum:D(12,10)<=today()?D(12,10):D(1,10),mittel:'Oxalsäure-Lösung (Träufeln)',menge:'30',einheit:'ml',charge:'OX2511-03',quelle:'Apotheke am Markt',dauer:1,wartezeit:0,tierarzt:'',anwender:'Demo Imker'});
  S.staende.Garten=S.staende.Garten||{lat:51.3127,lon:9.4797,tracht:'Obst, Linde, Robinie',notiz:''};S.staende.Waldrand=S.staende.Waldrand||{lat:51.3354,lon:9.5321,tracht:'Wald, Brombeere',notiz:'Zufahrt über Forstweg'};
  S.voelker.push(...V);S.log.push(...L);
@@ -876,6 +884,9 @@ function parseDictat(txt){
  else if(/verdeckelte (weisel|schwarm)zelle|(weisel|schwarm)zellen?[^.,;]{0,20}verdeckelt/.test(t))r.weisel='verdeckelt';
  else if(/bestiftete (weisel|schwarm)zelle|(weisel|schwarm)zellen?[^.,;]{0,20}(bestiftet|stifte|mit ei)|(weisel|schwarm)zelle/.test(t))r.weisel='bestiftet';
  else if(/spielnäpfchen|näpfchen/.test(t))r.weisel='napf';
+ if(/buckelbrut|drohnenbrütig/.test(t))r.brut='buckel';else if(/keine brut|brut (fehlt|keine)|brutfrei/.test(t))r.brut='keine';else if(/lückig|lückenhaft|löchrig|schrotschuss/.test(t))r.brut='lueckig';else if(/(brut|brutbild)[^.,;]{0,15}(geschlossen|schön|gut|kompakt)|geschlossene[sn]? brut/.test(t))r.brut='geschlossen';
+ if(m=t.match(new RegExp(NUMRE+'\\s+brutwaben')))r.brutw=toNum(m[1]);
+ if(/drohnen(rahmen|wabe)[^.,;]{0,20}(geschnitten|ausgeschnitten|entnommen)/.test(t))r.drohn='geschnitten';else if(/drohnen(rahmen|wabe)[^.,;]{0,20}(eingehängt|gegeben|rein)/.test(t))r.drohn='eingehaengt';
  if(m=t.match(new RegExp(NUMRE+'\\s+(besetzte\\s+|belegte\\s+)?waben')))r.waben=toNum(m[1]);
  if(m=t.match(new RegExp(NUMRE+'\\s+honigr(ä|a)um')))r.hr=toNum(m[1]);else if(/honigraum (gegeben|aufgesetzt|drauf)/.test(t))r.hr=1;
  if(/sehr (sanft|ruhig|friedlich)/.test(t))r.sanft=1;else if(/stechlustig|aggressiv|stechfreudig|stechen/.test(t))r.sanft=4;else if(/nervös|unruhig|laufen/.test(t))r.sanft=3;else if(/sanft|ruhig|friedlich/.test(t))r.sanft=2;
@@ -883,7 +894,7 @@ function parseDictat(txt){
  return r;
 }
 function setField(f,n,v){const els=f.querySelectorAll(`[name="${n}"]`);if(!els.length||v==null||v==='')return;if(els[0].type==='radio')els.forEach(x=>x.checked=String(x.value)===String(v));else els[0].value=v}
-function dictatLabel(r){const p=[];if(r.koenigin)p.push(r.koenigin==='ja'?'Königin ✓':'keine Königin');if(r.stifte)p.push(r.stifte==='ja'?'Stifte ✓':'keine Stifte');if(r.weisel)p.push(WEISEL[r.weisel]);if(r.waben)p.push(r.waben+' Waben');if(r.hr!=null)p.push(r.hr+' Honigraum');if(r.sanft)p.push(SANFT[r.sanft]);if(r.futter)p.push(FUTTER[r.futter]);return p}
+function dictatLabel(r){const p=[];if(r.koenigin)p.push(r.koenigin==='ja'?'Königin ✓':'keine Königin');if(r.stifte)p.push(r.stifte==='ja'?'Stifte ✓':'keine Stifte');if(r.brut)p.push(BRUT[r.brut]);if(r.brutw)p.push(r.brutw+' Brutwaben');if(r.drohn)p.push(DROHN[r.drohn]);if(r.weisel)p.push(WEISEL[r.weisel]);if(r.waben)p.push(r.waben+' Waben');if(r.hr!=null)p.push(r.hr+' Honigraum');if(r.sanft)p.push(SANFT[r.sanft]);if(r.futter)p.push(FUTTER[r.futter]);return p}
 function bindDictat(f){
  const btn=f.querySelector('#micBtn'),out=f.querySelector('#dictOut'),ta=f.querySelector('[name=notiz]');if(!btn)return;
  const apply=()=>{const r=parseDictat(ta.value);Object.entries(r).forEach(([k,v])=>setField(f,k,v));const p=dictatLabel(r);out.innerHTML=p.length?'Erkannt: '+p.map(x=>`<span class="pill ok" style="margin:2px 2px 0 0">${esc(x)}</span>`).join(''):''};
