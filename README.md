@@ -18,3 +18,4 @@ Prototyp. Varroa-Richtwerte dienen nur der Orientierung – regionale Empfehlung
 
 ## Credits
 - Button „Durchsicht starten“ (Form) adaptiert von [Uiverse.io](https://uiverse.io) (satyamchaudharydev), MIT-Lizenz.
+- Hell/Dunkel-Schalter adaptiert von [Uiverse.io](https://uiverse.io) (satyamchaudharydev), MIT-Lizenz.
