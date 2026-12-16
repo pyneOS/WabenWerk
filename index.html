@@ -480,7 +480,9 @@ const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],re
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
 S.staende=S.staende||{};S.lose=S.lose||[];S.verkauf=S.verkauf||[];S.material=S.material||[];S.reserv=S.reserv||[];S.waage=S.waage||[];S.cfg={...CFG0,created:Date.now(),...S.cfg};
-const store=()=>localStorage.setItem(KEY,JSON.stringify(S));
+let storeWarn=0;
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));storeWarn=0}catch(e){if(Date.now()-storeWarn>6e4){storeWarn=Date.now();alert('Speichern fehlgeschlagen – der Speicher der App ist voll. Bitte sofort eine Sicherung erstellen (Einstellungen → Sicherung) und z. B. alte Waagen-Daten löschen.')}}};
+if(navigator.storage?.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()}).catch(()=>{});
 const save=()=>{S.cfg.mod=Date.now();store();syncReminders()};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const $=s=>document.querySelector(s);
@@ -940,7 +942,7 @@ function volkForm(v){
  if(v&&$('#reVolk'))$('#reVolk').onclick=()=>{delete v.aufgeloest;save();$('#sheet').close();render();toast('Volk wieder aktiv')};
  if(v&&$('#delVolk'))$('#delVolk').onclick=()=>{if(confirm(`„${v.name}“ endgültig löschen? Einträge im Bestandsbuch bleiben erhalten.`)){
   S.log.forEach(e=>{if(e.typ==='behandlung'&&!e.namen)e.namen=e.voelker.map(i=>volkName(i))});
-  S.voelker=S.voelker.filter(x=>x.id!==v.id);
+  S.voelker=S.voelker.filter(x=>x.id!==v.id);S.waage=S.waage.filter(w=>w.v!==v.id);
   S.log=S.log.map(e=>e.typ==='behandlung'?e:{...e,voelker:e.voelker.filter(i=>i!==v.id)}).filter(e=>e.voelker.length);
   save();$('#sheet').close();location.hash='#/';toast('Volk gelöscht')}};
 }
@@ -991,13 +993,13 @@ function addForm(typ,vid,old,quick,tour){
   <div class="fld" data-when="gemuell"><div class="two"><div><label class="l">Gezählte Milben</label><input type="number" name="milben" min="0" inputmode="numeric" placeholder="z. B. 21"></div><div><label class="l">Tage Windel</label><input type="number" name="tage" min="1" value="3" inputmode="numeric"></div></div></div>
   <div class="fld" data-when="auswaschung puder"><div class="two"><div><label class="l">Milben</label><input type="number" name="milben2" min="0" inputmode="numeric" placeholder="z. B. 6"></div><div><label class="l">Bienen (≈ 300 = 50 g)</label><input type="number" name="bienen" min="1" value="300" inputmode="numeric"></div></div></div>`+noteF()+fotoF()}
  else if(typ==='behandlung'){title='Behandlung';body=dateF()+volkChecks()+`
-  <div class="fld"><label class="l">Tierarzneimittel</label><select name="mittel">${meineMittel().map(m=>`<option data-e="${esc(m.e||'')}">${esc(m.n)}</option>`).join('')}<option data-e="">Anderes</option></select>
+  <div class="fld"><label class="l">Tierarzneimittel</label><select name="mittel">${meineMittel().map(m=>`<option data-e="${esc(m.e||'')}">${esc(m.n)}</option>`).join('')}<option data-e="">Anderes</option></select><input type="text" name="mittelX" placeholder="Bezeichnung des Mittels (laut Packung)" hidden style="margin-top:8px">
   <div class="two"><div><label class="l">Menge je Volk</label><input type="text" name="menge" inputmode="decimal" placeholder="z. B. 130"></div><div><label class="l">Einheit</label><select name="einheit"><option>ml</option><option>g</option><option>Stück</option><option>Tabletten</option></select></div></div>
   <label class="l">Chargen-Nr.</label><input type="text" name="charge" placeholder="vom Etikett"></div>
   <div class="fld"><label class="l">Bezugsquelle (Name, Anschrift)</label><input type="text" name="quelle" placeholder="z. B. Apotheke, Imkerbedarf"><div class="two"><div><label class="l">Dauer (Tage)</label><input type="number" name="dauer" min="0" inputmode="numeric" placeholder="z. B. 7"></div><div><label class="l">Wartezeit (Tage)</label><input type="number" name="wartezeit" min="0" value="0" inputmode="numeric"></div></div>
   <label class="l">Tierarzt (falls verschrieben)</label><input type="text" name="tierarzt" placeholder="optional"><label class="l">Anwender</label><input type="text" name="anwender" value="${esc(S.cfg.name)}"></div>
   <p class="hint">Wird automatisch ins Bestandsbuch übernommen.</p>`+noteF()}
- else if(typ==='fuetterung'){title='Fütterung';body=dateF()+volkChecks().replace('Behandelte Völker','Gefütterte Völker')+`<div class="fld"><label class="l">Futter</label>${(()=>{const F=[...prof().fu];if(old?.art&&!F.includes(old.art))F.push(old.art);return seg('art',F.map(x=>[x,x]),F.includes('Sirup')?'Sirup':F[0])})()}<label class="l">Menge (kg)</label><input type="text" name="kg" inputmode="decimal" placeholder="z. B. 5" required></div>`+noteF()}
+ else if(typ==='fuetterung'){title='Fütterung';body=dateF()+volkChecks().replace('Behandelte Völker','Gefütterte Völker')+`<div class="fld"><label class="l">Futter</label>${(()=>{const F=[...prof().fu];if(old?.art&&!F.includes(old.art))F.push(old.art);return seg('art',F.map(x=>[x,x]),F.includes('Sirup')?'Sirup':F[0])})()}<label class="l">Menge je Volk (kg)</label><input type="text" name="kg" inputmode="decimal" placeholder="z. B. 5" required></div>`+noteF()}
  else if(typ==='ernte'){title='Ernte';body=dateF()+`<div class="fld"><label class="l">Menge (kg)</label><input type="text" name="kg" inputmode="decimal" placeholder="z. B. 12,5" required><label class="l">Sorte</label>${(()=>{const F=[...prof().so];if(old?.sorte&&!F.includes(old.sorte))F.push(old.sorte);return segG(0,'sorte',F.map(x=>[x,x]),'').replace('class="seg g0"','class="seg"')})()}</div>`+noteF()}
  else if(typ==='waben'){title='Waben & Rähmchen';const st=(n,l)=>`<div class="qst"><span>${l}</span><div class="stepper"><button type="button" data-d="-1" aria-label="weniger">−</button><input type="number" name="${n}" min="0" inputmode="numeric" placeholder="–"><button type="button" data-d="1" aria-label="mehr">+</button></div></div>`;
   body=dateF()+sech('down','#2F7D4F','Ins Volk gegeben')+`<div class="fld qsteps">${st('mw','Mittelwände')}${st('leer','Ausgebaute Leerwaben')}${st('futter','Futterwaben')}</div>`
@@ -1018,11 +1020,12 @@ function addForm(typ,vid,old,quick,tour){
   const e={id:old?old.id:uid(),t:old?old.t:Date.now(),typ,datum:d.datum,voelker:old?old.voelker:[vid],notiz:(d.notiz||'').trim()};
   if(old&&(typ==='ableger'||typ==='schwarm')){S.log[S.log.findIndex(x=>x.id===old.id)]={...old,datum:d.datum,notiz:e.notiz};save();toast('Änderung gespeichert');return}
   if(typ==='zucht')Object.assign(e,{zm:d.zm,larven:d.zm==='umlarven'?num(d.larven):null,ergebnis:old?.ergebnis||'',ende:old?.ende||''});
+  if(typ==='behandlung'&&d.mittel==='Anderes'&&!(d.mittelX||'').trim()){alert('Bitte die Bezeichnung des Mittels eintragen – sie gehört ins Bestandsbuch.');return false}
   if(typ==='behandlung'||typ==='fuetterung'){e.voelker=d._all.getAll('v');if(!e.voelker.length){alert('Bitte mindestens ein Volk wählen.');return false}}
   if(typ==='durchsicht'){const dv={koenigin:d.koenigin||'',stifte:d.stifte||'',weisel:d.weisel||'',brut:d.brut||'',brutw:num(d.brutw),drohn:d.drohn||'',waben:num(d.waben),hr:num(d.hr),sanft:d.sanft?+d.sanft:0,futter:d.futter||'',gewicht:num(d.gewicht),pollen:d.pollen||''};
    const fm=$('#sf');for(const k in dv)if(!fm.querySelector(`[name="${k}"]`)){if(old&&old[k]!=null)dv[k]=old[k];else if(k==='gewicht'||k==='pollen')delete dv[k]}Object.assign(e,dv)}
   if(typ==='varroa'){e.methode=d.methode;if(d.methode==='gemuell'){const m=num(d.milben),t=num(d.tage)||1;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,tage:t,proTag:m/t})}else{const m=num(d.milben2),b=num(d.bienen)||300;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,bienen:b,prozent:m/b*100})}}
-  if(typ==='behandlung')Object.assign(e,{namen:e.voelker.map(i=>{const v=S.voelker.find(x=>x.id===i);return v?v.name:(old?.namen?.[old.voelker.indexOf(i)]||'(gelöscht)')}),mittel:d.mittel,menge:d.menge.trim(),einheit:d.einheit,charge:d.charge.trim(),quelle:d.quelle.trim(),dauer:num(d.dauer),wartezeit:num(d.wartezeit)??0,tierarzt:d.tierarzt.trim(),anwender:d.anwender.trim()});
+  if(typ==='behandlung')Object.assign(e,{namen:e.voelker.map(i=>{const v=S.voelker.find(x=>x.id===i);return v?v.name:(old?.namen?.[old.voelker.indexOf(i)]||'(gelöscht)')}),mittel:d.mittel==='Anderes'?((d.mittelX||'').trim()||'Anderes'):d.mittel,menge:d.menge.trim(),einheit:d.einheit,charge:d.charge.trim(),quelle:d.quelle.trim(),dauer:num(d.dauer),wartezeit:num(d.wartezeit)??0,tierarzt:d.tierarzt.trim(),anwender:d.anwender.trim()});
   if(typ==='fuetterung'){e.art=d.art;e.kg=num(d.kg);if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
   if(typ==='ernte'){e.kg=num(d.kg);e.sorte=d.sorte||'';if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
   if(typ==='wanderung')Object.assign(e,{von:old.von,nach:old.nach,zeugnis:!!d.zeugnis});
@@ -1035,7 +1038,7 @@ function addForm(typ,vid,old,quick,tour){
  });
  fotoBind(old);
  if(typ==='durchsicht')bindDictat($('#sf'));
- if(typ==='behandlung'){const f=$('#sf'),ms=f.mittel,ap=()=>{const e=ms.selectedOptions[0]?.dataset.e;if(e)f.einheit.value=e};ms.addEventListener('change',ap);if(!old)ap()}
+ if(typ==='behandlung'){const f=$('#sf'),ms=f.mittel,ap=()=>{const e=ms.selectedOptions[0]?.dataset.e;if(e)f.einheit.value=e;f.mittelX.hidden=ms.value!=='Anderes';if(ms.value==='Anderes')f.mittelX.focus()};ms.addEventListener('change',ap);if(!old)ap();else f.mittelX.hidden=ms.value!=='Anderes'}
  if(typ==='waben')$('#sf').querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+ +b.dataset.d)});
  if(quick&&typ==='durchsicht'){const f=$('#sf'),last=volkLog(vid).find(e=>e.typ==='durchsicht');
   if(last)['brut','brutw','waben','hr','sanft','futter'].forEach(n=>setField(f,n,last[n]));
@@ -1343,7 +1346,7 @@ function viewStaende(){
  let h=`<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button><button class="btn ghost" data-act="standEdit" data-stand="">Neuer Stand</button></div><h1>Bienenstände</h1><p class="sub">Standorte, Trachten und Wanderungen</p>`;
  h+=wo.length?`<div class="card mapc"><div id="map"></div></div>`:`<div class="card tipc"><div class="ti">${ic('map')}</div><div><b>Karte</b><p>Lege bei einem Stand den Standort fest, dann erscheint er hier auf der Karte – und du bekommst das Wetter am Stand.</p></div></div>`;
  if(st.length)h+=`<div class="group">`+st.map(s=>{const vs=standVoelker(s),m=S.staende[s]||{};return `<div class="rowi" data-act="standEdit" data-stand="${esc(s)}"><div class="tile" style="${m.lat!=null?'':'background:var(--bg);color:var(--mute)'}">${ic('pin')}</div><div class="t"><h3>${esc(s)}</h3><div class="s">${vs.length} ${vs.length===1?'Volk':'Völker'}${standPfl(s,m)?' · '+esc(standPfl(s,m)):''}${m.lat==null?' · kein Standort':''}</div></div>${ic('chevR','chev')}</div>`}).join('')+'</div>';
- if(PM('wanderung'))h+=`<button class="btn wide" data-act="wandern">${ic('truck')}Völker wandern</button>`;
+ if(PM('wanderung')&&aktiv().length)h+=`<button class="btn wide" data-act="wandern">${ic('truck')}Völker wandern</button>`;
  const W=S.log.filter(e=>e.typ==='wanderung').sort((a,b)=>b.datum.localeCompare(a.datum));
  if(W.length)h+=`<h2>Wanderungen</h2><div class="card tl">${W.slice(0,20).map(e=>evRow(e,[],true)).join('')}</div>`;
  if(PM('wanderung'))h+=`<p class="hint" style="margin-top:14px">Wanderung in einen anderen Landkreis: In der Regel ist eine amtstierärztliche Gesundheitsbescheinigung (höchstens 9 Monate alt) nötig, und der neue Standort ist dem zuständigen Veterinäramt anzuzeigen (Bienenseuchen-Verordnung). Vorgaben vor Ort prüfen.</p>`;
@@ -1635,7 +1638,7 @@ function viewMaterial(){
    <div class="mst"><button data-act="matD" data-id="${m.id}" data-d="-1" aria-label="weniger">−</button><b class="${lo?'low':''}">${m.bestand??'–'}<small>${esc(m.einheit||'Stk')}</small></b><button data-act="matD" data-id="${m.id}" data-d="1" aria-label="mehr">+</button></div></div>`}).join('')}</div>`}
  return h+`<p class="hint">Antippen zum Bearbeiten. Gläser, Deckel und Etiketten können beim Abfüllen eines Loses automatisch abgebucht werden.</p>`;
 }
-function matSeed(){const A=(name,kat,min,einheit='Stück',abf='')=>S.material.push({id:uid(),name,kat,bestand:null,min,einheit,abf});
+function matSeed(){const A=(name,kat,min,einheit='Stück',abf='')=>{if(S.material.some(m=>m.name.toLowerCase()===name.toLowerCase()||(name==='Mittelwände'&&m.key==='mw')))return;S.material.push({id:uid(),name,kat,bestand:null,min,einheit,abf})};
  A('Zargen','beute',4);A('Böden','beute',1);A('Deckel (Beute)','beute',1);A('Absperrgitter','beute',2);A('Futterzargen','beute',1);
  A('Rähmchen','wabe',40);A('Mittelwände','wabe',40);
  A('Gläser 500 g','glas',60,'Stück','500');A('Gläser 250 g','glas',30,'Stück','250');A('Glasdeckel','glas',60,'Stück','alle');A('Etiketten','glas',60,'Stück','alle');A('Gewährverschlüsse','glas',60,'Stück','alle');
@@ -1755,9 +1758,10 @@ function bloomCard(st){
  if(!now.length){const nx=plan.filter(p=>p.s>t&&p.s-t<=21).sort((a,b)=>a.s-b.s);if(!nx.length)return '';ti='Bald blüht';tx=nx.slice(0,3).map(p=>`${p.n} ab ${trDate(y,p.s)}`).join(', ')}
  return `<div class="card bloom" data-act="go" data-to="#/tracht"><span class="ti2" style="${tint('#D9822B')}">${ic('flower')}</span><div class="t"><b>${ti}${k?' · '+esc(k):''}</b><p>${esc(tx)}</p></div>${ic('chevR','chev')}</div>`;
 }
+const FH=new Set();
 async function fillHoehe(){
  let ch=false;const h0=location.hash;
- for(const s of allStands()){const m=S.staende[s];if(!m||m.lat==null||m.hoehe!=null||m._hq)continue;m._hq=1;
+ for(const s of allStands()){const m=S.staende[s];if(!m||m.lat==null||m.hoehe!=null||m._hq||FH.has(m.lat+','+m.lon))continue;m._hq=1;FH.add(m.lat+','+m.lon);
   try{const w=await wetter(m.lat,m.lon);if(typeof w.d.elevation==='number'&&S.staende[s]===m){m.hoehe=Math.round(w.d.elevation);ch=true}}catch(e){}finally{delete m._hq}}
  if(ch){store();if(location.hash===h0&&!$('#sheet').open)render()}
 }
