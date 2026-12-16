@@ -97,14 +97,15 @@ html.nt .themebtn span{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opaci
 .archiv{opacity:.55}
 .btn{appearance:none;border:0;background:var(--brand);color:#fff;font:600 16px/1 var(--ff);padding:14px 18px;border-radius:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn svg.i{width:18px;height:18px}
+.btn:not(.ghost){min-height:48px;line-height:1.2}
 .btn.sec{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.btn.ghost{background:none;color:var(--honeyd);padding:8px 2px;font-weight:500}
+.btn.ghost{background:none;color:var(--honeyd);padding:8px 2px;font-weight:500;min-height:0}
 .btn.danger{background:var(--badl);color:var(--bad)}
 .btn.wide{width:100%}
 [data-theme=dark] .btn:not(.sec):not(.ghost):not(.danger){background:var(--honey);color:#1F1A14}
 .btn svg.i{flex:none}
 .navbar .btn.ghost svg.i{width:22px;height:22px}
-.card .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card .two .btn{padding:12px 10px;font-size:15px;min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}.two>.btn{min-width:0}.card .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card .two .btn{padding:12px 10px;font-size:15px;min-width:0}
 .navbar{display:flex;justify-content:space-between;align-items:center;height:44px}
 .back{display:inline-flex;align-items:center;gap:2px;color:var(--honeyd);font:500 17px var(--ff);cursor:pointer;background:none;border:0;padding:0;margin-left:-6px}
 .back svg.i{width:22px;height:22px}
@@ -147,8 +148,9 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.9,.3,1)}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 .sh{padding:6px 16px calc(env(safe-area-inset-bottom) + 18px)}
 .grab{width:36px;height:5px;border-radius:3px;background:#D6CFC5;margin:4px auto 6px}
-.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;position:sticky;top:0;background:var(--bg);z-index:2;padding:4px 0}
-.shh h3{font-size:17px}
+.shh{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:12px;position:sticky;top:0;background:var(--bg);z-index:2;padding:4px 0}
+.shh h3{font-size:17px;text-align:center;margin:0;overflow-wrap:anywhere}.shh>:first-child{justify-self:start}.shh>:last-child{justify-self:end}
+@media (min-width:980px){.grab{visibility:hidden;height:0;margin:0 0 6px}}
 .shh .btn.ghost[value=ok]{font-weight:700}
 .fld{background:var(--card);border-radius:14px;padding:2px 14px;margin-bottom:12px;box-shadow:var(--sh)}
 .fld label.l{display:block;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding-top:11px}
@@ -162,7 +164,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.9,.3,1)}
 .seg label{padding:8px 13px;border-radius:10px;background:var(--bg);font-size:15px;cursor:pointer;user-select:none;color:var(--ink2);transition:background .15s,color .15s}
 .seg input:checked+label{background:var(--brand);color:#fff;font-weight:600}
 .seg.g2,.seg.g3{display:grid;grid-template-columns:repeat(2,1fr)}.seg.g3{grid-template-columns:repeat(3,1fr)}
-.seg.g2 label,.seg.g3 label{text-align:center;padding:10px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.g2 label,.seg.g3 label{text-align:center;padding:10px 6px;line-height:1.2;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center}
 .sech{display:flex;align-items:center;gap:10px;margin:20px 4px 8px;font-size:17px;font-weight:700;color:var(--ink)}
 .sech .ti2{width:30px;height:30px;border-radius:9px}.sech .ti2 svg.i{width:17px;height:17px}
 [data-theme=dark] .seg input:checked+label{background:var(--honey);color:#1F1A14}
@@ -311,6 +313,21 @@ html.nt *,html.nt *::before,html.nt *::after{transition:none!important}
 .ft button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}.ft button svg.i{width:14px;height:14px}
 .fadd{aspect-ratio:1;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);font:600 12px var(--ff);cursor:pointer}
 .fthumbs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.fthumbs img{width:62px;height:62px;border-radius:10px;object-fit:cover;background:var(--bg);cursor:zoom-in;display:block}
+.jdet summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--honeyd);font:600 14.5px var(--ff);padding:12px 0 2px;cursor:pointer}.jdet summary::-webkit-details-marker{display:none}.jdet summary svg.i{width:17px;height:17px;transition:transform .2s}.jdet[open] summary svg.i{transform:rotate(180deg)}
+h1{font-size:clamp(24px,7.2vw,30px)}
+@media (min-width:640px) and (max-width:979px){main{max-width:720px}}
+@media (min-width:980px){
+ main{max-width:1180px;padding-left:28px;padding-right:28px}
+ #app.cols{column-count:2;column-gap:24px}
+ #app.cols>.shead{column-span:all}
+ #app.cols>.sec{break-inside:avoid;display:block;padding-top:1px}
+ #app.cols>.sec>h2:first-child{margin-top:14px}
+ #app.cols>.shead .kgrid{grid-template-columns:repeat(4,1fr)}
+ #app.cols>.shead .actions{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}#app.cols>.shead .actions .nil{display:none}
+ dialog{margin:auto;border-radius:20px;max-width:580px;max-height:88vh}
+ .fchips{margin-left:0;margin-right:0;padding:0}
+}
+.morebtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;background:var(--card);box-shadow:var(--sh);color:var(--honeyd);font:600 15px var(--ff);padding:13px;border-radius:var(--r);margin:-4px 0 12px;cursor:pointer}.morebtn svg.i{width:18px;height:18px}
 .fview{width:100%;min-height:120px;border-radius:14px;display:block;margin-bottom:10px;background:var(--bg)}
 .gsig{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.35;border-radius:12px;padding:9px 11px;margin:8px 0 2px}.gsig svg.i{width:17px;height:17px;flex:none;margin-top:1px}
 .gsig.ok{background:var(--okl);color:var(--ok)}.gsig.warn{background:var(--warnl);color:var(--warn)}
@@ -623,6 +640,7 @@ const IC={
  listcheck:'<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>',
  tag:'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
  store:'<path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/>',
+ chevD:'<path d="m6 9 6 6 6-6"/>',chevU:'<path d="m18 15-6-6-6 6"/>',
  camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
  weight:'<circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/>',
  flower:'<circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5V9"/><path d="M7.5 12H9"/><path d="M16.5 12H15"/><path d="M12 16.5V15"/><path d="m8 8 1.88 1.88"/><path d="M14.12 9.88 16 8"/><path d="m8 16 1.88-1.88"/><path d="M14.12 14.12 16 16"/>',
@@ -795,14 +813,14 @@ function viewVolk(id){
  const WG=PM('waage')&&!v.aufgeloest?gewCard(v):'';
  const AN=`${L.length||WG?`<h2>Auswertung</h2>${WG}${L.length?spark(L)+jahrCard(v,L):''}`:''}${famCard(v)}${v.stand&&!v.aufgeloest?wxCard(v.stand):''}`;
  if(!L.length)return h+`<div class="card empty"><div class="ei">${ic('note')}</div><h3>Noch keine Einträge</h3>Starte mit einer Durchsicht.</div>`+AN;
- if(SK.id!==id)SK={q:'',typ:'alle',asc:false,id};
+ if(SK.id!==id)SK={q:'',typ:'alle',asc:false,id,all:false};
  const typs=Object.keys(TYP).filter(t=>L.some(e=>e.typ===t));
  h+=`<div class="tools"><label class="search">${ic('search')}<input id="skq" type="search" placeholder="Stockkarte durchsuchen" value="${esc(SK.q)}" autocomplete="off"></label><button class="sortb" data-act="sksort">${ic(SK.asc?'sortUp':'sort')}${SK.asc?'Älteste':'Neueste'}</button></div>
  <div class="fchips">${['alle',...typs].map(t=>`<button data-act="sktyp" data-t="${t}" class="${SK.typ===t?'on':''}">${t==='alle'?'Alle':`<i style="background:${TYP[t].c}"></i>${TYP[t].l}`}</button>`).join('')}</div><div id="tl"></div>`+AN;
  return h;
 }
 /* ---------- Suche ---------- */
-let SK={q:'',typ:'alle',asc:false,id:null},GQ='';
+let SK={q:'',typ:'alle',asc:false,id:null,all:false},GQ='';const SKN=4;
 const terms=q=>q.toLowerCase().split(/\s+/).filter(Boolean);
 function entryText(e){const[t,s]=evText(e);return [t,s,e.notiz,fmt(e.datum),fmtL(e.datum),e.datum,e.voelker.map((i,k)=>volkName(i,e,k)).join(' '),e.charge,e.quelle,e.anwender,e.tierarzt].filter(Boolean).join(' ').toLowerCase()}
 const hit=(txt,t)=>t.every(w=>txt.includes(w));
@@ -823,7 +841,8 @@ function fillTL(){
  const t=terms(SK.q);if(t.length)L=L.filter(e=>hit(entryText(e),t));
  if(SK.asc)L=L.slice().reverse();
  $('#skc').textContent=L.length===all?`${all} Einträge`:`${L.length} von ${all}`;
- box.innerHTML=L.length?'<div class="card tl">'+L.map(e=>evRow(e,t)).join('')+'</div>':`<div class="card empty"><div class="ei">${ic('search')}</div><h3>Nichts gefunden</h3>Andere Suchbegriffe oder Filter probieren.</div>`;
+ const cut=!SK.all&&!t.length&&L.length>SKN+1,LS=cut?L.slice(0,SKN):L;
+ box.innerHTML=L.length?'<div class="card tl">'+LS.map(e=>evRow(e,t)).join('')+'</div>'+(cut?`<button class="morebtn" data-act="skAll">${ic('chevD')}Alle ${L.length} Einträge anzeigen</button>`:!t.length&&SK.all&&L.length>SKN+1?`<button class="morebtn" data-act="skAll">${ic('chevU')}Weniger anzeigen</button>`:''):`<div class="card empty"><div class="ei">${ic('search')}</div><h3>Nichts gefunden</h3>Andere Suchbegriffe oder Filter probieren.</div>`;
 }
 function viewSuche(){
  return `<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Waben<b>Werk</b></span></div></div><h1>Suche</h1><p class="sub">Völker, Einträge, Mittel, Chargen und Notizen</p>
@@ -1282,7 +1301,7 @@ function jahrCard(v,L){
  const K=(n,l)=>`<div><b>${n}</b><span>${l}</span></div>`;
  return `<div class="card chart"><div class="row"><h3>Jahresübersicht</h3><div class="ynav"><button data-act="yv" data-id="${v.id}" data-y="${years[i-1]??''}" ${i>0?'':'disabled'} aria-label="Vorjahr">${ic('chevL')}</button><b>${y}</b><button data-act="yv" data-id="${v.id}" data-y="${years[i+1]??''}" ${i<years.length-1?'':'disabled'} aria-label="Folgejahr">${ic('chevR')}</button></div></div>
  ${E.length?`<div class="jk">${K(cnt('durchsicht'),cnt('durchsicht')===1?'Durchsicht':'Durchsichten')}${K(cnt('behandlung'),cnt('behandlung')===1?'Behandlung':'Behandlungen')}${K(n1(kg('ernte'))+'<small> kg</small>','Honig')}${K(n1(kg('fuetterung'))+'<small> kg</small>','Futter')}</div>
- ${barsH}<div class="jms">${rows}</div>`:`<p class="small" style="margin:10px 0 2px">Keine Einträge in ${y}.</p>`}</div>`;
+ ${barsH}<details class="jdet"><summary>${ic('chevD')}Monate im Detail</summary><div class="jms">${rows}</div></details>`:`<p class="small" style="margin:10px 0 2px">Keine Einträge in ${y}.</p>`}</div>`;
 }
 
 /* ---------- 6. Völker-Vergleich ---------- */
@@ -1968,6 +1987,15 @@ function einfAll(){
  $('#sf').querySelectorAll('[data-act=einf]').forEach(el=>el.addEventListener('click',()=>$('#sheet').close(),true));
 }
 
+/* ---------- Breitbild: Abschnitte in Spalten ---------- */
+const WIDE=matchMedia('(min-width:980px)');
+function sectionize(h){const app=$('#app'),ok=WIDE.matches&&!/^#\/(buch|suche)/.test(h);app.classList.toggle('cols',ok);if(!ok)return;
+ const kids=[...app.children];if(!kids.some(k=>k.tagName==='H2'))return;
+ let cur=document.createElement('div');cur.className='shead';const out=[cur];
+ for(const k of kids){if(k.tagName==='H2'){cur=document.createElement('section');cur.className='sec';out.push(cur)}cur.appendChild(k)}
+ app.replaceChildren(...out.filter(x=>x.childNodes.length))}
+WIDE.addEventListener?.('change',()=>render());
+
 /* ---------- Router & Events ---------- */
 function render(){
  const h=location.hash||'#/';let html,tab='home';
@@ -1983,7 +2011,7 @@ function render(){
  else if(h==='#/waben')html=viewWaben();
  else if(h==='#/profil'){html=viewProfil();tab='mehr'}
  else html=viewHome();
- $('#app').innerHTML=html;
+ $('#app').innerHTML=html;sectionize(h);
  document.querySelectorAll('nav.tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.tab===tab);if(a.dataset.tab==='honig')a.hidden=!S.cfg.honig});
  if(h.startsWith('#/volk/')&&$('#tl')){fillTL();$('#skq').oninput=e=>{SK.q=e.target.value;fillTL()}}
  fillWx();if(h==='#/staende')fillMap();if(h==='#/tracht'||h==='#/'||h==='')fillHoehe();
@@ -2022,6 +2050,7 @@ document.addEventListener('click',ev=>{
  else if(a==='print')window.print();
  else if(a==='bj'){BJ=el.dataset.y;render()}
  else if(a==='sktyp'){SK.typ=el.dataset.t;document.querySelectorAll('.fchips button').forEach(b=>b.classList.toggle('on',b===el));fillTL()}
+ else if(a==='skAll'){const was=SK.all;SK.all=!SK.all;fillTL();if(was)$('#skc')?.closest('h2')?.scrollIntoView({block:'start',behavior:'smooth'})}
  else if(a==='sksort'){SK.asc=!SK.asc;el.innerHTML=ic(SK.asc?'sortUp':'sort')+(SK.asc?'Älteste':'Neueste');fillTL()}
  else if(a==='gqset'){GQ=el.dataset.q;$('#gq').value=GQ;fillSearch()}
  else if(a==='csv'){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['Datum','Arzneimittel','Charge','Menge','Einheit','Völker','Bezugsquelle','Dauer (Tage)','Wartezeit (Tage)','Tierarzt','Anwender']].concat(behRows().map(e=>[e.datum,e.mittel,e.charge,e.menge,e.einheit,e.voelker.map((i,k)=>volkName(i,e,k)).join(', '),e.quelle,e.dauer??'',e.wartezeit??0,e.tierarzt,e.anwender]));download(`bestandsbuch-${today()}.csv`,'﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv')}
