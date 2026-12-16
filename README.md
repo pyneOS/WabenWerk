@@ -29,6 +29,8 @@ Offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbs-Imker. Kein Konto, ke
 - **Material-Lager** – Zargen, Rähmchen, Mittelwände, Gläser … mit Mindestmenge und Warnung, Gläser/Deckel werden beim Abfüllen abgebucht
 - **Volk-Steckbrief** – schöne Karte als Bild zum Teilen
 - **Verkaufsbuch** – Verkäufe mit Lagerbestand, Umsatz pro Jahr und CSV-Export
+- **Trachtkalender** – was blüht wann am Stand, angepasst an Breitengrad und Höhe; lernt aus deinen Beobachtungen
+- **Mein Imkerstil** – Funktionen, Durchsicht-Felder (z. B. Weiselzellen, Gewicht, Pollen), Varroa-Methoden, eigene Behandlungsmittel, Futterarten und Honigsorten ein- und ausblenden
 - Hell-/Dunkelmodus
 
 ## Status
