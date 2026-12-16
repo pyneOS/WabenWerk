@@ -31,6 +31,9 @@ Offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbs-Imker. Kein Konto, ke
 - **Verkaufsbuch** – Verkäufe mit Lagerbestand, Umsatz pro Jahr und CSV-Export
 - **Beuten & Waben** – Beuten und Zargen im Einsatz, Wabenlager (Mittelwände, Leer-, Futter-, Altwaben, Wachs) mit automatischer Buchung, Wabenerneuerung pro Volk, Wachsmotten-Erinnerung
 - **Stockwaage** – Gewichtskurve pro Volk mit Ernte- und Fütterungsmarken, manueller Eintrag und CSV-Import
+- **Tracht-Erkennung** – erkennt aus der Gewichtskurve Tracht (mit Hinweis „Honigraum geben?“) und Trachtlücken
+- **Einfütterungs-Rechner** – Futtervorrat aus Gewicht und Leergewicht, fehlende Futtermenge, Übersicht aller Völker
+- **Fotos zur Durchsicht** – Fotos an Durchsicht, Varroa-Kontrolle und Notiz, lokal gespeichert und in der Sicherung enthalten
 - **Trachtkalender** – was blüht wann am Stand, angepasst an Breitengrad und Höhe; lernt aus deinen Beobachtungen
 - **Mein Imkerstil** – Funktionen, Durchsicht-Felder (z. B. Weiselzellen, Gewicht, Pollen), Varroa-Methoden, eigene Behandlungsmittel, Futterarten und Honigsorten ein- und ausblenden
 - Hell-/Dunkelmodus

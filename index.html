@@ -306,6 +306,17 @@ html.nt *,html.nt *::before,html.nt *::after{transition:none!important}
 .pfl input:checked+label{background:color-mix(in srgb,var(--honey) 16%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--honey) 55%,transparent);color:var(--ink)}
 .bloom{display:flex;align-items:center;gap:12px;cursor:pointer}
 .bloom .t{flex:1;min-width:0}.bloom .t b{display:block}.bloom .t p{margin:2px 0 0;font-size:13.5px;color:var(--ink2)}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px 0 2px}
+.ft{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--bg)}.ft img{width:100%;height:100%;object-fit:cover;display:block}
+.ft button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}.ft button svg.i{width:14px;height:14px}
+.fadd{aspect-ratio:1;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);font:600 12px var(--ff);cursor:pointer}
+.fthumbs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.fthumbs img{width:62px;height:62px;border-radius:10px;object-fit:cover;background:var(--bg);cursor:zoom-in;display:block}
+.fview{width:100%;min-height:120px;border-radius:14px;display:block;margin-bottom:10px;background:var(--bg)}
+.gsig{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.35;border-radius:12px;padding:9px 11px;margin:8px 0 2px}.gsig svg.i{width:17px;height:17px;flex:none;margin-top:1px}
+.gsig.ok{background:var(--okl);color:var(--ok)}.gsig.warn{background:var(--warnl);color:var(--warn)}
+.einf h3{display:flex;align-items:center;gap:6px}.einf h3 svg.i{width:18px;height:18px;color:#C77A12}
+.ebar{height:10px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:10px}.ebar i{display:block;height:100%;background:#C77A12;border-radius:99px}
+.eres{margin:0 0 12px}
 .gwk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.gwk>div{background:var(--bg);border-radius:12px;padding:8px 10px}.gwk span{display:block;font-size:11.5px;color:var(--mute);font-weight:600}.gwk b{font-size:16px}.gwk small{display:block;font-size:11px;color:var(--mute)}
 .fchips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}
 .fchips::-webkit-scrollbar{display:none}
@@ -549,6 +560,7 @@ function status(v){
   if(lv!=='ok'&&L.some(e=>e.typ==='behandlung'&&e.datum>=va.datum))chips.push(['ok','Varroa behandelt']);
   else chips.push([lv,lv==='bad'?'Varroa: behandeln':lv==='warn'?'Varroa: beobachten':'Varroa ok'])}
  if(v.qjahr&&new Date().getFullYear()-v.qjahr>=3)chips.push(['warn','Königin '+(new Date().getFullYear()-v.qjahr)+' J.']);
+ const ts=trachtSignal(v);if(ts)chips.push(ts.k==='sinkt'?['warn','Gewicht sinkt']:hrFehlt(v)?['warn','Tracht läuft – Honigraum?']:['ok',ts.k==='stark'?'Starke Tracht':'Tracht läuft']);
  return chips;
 }
 const aktiv=()=>S.voelker.filter(v=>!v.aufgeloest);
@@ -611,6 +623,7 @@ const IC={
  listcheck:'<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>',
  tag:'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
  store:'<path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/>',
+ camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
  weight:'<circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/>',
  flower:'<circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5V9"/><path d="M7.5 12H9"/><path d="M16.5 12H15"/><path d="M12 16.5V15"/><path d="m8 8 1.88 1.88"/><path d="M14.12 9.88 16 8"/><path d="m8 16 1.88-1.88"/><path d="M14.12 14.12 16 16"/>',
  hive:'<path d="M3.5 9 6 4h12l2.5 5z"/><rect x="4" y="9" width="16" height="11.5" rx="1.5"/><path d="M4 14.5h16"/><path d="M10 20.5v-1.5a2 2 0 0 1 4 0v1.5"/>',
@@ -685,7 +698,7 @@ function viewHome(){
   (S.cfg.remind==='calendar'?`<button class="linkb" data-act="ics">${ic('cal')}Termine in den Kalender übernehmen</button>`:S.cfg.remind==='notify'?`<button class="linkb" data-act="go" data-to="#/mehr" style="color:var(--mute)">${ic('bell')}Benachrichtigungen sind an</button>`:`<button class="linkb" data-act="go" data-to="#/mehr">${ic('bell')}Erinnerungen einrichten</button>`);
  {const wst=allStands().find(s=>S.staende[s]?.lat!=null&&standVoelker(s).length)||allStands().find(s=>standVoelker(s).length);const W=wxCard(wst),B=bloomCard(wst);if(W||B||TIP)h+=`<h2>Wetter & Saison</h2>`+W+B+TIP}
  const LR=(act,icon,c,t,sub)=>`<div class="lrow" data-act="${act}"><span class="ti2" style="${tint(c)}">${ic(icon)}</span><span class="t">${t}${sub?`<small class="small" style="display:block">${sub}</small>`:''}</span>${ic('chevR','chev')}</div>`;
- h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#2557C9','Völker vergleichen','Ertrag, Sanftmut, Varroa, Schwarmneigung').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${PM('tracht')?LR('go','flower','#D9822B','Trachtkalender','Was blüht wann an deinem Stand').replace('data-act="go"','data-act="go" data-to="#/tracht"'):''}${LR('go','map','#2F7D4F','Bienenstände & Karte','Standorte, Trachten'+(PM('wanderung')?', Wanderung':'')).replace('data-act="go"','data-act="go" data-to="#/staende"')}${PM('waben')?LR('go','comb','#D9622B','Beuten & Waben',wabenSub()).replace('data-act="go"','data-act="go" data-to="#/waben"'):''}${PM('material')?LR('go','package','#0F7C74','Material-Lager',S.material.length?`${S.material.length} Artikel${matLow().length?' · '+matLow().length+' knapp':''}`:'Zargen, Rähmchen, Gläser …').replace('data-act="go"','data-act="go" data-to="#/material"'):''}${PM('qr')?LR('labels','qr','#78716C','QR-Etiketten drucken','Für alle Beuten'):''}</div>`;
+ h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#2557C9','Völker vergleichen','Ertrag, Sanftmut, Varroa, Schwarmneigung').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${PM('tracht')?LR('go','flower','#D9822B','Trachtkalender','Was blüht wann an deinem Stand').replace('data-act="go"','data-act="go" data-to="#/tracht"'):''}${LR('go','map','#2F7D4F','Bienenstände & Karte','Standorte, Trachten'+(PM('wanderung')?', Wanderung':'')).replace('data-act="go"','data-act="go" data-to="#/staende"')}${einfZeit()?LR('einfAll','drop','#C77A12','Einfütterung','Futtervorrat aller Völker'):''}${PM('waben')?LR('go','comb','#D9622B','Beuten & Waben',wabenSub()).replace('data-act="go"','data-act="go" data-to="#/waben"'):''}${PM('material')?LR('go','package','#0F7C74','Material-Lager',S.material.length?`${S.material.length} Artikel${matLow().length?' · '+matLow().length+' knapp':''}`:'Zargen, Rähmchen, Gläser …').replace('data-act="go"','data-act="go" data-to="#/material"'):''}${PM('qr')?LR('labels','qr','#78716C','QR-Etiketten drucken','Für alle Beuten'):''}</div>`;
  const arch=S.voelker.filter(v=>v.aufgeloest);
  if(arch.length)h+=`<h2>Archiv</h2><div class="group">`+arch.map(v=>`<div class="rowi archiv" data-act="open" data-id="${v.id}"><div class="tile">${ic('archive')}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">aufgelöst am ${fmt(v.aufgeloest)}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
  return h;
@@ -777,7 +790,7 @@ function viewVolk(id){
  ${cs.length?`<div style="margin:0 0 12px">${pillsHtml(cs)}</div>`:''}
  ${v.notiz?`<p class="small" style="margin:-2px 4px 14px">${esc(v.notiz)}</p>`:''}
  <button class="cta" data-act="quick" data-id="${id}"><span class="lead">${ic('search')}</span><span class="tx">Durchsicht starten<small>${ds?'Letzte '+(daysSince(ds.datum)<=0?'heute':daysSince(ds.datum)===1?'gestern':'vor '+daysSince(ds.datum)+' Tagen'):'Noch keine Durchsicht erfasst'}</small></span>${ic('arrowc','arr')}</button>
- ${zuchtCard(v)}${(()=>{const A=acts(),c=A.length<=4?4:A.length<=6||A.length===9?3:4,pad=(c-A.length%c)%c;return `<div class="actions n${A.length}">${A.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${'<span class="act nil"></span>'.repeat(pad)}</div>`})()}
+ ${zuchtCard(v)}${einfCard(v)}${(()=>{const A=acts(),c=A.length<=4?4:A.length<=6||A.length===9?3:4,pad=(c-A.length%c)%c;return `<div class="actions n${A.length}">${A.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${'<span class="act nil"></span>'.repeat(pad)}</div>`})()}
  <h2>Stockkarte <span id="skc"></span></h2>`;
  const WG=PM('waage')&&!v.aufgeloest?gewCard(v):'';
  const AN=`${L.length||WG?`<h2>Auswertung</h2>${WG}${L.length?spark(L)+jahrCard(v,L):''}`:''}${famCard(v)}${v.stand&&!v.aufgeloest?wxCard(v.stand):''}`;
@@ -802,7 +815,7 @@ function dsTags(e){const T=[];const P=(k,x)=>T.push([k,x]);
  if(e.waben)P('',e.waben+' Waben');if(e.hr)P('',e.hr+(e.hr===1?' Honigraum':' Honigräume'));
  if(e.sanft)P(e.sanft>=3?'warn':'',SANFT[e.sanft]);if(e.futter)P(e.futter==='knapp'?'warn':'',FUTTER[e.futter]);if(e.pollen)P(e.pollen==='wenig'?'warn':'',POLLEN[e.pollen]);if(e.gewicht)P('',n1(e.gewicht)+' kg');return T}
 function evRow(e,t=[],showVolk){const[ti,s]=evText(e);const lv=e.typ==='varroa'?varroaLevel(e):'';
- return `<div class="ev" data-act="edit" data-eid="${e.id}">${tIcon(e.typ)}<div class="bd"><div class="dt">${fmtL(e.datum)}${showVolk?' · '+hl(e.voelker.map((i,k)=>volkName(i,e,k)).join(', '),t):e.voelker.length>1?' · '+e.voelker.length+' Völker':''}</div><div class="tx"><b>${ti}</b>${lv?` <span class="pill ${lv}" style="font-size:11px;padding:1px 8px 1px 7px">${lv==='bad'?'hoch':lv==='warn'?'mittel':'niedrig'}</span>`:''}${e.typ==='durchsicht'?(()=>{const T=dsTags(e);return T.length?`<div class="dtags">${T.map(([k,x])=>`<span class="pill ${k}">${hl(x,t)}</span>`).join('')}</div>`:''})():s?'<br>'+hl(s,t):''}</div>${e.notiz?`<div class="nt">${hl(e.notiz,t)}</div>`:''}</div>${showVolk?'':`<button class="x noprint" data-act="del" data-eid="${e.id}" aria-label="Eintrag löschen">${ic('x')}</button>`}</div>`}
+ return `<div class="ev" data-act="edit" data-eid="${e.id}">${tIcon(e.typ)}<div class="bd"><div class="dt">${fmtL(e.datum)}${showVolk?' · '+hl(e.voelker.map((i,k)=>volkName(i,e,k)).join(', '),t):e.voelker.length>1?' · '+e.voelker.length+' Völker':''}</div><div class="tx"><b>${ti}</b>${lv?` <span class="pill ${lv}" style="font-size:11px;padding:1px 8px 1px 7px">${lv==='bad'?'hoch':lv==='warn'?'mittel':'niedrig'}</span>`:''}${e.typ==='durchsicht'?(()=>{const T=dsTags(e);return T.length?`<div class="dtags">${T.map(([k,x])=>`<span class="pill ${k}">${hl(x,t)}</span>`).join('')}</div>`:''})():s?'<br>'+hl(s,t):''}</div>${e.notiz?`<div class="nt">${hl(e.notiz,t)}</div>`:''}${e.fotos?.length?`<div class="fthumbs">${e.fotos.map(f=>`<img data-foto="${f}" data-act="foto" data-eid="${e.id}" alt="Foto">`).join('')}</div>`:''}</div>${showVolk?'':`<button class="x noprint" data-act="del" data-eid="${e.id}" aria-label="Eintrag löschen">${ic('x')}</button>`}</div>`}
 function fillTL(){
  const box=$('#tl');if(!box)return;
  let L=volkLog(SK.id);const all=L.length;
@@ -893,13 +906,14 @@ function volkForm(v){
  sheet(v?'Volk bearbeiten':'Neues Volk',`
   <div class="fld"><label class="l">Name / Nummer</label><input type="text" name="name" value="${esc(v?.name||'Volk '+(S.voelker.length+1))}" required></div>
   <div class="fld"><label class="l">Bienenstand</label><input type="text" name="stand" list="stands" value="${esc(v?.stand||stands[0]||'')}" placeholder="z. B. Garten"><datalist id="stands">${stands.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
-  <div class="fld"><div class="two"><div><label class="l">Beute</label><input type="text" name="beute" list="beutl" value="${esc(v?.beute||'')}" placeholder="z. B. Zander"><datalist id="beutl">${[...new Set(['Zander','Deutsch Normalmaß','Dadant','Langstroth','Segeberger',...S.voelker.map(x=>x.beute).filter(Boolean)])].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div><div><label class="l">Bruträume (Zargen)</label><input type="number" name="br" min="0" max="4" inputmode="numeric" value="${v?.br??''}" placeholder="z. B. 2"></div></div></div>
+  <div class="fld"><div class="two"><div><label class="l">Beute</label><input type="text" name="beute" list="beutl" value="${esc(v?.beute||'')}" placeholder="z. B. Zander"><datalist id="beutl">${[...new Set(['Zander','Deutsch Normalmaß','Dadant','Langstroth','Segeberger',...S.voelker.map(x=>x.beute).filter(Boolean)])].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div><div><label class="l">Bruträume (Zargen)</label><input type="number" name="br" min="0" max="4" inputmode="numeric" value="${v?.br??''}" placeholder="z. B. 2"></div></div>
+   <label class="l">Leergewicht Beute (kg)</label><input type="text" name="tara" inputmode="decimal" value="${v?.tara!=null?String(v.tara).replace('.',','):''}" placeholder="für Futtervorrat aus dem Gewicht, z. B. 22"></div>
   <div class="fld"><label class="l">Königin – Jahrgang</label>${seg('qjahr',[[y,y],[y-1,y-1],[y-2,y-2],[y-3,y-3],...(v?.qjahr&&v.qjahr<y-3?[[v.qjahr,v.qjahr]]:[]),['','unbekannt']],v?v.qjahr??'':y)}</div>
   <div class="fld"><label class="l">Herkunft</label>${segG(3,'herkunft',[['ableger','Ableger'],['schwarm','Schwarm'],['kauf','Gekauft']],v?.herkunft||'')}
    <label class="l">Muttervolk (optional)</label><select name="mutter"><option value="">–</option>${S.voelker.filter(x=>x!==v).map(x=>`<option value="${x.id}" ${v?.mutter===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
   <div class="fld"><label class="l">Notiz</label><textarea name="notiz" placeholder="Herkunft, Rasse, Besonderheiten">${esc(v?.notiz||'')}</textarea></div>
   ${v?(v.aufgeloest?`<div style="display:grid;gap:8px"><button type="button" class="btn sec wide" id="reVolk">Wieder aktivieren</button><button type="button" class="btn danger wide" id="delVolk">Endgültig löschen</button></div>`:`<button type="button" class="btn danger wide" id="arVolk">Volk auflösen</button><p class="hint" style="margin-top:8px">Aufgelöste Völker bleiben im Archiv, damit Bestandsbuch und Stockkarte erhalten bleiben.</p>`):''}`,d=>{
-  const o={name:d.name.trim(),stand:d.stand.trim(),beute:d.beute.trim(),br:num(d.br),qjahr:d.qjahr?+d.qjahr:null,notiz:d.notiz.trim(),herkunft:d.herkunft||'',mutter:d.mutter||''};if(!v&&(o.herkunft==='ableger'||o.herkunft==='schwarm'))o.gebildet=today();
+  const o={name:d.name.trim(),stand:d.stand.trim(),beute:d.beute.trim(),br:num(d.br),tara:num(d.tara),qjahr:d.qjahr?+d.qjahr:null,notiz:d.notiz.trim(),herkunft:d.herkunft||'',mutter:d.mutter||''};if(!v&&(o.herkunft==='ableger'||o.herkunft==='schwarm'))o.gebildet=today();
   if(v)Object.assign(v,o);else{const n={id:uid(),...o};S.voelker.push(n);location.hash='#/volk/'+n.id}
   save();toast(v?'Gespeichert':'Volk angelegt');
  });
@@ -931,7 +945,7 @@ function addForm(typ,vid,old,quick,tour){
    +(st?`<div class="fld qsteps">${st}</div>`:'')
    +(DSO('pollen')?`<div class="fld"><label class="l">Pollen</label>${B('pollen',3,'pollen',[['wenig','Wenig'],['mittel','Mittel'],['viel','Viel']],'')}</div>`:'')
    +(DSO('sanft')||DSO('futter')?`<div class="fld">${DSO('sanft')?`<label class="l">Sanftmut</label>${B('sanft',2,'sanft',[[1,'Sehr sanft'],[2,'Sanft'],[3,'Nervös'],[4,'Stechlustig']],'')}`:''}${DSO('futter')?`<label class="l">Futter</label>${B('futter',3,'futter',[['knapp','Knapp'],['ok','Ok'],['reich','Reichlich']],'')}`:''}</div>`:'')
-   +(DSO('gewicht')?`<div class="fld"><label class="l">Gewicht (kg)</label><input type="text" name="gewicht" inputmode="decimal" placeholder="z. B. 32,5"></div>`:'')})()}`+noteF()+(tour?`<div class="tnav"><button type="button" class="btn sec" id="tSkip">Überspringen</button><button class="btn" value="ok">${tour.i+1<tour.q.length?'Speichern & weiter':'Speichern & fertig'}${ic('chevR')}</button></div>`:'')}
+   +(DSO('gewicht')?`<div class="fld"><label class="l">Gewicht (kg)</label><input type="text" name="gewicht" inputmode="decimal" placeholder="z. B. 32,5"></div>`:'')})()}`+noteF()+fotoF()+(tour?`<div class="tnav"><button type="button" class="btn sec" id="tSkip">Überspringen</button><button class="btn" value="ok">${tour.i+1<tour.q.length?'Speichern & weiter':'Speichern & fertig'}${ic('chevR')}</button></div>`:'')}
  else if(typ==='ableger'&&!old){title='Ableger bilden';body=dateF()+`<div class="card small" style="margin-bottom:12px">Aus <b style="color:var(--ink)">${esc(MV.name)}</b> wird ein neues Volk angelegt und im Stammbaum verknüpft.</div>
   <div class="fld"><label class="l">Name des Ablegers</label><input type="text" name="name" value="Volk ${S.voelker.length+1}" required>${standF(MV.stand)}</div>
   <div class="fld"><div class="two"><div><label class="l">Brutwaben</label><input type="number" name="brutw" min="0" inputmode="numeric" placeholder="z. B. 2"></div><div><label class="l">Futterwaben</label><input type="number" name="futterw" min="0" inputmode="numeric" placeholder="z. B. 1"></div></div>
@@ -952,11 +966,11 @@ function addForm(typ,vid,old,quick,tour){
    const NUM=(n,l,mx,ph)=>DSO(n)&&`<label class="l">${l}</label><input type="number" name="${n}" min="0" max="${mx}" inputmode="numeric" placeholder="${ph}">`;
    return sec('crown','#C77A12',DSO('weisel')||!DSO('koenigin')?'Königin & Weisel':'Königin',[DSO('koenigin')&&`<label class="l">Königin gesehen</label>${segG(2,'koenigin',[['ja','Ja'],['nein','Nein']],'')}`,DSO('weisel')&&`<label class="l">Weiselzellen</label>${segG(2,'weisel',[['keine','Keine'],['napf','Spielnäpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}`])
    +sec('comb','#D9622B','Brut',[two(DSO('stifte')&&`<label class="l">Stifte (Eier)</label>${segG(2,'stifte',[['ja','Ja'],['nein','Nein']],'')}`,NUM('brutw','Brutwaben',20,'z. B. 5')),DSO('brut')&&`<label class="l">Brutbild</label>${segG(2,'brut',[['geschlossen','Geschlossen'],['lueckig','Lückig'],['keine','Keine Brut'],['buckel','Buckelbrut']],'')}`,DSO('drohn')&&`<label class="l">Drohnenrahmen</label>${segG(2,'drohn',[['eingehaengt','Eingehängt'],['geschnitten','Geschnitten']],'')}`])
-   +sec('hive','#2F7D4F','Volk & Futter',[two(NUM('waben','Besetzte Waben',40,'z. B. 8'),NUM('hr','Honigräume',5,'0')),DSO('pollen')&&`<label class="l">Pollen</label>${segG(3,'pollen',[['wenig','Wenig'],['mittel','Mittel'],['viel','Viel']],'')}`,DSO('sanft')&&`<label class="l">Sanftmut</label>${segG(2,'sanft',[[1,'Sehr sanft'],[2,'Sanft'],[3,'Nervös'],[4,'Stechlustig']],'')}`,DSO('futter')&&`<label class="l">Futter</label>${segG(3,'futter',[['knapp','Knapp'],['ok','Ok'],['reich','Reichlich']],'')}`,DSO('gewicht')&&`<label class="l">Gewicht (kg)</label><input type="text" name="gewicht" inputmode="decimal" placeholder="z. B. 32,5">`])})()}`+noteF()}
+   +sec('hive','#2F7D4F','Volk & Futter',[two(NUM('waben','Besetzte Waben',40,'z. B. 8'),NUM('hr','Honigräume',5,'0')),DSO('pollen')&&`<label class="l">Pollen</label>${segG(3,'pollen',[['wenig','Wenig'],['mittel','Mittel'],['viel','Viel']],'')}`,DSO('sanft')&&`<label class="l">Sanftmut</label>${segG(2,'sanft',[[1,'Sehr sanft'],[2,'Sanft'],[3,'Nervös'],[4,'Stechlustig']],'')}`,DSO('futter')&&`<label class="l">Futter</label>${segG(3,'futter',[['knapp','Knapp'],['ok','Ok'],['reich','Reichlich']],'')}`,DSO('gewicht')&&`<label class="l">Gewicht (kg)</label><input type="text" name="gewicht" inputmode="decimal" placeholder="z. B. 32,5">`])})()}`+noteF()+fotoF()}
  else if(typ==='varroa'){title='Varroa-Kontrolle';body=dateF()+`
   ${(()=>{const M=[['gemuell','Gemüllwindel'],['auswaschung','Auswaschung'],['puder','Puderzucker']].filter(x=>prof().va[x[0]]||old?.methode===x[0]);const M2=M.length?M:[['gemuell','Gemüllwindel']];return `<div class="fld"${M2.length===1?' hidden':''}><label class="l">Methode</label>${seg('methode',M2,M2[0][0]).replace('class="seg"','class="seg" data-show="methode"')}</div>`})()}
   <div class="fld" data-when="gemuell"><div class="two"><div><label class="l">Gezählte Milben</label><input type="number" name="milben" min="0" inputmode="numeric" placeholder="z. B. 21"></div><div><label class="l">Tage Windel</label><input type="number" name="tage" min="1" value="3" inputmode="numeric"></div></div></div>
-  <div class="fld" data-when="auswaschung puder"><div class="two"><div><label class="l">Milben</label><input type="number" name="milben2" min="0" inputmode="numeric" placeholder="z. B. 6"></div><div><label class="l">Bienen (≈ 300 = 50 g)</label><input type="number" name="bienen" min="1" value="300" inputmode="numeric"></div></div></div>`+noteF()}
+  <div class="fld" data-when="auswaschung puder"><div class="two"><div><label class="l">Milben</label><input type="number" name="milben2" min="0" inputmode="numeric" placeholder="z. B. 6"></div><div><label class="l">Bienen (≈ 300 = 50 g)</label><input type="number" name="bienen" min="1" value="300" inputmode="numeric"></div></div></div>`+noteF()+fotoF()}
  else if(typ==='behandlung'){title='Behandlung';body=dateF()+volkChecks()+`
   <div class="fld"><label class="l">Tierarzneimittel</label><select name="mittel">${meineMittel().map(m=>`<option data-e="${esc(m.e||'')}">${esc(m.n)}</option>`).join('')}<option data-e="">Anderes</option></select>
   <div class="two"><div><label class="l">Menge je Volk</label><input type="text" name="menge" inputmode="decimal" placeholder="z. B. 130"></div><div><label class="l">Einheit</label><select name="einheit"><option>ml</option><option>g</option><option>Stück</option><option>Tabletten</option></select></div></div>
@@ -972,7 +986,7 @@ function addForm(typ,vid,old,quick,tour){
   <div class="fld"><label class="checkrow"><input type="checkbox" name="lager" value="1" ${old&&!old.lager?'':'checked'}> Wabenlager automatisch buchen</label></div>
   <p class="hint">Mittelwände zählen zur Wabenerneuerung des Volks (Ziel: etwa ein Drittel der Waben pro Jahr).</p>`+noteF()}
  else if(typ==='wanderung'){title='Wanderung';body=dateF()+`<div class="card small" style="margin-bottom:14px">${esc(evText(old).join(': '))}<br>${old.voelker.map((i,k)=>esc(volkName(i,old,k))).join(', ')}</div><div class="fld"><label class="checkrow"><input type="checkbox" name="zeugnis" value="1" ${old.zeugnis?'checked':''}> Gesundheitsbescheinigung liegt vor</label></div>`+noteF()}
- else{title='Notiz';body=dateF()+`<div class="fld"><label class="l">Notiz</label><textarea name="notiz" required placeholder="z. B. Ableger gebildet, Schwarm eingefangen"></textarea></div>`}
+ else{title='Notiz';body=dateF()+`<div class="fld"><label class="l">Notiz</label><textarea name="notiz" required placeholder="z. B. Ableger gebildet, Schwarm eingefangen"></textarea></div>`+fotoF()}
  if(old){title+=' bearbeiten';body+=`<button type="button" class="btn danger wide" id="delEntry">Eintrag löschen</button>`}
  sheet(title,body,d=>{
   if((typ==='ableger'||typ==='schwarm')&&!old){const M=S.voelker.find(x=>x.id===vid),y=new Date().getFullYear();let K=null;
@@ -994,11 +1008,13 @@ function addForm(typ,vid,old,quick,tour){
   if(typ==='ernte'){e.kg=num(d.kg);e.sorte=d.sorte||'';if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
   if(typ==='wanderung')Object.assign(e,{von:old.von,nach:old.nach,zeugnis:!!d.zeugnis});
   if(typ==='waben'){for(const k of WBK)e[k]=num(d[k])||0;if(!WBK.some(k=>e[k])){alert('Bitte mindestens eine Anzahl eintragen.');return false}e.lager=!!d.lager;if(old)wlBook(old,-1);wlBook(e,1)}
+  fotoSave(e,old);
   if(old){S.log[S.log.findIndex(x=>x.id===old.id)]=e;save();toast('Änderung gespeichert');return}
   S.log.push(e);save();
   if(tour){tour.done.push(vid);setTimeout(()=>tourStep(tour,tour.i+1),60);return}
   if(typ==='varroa'){const lv=varroaLevel(e);toast(lv==='bad'?'Über Richtwert – Behandlung prüfen':lv==='warn'?'Varroa beobachten':'Varroa im grünen Bereich')}else toast('Eingetragen');
  });
+ fotoBind(old);
  if(typ==='durchsicht')bindDictat($('#sf'));
  if(typ==='behandlung'){const f=$('#sf'),ms=f.mittel,ap=()=>{const e=ms.selectedOptions[0]?.dataset.e;if(e)f.einheit.value=e};ms.addEventListener('change',ap);if(!old)ap()}
  if(typ==='waben')$('#sf').querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+ +b.dataset.d)});
@@ -1017,7 +1033,7 @@ function addForm(typ,vid,old,quick,tour){
   if(typ==='varroa')set(old.methode==='gemuell'?'milben':'milben2',old.milben);
   if(typ==='wanderung'&&old.notiz)set('notiz',old.notiz);
   f.querySelector('[name=methode]:checked')?.dispatchEvent(new Event('change',{bubbles:true}));
-  $('#delEntry').onclick=()=>{if(confirm(typ==='behandlung'?'Behandlung löschen? Sie verschwindet auch aus dem Bestandsbuch.':'Eintrag löschen?')){if(typ==='waben')wlBook(old,-1);S.log=S.log.filter(x=>x.id!==old.id);save();$('#sheet').close();render();toast('Eintrag gelöscht')}};
+  $('#delEntry').onclick=()=>{if(confirm(typ==='behandlung'?'Behandlung löschen? Sie verschwindet auch aus dem Bestandsbuch.':'Eintrag löschen?')){if(typ==='waben')wlBook(old,-1);(old.fotos||[]).forEach(fDel);S.log=S.log.filter(x=>x.id!==old.id);save();$('#sheet').close();render();toast('Eintrag gelöscht')}};
  }
 }
 
@@ -1091,6 +1107,7 @@ function termine(){
   if(ds&&!zuchtAktiv(v.id).length&&ds.koenigin!=='ja'&&ds.stifte!=='ja'&&(ds.stifte==='nein'||ds.brut==='keine'||ds.brut==='buckel')&&daysSince(ds.datum)<=45){const d=addDays(ds.datum,7);out.push({d:d<T?T:d,t:'Weiselrichtigkeit prüfen',v,k:'durchsicht'})}
  }
  if(S.cfg.honig)for(const r of S.reserv.filter(r=>!r.abgeholt&&r.abholung)){const over=r.abholung<T?daysSince(r.abholung):0;out.push({d:over?T:r.abholung,t:`Abholung: ${r.kunde} (${r.anzahl} ${r.anzahl===1?'Glas':'Gläser'})`,k:'ernte',go:'#/honig',over})}
+ for(const v of aktiv()){const ts=trachtSignal(v);if(ts&&ts.k==='sinkt')out.push({d:T,t:'Gewicht sinkt – Futter prüfen',v,k:'fuetterung'});else if(ts&&hrFehlt(v))out.push({d:T,t:'Tracht läuft – Honigraum geben?',v,k:'durchsicht'})}
  if(PM('waben')&&m>=5&&m<=9&&wlVorrat()>0){const c=S.cfg.wmCheck,d=c?addDays(c,21):T;out.push({d:d<T?T:d,t:'Wabenlager auf Wachsmotten prüfen',k:'waben',go:'#/waben',over:c&&d<T?daysSince(d):0})}
  const k=tsk();if(k.show&&PM('tsk'))out.push({d:k.frist,t:'Seuchenkasse: Völkerzahl melden',k:'tsk'});
  return out.sort((a,b)=>a.d.localeCompare(b.d)||a.t.localeCompare(b.t));
@@ -1373,7 +1390,8 @@ function wanderForm(pre){
 
 /* ---------- 9. Sicherung ---------- */
 async function backup(){
- const data=JSON.stringify(S,null,1),name=`wabenwerk-sicherung-${today()}.json`;
+ const F={};for(const id of fotoIds()){const b=await fGet(id);if(b)F[id]=await b2d(b)}
+ const data=JSON.stringify(Object.keys(F).length?{...S,fotos:F}:S,null,1),name=`wabenwerk-sicherung-${today()}.json`;
  const done=()=>{S.cfg.lastBackup=Date.now();store();if((location.hash||'#/')==='#/'||location.hash==='#/mehr')render();toast('Sicherung erstellt')};
  try{const file=new File([data],name,{type:'application/json'});
   if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'WabenWerk-Sicherung'});done();return}}
@@ -1821,6 +1839,7 @@ function gewCard(v){
  let best=null;for(let i=1;i<all.length;i++){if(all[i][0]<from)continue;const dd=(t(all[i][0])-t(all[i-1][0]))/864e5;if(dd===1&&!fd.has(all[i][0])){const g=all[i][1]-all[i-1][1];if(!best||g>best[1])best=[all[i][0],g]}}
  const ml=[mn,Math.round((mn+mx)/2),mx];
  return `<div class="card chart"><div class="row"><h3>Gewicht</h3><span class="small">${fmt(P[0][0]).slice(0,6)} – ${fmt(last).slice(0,6)}</span></div>
+ ${(()=>{const s=trachtSignal(v);return s?`<div class="gsig ${s.k==='sinkt'?'warn':'ok'}">${ic(s.k==='sinkt'?'alert':'flower')}<span>${esc(sigText(v,s))}</span></div>`:''})()}
  <div class="fchips" style="margin:8px 0 6px">${[[30,'30 Tage'],[90,'90 Tage'],[365,'Jahr'],[0,'Alles']].map(([r,l])=>`<button data-act="gwR" data-r="${r}" class="${GW.r===r?'on':''}">${l}</button>`).join('')}</div>
  <svg class="spark" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2557C9" stop-opacity=".22"/><stop offset="1" stop-color="#2557C9" stop-opacity="0"/></linearGradient></defs>
  ${ml.map(k=>`<line x1="${L0}" x2="${W-8}" y1="${y(k)}" y2="${y(k)}" stroke="currentColor" opacity=".08"/><text x="${L0-5}" y="${y(k)+3.5}" text-anchor="end" font-size="9.5" fill="#8C857C">${k}</text>`).join('')}
@@ -1855,6 +1874,100 @@ function bindGew(){const f=$('#gwFile');if(!f)return;f.onchange=async ev=>{const
   const ds=new Set(R.map(r=>r[0]));S.waage=S.waage.filter(w=>!(w.v===id&&ds.has(w.d)));S.waage.push(...R.map(([d,kg])=>({v:id,d,kg})));GW.r=0;save();render();toast(`${R.length} Tage importiert`)}
  catch(e){alert('Datei konnte nicht gelesen werden.')}finally{f.value=''}}}
 
+/* ---------- Fotos ---------- */
+const FDB={db:null,cache:new Map(),t:0};
+function fdb(){return FDB.db||(FDB.db=new Promise((res,rej)=>{const r=indexedDB.open('wabenwerk-fotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function fPut(id,blob){const db=await fdb();return new Promise((res,rej)=>{const t=db.transaction('f','readwrite');t.objectStore('f').put(blob,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function fGet(id){try{const db=await fdb();return await new Promise(res=>{const r=db.transaction('f').objectStore('f').get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}catch(e){return null}}
+async function fDel(id){const u=FDB.cache.get(id);if(u)URL.revokeObjectURL(u);FDB.cache.delete(id);try{const db=await fdb();db.transaction('f','readwrite').objectStore('f').delete(id)}catch(e){}}
+async function fKeys(){try{const db=await fdb();return await new Promise(res=>{const r=db.transaction('f').objectStore('f').getAllKeys();r.onsuccess=()=>res(r.result);r.onerror=()=>res([])})}catch(e){return []}}
+async function fUrl(id){if(FDB.cache.has(id))return FDB.cache.get(id);const b=await fGet(id);if(!b)return null;const u=URL.createObjectURL(b);FDB.cache.set(id,u);return u}
+function shrink(file,max=1600,q=.8){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
+ img.onload=()=>{const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',q)};
+ img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};img.src=u})}
+async function fillFotos(){for(const im of document.querySelectorAll('img[data-foto]:not([src]):not(.miss)')){im.classList.add('miss');const u=await fUrl(im.dataset.foto);if(u){im.src=u;im.classList.remove('miss')}}}
+new MutationObserver(()=>{clearTimeout(FDB.t);FDB.t=setTimeout(fillFotos,40)}).observe(document.body,{childList:true,subtree:true});
+let FS={keep:[],neu:[]};
+const fotoF=old=>`<div class="fld"><label class="l">Fotos</label><div class="fgrid" id="fgrid"></div><p class="small" style="margin:6px 0 0">Bleiben nur auf diesem Gerät gespeichert.</p></div>`;
+function fotoBind(old){FS={keep:[...(old?.fotos||[])],neu:[]};const g=$('#fgrid');if(!g)return;
+ const draw=()=>{g.innerHTML=FS.keep.map(id=>`<div class="ft"><img data-foto="${id}" alt=""><button type="button" data-k="${id}" aria-label="Foto entfernen">${ic('x')}</button></div>`).join('')+FS.neu.map(n=>`<div class="ft"><img src="${n.url}" alt=""><button type="button" data-n="${n.id}" aria-label="Foto entfernen">${ic('x')}</button></div>`).join('')+`<label class="fadd">${ic('camera')}<span>Foto</span><input type="file" accept="image/*" multiple hidden id="fIn"></label>`;
+  g.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{FS.keep=FS.keep.filter(x=>x!==b.dataset.k);draw()});
+  g.querySelectorAll('button[data-n]').forEach(b=>b.onclick=()=>{FS.neu=FS.neu.filter(x=>x.id!==b.dataset.n);draw()});
+  $('#fIn').onchange=async ev=>{const fs=[...ev.target.files];for(const f of fs){try{const blob=await shrink(f);FS.neu.push({id:'f'+uid(),blob,url:URL.createObjectURL(blob)})}catch(e){toast('Foto konnte nicht gelesen werden')}}draw()}};
+ draw()}
+function fotoSave(e,old){
+ if(!$('#fgrid')){if(old?.fotos)e.fotos=old.fotos;return}
+ for(const n of FS.neu){FDB.cache.set(n.id,n.url);fPut(n.id,n.blob).catch(()=>toast('Foto konnte nicht gespeichert werden – Speicher voll?'))}
+ for(const id of (old?.fotos||[]))if(!FS.keep.includes(id))fDel(id);
+ const all=[...FS.keep,...FS.neu.map(n=>n.id)];if(all.length)e.fotos=all;else delete e.fotos;
+ if(FS.neu.length)navigator.storage?.persist?.().catch(()=>{});FS={keep:[],neu:[]};
+}
+function fotoView(eid,id){const e=S.log.find(x=>x.id===eid);if(!e?.fotos)return;
+ sheet(`${TYP[e.typ].l} · ${fmt(e.datum)}`,`<p class="small" style="margin:0 4px 10px">${esc(e.voelker.map((i,k)=>volkName(i,e,k)).join(', '))}</p>${e.fotos.map(f=>`<img class="fview" data-foto="${f}" id="fv-${f}" alt="Foto">`).join('')}<div class="two"><button type="button" class="btn sec" id="fvShare">${ic('share')}Teilen</button><button type="button" class="btn sec" id="fvEdit">Eintrag öffnen</button></div>`,null);
+ setTimeout(()=>$('#fv-'+id)?.scrollIntoView({block:'start'}),80);
+ $('#fvEdit').onclick=()=>{$('#sheet').close();addForm(e.typ,e.voelker[0],e)};
+ $('#fvShare').onclick=async()=>{const files=[];for(const f of e.fotos){const b=await fGet(f);if(b)files.push(new File([b],`wabenwerk-${e.datum}-${files.length+1}.jpg`,{type:'image/jpeg'}))}
+  if(files.length&&navigator.canShare?.({files})){try{await navigator.share({files})}catch(x){}}else for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}};
+}
+const fotoIds=()=>new Set(S.log.flatMap(e=>e.fotos||[]));
+setTimeout(async()=>{const used=fotoIds();for(const k of await fKeys())if(!used.has(k))fDel(k)},8000);
+const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+
+/* ---------- Tracht-Erkennung ---------- */
+function trachtSignal(v){
+ if(!PM('waage')||v.aufgeloest)return null;const D=gewData(v.id);if(D.length<3)return null;const last=D[D.length-1];if(daysSince(last[0])>3)return null;
+ const L=volkLog(v.id),dd=(a,b)=>(new Date(a)-new Date(b))/864e5,at=n=>[...D].reverse().find(p=>p[0]<=addDays(last[0],-n)),inW=(t,from)=>L.some(e=>e.typ===t&&e.datum>from&&e.datum<=last[0]);
+ const p3=at(3);if(p3&&dd(last[0],p3[0])<=6){const g=last[1]-p3[1],sp=dd(last[0],p3[0]),pd=g/sp;if(pd>=.4&&!inW('fuetterung',p3[0]))return {k:pd>=1?'stark':'tracht',g,sp}}
+ const m=+last[0].slice(5,7),p5=at(5);
+ if(m>=5&&m<=9&&p5&&dd(last[0],p5[0])<=8){const g=last[1]-p5[1];if(g<=-1.5&&!inW('ernte',p5[0]))return {k:'sinkt',g,sp:dd(last[0],p5[0])}}
+ return null;
+}
+const hrFehlt=v=>{const m=new Date().getMonth()+1,ds=volkLog(v.id).find(e=>e.typ==='durchsicht'&&e.hr!=null);return m>=4&&m<=7&&!(ds?.hr>0)};
+function sigText(v,s){const st=v.stand&&S.staende[v.stand]?v.stand:null,y=new Date().getFullYear(),t=trToday(),now=trPlan(st,y).filter(p=>p.s<=t&&t<=p.e&&p.a!=='P'),mine=(st&&S.staende[st].pfl)||[],pl=(mine.length&&now.some(p=>mine.includes(p.k))?now.filter(p=>mine.includes(p.k)):now).slice(0,3).map(p=>p.n.replace(/ \(.*\)/,''));
+ return s.k==='sinkt'?`Gewicht sinkt: ${sgn(s.g)} kg in ${Math.round(s.sp)} Tagen. Trachtlücke – Futtervorrat prüfen.`:`${s.k==='stark'?'Starke Tracht':'Tracht läuft'}: ${sgn(s.g)} kg in ${Math.round(s.sp)} Tagen${pl.length?' – vermutlich '+pl.join(', '):''}.${hrFehlt(v)?' Honigraum geben?':''}`}
+
+/* ---------- Einfütterung ---------- */
+const ffak=a=>/teig/i.test(a)?1.1:/1:1/.test(a)?.6:/3:2/.test(a)?.75:/honig/i.test(a)?1:.9;
+function futterCalc(v,o={}){
+ const D=gewData(v.id),last=D[D.length-1],ziel=o.ziel??(S.cfg.fz||18),bi=o.bi??(S.cfg.fb??2),tara=o.tara!==undefined?o.tara:v.tara,y=new Date().getFullYear();
+ const fed=volkLog(v.id).filter(e=>e.typ==='fuetterung'&&e.datum>=`${y}-07-15`),fedKg=fed.reduce((a,e)=>a+(e.kg||0),0),fedV=fed.reduce((a,e)=>a+(e.kg||0)*ffak(e.art||''),0);
+ const kg=o.kg!==undefined?o.kg:(last&&daysSince(last[0])<=21?last[1]:null);
+ const vor=kg!=null&&tara!=null?Math.max(0,kg-tara-bi):null;
+ return {ziel,bi,tara,kg,vor,fedKg,fedV,fehlt:vor!=null?Math.max(0,ziel-vor):null};
+}
+const einfZeit=()=>{const T=new Date(),m=T.getMonth()+1;return (m===7&&T.getDate()>=15)||(m>=8&&m<=10)};
+function einfCard(v){
+ if(v.aufgeloest||!einfZeit())return '';const c=futterCalc(v),art=prof().fu.find(x=>/sirup/i.test(x))||prof().fu[0]||'Sirup';
+ const base=c.vor!=null?c.vor:c.fedV,p=Math.min(100,base/c.ziel*100),need=c.fehlt!=null?c.fehlt/ffak(art):null;
+ return `<div class="card einf"><div class="row"><h3>${ic('drop')}Einfütterung</h3><span class="small">Ziel ${n1(c.ziel)} kg</span></div>
+  <div class="ebar"><i style="width:${p.toFixed(0)}%;${p>=100?'background:var(--ok)':''}"></i></div>
+  <p class="small" style="margin:8px 0 0">${c.vor!=null?`Futtervorrat ≈ <b style="color:var(--ink)">${n1(c.vor)} kg</b> (${n1(c.kg)} kg − ${n1(c.tara)} kg Beute − ${n1(c.bi)} kg Bienen)${c.fehlt>0?` · noch ca. <b style="color:var(--ink)">${n1(need)} kg ${esc(art)}</b>`:' · Ziel erreicht ✓'}`
+   :`${c.fedKg?`Seit 15.07. gefüttert: ${n1(c.fedKg)} kg ≈ ${n1(c.fedV)} kg Wintervorrat.`:'Noch keine Fütterung seit 15.07.'} ${v.tara==null?'Mit Leergewicht und Gewicht rechnet die App den Vorrat genau aus.':'Für den Vorrat fehlt ein aktuelles Gewicht.'}`}</p>
+  <div class="two" style="margin-top:12px"><button class="btn sec" data-act="einf" data-id="${v.id}">${ic('weight')}Rechner</button><button class="btn sec" data-act="einfFeed" data-id="${v.id}" data-kg="${need&&need>0?Math.ceil(need):''}">${ic('plus')}Fütterung</button></div></div>`;
+}
+function einfForm(id){
+ const v=S.voelker.find(x=>x.id===id),c=futterCalc(v),F=prof().fu,art0=F.find(x=>/sirup/i.test(x))||F[0]||'Sirup';
+ sheet('Einfütterung berechnen',`<div class="fld"><div class="two"><div><label class="l">Gewicht jetzt (kg)</label><input type="text" name="kg" inputmode="decimal" value="${c.kg!=null?String(c.kg).replace('.',','):''}" placeholder="Stockwaage"></div><div><label class="l">Leergewicht Beute</label><input type="text" name="tara" inputmode="decimal" value="${v.tara!=null?String(v.tara).replace('.',','):''}" placeholder="z. B. 22"></div></div>
+  <div class="two"><div><label class="l">Bienen & Brut (kg)</label><input type="text" name="bi" inputmode="decimal" value="${String(c.bi).replace('.',',')}"></div><div><label class="l">Ziel Wintervorrat</label><input type="text" name="ziel" inputmode="decimal" value="${String(c.ziel).replace('.',',')}"></div></div>
+  <label class="l">Futter</label>${seg('fart',F.map(x=>[x,x]),art0)}</div>
+  <div class="card eres" id="eres"></div>
+  <p class="hint">Leergewicht: Beute mit allen Zargen, Boden, Deckel und Rähmchen bzw. leeren Waben – ohne Bienen und Futter. Am genauesten einmal leer wiegen. Umrechnung als Richtwert: 1 kg Sirup ≈ 0,9 kg, Zuckerwasser 3:2 ≈ 0,75 kg, Futterteig ≈ 1,1 kg Wintervorrat. Zielvorrat je nach Region und Beute meist 15–20 kg.</p>
+  <button type="button" class="btn wide" id="eGo">${ic('plus')}Als Fütterung eintragen</button>`,d=>{
+  const t=num(d.tara);v.tara=t;const z=num(d.ziel),b=num(d.bi);if(z)S.cfg.fz=z;if(b!=null)S.cfg.fb=b;save();toast('Gespeichert')});
+ const f=$('#sf'),calc=()=>{if(!f.tara||!$('#eres'))return;const kg=num(f.kg.value),tara=num(f.tara.value),r=futterCalc(v,{kg,tara,bi:num(f.bi.value)??2,ziel:num(f.ziel.value)||18}),a=f.querySelector('[name=fart]:checked')?.value||'Sirup',need=r.fehlt!=null?r.fehlt/ffak(a):null;
+  $('#eres').innerHTML=r.vor==null?`<p class="small" style="margin:0">Gewicht und Leergewicht eintragen.${r.fedKg?` Seit 15.07. gefüttert: ${n1(r.fedKg)} kg.`:''}</p>`:`<div class="gwk" style="margin:0"><div><span>Vorrat</span><b>${n1(r.vor)} kg</b></div><div><span>Fehlt</span><b>${n1(r.fehlt)} kg</b></div><div><span>${esc(a)}</span><b>${r.fehlt>0?n1(need)+' kg':'–'}</b></div></div>${r.fehlt<=0?'<p class="small" style="margin:8px 0 0;color:var(--ok)">Ziel erreicht – keine weitere Fütterung nötig.</p>':''}`;
+  $('#eGo').dataset.kg=need>0?Math.ceil(need*10)/10:'';$('#eGo').dataset.art=a};
+ f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+ $('#eGo').onclick=()=>{const kg=$('#eGo').dataset.kg,a=$('#eGo').dataset.art;v.tara=num(f.tara.value);const z=num(f.ziel.value),b=num(f.bi.value);if(z)S.cfg.fz=z;if(b!=null)S.cfg.fb=b;save();$('#sheet').close();feedPrefill(id,kg,a)};
+}
+function feedPrefill(id,kg,art){addForm('fuetterung',id);const f=$('#sf');if(kg)f.kg.value=String(kg).replace('.',',');if(art)f.querySelectorAll('[name=art]').forEach(r=>r.checked=r.value===art)}
+function einfAll(){
+ const A=aktiv();sheet('Einfütterung',`<div class="group">${A.map(v=>{const c=futterCalc(v),art=prof().fu.find(x=>/sirup/i.test(x))||'Sirup',need=c.fehlt!=null?c.fehlt/ffak(art):null,ok=c.fehlt===0;
+  return `<div class="rowi" data-act="einf" data-id="${v.id}"><div class="tile" style="${ok?tint('#2F7D4F'):c.vor==null?'background:var(--bg);color:var(--mute)':tint('#C77A12')}">${ic(ok?'check':'drop')}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">${c.vor!=null?`Vorrat ≈ ${n1(c.vor)} kg · ${ok?'Ziel erreicht':'noch ca. '+n1(need)+' kg '+esc(art)}`:c.fedKg?`gefüttert ${n1(c.fedKg)} kg · Vorrat unbekannt`:'noch nichts gefüttert'}</div></div>${ic('chevR','chev')}</div>`}).join('')}</div>
+  <p class="hint">Ziel ${n1(S.cfg.fz||18)} kg Wintervorrat. Mit Stockwaage oder Kofferwaage und dem Leergewicht der Beute wird der Vorrat genau berechnet.</p>`,null);
+ $('#sf').querySelectorAll('[data-act=einf]').forEach(el=>el.addEventListener('click',()=>$('#sheet').close(),true));
+}
+
 /* ---------- Router & Events ---------- */
 function render(){
  const h=location.hash||'#/';let html,tab='home';
@@ -1885,7 +1998,7 @@ function render(){
   const dm=(el,k)=>{el.onchange=()=>{const v=el.value.trim();if(v&&!ddmm(v)){alert('Bitte als TT.MM. eingeben, z. B. 01.01.');el.value=S.cfg[k];return}S.cfg[k]=v;save()}};dm($('#cfgStich'),'tskStichtag');dm($('#cfgFrist'),'tskFrist');
   $('#bkSeg').onchange=e=>{S.cfg.backupDays=+e.target.value;save()};
   $('#remSeg').onchange=e=>setRemind(e.target.value);remInfo();
-  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){const b=blank();S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Keine gültige Sicherungsdatei.')}};
+  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){const b=blank(),fo=d.fotos||{};delete d.fotos;for(const [id,u] of Object.entries(fo))fetch(u).then(r=>r.blob()).then(bl=>fPut(id,bl)).then(()=>{FDB.cache.delete(id);document.querySelectorAll(`img[data-foto="${id}"]`).forEach(im=>{im.removeAttribute('src');im.classList.remove('miss')});fillFotos()}).catch(()=>{});S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Keine gültige Sicherungsdatei.')}};
  }
 }
 function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -1904,7 +2017,7 @@ document.addEventListener('click',ev=>{
  else if(a==='edit'){const e=S.log.find(x=>x.id===el.dataset.eid);if(e)addForm(e.typ,e.voelker[0],e)}
  else if(a==='del'){const e=S.log.find(x=>x.id===el.dataset.eid);if(!e)return;const vid=SK.id,multi=e.voelker.length>1&&e.voelker.includes(vid);
   if(multi){if(!confirm(`Dieser Eintrag gilt für ${e.voelker.length} Völker. Nur bei „${volkName(vid)}“ entfernen?`))return;const k=e.voelker.indexOf(vid);e.voelker=e.voelker.filter(i=>i!==vid);if(e.namen)e.namen=e.namen.filter((_,i)=>i!==k);if(e.von)delete e.von[vid];save();render();toast('Bei diesem Volk entfernt');return}
-  if(confirm(e.typ==='behandlung'?'Behandlung löschen? Sie verschwindet auch aus dem Bestandsbuch.':'Eintrag löschen?')){if(e.typ==='waben')wlBook(e,-1);S.log=S.log.filter(x=>x.id!==e.id);save();render();toast('Eintrag gelöscht')}}
+  if(confirm(e.typ==='behandlung'?'Behandlung löschen? Sie verschwindet auch aus dem Bestandsbuch.':'Eintrag löschen?')){if(e.typ==='waben')wlBook(e,-1);(e.fotos||[]).forEach(fDel);S.log=S.log.filter(x=>x.id!==e.id);save();render();toast('Eintrag gelöscht')}}
  else if(a==='demo')demo();
  else if(a==='print')window.print();
  else if(a==='bj'){BJ=el.dataset.y;render()}
@@ -1916,6 +2029,10 @@ document.addEventListener('click',ev=>{
  else if(a==='bkLater'){S.cfg.backupSnooze=Date.now()+7*864e5;store();render()}
  else if(a==='scan')scanStart();
  else if(a==='tour')tourStart(el.dataset.stand);
+ else if(a==='foto'){ev.stopPropagation();fotoView(el.dataset.eid,el.dataset.foto)}
+ else if(a==='einf')einfForm(el.dataset.id);
+ else if(a==='einfFeed')feedPrefill(el.dataset.id,el.dataset.kg,prof().fu.find(x=>/sirup/i.test(x))||prof().fu[0]);
+ else if(a==='einfAll')einfAll();
  else if(a==='gwR'){GW.r=+el.dataset.r;render()}
  else if(a==='gwAdd')gewForm(el.dataset.id);
  else if(a==='gwImp')$('#gwFile').click();
