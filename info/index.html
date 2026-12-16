@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WabenWerk – die digitale Stockkarte für Imker</title>
-<meta name="description" content="Stockkarte, Varroa, Bestandsbuch, Trachtkalender, Stockwaage und Honigverkauf in einer App. Funktioniert offline, ohne Konto, kostenlos. Deine Daten bleiben auf deinem Handy.">
+<title>WabenWerk – digitale Stockkarte für Imker</title>
+<meta name="description" content="Digitale Stockkarte für Imker: Durchsicht, Varroa, Bestandsbuch, Trachtkalender, Stockwaage und Honigverkauf in einer App. Offline nutzbar, ohne Konto, Daten bleiben auf dem Gerät.">
 <meta name="theme-color" content="#FBF4E6">
-<meta property="og:title" content="WabenWerk – die digitale Stockkarte für Imker">
-<meta property="og:description" content="Offline, ohne Konto, kostenlos. Durchsicht in Sekunden, Bestandsbuch auf Knopfdruck.">
+<meta property="og:title" content="WabenWerk – digitale Stockkarte für Imker">
+<meta property="og:description" content="Durchsicht, Varroa, Bestandsbuch und Honigverkauf in einer App. Offline nutzbar, ohne Konto.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/home.webp">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
@@ -106,7 +106,6 @@ h3{font-size:19px;letter-spacing:-.01em;font-weight:700;margin-bottom:6px}
 .faq details p{padding:0 22px 20px;color:var(--ink2);font-size:16px}
 /* final */
 .final{text-align:center;padding:96px 0}
-.final .ctas{justify-content:center;margin-top:28px}
 footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom));font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 footer nav{display:flex;gap:20px;flex-wrap:wrap}
@@ -125,7 +124,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
  .hero{padding-top:36px}
  .stack{margin-top:12px}
 }
-@media (max-width:720px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+@media (max-width:720px){.nav nav a.opt{display:none}.nav nav{gap:18px}}
 @media (max-width:560px){
  body{font-size:16px}
  section{padding:64px 0}
@@ -177,11 +176,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <a class="logo" href="#top"><img src="../icon.svg" alt="">WabenWerk</a>
   <nav aria-label="Seitennavigation">
    <a href="#funktionen">Funktionen</a>
-   <a href="#datenschutz">Datenschutz</a>
-   <a href="#start">Loslegen</a>
+   <a href="#datenschutz" class="opt">Datenschutz</a>
    <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn pri sm" href="../">App öffnen</a>
  </div>
 </header>
 
@@ -189,18 +186,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <section class="hero">
  <div class="wrap hgrid">
   <div>
-   <span class="eyebrow">🐝 Für Hobby- und Nebenerwerbsimker</span>
-   <h1>Die digitale <em>Stockkarte</em>, die mit an den Stand kommt.</h1>
-   <p class="lead">Durchsicht in Sekunden, Varroa im Blick, Bestandsbuch auf Knopfdruck. WabenWerk läuft offline auf deinem Handy, ohne Konto und ohne Abo.</p>
+   <span class="eyebrow">In Entwicklung · für Hobby- und Nebenerwerbsimker</span>
+   <h1>Die digitale <em>Stockkarte</em> für Imker</h1>
+   <p class="lead">WabenWerk hält Durchsichten, Behandlungen, Ernten und Termine aller Völker an einem Ort fest. Die App funktioniert auch ohne Internet, und die Daten bleiben auf dem eigenen Gerät.</p>
    <div class="ctas">
-    <a class="btn pri" href="../">Kostenlos starten <svg><use href="#i-arrow"/></svg></a>
-    <a class="btn sec" href="#funktionen">Funktionen ansehen</a>
+    <a class="btn pri" href="#funktionen">Funktionen ansehen <svg><use href="#i-arrow"/></svg></a>
    </div>
    <div class="badges">
-    <span><svg><use href="#i-check"/></svg>Funktioniert ohne Netz</span>
+    <span><svg><use href="#i-check"/></svg>Offline nutzbar</span>
     <span><svg><use href="#i-check"/></svg>Kein Konto nötig</span>
-    <span><svg><use href="#i-check"/></svg>Daten bleiben bei dir</span>
-    <span><svg><use href="#i-check"/></svg>Kostenlos</span>
+    <span><svg><use href="#i-check"/></svg>Daten bleiben auf dem Gerät</span>
+    <span><svg><use href="#i-check"/></svg>Keine Werbung</span>
    </div>
   </div>
   <div class="stack">
@@ -213,9 +209,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <div class="trust">
  <div class="wrap">
   <span><svg><use href="#i-book"/></svg>Bestandsbuch nach Art. 108 VO (EU) 2019/6</span>
-  <span><svg><use href="#i-wifi"/></svg>Offline-fähig</span>
-  <span><svg><use href="#i-ban"/></svg>Keine Werbung, kein Tracking</span>
-  <span><svg><use href="#i-phone"/></svg>Android, iPhone &amp; PC</span>
+  <span><svg><use href="#i-wifi"/></svg>Offline nutzbar</span>
+  <span><svg><use href="#i-ban"/></svg>Kein Tracking</span>
+  <span><svg><use href="#i-phone"/></svg>Android, iPhone und PC</span>
  </div>
 </div>
 
@@ -223,19 +219,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
  <div class="wrap">
   <div class="center rv" style="margin-bottom:72px">
    <p class="kick">Funktionen</p>
-   <h2>Alles, was am Bienenstand zählt</h2>
-   <p class="sub">Von der Frühjahrsdurchsicht bis zum Etikett auf dem Honigglas, an einem Ort und mit Handschuhen bedienbar.</p>
+   <h2>Was WabenWerk kann</h2>
+   <p class="sub">Von der Durchsicht bis zum Honigverkauf. Die Bedienung ist auf den Einsatz am Bienenstand ausgelegt.</p>
   </div>
 
   <div class="feat rv">
    <div class="ftxt">
     <p class="kick">Durchsicht</p>
-    <h2>Notiert, bevor der Deckel wieder drauf ist</h2>
-    <p class="sub">Große Knöpfe, sinnvolle Vorbelegung aus der letzten Durchsicht und kaum Tipparbeit.</p>
+    <h2>Durchsichten schnell erfassen</h2>
+    <p class="sub">Große Schaltflächen und wenig Tippen. Die Werte der letzten Durchsicht sind schon vorausgefüllt.</p>
     <ul class="list">
-     <li><span class="ic"><svg><use href="#i-zap"/></svg></span><div><b>Schnell-Durchsicht</b><p>Königin, Stifte, Brut, Weiselzellen und Sanftmut mit wenigen Taps erfasst.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-layers"/></svg></span><div><b>Stand-Durchsicht</b><p>Alle Völker eines Standes nacheinander abarbeiten, ohne zurück ins Menü.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-mic"/></svg></span><div><b>Diktat &amp; Fotos</b><p>Bemerkungen einsprechen, Waben fotografieren und später in Ruhe ansehen.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-zap"/></svg></span><div><b>Schnell-Durchsicht</b><p>Königin, Stifte, Brut, Weiselzellen und Sanftmut mit wenigen Klicks erfassen.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-layers"/></svg></span><div><b>Stand-Durchsicht</b><p>Alle Völker eines Standes nacheinander durchgehen.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-mic"/></svg></span><div><b>Sprache und Fotos</b><p>Notizen per Sprache eingeben und Fotos von Waben speichern.</p></div></li>
     </ul>
    </div>
    <div class="phone sm"><img src="img/quick.webp" alt="Schnell-Durchsicht mit großen Auswahlknöpfen" loading="lazy" width="585" height="1266"></div>
@@ -243,13 +239,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
   <div class="feat rev rv">
    <div class="ftxt">
-    <p class="kick">Varroa &amp; Bestandsbuch</p>
-    <h2>Behandlungen dokumentiert, wie das Veterinäramt es will</h2>
-    <p class="sub">Jede Behandlung landet automatisch im Bestandsbuch für Tierarzneimittel, mit Charge, Menge, Wartezeit und Bezugsquelle.</p>
+    <p class="kick">Varroa und Bestandsbuch</p>
+    <h2>Behandlungen sauber dokumentiert</h2>
+    <p class="sub">Jede Behandlung wird automatisch ins Bestandsbuch für Tierarzneimittel übernommen, mit Charge, Menge, Wartezeit und Bezugsquelle.</p>
     <ul class="list">
-     <li><span class="ic"><svg><use href="#i-bug"/></svg></span><div><b>Milbenfall mit Ampel</b><p>Gemüll- oder Auswaschprobe eintragen, WabenWerk rechnet auf Milben pro Tag um und bewertet nach Jahreszeit.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-flask"/></svg></span><div><b>Mehrere Völker auf einmal</b><p>Ameisensäure, Oxalsäure &amp; Co. für einen ganzen Stand in einem Schritt buchen.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-book"/></svg></span><div><b>Druckfertiges Bestandsbuch</b><p>Als PDF drucken oder vorzeigen, fünf Jahre aufbewahrt.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-bug"/></svg></span><div><b>Milbenfall bewerten</b><p>Gemüll- oder Auswaschprobe eintragen. Die App rechnet auf Milben pro Tag um und bewertet den Wert je nach Jahreszeit.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-flask"/></svg></span><div><b>Mehrere Völker gleichzeitig</b><p>Eine Behandlung für alle Völker eines Standes in einem Schritt eintragen.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-book"/></svg></span><div><b>Bestandsbuch drucken</b><p>Als PDF drucken oder als CSV exportieren.</p></div></li>
     </ul>
    </div>
    <div class="phone sm"><img src="img/buch.webp" alt="Bestandsbuch mit Behandlungseinträgen" loading="lazy" width="585" height="1266"></div>
@@ -257,13 +253,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
   <div class="feat rv">
    <div class="ftxt">
-    <p class="kick">Trachtkalender &amp; Wetter</p>
-    <h2>Weiß, was an deinem Stand gerade blüht</h2>
-    <p class="sub">Die Blühzeiten werden nach Breitengrad und Höhe deines Standes verschoben und lernen aus deinen eigenen Beobachtungen.</p>
+    <p class="kick">Trachtkalender und Wetter</p>
+    <h2>Blühzeiten für den eigenen Stand</h2>
+    <p class="sub">Die Blühzeiten werden an Lage und Höhe des Standes angepasst. Eigene Beobachtungen verbessern die Vorhersage.</p>
     <ul class="list">
-     <li><span class="ic"><svg><use href="#i-flower"/></svg></span><div><b>Blüht jetzt &amp; demnächst</b><p>Raps, Robinie, Linde und mehr, mit Markierung der Pflanzen in Flugweite.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-flower"/></svg></span><div><b>Was gerade blüht</b><p>Aktuelle und kommende Trachten. Pflanzen am Stand sind markiert.</p></div></li>
      <li><span class="ic"><svg><use href="#i-pin"/></svg></span><div><b>Mehrere Stände</b><p>Jeder Stand mit eigener Lage, Höhe und Karte.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-sun"/></svg></span><div><b>Flugwetter</b><p>Temperatur, Regen und Wind für die nächsten Tage, damit du den richtigen Durchsichtstag findest.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-sun"/></svg></span><div><b>Wetter</b><p>Temperatur, Regen und Wind für die nächsten Tage.</p></div></li>
     </ul>
    </div>
    <div class="phone sm"><img src="img/tracht.webp" alt="Trachtkalender mit aktuellen Blühzeiten" loading="lazy" width="585" height="1266"></div>
@@ -271,13 +267,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
   <div class="feat rev rv">
    <div class="ftxt">
-    <p class="kick">Stockwaage &amp; Einfütterung</p>
-    <h2>Gewicht verstehen statt nur ablesen</h2>
-    <p class="sub">Trage Wiegungen von Hand ein oder importiere die CSV deiner Stockwaage. WabenWerk erkennt, was die Kurve bedeutet.</p>
+    <p class="kick">Stockwaage und Einfütterung</p>
+    <h2>Gewicht im Verlauf</h2>
+    <p class="sub">Gewichte von Hand eintragen oder die CSV-Datei einer Stockwaage importieren.</p>
     <ul class="list">
-     <li><span class="ic"><svg><use href="#i-trend"/></svg></span><div><b>Tracht-Erkennung</b><p>Steigt das Gewicht kräftig, kommt der Hinweis „Honigraum?“. Fällt es im Sommer, warnt die App.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-drop"/></svg></span><div><b>Einfütterungs-Rechner</b><p>Aus Gewicht und Ziel errechnet: wie viel Sirup, Zuckerwasser oder Teig jedes Volk noch braucht.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-scale"/></svg></span><div><b>Kurve mit Ereignissen</b><p>Ernten und Fütterungen direkt im Gewichtsverlauf markiert.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-trend"/></svg></span><div><b>Tracht-Erkennung</b><p>Bei deutlicher Zunahme weist die App auf den Honigraum hin. Bei Abnahme im Sommer warnt sie.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-drop"/></svg></span><div><b>Einfütterungs-Rechner</b><p>Berechnet aus Gewicht und Zielwert, wie viel Futter jedes Volk noch braucht.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-scale"/></svg></span><div><b>Ernte und Fütterung im Verlauf</b><p>Beides ist in der Gewichtskurve markiert.</p></div></li>
     </ul>
    </div>
    <div class="phone sm"><img src="img/gewicht.webp" alt="Gewichtskurve mit Ernte- und Fütterungsmarkierungen" loading="lazy" width="585" height="1266"></div>
@@ -285,13 +281,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
   <div class="feat rv">
    <div class="ftxt">
-    <p class="kick">Honig &amp; Verkauf</p>
-    <h2>Vom Schleudern bis zum Kunden</h2>
-    <p class="sub">Ernte erfassen, in Lose abfüllen, Etiketten drucken und den Verkauf im Blick behalten.</p>
+    <p class="kick">Honig und Verkauf</p>
+    <h2>Ernte, Abfüllung und Verkauf</h2>
+    <p class="sub">Alles rund um den Honig an einer Stelle.</p>
     <ul class="list">
-     <li><span class="ic"><svg><use href="#i-jar"/></svg></span><div><b>Lose &amp; Lagerbestand</b><p>Losnummern automatisch, Gläser pro Los und Reservierungen für Stammkunden.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-tag"/></svg></span><div><b>Etiketten</b><p>Mit Mindesthaltbarkeit, Los und Anschrift, als Druckbogen.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-cal"/></svg></span><div><b>Verkaufsbuch</b><p>Umsatz pro Jahr, offene Vorbestellungen und Abholtermine.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-jar"/></svg></span><div><b>Lose und Lager</b><p>Losnummern, Gläser pro Los und Reservierungen.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-tag"/></svg></span><div><b>Etiketten</b><p>Mit Mindesthaltbarkeit, Losnummer und Anschrift als Druckbogen.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-cal"/></svg></span><div><b>Verkaufsbuch</b><p>Umsatz pro Jahr und offene Vorbestellungen.</p></div></li>
     </ul>
    </div>
    <div class="phone sm"><img src="img/honig.webp" alt="Honigübersicht mit Lagerbestand und Losen" loading="lazy" width="585" height="1266"></div>
@@ -300,14 +296,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="feat rev rv">
    <div class="ftxt">
     <p class="kick">Mein Imkerstil</p>
-    <h2>So schlank oder so umfangreich, wie du imkerst</h2>
-    <p class="sub">Schalte aus, was du nicht brauchst: Zucht, Wanderung, Waage oder Honigverkauf. Wähle deine Varroa-Methoden und Futterarten. Die App passt sich an, nicht umgekehrt.</p>
+    <h2>An die eigene Betriebsweise anpassbar</h2>
+    <p class="sub">Bereiche wie Zucht, Wanderung, Waage oder Honigverkauf lassen sich ausblenden. Varroa-Methoden und Futterarten sind frei wählbar.</p>
     <ul class="list">
-     <li><span class="ic"><svg><use href="#i-sliders"/></svg></span><div><b>Module an und aus</b><p>Einsteiger sehen eine aufgeräumte App, Profis bekommen alle Werkzeuge.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-crown"/></svg></span><div><b>Zucht, Ableger, Stammbaum</b><p>Königinnen mit Jahrgangsfarbe, Herkunft und Abstammung.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-sliders"/></svg></span><div><b>Bereiche ein- und ausschalten</b><p>Die App zeigt nur, was tatsächlich gebraucht wird.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-crown"/></svg></span><div><b>Zucht und Ableger</b><p>Königinnen mit Jahrgangsfarbe, Herkunft und Stammbaum.</p></div></li>
     </ul>
    </div>
-   <div class="phone sm"><img src="img/profil.webp" alt="Einstellungen „Mein Imkerstil“ mit Modulschaltern" loading="lazy" width="585" height="1266"></div>
+   <div class="phone sm"><img src="img/profil.webp" alt="Einstellungen „Mein Imkerstil“ mit Schaltern für einzelne Bereiche" loading="lazy" width="585" height="1266"></div>
   </div>
  </div>
 </section>
@@ -315,16 +311,16 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <section class="alt">
  <div class="wrap">
   <div class="center rv">
-   <p class="kick">Und noch mehr</p>
-   <h2>Durchdacht bis ins Detail</h2>
+   <p class="kick">Außerdem</p>
+   <h2>Weitere Funktionen</h2>
   </div>
   <div class="grid">
-   <div class="card rv"><div class="ic"><svg><use href="#i-qr"/></svg></div><h3>QR-Stockkarten</h3><p>Etikett an die Beute kleben, scannen, sofort im richtigen Volk.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-cal"/></svg></div><h3>Aufgaben &amp; Termine</h3><p>Fällige Durchsichten, Behandlungen und Wartezeiten erscheinen automatisch.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-box"/></svg></div><h3>Beuten &amp; Waben</h3><p>Mittelwände, Futterwaben und Wabenerneuerung, mit Warnung bei Knappheit.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-truck"/></svg></div><h3>Wanderung</h3><p>Völker zwischen Ständen umsetzen, die Historie bleibt erhalten.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-split"/></svg></div><h3>Ableger &amp; Schwärme</h3><p>Ableger und eingefangene Schwärme als neue Völker anlegen, mit Herkunft.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-save"/></svg></div><h3>Sicherung &amp; Export</h3><p>Komplettes Backup inklusive Fotos als Datei, CSV-Export für Tabellen.</p></div>
+   <div class="card rv"><div class="ic"><svg><use href="#i-qr"/></svg></div><h3>QR-Stockkarten</h3><p>QR-Etikett an der Beute scannen und direkt das passende Volk öffnen.</p></div>
+   <div class="card rv"><div class="ic"><svg><use href="#i-cal"/></svg></div><h3>Aufgaben und Termine</h3><p>Anstehende Durchsichten, Behandlungen und Wartezeiten werden automatisch angezeigt.</p></div>
+   <div class="card rv"><div class="ic"><svg><use href="#i-box"/></svg></div><h3>Beuten und Waben</h3><p>Bestand an Mittelwänden und Waben, mit Hinweis bei Knappheit.</p></div>
+   <div class="card rv"><div class="ic"><svg><use href="#i-truck"/></svg></div><h3>Wanderung</h3><p>Völker zwischen Ständen umsetzen. Der Verlauf bleibt erhalten.</p></div>
+   <div class="card rv"><div class="ic"><svg><use href="#i-split"/></svg></div><h3>Ableger und Schwärme</h3><p>Als neue Völker anlegen, mit Herkunft.</p></div>
+   <div class="card rv"><div class="ic"><svg><use href="#i-save"/></svg></div><h3>Sicherung und Export</h3><p>Vollständige Sicherung mit Fotos als Datei, Export als CSV.</p></div>
   </div>
  </div>
 </section>
@@ -334,60 +330,41 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="priv rv">
    <div>
     <p class="kick">Datenschutz</p>
-    <h2>Deine Völker gehören dir.</h2>
-    <p class="sub">WabenWerk hat keinen Server, der deine Daten sammelt. Alles wird auf deinem Gerät gespeichert. Ohne Registrierung, ohne Werbung, ohne Analyse-Tools.</p>
+    <h2>Die Daten bleiben auf dem Gerät.</h2>
+    <p class="sub">WabenWerk speichert alle Einträge lokal. Es gibt kein Benutzerkonto und keinen Server, auf dem Daten gesammelt werden.</p>
    </div>
    <ul>
-    <li><svg><use href="#i-lock"/></svg>Speicherung nur lokal im Browser deines Geräts</li>
-    <li><svg><use href="#i-ban"/></svg>Keine Cookies, kein Tracking, keine Werbung</li>
-    <li><svg><use href="#i-save"/></svg>Backup als Datei, die du selbst aufbewahrst</li>
-    <li><svg><use href="#i-sun"/></svg>Nur für Wetter und Karte werden Standort-Koordinaten an Open-Meteo bzw. OpenStreetMap geschickt</li>
+    <li><svg><use href="#i-lock"/></svg>Speicherung nur auf dem eigenen Gerät</li>
+    <li><svg><use href="#i-ban"/></svg>Keine Werbung, kein Tracking, keine Cookies</li>
+    <li><svg><use href="#i-save"/></svg>Sicherung als Datei, die man selbst aufbewahrt</li>
+    <li><svg><use href="#i-sun"/></svg>Für Wetter und Karte wird nur der Standort des Bienenstands an Open-Meteo bzw. OpenStreetMap übermittelt</li>
    </ul>
   </div>
  </div>
 </section>
 
-<section id="start" class="alt">
- <div class="wrap">
-  <div class="center rv">
-   <p class="kick">Loslegen</p>
-   <h2>In drei Minuten startklar</h2>
-   <p class="sub">Keine Installation aus dem Store nötig. WabenWerk ist eine Web-App, die sich wie eine normale App auf den Startbildschirm legt.</p>
-  </div>
-  <div class="steps">
-   <div class="card rv"><h3>App öffnen</h3><p>Rufe WabenWerk im Browser deines Handys auf, am besten in Chrome (Android) oder Safari (iPhone).</p></div>
-   <div class="card rv"><h3>Zum Startbildschirm hinzufügen</h3><p>Über das Menü „App installieren“ bzw. „Zum Home-Bildschirm“. Ab dann läuft sie auch ohne Netz.</p></div>
-   <div class="card rv"><h3>Stand &amp; Völker anlegen</h3><p>Stand benennen, Völker eintragen und die erste Durchsicht notieren. Oder erst mit Demodaten ausprobieren.</p></div>
-  </div>
- </div>
-</section>
-
-<section id="faq">
+<section id="faq" class="alt">
  <div class="wrap">
   <div class="center rv">
    <p class="kick">FAQ</p>
    <h2>Häufige Fragen</h2>
   </div>
   <div class="faq">
-   <details class="rv"><summary>Kostet WabenWerk etwas?</summary><p>Nein. Die App ist kostenlos, ohne Werbung und ohne versteckte Abos.</p></details>
-   <details class="rv"><summary>Funktioniert die App wirklich ohne Internet?</summary><p>Ja. Nach dem ersten Öffnen ist alles auf dem Gerät gespeichert. Am Bienenstand ohne Empfang kannst du ganz normal eintragen. Nur Wetter und Karte brauchen eine Verbindung.</p></details>
-   <details class="rv"><summary>Was passiert, wenn ich mein Handy verliere?</summary><p>Da die Daten nur auf deinem Gerät liegen, solltest du regelmäßig unter Einstellungen eine Sicherung erstellen und die Datei z. B. in deiner Cloud oder per Mail ablegen. Auf einem neuen Gerät spielst du sie mit einem Tipp wieder ein, Fotos inklusive.</p></details>
-   <details class="rv"><summary>Erfüllt das Bestandsbuch die gesetzlichen Vorgaben?</summary><p>Das Bestandsbuch erfasst die Angaben, die für Tierarzneimittel bei Lebensmittel liefernden Tieren gefordert sind: Datum, Mittel, Charge, Menge, Wartezeit, Bezugsquelle, behandelte Völker und Anwender. Ob deine Ausdrucke im Einzelfall ausreichen, klärst du am besten mit deinem zuständigen Veterinäramt.</p></details>
-   <details class="rv"><summary>Kann ich die Daten auf mehreren Geräten nutzen?</summary><p>Eine automatische Synchronisierung gibt es bewusst nicht, weil dafür ein Server deine Daten speichern müsste. Du kannst aber jederzeit ein Backup auf einem Gerät erstellen und auf einem anderen einspielen.</p></details>
-   <details class="rv"><summary>Läuft WabenWerk auf iPhone und Android?</summary><p>Ja, auf beiden, und auch am PC oder Tablet. Auf großen Bildschirmen nutzt die App den Platz mit einem mehrspaltigen Layout.</p></details>
-   <details class="rv"><summary>Brauche ich eine Stockwaage?</summary><p>Nein. Gewicht kannst du auch mit einer Kofferwaage von Hand eintragen. Wer eine Stockwaage hat, kann deren CSV-Export importieren.</p></details>
+   <details class="rv"><summary>Funktioniert die App ohne Internet?</summary><p>Ja. Einträge sind auch ohne Empfang möglich. Nur Wetter und Karte brauchen eine Verbindung.</p></details>
+   <details class="rv"><summary>Wo werden die Daten gespeichert?</summary><p>Nur auf dem eigenen Gerät. Eine Sicherungsdatei lässt sich jederzeit erstellen und auf einem anderen Gerät wieder einspielen, Fotos eingeschlossen.</p></details>
+   <details class="rv"><summary>Gibt es eine Synchronisierung zwischen Geräten?</summary><p>Nein, dafür müssten die Daten auf einem Server liegen. Zum Übertragen auf ein anderes Gerät dient die Sicherungsdatei.</p></details>
+   <details class="rv"><summary>Erfüllt das Bestandsbuch die Vorgaben?</summary><p>Es erfasst die geforderten Angaben: Datum, Mittel, Charge, Menge, Wartezeit, Bezugsquelle, behandelte Völker und Anwender. Bei Fragen zum Einzelfall hilft das zuständige Veterinäramt.</p></details>
+   <details class="rv"><summary>Auf welchen Geräten läuft WabenWerk?</summary><p>Auf Android, iPhone, Tablet und PC. Die App läuft im Browser und lässt sich wie eine normale App auf dem Startbildschirm ablegen.</p></details>
+   <details class="rv"><summary>Wird eine Stockwaage benötigt?</summary><p>Nein. Gewichte können auch von Hand eingetragen werden.</p></details>
   </div>
  </div>
 </section>
 
-<section class="final alt">
+<section class="final">
  <div class="wrap rv">
   <img src="../icon.svg" alt="" width="72" height="72" style="margin:0 auto 22px;border-radius:20px">
-  <h2>Bereit für die nächste Durchsicht?</h2>
-  <p class="sub" style="margin-inline:auto">Kostenlos, offline und in einer Minute eingerichtet.</p>
-  <div class="ctas">
-   <a class="btn pri" href="../">WabenWerk öffnen <svg><use href="#i-arrow"/></svg></a>
-  </div>
+  <h2>WabenWerk ist in Entwicklung</h2>
+  <p class="sub" style="margin-inline:auto">Weitere Informationen folgen.</p>
  </div>
 </section>
 </main>
@@ -396,9 +373,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
  <div class="wrap">
   <span>© <span id="yr">2026</span> WabenWerk</span>
   <nav aria-label="Fußzeile">
-   <a href="../">App</a>
+   <a href="#funktionen">Funktionen</a>
    <a href="#datenschutz">Datenschutz</a>
-   <a href="https://github.com/pyneOS/WabenWerk" rel="noopener">Quellcode</a>
+   <a href="#faq">FAQ</a>
   </nav>
   <span>Wetter: Open-Meteo · Karten: © OpenStreetMap · Icons: Lucide</span>
  </div>
