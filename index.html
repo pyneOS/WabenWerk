@@ -1247,8 +1247,8 @@ function bindDictat(f){
  const btn=f.querySelector('#micBtn'),out=f.querySelector('#dictOut'),ta=f.querySelector('[name=notiz]');if(!btn||!ta)return;
  const lab=btn.querySelector('span'),idle=lab.textContent;
  const apply=()=>{const r=parseDictat(ta.value);Object.entries(r).forEach(([k,v])=>setField(f,k,v));const p=dictatLabel(r);out.innerHTML=p.length?'Erkannt: '+p.map(x=>`<span class="pill ok" style="margin:2px 2px 0 0">${esc(x)}</span>`).join(''):''};
- ta.addEventListener('change',apply);ta.addEventListener('blur',apply);
- const KB='Tippe ins Notizfeld und nutze das <b>Mikrofon der Tastatur</b>. Sprich z. B. „Königin gesehen, Stifte, neun Waben, sanft, Futter knapp“. Die Felder füllen sich danach von selbst.';
+ ta.addEventListener('change',apply);ta.addEventListener('blur',apply);let dt;ta.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(apply,700)});
+ const KB='Tippe ins Notizfeld und nutze das <b>Mikrofon der Tastatur</b> (z. B. FUTO, Gboard). Sprich z. B. „Königin gesehen, Stifte, neun Waben, sanft, Futter knapp“. Die Felder füllen sich danach von selbst.';
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
  const kbMode=why=>{btn.onclick=()=>{ta.focus();out.innerHTML=(why?why+' ':'')+KB}};
