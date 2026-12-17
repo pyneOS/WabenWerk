@@ -89,6 +89,8 @@ html.nt .themebtn span{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opaci
 .rowi .chev{color:#C4BCB1;width:18px;height:18px}
 .tile{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;position:relative;background:var(--honeyl);color:var(--honeyd)}
 .qdot{position:absolute;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 .5px rgba(0,0,0,.2)}
+.cdot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;box-shadow:0 0 0 1px rgba(0,0,0,.2);vertical-align:-1px}
+.cseg{flex-wrap:wrap}
 .qdot.ungez{background:var(--card);box-shadow:inset 0 0 0 2.5px var(--qc),0 0 0 .5px rgba(0,0,0,.2)}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px 4px 9px;border-radius:99px;background:var(--bg);color:var(--ink2);white-space:nowrap}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
@@ -546,7 +548,7 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
 const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off',honig:true};
-const NEWSV='2026-12d';
+const NEWSV='2026-12e';
 const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],kunden:{},cfg:{...CFG0,created:Date.now(),news:NEWSV}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
@@ -575,6 +577,8 @@ toast.off=()=>$('#toast').classList.remove('on');
 // Internationaler Farbcode der Königinnen-Markierung nach Endziffer des Jahrgangs
 const QCOL=[['blau','#0a84ff'],['weiß','#f2f2f2'],['gelb','#ffd60a'],['rot','#ff3b30'],['grün','#34c759']];
 const qcol=y=>QCOL[((y%5)+5)%5];
+const qc=v=>v.gez&&v.gezF?QCOL.find(c=>c[0]===v.gezF)||null:v.qjahr?qcol(v.qjahr):null;
+const fSeg=(name,val)=>seg(name,QCOL.map(([n,c])=>[n,`<span class="cdot" style="background:${c}"></span>${n}`]),val).replace('class="seg"','class="seg cseg"');
 // Richtwerte natürlicher Milbenfall (Milben/Tag) je Monat – Orientierung, regionale Empfehlungen beachten
 const VTH=[1,1,1,1,3,10,10,10,5,1,1,1];
 function varroaLevel(e){
@@ -759,7 +763,7 @@ const honeycomb=`<svg class="pat" width="100%" height="100%"><defs><pattern id="
 /* ---------- Ansichten ---------- */
 const pillsHtml=c=>c.length?'<div class="pills">'+c.map(([k,t])=>`<span class="pill ${k}">${esc(t)}</span>`).join('')+'</div>':'';
 const gezT=v=>v.gez===true?'gezeichnet':v.gez===false?'nicht gezeichnet':'';
-function qdot(v){if(!v.qjahr)return '';const[n,c]=qcol(v.qjahr);return `<span class="qdot${v.gez===false?' ungez':''}" style="${v.gez===false?'--qc:'+c:'background:'+c}" title="Königin ${v.qjahr} (${n}${v.gez!=null?', '+gezT(v):''})"></span>`}
+function qdot(v){const q=qc(v);if(!q)return '';const[n,c]=q;return `<span class="qdot${v.gez===false?' ungez':''}" style="${v.gez===false?'--qc:'+c:'background:'+c}" title="Königin ${v.qjahr||''} (${n}${v.gez!=null?', '+gezT(v):''})"></span>`}
 const worst=cs=>cs.find(c=>c[0]==='bad')||cs.find(c=>c[0]==='warn')||cs.find(c=>c[0]==='info');
 
 function viewHome(){
@@ -851,7 +855,7 @@ function spark(L){
 function evText(e){
  switch(e.typ){
   case 'durchsicht':{const p=[];
-   if(e.koenigin==='ja')p.push('Königin gesehen');if(e.stifte==='ja')p.push('Stifte');else if(e.stifte==='nein')p.push('keine Stifte');
+   if(e.koenigin==='ja')p.push(e.gezeichnet?'Königin gesehen und gezeichnet ('+e.gezeichnet+')':'Königin gesehen');if(e.stifte==='ja')p.push('Stifte');else if(e.stifte==='nein')p.push('keine Stifte');
    if(e.brut)p.push(BRUT[e.brut]);if(e.brutw)p.push(e.brutw+' Brutwaben');if(e.drohn)p.push(DROHN[e.drohn]);
    if(e.weisel)p.push(WEISEL[e.weisel]);if(e.waben)p.push(e.waben+' Waben besetzt');if(e.hr)p.push(e.hr+(e.hr===1?' Honigraum':' Honigräume'));if(e.sanft)p.push(SANFT[e.sanft]);if(e.futter)p.push(FUTTER[e.futter]);if(e.pollen)p.push(POLLEN[e.pollen]);if(e.gewicht)p.push(n1(e.gewicht)+' kg');
    return ['Durchsicht',p.join(' · ')]}
@@ -875,7 +879,7 @@ function viewVolk(id){
  const v=S.voelker.find(v=>v.id===id);if(!v){location.hash='#/';return ''}
  const L=volkLog(id);const y=new Date().getFullYear();
  const ernte=L.filter(e=>e.typ==='ernte'&&e.datum.startsWith(y)).reduce((s,e)=>s+e.kg,0);
- const q=v.qjahr?qcol(v.qjahr):null;
+ const q=qc(v);
  const ds=L.find(e=>e.typ==='durchsicht'),va=L.find(e=>e.typ==='varroa');
  const cs=status(v).filter(c=>!c[1].startsWith('Durchsicht')&&!c[1].startsWith('noch')&&!c[1].startsWith('Königin '));
  const vcol={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'};
@@ -883,7 +887,7 @@ function viewVolk(id){
  <h1>${esc(v.name)}</h1><p class="sub">${ic('pin')}${esc(v.stand||'Ohne Stand')}${v.beute?' · '+esc(v.beute):''}${v.aufgeloest||!PM('wanderung')?'':` · <a href="#" data-act="wandern" data-id="${id}" style="color:var(--honeyd)">wandern</a>`}</p>
  ${v.aufgeloest?`<div class="banner"><b>Aufgelöst am ${fmt(v.aufgeloest)}.</b> Einträge bleiben für das Bestandsbuch erhalten.</div>`:''}
  <div class="kgrid">
-  <div><div class="l">${ic('crown')}Königin</div><div class="v">${q?`<span class="dotl" style="width:11px;height:11px;background:${q[1]};box-shadow:0 0 0 1px rgba(0,0,0,.18)"></span>${v.qjahr}<small>${q[0]}</small>`:'<small>unbekannt</small>'}</div>${v.gez!=null?`<div class="small" style="margin-top:2px">${gezT(v)}</div>`:''}</div>
+  <div><div class="l">${ic('crown')}Königin</div><div class="v">${q?`<span class="dotl" style="width:11px;height:11px;background:${q[1]};box-shadow:0 0 0 1px rgba(0,0,0,.18)"></span>${v.qjahr||''}<small>${q[0]}</small>`:'<small>unbekannt</small>'}</div>${v.gez!=null?`<div class="small" style="margin-top:2px">${gezT(v)}${v.gez&&v.gezF&&v.qjahr&&v.gezF!==qcol(v.qjahr)[0]?' · Jahresfarbe wäre '+qcol(v.qjahr)[0]:''}${v.gez&&v.gezNr?' · Nr. '+esc(v.gezNr):''}</div>`:''}</div>
   <div><div class="l">${ic('search')}Durchsicht</div><div class="v">${ds?(daysSince(ds.datum)<=0?'heute':daysSince(ds.datum)===1?'gestern':daysSince(ds.datum)+'<small>Tage her</small>'):'<small>noch keine</small>'}</div></div>
   <div><div class="l">${ic('mite')}Varroa</div><div class="v">${va?`<span class="dotl" style="background:${vcol[varroaLevel(va)]}"></span>${va.methode==='gemuell'?n1(va.proTag)+'<small>/Tag</small>':n1(va.prozent)+'<small>%</small>'}`:'<small>keine Messung</small>'}</div></div>
   <div><div class="l">${ic('jar')}Honig ${y}</div><div class="v">${n1(ernte)}<small>kg</small></div></div>
@@ -1016,12 +1020,14 @@ function volkForm(v){
   <div class="fld"><div class="two"><div><label class="l">Beute</label><input type="text" name="beute" list="beutl" value="${esc(v?.beute||'')}" placeholder="z. B. Zander"><datalist id="beutl">${[...new Set(['Zander','Deutsch Normalmaß','Dadant','Langstroth','Segeberger',...S.voelker.map(x=>x.beute).filter(Boolean)])].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div><div><label class="l">Bruträume (Zargen)</label><input type="number" name="br" min="0" max="4" inputmode="numeric" value="${v?.br??''}" placeholder="z. B. 2"></div></div>
    <label class="l">Leergewicht Beute (kg)</label><input type="text" name="tara" inputmode="decimal" value="${v?.tara!=null?String(v.tara).replace('.',','):''}" placeholder="für Futtervorrat aus dem Gewicht, z. B. 22"></div>
   <div class="fld"><label class="l">Königin – Jahrgang</label>${seg('qjahr',[[y,y],[y-1,y-1],[y-2,y-2],[y-3,y-3],...(v?.qjahr&&v.qjahr<y-3?[[v.qjahr,v.qjahr]]:[]),['','unbekannt']],v?v.qjahr??'':y)}
-   <label class="l">Gezeichnet</label>${seg('gez',[['ja','Ja'],['nein','Nein'],['','Weiß nicht']],v?.gez===true?'ja':v?.gez===false?'nein':'')}</div>
+   <label class="l">Gezeichnet</label>${seg('gez',[['ja','Ja'],['nein','Nein'],['','Weiß nicht']],v?.gez===true?'ja':v?.gez===false?'nein':'').replace('class="seg"','class="seg" data-show="gez"')}
+   <div data-when="ja"><label class="l">Farbe des Zeichens</label>${fSeg('gezF',v?.gezF||qcol(v?.qjahr||y)[0])}<label class="l">Plättchen-Nr. (optional)</label><input type="text" name="gezNr" value="${esc(v?.gezNr||'')}" placeholder="z. B. 17" inputmode="numeric"></div>
+   <p class="hint" style="margin:8px 0 0">Internationale Farben nach Jahrgang: 1/6 weiß, 2/7 gelb, 3/8 rot, 4/9 grün, 5/0 blau.</p></div>
   <div class="fld"><label class="l">Herkunft</label>${segG(3,'herkunft',[['ableger','Ableger'],['schwarm','Schwarm'],['kauf','Gekauft']],v?.herkunft||'')}
    <label class="l">Muttervolk (optional)</label><select name="mutter"><option value="">–</option>${S.voelker.filter(x=>x!==v).map(x=>`<option value="${x.id}" ${v?.mutter===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
   <div class="fld"><label class="l">Notiz</label><textarea name="notiz" placeholder="Herkunft, Rasse, Besonderheiten">${esc(v?.notiz||'')}</textarea></div>
   ${v?(v.aufgeloest?`<div style="display:grid;gap:8px"><button type="button" class="btn sec wide" id="reVolk">Wieder aktivieren</button><button type="button" class="btn danger wide" id="delVolk">Endgültig löschen</button></div>`:`<button type="button" class="btn danger wide" id="arVolk">Volk auflösen</button><p class="hint" style="margin-top:8px">Aufgelöste Völker bleiben im Archiv, damit Bestandsbuch und Stockkarte erhalten bleiben.</p>`):''}`,d=>{
-  const o={name:d.name.trim(),stand:d.stand.trim(),beute:d.beute.trim(),br:num(d.br),tara:num(d.tara),qjahr:d.qjahr?+d.qjahr:null,gez:d.gez==='ja'?true:d.gez==='nein'?false:null,notiz:d.notiz.trim(),herkunft:d.herkunft||'',mutter:d.mutter||''};if(!v&&(o.herkunft==='ableger'||o.herkunft==='schwarm'))o.gebildet=today();
+  const o={name:d.name.trim(),stand:d.stand.trim(),beute:d.beute.trim(),br:num(d.br),tara:num(d.tara),qjahr:d.qjahr?+d.qjahr:null,gez:d.gez==='ja'?true:d.gez==='nein'?false:null,gezF:d.gez==='ja'?(d.gezF||null):null,gezNr:d.gez==='ja'?(d.gezNr||'').trim():'',notiz:d.notiz.trim(),herkunft:d.herkunft||'',mutter:d.mutter||''};if(!v&&(o.herkunft==='ableger'||o.herkunft==='schwarm'))o.gebildet=today();
   if(v)Object.assign(v,o);else{const n={id:uid(),angelegt:today(),...o};S.voelker.push(n);location.hash='#/volk/'+n.id}
   save();toast(v?'Gespeichert':'Volk angelegt');
  });
@@ -1046,7 +1052,9 @@ function addForm(typ,vid,old,quick,tour){
   body=(tour?`<div class="tour"><div class="row"><b>${ic('pin')}${esc(tour.stand||'Ohne Stand')}</b><span>Volk ${tour.i+1} von ${tour.q.length}</span></div><div class="tbar"><i style="width:${(tour.i+1)/tour.q.length*100}%"></i></div></div>`:'')+`${old?'':`<div class="qtop"><span class="small">${last?'Vorausgefüllt mit der Durchsicht vom '+fmt(last.datum):'Erste Durchsicht'}</span></div>`}<div class="dict"><button type="button" class="btn sec wide" id="micBtn">${ic('mic')}<span>Diktieren</span></button><textarea id="dictIn" class="dictin" rows="2" hidden placeholder="Jetzt sprechen …" aria-label="Diktat"></textarea><div id="dictOut" class="small"></div></div>`+dateF()+`
   ${(()=>{const qk=[DSO('koenigin')&&`<div class="fld"><label class="l">Königin</label>${B('koenigin',2,'koenigin',[['ja','✓ Ja'],['nein','✗ Nein']],'')}</div>`,DSO('stifte')&&`<div class="fld"><label class="l">Stifte</label>${B('stifte',2,'stifte',[['ja','✓ Ja'],['nein','✗ Nein']],'')}</div>`].filter(Boolean);
    const st=[['waben','Besetzte Waben'],['brutw','Brutwaben'],['hr','Honigräume']].filter(x=>DSO(x[0])).map(x=>stp(...x)).join('');
+   const VV=S.voelker.find(x=>x.id===vid),ask=DSO('koenigin')&&VV&&(VV.gez!==true||old?.gezeichnet);
    return (qk.length===2?`<div class="qgrid2">${qk.join('')}</div>`:qk.join(''))
+   +(ask?`<div class="fld" id="gezAsk" hidden><label class="l">Königin jetzt gezeichnet?</label>${seg('gezJ',[['ja','Ja, gezeichnet'],['nein','Nein']],old?.gezeichnet?'ja':'').replace('class="seg"','class="seg" data-show="gezJ"')}<div data-when="ja"><label class="l">Farbe</label>${fSeg('gezF',old?.gezeichnet||VV.gezF||qcol(VV.qjahr||new Date().getFullYear())[0])}</div></div>`:'')
    +(DSO('brut')?`<div class="fld"><label class="l">Brut</label>${B('brut',2,'brut',[['geschlossen','Geschlossen'],['lueckig','Lückig'],['keine','Keine Brut'],['buckel','Buckelbrut']],'')}</div>`:'')
    +(DSO('weisel')?`<div class="fld"><label class="l">Weiselzellen</label>${B('weisel',2,'weisel',[['keine','Keine'],['napf','Näpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}</div>`:'')
 +(DSO('sanft')||DSO('futter')?`<div class="fld">${DSO('sanft')?`<label class="l">Sanftmut</label>${B('sanft',2,'sanft',[[1,'Sehr sanft'],[2,'Sanft'],[3,'Nervös'],[4,'Stechlustig']],'')}`:''}${DSO('futter')?`<label class="l">Futter</label>${B('futter',3,'futter',[['knapp','Knapp'],['ok','Ok'],['reich','Reichlich']],'')}`:''}</div>`:'')
@@ -1104,7 +1112,8 @@ function addForm(typ,vid,old,quick,tour){
   if(typ==='behandlung'&&d.mittel==='Anderes'&&!(d.mittelX||'').trim()){alert('Bitte die Bezeichnung des Mittels eintragen – sie gehört ins Bestandsbuch.');return false}
   if(typ==='behandlung'||typ==='fuetterung'){e.voelker=d._all.getAll('v');if(!e.voelker.length){alert('Bitte mindestens ein Volk wählen.');return false}}
   if(typ==='durchsicht'){const dv={koenigin:d.koenigin||'',stifte:d.stifte||'',weisel:d.weisel||'',brut:d.brut||'',brutw:num(d.brutw),drohn:d.drohn||'',waben:num(d.waben),hr:num(d.hr),sanft:d.sanft?+d.sanft:0,futter:d.futter||'',gewicht:num(d.gewicht),pollen:d.pollen||''};
-   const fm=$('#sf');for(const k in dv)if(!fm.querySelector(`[name="${k}"]`)){if(old&&old[k]!=null)dv[k]=old[k];else if(k==='gewicht'||k==='pollen')delete dv[k]}Object.assign(e,dv)}
+   const fm=$('#sf');for(const k in dv)if(!fm.querySelector(`[name="${k}"]`)){if(old&&old[k]!=null)dv[k]=old[k];else if(k==='gewicht'||k==='pollen')delete dv[k]}Object.assign(e,dv);
+   const VV=S.voelker.find(x=>x.id===vid);if(VV&&d.koenigin==='ja'&&d.gezJ==='ja'){VV.gez=true;VV.gezF=d.gezF||qcol(VV.qjahr||new Date().getFullYear())[0];e.gezeichnet=VV.gezF}else{delete e.gezeichnet;if(VV&&d.gezJ==='nein'&&VV.gez==null)VV.gez=false}}
   if(typ==='varroa'){e.methode=d.methode;if(d.methode==='gemuell'){const m=num(d.milben),t=num(d.tage)||1;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,tage:t,proTag:m/t})}else{const m=num(d.milben2),b=num(d.bienen)||300;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,bienen:b,prozent:m/b*100})}}
   if(typ==='behandlung')Object.assign(e,{namen:e.voelker.map(i=>{const v=S.voelker.find(x=>x.id===i);return v?v.name:(old?.namen?.[old.voelker.indexOf(i)]||'(gelöscht)')}),mittel:d.mittel==='Anderes'?((d.mittelX||'').trim()||'Anderes'):d.mittel,menge:d.menge.trim(),einheit:d.einheit,charge:d.charge.trim(),quelle:d.quelle.trim(),dauer:num(d.dauer),wartezeit:num(d.wartezeit)??0,tierarzt:d.tierarzt.trim(),anwender:d.anwender.trim()});
   if(typ==='fuetterung'){e.art=d.art;e.kg=num(d.kg);if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
@@ -1121,7 +1130,7 @@ function addForm(typ,vid,old,quick,tour){
  });
  fotoBind(old);
  if(typ==='ernte'){const f=$('#sf'),up=()=>{const W=wzSperre(old?old.voelker:[vid],f.datum.value);$('#wzWarn').innerHTML=W.length?`<div class="coach bad">${ic('alert')}<span><b>Wartezeit läuft noch bis ${fmt(W[0].bis)}.</b> Nach „${esc(W[0].mittel)}“ vom ${fmt(W[0].datum)} darf dieser Honig nicht in den Verkauf.</span></div>`:''};f.datum.addEventListener('change',up);up()}
- if(typ==='durchsicht')bindDictat($('#sf'));
+ if(typ==='durchsicht'){bindDictat($('#sf'));const ga=$('#gezAsk');if(ga){const f=$('#sf'),u=()=>{ga.hidden=f.querySelector('[name=koenigin]:checked')?.value!=='ja'};f.addEventListener('change',u);u()}}
  if(typ==='behandlung'){const f=$('#sf'),ms=f.mittel,ap=()=>{const e=ms.selectedOptions[0]?.dataset.e;if(e)f.einheit.value=e;f.mittelX.hidden=ms.value!=='Anderes';if(ms.value==='Anderes')f.mittelX.focus()};ms.addEventListener('change',ap);if(!old)ap();else f.mittelX.hidden=ms.value!=='Anderes'}
  if(typ==='waben')$('#sf').querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+ +b.dataset.d)});
  if(quick&&typ==='durchsicht'){const f=$('#sf'),last=volkLog(vid).find(e=>e.typ==='durchsicht');
@@ -1925,8 +1934,8 @@ async function steckbrief(id){
  if(v.notiz){g.font=F(500,30);g.fillStyle='#8C6A2E';yy=wrap(v.notiz,72,yy+52,W-144,40,false,1)-40}
  // Kacheln
  const ds=L.filter(e=>e.typ==='durchsicht'),sa=ds.slice(0,6).filter(e=>e.sanft>0),va=L.find(e=>e.typ==='varroa'),mom=v.mutter&&S.voelker.find(x=>x.id===v.mutter);
- const q=v.qjahr?qcol(v.qjahr):null,honig=L.filter(e=>e.typ==='ernte'&&e.datum.startsWith(y)).reduce((s,e)=>s+(e.kg||0),0);
- const T=[['KÖNIGIN',q?`${v.qjahr} · ${q[0]}${v.gez===true?' · gez.':v.gez===false?' · ungez.':''}`:'unbekannt',q?q[1]:null],(v.herkunft||mom)?['HERKUNFT',v.herkunft?(HK[v.herkunft]+(mom?' aus '+mom.name:'')):'aus '+mom.name]:['VOLKSSTÄRKE',ds[0]?.waben?ds[0].waben+' Waben':'–'],['SANFTMUT',sa.length?SANFT[Math.round(sa.reduce((s,e)=>s+e.sanft,0)/sa.length)]:'–'],['HONIG '+y,n1(honig)+' kg'],['VARROA',va?varroaText(va).replace(/ \(.*\)/,''):'keine Messung',va?{ok:'#2F7D4F',warn:'#C77A12',bad:'#BE3A2B'}[varroaLevel(va)]:null],['DURCHSICHTEN '+y,String(ds.filter(e=>e.datum.startsWith(y)).length)]];
+ const q=qc(v),honig=L.filter(e=>e.typ==='ernte'&&e.datum.startsWith(y)).reduce((s,e)=>s+(e.kg||0),0);
+ const T=[['KÖNIGIN',q?`${v.qjahr?v.qjahr+' · ':''}${q[0]}${v.gez===true?' · gez.':v.gez===false?' · ungez.':''}`:'unbekannt',q?q[1]:null],(v.herkunft||mom)?['HERKUNFT',v.herkunft?(HK[v.herkunft]+(mom?' aus '+mom.name:'')):'aus '+mom.name]:['VOLKSSTÄRKE',ds[0]?.waben?ds[0].waben+' Waben':'–'],['SANFTMUT',sa.length?SANFT[Math.round(sa.reduce((s,e)=>s+e.sanft,0)/sa.length)]:'–'],['HONIG '+y,n1(honig)+' kg'],['VARROA',va?varroaText(va).replace(/ \(.*\)/,''):'keine Messung',va?{ok:'#2F7D4F',warn:'#C77A12',bad:'#BE3A2B'}[varroaLevel(va)]:null],['DURCHSICHTEN '+y,String(ds.filter(e=>e.datum.startsWith(y)).length)]];
  const tw=(W-144-24)/2,th=136;let ty=yy+46;
  T.forEach(([l,val,dot],i)=>{const x=72+(i%2)*(tw+24),y0=ty+Math.floor(i/2)*(th+20);g.fillStyle='rgba(255,255,255,.88)';rr(x,y0,tw,th,28);g.fill();
   g.fillStyle='#8C857C';g.font=F(700,24);g.fillText(l,x+30,y0+46);let tx=x+30;if(dot){g.fillStyle=dot;g.beginPath();g.arc(tx+13,y0+89,13,0,7);g.fill();g.strokeStyle='rgba(0,0,0,.15)';g.lineWidth=2;g.stroke();tx+=40}
@@ -2333,7 +2342,7 @@ function actGrid(id){const A=acts(),core=CORE.filter(t=>A.includes(t)),rest=A.fi
  const tog=fold?`<button class="act more${op?' open wide':''}" data-act="axMore" data-id="${id}" aria-expanded="${op}"><span class="ti2">${ic('chevD')}</span>${op?'Weniger anzeigen':'Mehr'}</button>`:'';
  return `<div class="actions n${N}">${L.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${op?'':tog}${'<span class="act nil"></span>'.repeat(pad)}${op?tog:''}</div>`}
 /* ---------- Neu in WabenWerk ---------- */
-const NEWS=[['Königin gezeichnet','Im Volk unter „Bearbeiten“ eintragen. Ein leerer Ring am Volk heißt: noch nicht gezeichnet.'],['Dein Imkerjahr','Der Jahresrückblick unter „Werkzeuge“ – auch als Bild zum Teilen.'],['Auswinterung','Nach dem Winter pro Volk stark, schwach oder tot eintragen. Die App rechnet deine Verlustquote aus.'],['Kunden','Telefonnummer speichern und mit einem Tipp per WhatsApp oder SMS Bescheid geben, dass der Honig abholbereit ist.'],['Wartezeit und Etikett','Warnung, wenn du während einer Wartezeit Honig erntest. Das Etikett prüft die Pflichtangaben.']];
+const NEWS=[['Königin gezeichnet','Mit Farbe und Plättchen-Nummer. Wenn du bei der Durchsicht eine ungezeichnete Königin siehst, fragt die App, ob du sie gezeichnet hast. Ein leerer Ring am Volk heißt: noch nicht gezeichnet.'],['Dein Imkerjahr','Der Jahresrückblick unter „Werkzeuge“ – auch als Bild zum Teilen.'],['Auswinterung','Nach dem Winter pro Volk stark, schwach oder tot eintragen. Die App rechnet deine Verlustquote aus.'],['Kunden','Telefonnummer speichern und mit einem Tipp per WhatsApp oder SMS Bescheid geben, dass der Honig abholbereit ist.'],['Wartezeit und Etikett','Warnung, wenn du während einer Wartezeit Honig erntest. Das Etikett prüft die Pflichtangaben.']];
 function newsCard(){if(S.cfg.news===NEWSV||!S.voelker.length)return '';
  return `<div class="card news"><div class="nh"><span class="ti2" style="${tint('#C77A12')}">${ic('spark')}</span><b>Neu in WabenWerk</b></div><ul>${NEWS.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('')}</ul><button class="btn sec" style="width:100%" data-act="newsOk">Verstanden</button></div>`}
 /* ---------- Erste Schritte ---------- */
