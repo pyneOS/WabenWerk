@@ -1,4 +1,4 @@
-const V='wabenwerk-v34',DATA='wabenwerk-data',CORE=['./','index.html','manifest.json','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','vendor/qrcode.js','vendor/jsQR.js','vendor/leaflet.js','vendor/leaflet.css'];
+const V='wabenwerk-v35',DATA='wabenwerk-data',CORE=['./','index.html','manifest.json','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','vendor/qrcode.js','vendor/jsQR.js','vendor/leaflet.js','vendor/leaflet.css'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==DATA).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
@@ -17,8 +17,8 @@ async function pruefen(force){
  if(!due.length)return;
  const base=data.base||self.registration.scope;
  const opt={icon:base+'icon-192.png',badge:base+'icon-192.png',tag:'wabenwerk-termine',renotify:true};
- if(due.length===1){const i=due[0];await self.registration.showNotification('🐝 '+i.t,{...opt,body:(i.v?i.v+' · ':'')+(i.d<t?'überfällig':'heute fällig'),data:{url:base+(i.vid?'#/volk/'+i.vid:'#/')}})}
- else await self.registration.showNotification(`🐝 ${due.length} Termine fällig`,{...opt,body:due.slice(0,4).map(i=>i.t+(i.v?' – '+i.v:'')).join('\n')+(due.length>4?'\n…':''),data:{url:base+'#/'}});
+ if(due.length===1){const i=due[0];await self.registration.showNotification('🐝 '+i.t,{...opt,body:(i.v?i.v+' · ':'')+(i.d<t?(n=>`seit ${n} ${n===1?'Tag':'Tagen'} fällig`)(Math.round((new Date(t)-new Date(i.d))/864e5)):'heute dran'),data:{url:base+(i.vid?'#/volk/'+i.vid:'#/')}})}
+ else await self.registration.showNotification(`🐝 ${due.length} Dinge stehen an`,{...opt,body:due.slice(0,4).map(i=>i.t+(i.v?' – '+i.v:'')).join('\n')+(due.length>4?'\n…':''),data:{url:base+'#/'}});
  due.forEach(i=>done[i.id]=t);
  const alt=(+t.slice(0,4)-1)+t.slice(4);for(const k in done)if(done[k]<alt)delete done[k];
  await c.put('notified.json',new Response(JSON.stringify(done),{headers:{'content-type':'application/json'}}));
