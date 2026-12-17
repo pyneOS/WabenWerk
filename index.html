@@ -1251,20 +1251,24 @@ function bindDictat(f){
  const KB='Tippe ins Notizfeld und nutze das <b>Mikrofon der Tastatur</b>. Sprich z. B. „Königin gesehen, Stifte, neun Waben, sanft, Futter knapp“. Die Felder füllen sich danach von selbst.';
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
- if(!SR||(ios&&standalone)){btn.onclick=()=>{ta.focus();out.innerHTML=KB};return}
+ const kbMode=why=>{btn.onclick=()=>{ta.focus();out.innerHTML=(why?why+' ':'')+KB}};
+ if(!SR||(ios&&standalone)){kbMode('');return}
+ let brave=false;if(navigator.brave?.isBrave)navigator.brave.isBrave().then(b=>{brave=b}).catch(()=>{});
+ const BRAVE='Brave unterstützt das Diktat im Browser nicht, auch mit Mikrofon-Freigabe nicht. Nutze das Tastatur-Mikrofon oder öffne WabenWerk in Chrome.';
  let rec=null,on=false,fin='',local=false,fails=0,em='';
  const stopUI=()=>{on=false;btn.classList.remove('rec');lab.textContent=idle;apply();if(em){out.innerHTML=`<div style="color:var(--warn)">${em}</div>`+out.innerHTML;em=''}};
  const err={'not-allowed':'Das Mikrofon ist nicht freigegeben. Tippe oben in der Adresszeile auf das Schloss und erlaube das Mikrofon.','service-not-allowed':'Der Browser erlaubt hier kein Diktat. '+KB,'network':'Fürs Diktat braucht dein Handy gerade Internet. Ohne Netz geht es über die Tastatur: '+KB,'audio-capture':'Kein Mikrofon gefunden. Nutzt gerade eine andere App das Mikrofon?','language-not-supported':'Deutsch wird hier nicht erkannt. '+KB};
  const go=()=>{rec=new SR();rec.lang='de-DE';rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1;if(local)try{rec.processLocally=true}catch(e){}
   rec.onresult=ev=>{let tmp='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)fin+=r[0].transcript.trim()+' ';else tmp+=r[0].transcript}
    fails=0;ta.value=fin.trim();out.innerHTML=tmp?`<i>${esc(tmp)}</i>`:''};
-  rec.onerror=ev=>{if(ev.error==='no-speech'||ev.error==='aborted')return;on=false;em=err[ev.error]||('Diktat gerade nicht möglich ('+esc(ev.error)+'). '+KB)};
+  rec.onerror=ev=>{if(ev.error==='no-speech'||ev.error==='aborted')return;on=false;if(ev.error==='network'&&(brave||navigator.onLine)){em=brave?BRAVE:'Dieser Browser lässt kein Diktat zu, obwohl Internet da ist. '+KB;ta.focus();return}em=err[ev.error]||('Diktat gerade nicht möglich ('+esc(ev.error)+'). '+KB)};
   rec.onend=()=>{rec=null;if(on&&fails++<20){setTimeout(()=>{if(on)try{go()}catch(e){stopUI()}},120);return}stopUI()};
   rec.start()};
  btn.onclick=async()=>{
   if(on){on=false;try{rec&&rec.stop()}catch(e){}return}
   fin=ta.value?ta.value.trim()+' ':'';on=true;em='';fails=0;out.innerHTML='';btn.classList.add('rec');lab.textContent='Zuhören … zum Beenden tippen';HAP(10);
   if(SR.available&&!local)try{const a=await SR.available({langs:['de-DE'],processLocally:true});if(a==='available')local=true;else if(a==='downloadable'&&navigator.onLine&&SR.install){SR.install({langs:['de-DE'],processLocally:true}).then(ok=>{if(ok)local=true}).catch(()=>{})}}catch(e){}
+  if(brave&&!local){on=false;btn.classList.remove('rec');lab.textContent=idle;ta.focus();out.innerHTML=BRAVE+'<br>'+KB;return}
   if(!local&&!navigator.onLine){on=false;btn.classList.remove('rec');lab.textContent=idle;out.innerHTML=err.network;return}
   try{go()}catch(e){stopUI();out.innerHTML=KB}
  };
