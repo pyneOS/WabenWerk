@@ -477,6 +477,15 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 .win .wd{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:99px;font-size:14px;font-weight:600;background:var(--okl);color:var(--ok)}
 .win .wd.dn{background:var(--bg);color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.wjar .fill,.wjar .wave{animation:none}}
+/* Durchsicht: mehr erfassen */
+.qmore{background:var(--card);border-radius:14px;box-shadow:var(--sh);margin-bottom:12px}
+.qmore>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;font-weight:600}
+.qmore>summary::-webkit-details-marker{display:none}
+.qmore>summary>svg.i:first-child{width:20px;height:20px;color:var(--honeyd)}
+.qmore>summary span{flex:1}.qmore>summary small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.qmore>summary .chev{transition:transform .2s;color:var(--mute)}.qmore[open]>summary .chev{transform:rotate(180deg)}
+.qmore>.fld{box-shadow:none;margin:0;border-top:1px solid var(--line);border-radius:0}
+.qmore>.fld:last-child{border-radius:0 0 14px 14px}
 /* Gefühl & Feedback */
 .toast{display:flex;align-items:center;gap:9px;white-space:nowrap;max-width:calc(100vw - 32px)}
 .toast span{overflow:hidden;text-overflow:ellipsis}
@@ -533,7 +542,7 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
 const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off',honig:true};
-const NEWSV='2026-12';
+const NEWSV='2026-12b';
 const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],cfg:{...CFG0,created:Date.now(),news:NEWSV}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
@@ -1016,26 +1025,26 @@ function volkForm(v){
   save();$('#sheet').close();location.hash='#/';toast('Volk gelöscht')}};
 }
 function addForm(typ,vid,old,quick,tour){
- let body='',title='';
+ let body='',title='';if(typ==='durchsicht')quick=true;
  const vl=S.voelker.filter(v=>!v.aufgeloest||old?.voelker.includes(v.id));
  const volkChecks=()=>`<div class="fld checks"><label class="l">Behandelte Völker</label>${vl.map(v=>`<label><input type="checkbox" name="v" value="${v.id}" ${(old?old.voelker.includes(v.id):v.id===vid)?'checked':''}> ${esc(v.name)} <span class="small">${esc(v.stand||'')}</span></label>`).join('')}</div>`;
  const MV=S.voelker.find(x=>x.id===(old?.mutter||vid));
  const standF=(def)=>`<label class="l">Bienenstand</label><input type="text" name="stand" list="stl" value="${esc(def||'')}" placeholder="z. B. Garten"><datalist id="stl">${allStands().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
- if(typ==='durchsicht'&&quick){title='Schnell-Durchsicht';const last=volkLog(vid).find(e=>e.typ==='durchsicht');
+ if(typ==='durchsicht'&&quick){title='Durchsicht';const last=volkLog(vid).find(e=>e.typ==='durchsicht');
   const B=(n,c,...a)=>segG(c,...a).replace(`class="seg g${c}"`,`class="seg g${c} big"`);
   const stp=(n,l)=>`<div class="qst"><span>${l}</span><div class="stepper"><button type="button" data-d="-1" aria-label="weniger">−</button><input type="number" name="${n}" min="0" inputmode="numeric" placeholder="–"><button type="button" data-d="1" aria-label="mehr">+</button></div></div>`;
   if(tour)title=esc(S.voelker.find(x=>x.id===vid)?.name||'Durchsicht');
-  body=(tour?`<div class="tour"><div class="row"><b>${ic('pin')}${esc(tour.stand||'Ohne Stand')}</b><span>Volk ${tour.i+1} von ${tour.q.length}</span></div><div class="tbar"><i style="width:${(tour.i+1)/tour.q.length*100}%"></i></div></div>`:'')+`<div class="qtop"><span class="small">${last?'Vorausgefüllt mit der Durchsicht vom '+fmt(last.datum):'Erste Durchsicht'}</span>${tour?'':`<button type="button" class="linkb" id="qFull" style="margin:0">${ic('listcheck')}Ausführlich</button>`}</div><div class="dict"><button type="button" class="btn sec wide" id="micBtn">${ic('mic')}<span>Diktieren</span></button><textarea id="dictIn" class="dictin" rows="2" hidden placeholder="Jetzt sprechen …" aria-label="Diktat"></textarea><div id="dictOut" class="small"></div></div>`+dateF()+`
+  body=(tour?`<div class="tour"><div class="row"><b>${ic('pin')}${esc(tour.stand||'Ohne Stand')}</b><span>Volk ${tour.i+1} von ${tour.q.length}</span></div><div class="tbar"><i style="width:${(tour.i+1)/tour.q.length*100}%"></i></div></div>`:'')+`${old?'':`<div class="qtop"><span class="small">${last?'Vorausgefüllt mit der Durchsicht vom '+fmt(last.datum):'Erste Durchsicht'}</span></div>`}<div class="dict"><button type="button" class="btn sec wide" id="micBtn">${ic('mic')}<span>Diktieren</span></button><textarea id="dictIn" class="dictin" rows="2" hidden placeholder="Jetzt sprechen …" aria-label="Diktat"></textarea><div id="dictOut" class="small"></div></div>`+dateF()+`
   ${(()=>{const qk=[DSO('koenigin')&&`<div class="fld"><label class="l">Königin</label>${B('koenigin',2,'koenigin',[['ja','✓ Ja'],['nein','✗ Nein']],'')}</div>`,DSO('stifte')&&`<div class="fld"><label class="l">Stifte</label>${B('stifte',2,'stifte',[['ja','✓ Ja'],['nein','✗ Nein']],'')}</div>`].filter(Boolean);
    const st=[['waben','Besetzte Waben'],['brutw','Brutwaben'],['hr','Honigräume']].filter(x=>DSO(x[0])).map(x=>stp(...x)).join('');
    return (qk.length===2?`<div class="qgrid2">${qk.join('')}</div>`:qk.join(''))
    +(DSO('brut')?`<div class="fld"><label class="l">Brut</label>${B('brut',2,'brut',[['geschlossen','Geschlossen'],['lueckig','Lückig'],['keine','Keine Brut'],['buckel','Buckelbrut']],'')}</div>`:'')
    +(DSO('weisel')?`<div class="fld"><label class="l">Weiselzellen</label>${B('weisel',2,'weisel',[['keine','Keine'],['napf','Näpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}</div>`:'')
-   +(DSO('drohn')?`<div class="fld"><label class="l">Drohnenrahmen</label>${B('drohn',2,'drohn',[['eingehaengt','Eingehängt'],['geschnitten','Geschnitten']],'')}</div>`:'')
++(DSO('sanft')||DSO('futter')?`<div class="fld">${DSO('sanft')?`<label class="l">Sanftmut</label>${B('sanft',2,'sanft',[[1,'Sehr sanft'],[2,'Sanft'],[3,'Nervös'],[4,'Stechlustig']],'')}`:''}${DSO('futter')?`<label class="l">Futter</label>${B('futter',3,'futter',[['knapp','Knapp'],['ok','Ok'],['reich','Reichlich']],'')}`:''}</div>`:'')
+   +(()=>{const M=(DSO('drohn')?`<div class="fld"><label class="l">Drohnenrahmen</label>${B('drohn',2,'drohn',[['eingehaengt','Eingehängt'],['geschnitten','Geschnitten']],'')}</div>`:'')
    +(st?`<div class="fld qsteps">${st}</div>`:'')
-   +(DSO('pollen')?`<div class="fld"><label class="l">Pollen</label>${B('pollen',3,'pollen',[['wenig','Wenig'],['mittel','Mittel'],['viel','Viel']],'')}</div>`:'')
-   +(DSO('sanft')||DSO('futter')?`<div class="fld">${DSO('sanft')?`<label class="l">Sanftmut</label>${B('sanft',2,'sanft',[[1,'Sehr sanft'],[2,'Sanft'],[3,'Nervös'],[4,'Stechlustig']],'')}`:''}${DSO('futter')?`<label class="l">Futter</label>${B('futter',3,'futter',[['knapp','Knapp'],['ok','Ok'],['reich','Reichlich']],'')}`:''}</div>`:'')
-   +(DSO('gewicht')?`<div class="fld"><label class="l">Gewicht (kg)</label><input type="text" name="gewicht" inputmode="decimal" placeholder="z. B. 32,5"></div>`:'')})()}`+noteF()+fotoF()+(tour?`<div class="tnav"><button type="button" class="btn sec" id="tSkip">Überspringen</button><button class="btn" value="ok">${tour.i+1<tour.q.length?'Speichern & weiter':'Speichern & fertig'}${ic('chevR')}</button></div>`:'')}
+   +(DSO('pollen')?`<div class="fld"><label class="l">Pollen</label>${B('pollen',3,'pollen',[['wenig','Wenig'],['mittel','Mittel'],['viel','Viel']],'')}</div>`:'')+(DSO('gewicht')?`<div class="fld"><label class="l">Gewicht (kg)</label><input type="text" name="gewicht" inputmode="decimal" placeholder="z. B. 32,5"></div>`:'');if(!M)return '';const op=S.cfg.dsMore||(old&&['drohn','waben','brutw','hr','pollen','gewicht'].some(x=>old[x]!=null&&old[x]!==''));const nm=[DSO('waben')&&'Waben',DSO('hr')&&'Honigräume',DSO('drohn')&&'Drohnenrahmen',DSO('pollen')&&'Pollen',DSO('gewicht')&&'Gewicht'].filter(Boolean);return `<details class="qmore"${op?' open':''}><summary>${ic('plus')}<span>Mehr erfassen<small>${nm.join(', ')}</small></span>${ic('chevD','chev')}</summary>${M}</details>`})()
+})()}`+noteF()+fotoF()+(tour?`<div class="tnav"><button type="button" class="btn sec" id="tSkip">Überspringen</button><button class="btn" value="ok">${tour.i+1<tour.q.length?'Speichern & weiter':'Speichern & fertig'}${ic('chevR')}</button></div>`:'')}
  else if(typ==='ableger'&&!old){title='Ableger bilden';body=dateF()+`<div class="card small" style="margin-bottom:12px">Aus <b style="color:var(--ink)">${esc(MV.name)}</b> wird ein neues Volk angelegt und im Stammbaum verknüpft.</div>
   <div class="fld"><label class="l">Name des Ablegers</label><input type="text" name="name" value="Volk ${S.voelker.length+1}" required>${standF(MV.stand)}</div>
   <div class="fld"><div class="two"><div><label class="l">Brutwaben</label><input type="number" name="brutw" min="0" inputmode="numeric" placeholder="z. B. 2"></div><div><label class="l">Futterwaben</label><input type="number" name="futterw" min="0" inputmode="numeric" placeholder="z. B. 1"></div></div>
@@ -1050,13 +1059,7 @@ function addForm(typ,vid,old,quick,tour){
  else if(typ==='zucht'){title='Königinnenzucht';body=dateF().replace('<label class="l">Datum</label>','<label class="l">Start (Umlarven / weisellos)</label>')+`<div class="fld"><label class="l">Methode</label>${seg('zm',[['umlarven','Umlarven'],['nachschaffung','Nachschaffung'],['zelle','Weiselzelle'],['koenigin','Königin zugesetzt']],'nachschaffung').replace('class="seg"','class="seg" data-show="zm"')}
    <div data-when="umlarven"><label class="l">Umgelarvte Larven</label><input type="number" name="larven" min="0" inputmode="numeric" placeholder="z. B. 20"></div></div>
   <p class="hint">Die App erinnert an die wichtigen Tage: Annahme, Verdeckeln, Verschulen, Schlupf, Begattung und Eilage.</p>`+noteF()}
- else if(typ==='durchsicht'){title='Durchsicht';body=`<div class="dict"><button type="button" class="btn sec wide" id="micBtn">${ic('mic')}<span>Durchsicht diktieren</span></button><textarea id="dictIn" class="dictin" rows="2" hidden placeholder="Jetzt sprechen …" aria-label="Diktat"></textarea><div id="dictOut" class="small"></div></div>`+dateF()+`
-  ${(()=>{const sec=(i,c,t,parts)=>{const p=parts.filter(Boolean);return p.length?sech(i,c,t)+`<div class="fld">${p.join('')}</div>`:''};
-   const two=(a,b)=>a&&b?`<div class="two"><div>${a}</div><div>${b}</div></div>`:(a||b||'');
-   const NUM=(n,l,mx,ph)=>DSO(n)&&`<label class="l">${l}</label><input type="number" name="${n}" min="0" max="${mx}" inputmode="numeric" placeholder="${ph}">`;
-   return sec('crown','#C77A12',DSO('weisel')||!DSO('koenigin')?'Königin & Weisel':'Königin',[DSO('koenigin')&&`<label class="l">Königin gesehen</label>${segG(2,'koenigin',[['ja','Ja'],['nein','Nein']],'')}`,DSO('weisel')&&`<label class="l">Weiselzellen</label>${segG(2,'weisel',[['keine','Keine'],['napf','Spielnäpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}`])
-   +sec('comb','#D9622B','Brut',[two(DSO('stifte')&&`<label class="l">Stifte (Eier)</label>${segG(2,'stifte',[['ja','Ja'],['nein','Nein']],'')}`,NUM('brutw','Brutwaben',20,'z. B. 5')),DSO('brut')&&`<label class="l">Brutbild</label>${segG(2,'brut',[['geschlossen','Geschlossen'],['lueckig','Lückig'],['keine','Keine Brut'],['buckel','Buckelbrut']],'')}`,DSO('drohn')&&`<label class="l">Drohnenrahmen</label>${segG(2,'drohn',[['eingehaengt','Eingehängt'],['geschnitten','Geschnitten']],'')}`])
-   +sec('hive','#2F7D4F','Volk & Futter',[two(NUM('waben','Besetzte Waben',40,'z. B. 8'),NUM('hr','Honigräume',5,'0')),DSO('pollen')&&`<label class="l">Pollen</label>${segG(3,'pollen',[['wenig','Wenig'],['mittel','Mittel'],['viel','Viel']],'')}`,DSO('sanft')&&`<label class="l">Sanftmut</label>${segG(2,'sanft',[[1,'Sehr sanft'],[2,'Sanft'],[3,'Nervös'],[4,'Stechlustig']],'')}`,DSO('futter')&&`<label class="l">Futter</label>${segG(3,'futter',[['knapp','Knapp'],['ok','Ok'],['reich','Reichlich']],'')}`,DSO('gewicht')&&`<label class="l">Gewicht (kg)</label><input type="text" name="gewicht" inputmode="decimal" placeholder="z. B. 32,5">`])})()}`+noteF()+fotoF()}
+
  else if(typ==='varroa'){title='Varroa-Kontrolle';body=dateF()+`
   ${(()=>{const M=[['gemuell','Gemüllwindel'],['auswaschung','Auswaschung'],['puder','Puderzucker']].filter(x=>prof().va[x[0]]||old?.methode===x[0]);const M2=M.length?M:[['gemuell','Gemüllwindel']];return `<div class="fld"${M2.length===1?' hidden':''}><label class="l">Methode</label>${seg('methode',M2,M2[0][0]).replace('class="seg"','class="seg" data-show="methode"')}</div>`})()}
   <div class="fld" data-when="gemuell"><div class="two"><div><label class="l">Gezählte Milben</label><input type="number" name="milben" min="0" inputmode="numeric" placeholder="z. B. 21"></div><div><label class="l">Tage Windel</label><input type="number" name="tage" min="1" value="3" inputmode="numeric"></div></div></div>
@@ -1111,10 +1114,11 @@ function addForm(typ,vid,old,quick,tour){
  if(typ==='behandlung'){const f=$('#sf'),ms=f.mittel,ap=()=>{const e=ms.selectedOptions[0]?.dataset.e;if(e)f.einheit.value=e;f.mittelX.hidden=ms.value!=='Anderes';if(ms.value==='Anderes')f.mittelX.focus()};ms.addEventListener('change',ap);if(!old)ap();else f.mittelX.hidden=ms.value!=='Anderes'}
  if(typ==='waben')$('#sf').querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+ +b.dataset.d)});
  if(quick&&typ==='durchsicht'){const f=$('#sf'),last=volkLog(vid).find(e=>e.typ==='durchsicht');
-  if(last)['brut','brutw','waben','hr','sanft','futter'].forEach(n=>setField(f,n,last[n]));
+  if(last&&!old)['brut','brutw','waben','hr','sanft','futter'].forEach(n=>setField(f,n,last[n]));
   f.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+ +b.dataset.d)});
   if(tour)$('#tSkip').onclick=()=>{$('#sheet').close();tourStep(tour,tour.i+1)};
-  else $('#qFull').onclick=()=>{$('#sheet').close();addForm('durchsicht',vid)}}
+  else if($('#qFull'))$('#qFull').onclick=()=>{$('#sheet').close();addForm('durchsicht',vid)};
+  const qm=$('#sf .qmore');if(qm)qm.addEventListener('toggle',()=>{S.cfg.dsMore=qm.open;store()})}
  if(old){
   const f=$('#sf');
   const set=(n,v)=>{if(v==null||v==='')return;const els=f.querySelectorAll(`[name="${n}"]`);if(!els.length)return;const el=els[0];
@@ -1911,7 +1915,7 @@ function viewProfil(){
  return `<div class="navbar"><button class="back" data-act="go" data-to="#/mehr">${ic('chevL')}Einstellungen</button></div><h1>Mein Imkerstil</h1><p class="sub">Stell die App auf deine Betriebsweise ein. Ausgeblendetes bleibt gespeichert.</p>
  <h2>Funktionen</h2><div class="group">${PMODS.map(([k,i,c,t,sub])=>swr('mod.'+k,PM(k),i,c,t,sub)).join('')}</div>
  <h2>Durchsicht · Felder</h2><div class="group">${DSF.map(([cap,fs])=>`<div class="gcap">${cap}</div>`+fs.map(([k,t,sub])=>swr('ds.'+k,p.ds[k],'','',t,sub)).join('')).join('')}</div>
- <p class="hint">Gilt für die Schnell-Durchsicht, die ausführliche Durchsicht und die Stand-Durchsicht. Bereits erfasste Werte bleiben erhalten.</p>
+ <p class="hint">Gilt für die Durchsicht und die Stand-Durchsicht. Bereits erfasste Werte bleiben erhalten.</p>
  <h2>Varroa-Kontrolle · Methoden</h2><div class="group">${VAM.map(([k,t,sub])=>swr('va.'+k,p.va[k],'','',t,sub)).join('')}</div>
  <h2>Behandlung · meine Mittel</h2><div class="group">${mi}<div class="addrow" style="padding-top:12px"><input type="text" id="pin-mx" placeholder="Eigenes Mittel" enterkeyhint="done"><select id="pin-mxe" aria-label="Einheit"><option>ml</option><option>g</option><option>Stück</option><option>Tabletten</option></select><button class="btn sec" data-act="pMxAdd" aria-label="Hinzufügen">${ic('plus')}</button></div></div>
  <p class="hint">Diese Mittel stehen im Behandlungs-Formular zur Auswahl, die Einheit wird vorausgefüllt. Nur zugelassene Tierarzneimittel nach Gebrauchsinformation anwenden.</p>
@@ -2152,7 +2156,7 @@ function actGrid(id){const A=acts(),core=CORE.filter(t=>A.includes(t)),rest=A.fi
  const tog=fold?`<button class="act more${op?' open wide':''}" data-act="axMore" data-id="${id}" aria-expanded="${op}"><span class="ti2">${ic('chevD')}</span>${op?'Weniger anzeigen':'Mehr'}</button>`:'';
  return `<div class="actions n${N}">${L.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${op?'':tog}${'<span class="act nil"></span>'.repeat(pad)}${op?tog:''}</div>`}
 /* ---------- Neu in WabenWerk ---------- */
-const NEWS=[['Lange drücken für Schnellaktionen','Ein Volk in der Übersicht gedrückt halten: Durchsicht, Varroa oder Fütterung direkt eintragen.'],['Fenster nach unten wischen','Eingabefenster lassen sich wie gewohnt nach unten wegwischen.'],['Aufgeräumte Volksseite','Seltene Einträge wie Ableger, Schwarm oder Zucht liegen jetzt unter „Mehr“.']];
+const NEWS=[['Eine Durchsicht statt zwei','Oben die sechs wichtigsten Fragen, Waben, Honigräume und Drohnenrahmen unter „Mehr erfassen“.'],['Diktat mit der Tastatur','Mit FUTO oder Gboard diktieren: Erkanntes füllt die Felder, nur der Rest wird Notiz.'],['Tierseuchenkasse nach Bundesland','Stichtag, Frist und Völkerzahl passend zu deinem Land.']];
 function newsCard(){if(S.cfg.news===NEWSV||!S.voelker.length)return '';
  return `<div class="card news"><div class="nh"><span class="ti2" style="${tint('#C77A12')}">${ic('spark')}</span><b>Neu in WabenWerk</b></div><ul>${NEWS.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('')}</ul><button class="btn sec" style="width:100%" data-act="newsOk">Verstanden</button></div>`}
 /* ---------- Erste Schritte ---------- */
