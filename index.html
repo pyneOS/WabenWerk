@@ -1024,7 +1024,7 @@ function addForm(typ,vid,old,quick,tour){
   const B=(n,c,...a)=>segG(c,...a).replace(`class="seg g${c}"`,`class="seg g${c} big"`);
   const stp=(n,l)=>`<div class="qst"><span>${l}</span><div class="stepper"><button type="button" data-d="-1" aria-label="weniger">−</button><input type="number" name="${n}" min="0" inputmode="numeric" placeholder="–"><button type="button" data-d="1" aria-label="mehr">+</button></div></div>`;
   if(tour)title=esc(S.voelker.find(x=>x.id===vid)?.name||'Durchsicht');
-  body=(tour?`<div class="tour"><div class="row"><b>${ic('pin')}${esc(tour.stand||'Ohne Stand')}</b><span>Volk ${tour.i+1} von ${tour.q.length}</span></div><div class="tbar"><i style="width:${(tour.i+1)/tour.q.length*100}%"></i></div></div>`:'')+`<div class="qtop"><span class="small">${last?'Vorausgefüllt mit der Durchsicht vom '+fmt(last.datum):'Erste Durchsicht'}</span>${tour?'':`<button type="button" class="linkb" id="qFull" style="margin:0">${ic('mic')}Ausführlich</button>`}</div>`+dateF()+`
+  body=(tour?`<div class="tour"><div class="row"><b>${ic('pin')}${esc(tour.stand||'Ohne Stand')}</b><span>Volk ${tour.i+1} von ${tour.q.length}</span></div><div class="tbar"><i style="width:${(tour.i+1)/tour.q.length*100}%"></i></div></div>`:'')+`<div class="qtop"><span class="small">${last?'Vorausgefüllt mit der Durchsicht vom '+fmt(last.datum):'Erste Durchsicht'}</span>${tour?'':`<button type="button" class="linkb" id="qFull" style="margin:0">${ic('listcheck')}Ausführlich</button>`}</div><div class="dict"><button type="button" class="btn sec wide" id="micBtn">${ic('mic')}<span>Diktieren</span></button><div id="dictOut" class="small"></div></div>`+dateF()+`
   ${(()=>{const qk=[DSO('koenigin')&&`<div class="fld"><label class="l">Königin</label>${B('koenigin',2,'koenigin',[['ja','✓ Ja'],['nein','✗ Nein']],'')}</div>`,DSO('stifte')&&`<div class="fld"><label class="l">Stifte</label>${B('stifte',2,'stifte',[['ja','✓ Ja'],['nein','✗ Nein']],'')}</div>`].filter(Boolean);
    const st=[['waben','Besetzte Waben'],['brutw','Brutwaben'],['hr','Honigräume']].filter(x=>DSO(x[0])).map(x=>stp(...x)).join('');
    return (qk.length===2?`<div class="qgrid2">${qk.join('')}</div>`:qk.join(''))
@@ -1244,20 +1244,29 @@ function parseDictat(txt){
 function setField(f,n,v){const els=f.querySelectorAll(`[name="${n}"]`);if(!els.length||v==null||v==='')return;if(els[0].type==='radio')els.forEach(x=>x.checked=String(x.value)===String(v));else els[0].value=v}
 function dictatLabel(r){const p=[];if(r.koenigin)p.push(r.koenigin==='ja'?'Königin ✓':'keine Königin');if(r.stifte)p.push(r.stifte==='ja'?'Stifte ✓':'keine Stifte');if(r.brut)p.push(BRUT[r.brut]);if(r.brutw)p.push(r.brutw+' Brutwaben');if(r.drohn)p.push(DROHN[r.drohn]);if(r.weisel)p.push(WEISEL[r.weisel]);if(r.waben)p.push(r.waben+' Waben');if(r.hr!=null)p.push(r.hr+' Honigraum');if(r.sanft)p.push(SANFT[r.sanft]);if(r.futter)p.push(FUTTER[r.futter]);return p}
 function bindDictat(f){
- const btn=f.querySelector('#micBtn'),out=f.querySelector('#dictOut'),ta=f.querySelector('[name=notiz]');if(!btn)return;
+ const btn=f.querySelector('#micBtn'),out=f.querySelector('#dictOut'),ta=f.querySelector('[name=notiz]');if(!btn||!ta)return;
+ const lab=btn.querySelector('span'),idle=lab.textContent;
  const apply=()=>{const r=parseDictat(ta.value);Object.entries(r).forEach(([k,v])=>setField(f,k,v));const p=dictatLabel(r);out.innerHTML=p.length?'Erkannt: '+p.map(x=>`<span class="pill ok" style="margin:2px 2px 0 0">${esc(x)}</span>`).join(''):''};
- ta.addEventListener('change',apply);
+ ta.addEventListener('change',apply);ta.addEventListener('blur',apply);
+ const KB='Tippe ins Notizfeld und nutze das <b>Mikrofon der Tastatur</b>. Sprich z. B. „Königin gesehen, Stifte, neun Waben, sanft, Futter knapp“. Die Felder füllen sich danach von selbst.';
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){btn.onclick=()=>{ta.focus();out.innerHTML='Tippe auf das <b>Mikrofon der Tastatur</b> und sprich, z. B. „Königin gesehen, Stifte, neun Waben, sanft, Futter knapp“. Die Felder werden danach automatisch ausgefüllt.'};return}
- let rec=null,base='';
- btn.onclick=()=>{
-  if(rec){rec.stop();return}
-  rec=new SR();rec.lang='de-DE';rec.continuous=true;rec.interimResults=true;base=ta.value?ta.value.trim()+' ':'';
-  btn.classList.add('rec');btn.lastChild.textContent='Zuhören … zum Beenden tippen';
-  rec.onresult=ev=>{let fin='',tmp='';for(const res of ev.results)(res.isFinal?fin+=res[0].transcript:tmp+=res[0].transcript);ta.value=(base+fin).trim();out.innerHTML=tmp?`<i>${esc(tmp)}</i>`:'';};
-  rec.onerror=ev=>{out.textContent=ev.error==='not-allowed'?'Mikrofon nicht erlaubt. In den Einstellungen des Browsers freigeben.':'Diktat nicht verfügbar ('+ev.error+').'};
-  rec.onend=()=>{rec=null;btn.classList.remove('rec');btn.lastChild.textContent='Durchsicht diktieren';apply()};
-  try{rec.start()}catch(e){rec=null;btn.classList.remove('rec')}
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+ if(!SR||(ios&&standalone)){btn.onclick=()=>{ta.focus();out.innerHTML=KB};return}
+ let rec=null,on=false,fin='',local=false,fails=0,em='';
+ const stopUI=()=>{on=false;btn.classList.remove('rec');lab.textContent=idle;apply();if(em){out.innerHTML=`<div style="color:var(--warn)">${em}</div>`+out.innerHTML;em=''}};
+ const err={'not-allowed':'Das Mikrofon ist nicht freigegeben. Tippe oben in der Adresszeile auf das Schloss und erlaube das Mikrofon.','service-not-allowed':'Der Browser erlaubt hier kein Diktat. '+KB,'network':'Fürs Diktat braucht dein Handy gerade Internet. Ohne Netz geht es über die Tastatur: '+KB,'audio-capture':'Kein Mikrofon gefunden. Nutzt gerade eine andere App das Mikrofon?','language-not-supported':'Deutsch wird hier nicht erkannt. '+KB};
+ const go=()=>{rec=new SR();rec.lang='de-DE';rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1;if(local)try{rec.processLocally=true}catch(e){}
+  rec.onresult=ev=>{let tmp='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)fin+=r[0].transcript.trim()+' ';else tmp+=r[0].transcript}
+   fails=0;ta.value=fin.trim();out.innerHTML=tmp?`<i>${esc(tmp)}</i>`:''};
+  rec.onerror=ev=>{if(ev.error==='no-speech'||ev.error==='aborted')return;on=false;em=err[ev.error]||('Diktat gerade nicht möglich ('+esc(ev.error)+'). '+KB)};
+  rec.onend=()=>{rec=null;if(on&&fails++<20){setTimeout(()=>{if(on)try{go()}catch(e){stopUI()}},120);return}stopUI()};
+  rec.start()};
+ btn.onclick=async()=>{
+  if(on){on=false;try{rec&&rec.stop()}catch(e){}return}
+  fin=ta.value?ta.value.trim()+' ':'';on=true;em='';fails=0;out.innerHTML='';btn.classList.add('rec');lab.textContent='Zuhören … zum Beenden tippen';HAP(10);
+  if(SR.available&&!local)try{const a=await SR.available({langs:['de-DE'],processLocally:true});if(a==='available')local=true;else if(a==='downloadable'&&navigator.onLine&&SR.install){SR.install({langs:['de-DE'],processLocally:true}).then(ok=>{if(ok)local=true}).catch(()=>{})}}catch(e){}
+  if(!local&&!navigator.onLine){on=false;btn.classList.remove('rec');lab.textContent=idle;out.innerHTML=err.network;return}
+  try{go()}catch(e){stopUI();out.innerHTML=KB}
  };
 }
 
