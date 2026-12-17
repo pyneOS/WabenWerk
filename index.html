@@ -249,6 +249,8 @@ html.nt *,html.nt *::before,html.nt *::after{transition:none!important}
 .mst b{min-width:52px;text-align:center;font-size:18px;line-height:1.05}.mst b small{display:block;font-size:10.5px;font-weight:600;color:var(--mute)}.mst b.low{color:var(--warn)}
 .res .chk{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);background:none;color:transparent;display:grid;place-items:center;cursor:pointer;padding:0}.res .chk svg.i{width:16px;height:16px;stroke-width:2.6}.res .chk:active{background:var(--okl);color:var(--ok);border-color:var(--ok)}
 .res .t{cursor:pointer}
+.hfb{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:7px 12px;border-radius:99px;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2);font:600 13px var(--ff);cursor:pointer}.hfb svg.i{width:15px;height:15px}.hfb.on{background:var(--honeyl);color:var(--honeyd);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--honey) 55%,transparent)}
+#hfInfo{margin-top:8px}
 .tour{margin:0 4px 12px}.tour .row{display:flex;justify-content:space-between;align-items:center;font-size:14px}.tour .row b{display:flex;align-items:center;gap:5px}.tour .row b svg.i{width:16px;height:16px}.tour .row span{color:var(--mute);font-weight:600}
 .tbar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin-top:8px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--honey);border-radius:99px;transition:width .4s}
 .tnav{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:4px;position:sticky;bottom:0;padding:10px 0 4px;background:linear-gradient(transparent,var(--bg) 30%)}.tnav .btn svg.i{width:18px;height:18px}
@@ -381,7 +383,15 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 .qrbox{text-align:center;padding:8px 0}
 .qrimg{width:220px;height:220px;margin:0 auto;background:#fff;border-radius:16px;padding:10px;box-shadow:inset 0 0 0 1px var(--line)}
 .qrimg svg{width:100%;height:100%;display:block}
-#labels{display:none}
+#labels{display:none}#losrep{display:none}
+.kbar{position:relative;display:flex;justify-content:space-between;padding:8px 0 12px;font-size:14px}.kbar+.kbar{border-top:1px solid var(--line)}.kbar i{position:absolute;left:0;bottom:4px;height:4px;border-radius:2px;background:var(--honey)}
+.rep{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--sh);font-size:14px}.rep .rh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:6px}.rep .rk{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--honeyd)}.rep h2{font-size:19px;margin:2px 0 0}.rep .ra{font-size:12px;color:var(--ink2);text-align:right}
+.rep h3{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}.rep h3 span{text-transform:none;letter-spacing:0;font-weight:500}
+.rep table{width:100%;border-collapse:collapse;font-size:13px}.rep th{text-align:left;font-weight:600;color:var(--mute);font-size:11px;padding:4px 6px 4px 0;border-bottom:1px solid var(--line)}.rep td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.rep .rkv{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px 12px}.rep .rkv span{display:block;font-size:11px;color:var(--mute)}.rep .rkv b{font-size:14px}
+.rep p{margin:6px 0;color:var(--ink2)}.rep .rok{color:var(--ok);font-weight:600}.rep .rbad{color:var(--bad);font-weight:600}.rep .rf{font-size:11px;color:var(--mute);margin-top:14px}
+@media (max-width:420px){.rep{overflow-x:auto}.rep table{min-width:360px}.rep .rh{flex-direction:column}.rep .ra{text-align:left}}
+@media print{@page rep{size:A4 portrait;margin:14mm}body.printrep>*:not(#losrep){display:none!important}body.printrep #losrep{display:block!important;page:rep}#losrep .rep{box-shadow:none;padding:0;color:#000;font-size:10pt}#losrep .rep table{min-width:0}}
 #scan{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#000}
 #scan::backdrop{background:#000}
 .scanwrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
@@ -548,11 +558,11 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
 const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off',honig:true};
-const NEWSV='2026-12e';
-const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],kunden:{},cfg:{...CFG0,created:Date.now(),news:NEWSV}});
+const NEWSV='2026-12f';
+const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],kunden:{},ausgaben:[],cfg:{...CFG0,created:Date.now(),news:NEWSV}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
-S.staende=S.staende||{};S.lose=S.lose||[];S.verkauf=S.verkauf||[];S.material=S.material||[];S.reserv=S.reserv||[];S.waage=S.waage||[];S.kunden=S.kunden||{};S.cfg={...CFG0,created:Date.now(),...S.cfg};
+S.staende=S.staende||{};S.lose=S.lose||[];S.verkauf=S.verkauf||[];S.material=S.material||[];S.reserv=S.reserv||[];S.waage=S.waage||[];S.kunden=S.kunden||{};S.ausgaben=S.ausgaben||[];S.cfg={...CFG0,created:Date.now(),...S.cfg};
 let storeWarn=0;
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));storeWarn=0}catch(e){if(Date.now()-storeWarn>6e4){storeWarn=Date.now();alert('Speichern fehlgeschlagen – der Speicher der App ist voll. Bitte sofort eine Sicherung erstellen (Einstellungen → Sicherung) und z. B. alte Waagen-Daten löschen.')}}};
 if(navigator.storage?.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()}).catch(()=>{});
@@ -808,9 +818,16 @@ function viewHome(){
  return h;
 }
 
+const HF={on:false,wl:null};
+const HF_TXT='Sag, was du siehst, und am Ende <b>„speichern“</b>. <b>„Überspringen“</b> geht zum nächsten Volk, <b>„abbrechen“</b> beendet. Ohne Browser-Diktat (z. B. in Brave): aufs Mikrofon der Tastatur tippen – die Befehle gehen dort genauso.';
+function say(t,cb){let d=false;const go=()=>{if(!d){d=true;cb&&cb()}};try{if(!window.speechSynthesis||S.cfg.tts===false)return go();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=1.05;u.onend=go;u.onerror=go;speechSynthesis.speak(u);setTimeout(go,Math.min(6000,800+t.length*70))}catch(e){go()}}
+async function hfLock(on){try{if(on&&!HF.wl&&navigator.wakeLock)HF.wl=await navigator.wakeLock.request('screen');else if(!on&&HF.wl){HF.wl.release();HF.wl=null}}catch(e){}}
+function hfBind(t,vid){const f=$('#sf'),b=$('#hfBtn');if(!b)return;
+ b.onclick=()=>{HF.on=!HF.on;b.classList.toggle('on',HF.on);b.querySelector('span').textContent=HF.on?'Freihändig an':'Freihändig';$('#hfInfo').hidden=!HF.on;HAP(10);hfLock(HF.on);if(HF.on)f._mic&&f._mic();else try{speechSynthesis.cancel()}catch(e){}};
+ if(HF.on){hfLock(true);const v=S.voelker.find(x=>x.id===vid),l=lage(v);say(`${t.i&&t.done.includes(t.q[t.i-1])?'Gespeichert. ':t.i?'Übersprungen. ':''}${v.name.replace(/[„“"]/g,'')}. ${l?l.replace(/<[^>]+>/g,''):''}`,()=>{if($('#sheet').open&&$('#sf')===f)f._mic&&f._mic()})}}
 function tourStart(stand){const q=aktiv().filter(v=>(v.stand||'')===stand).sort((a,b)=>a.name.localeCompare(b.name,'de',{numeric:true})).map(v=>v.id);if(q.length)tourStep({stand,q,done:[]},0)}
 function tourStep(t,i){t.i=i;if(i<t.q.length){addForm('durchsicht',t.q[i],null,true,t);return}
- render();const sk=t.q.length-t.done.length;
+ render();const sk=t.q.length-t.done.length;if(HF.on){say('Stand fertig. '+t.done.length+' von '+t.q.length+' Völkern eingetragen.');HF.on=false;hfLock(false)}
  sheet('Stand fertig',`<div class="card tsum"><div class="ei">${ic('ccheck')}</div><h3>${esc(t.stand||'Ohne Stand')} durchgesehen</h3><p class="small">${t.done.length} von ${t.q.length} ${t.q.length===1?'Volk':'Völkern'} eingetragen${sk?` · ${sk} übersprungen`:''}</p></div>
   <div class="group">${t.q.map(id=>{const v=S.voelker.find(x=>x.id===id);if(!v)return '';const c=status(v).filter(x=>x[0]==='bad'||x[0]==='warn');const ok=t.done.includes(id);
    return `<div class="rowi" data-act="open" data-id="${id}"><div class="tile" style="${ok?tint('#2F7D4F'):'background:var(--bg);color:var(--mute)'}">${ic(ok?'check':'x')}</div><div class="t"><h3>${esc(v.name)}</h3>${c.length?pillsHtml(c):`<div class="s">${ok?'alles in Ordnung':'übersprungen'}</div>`}</div>${ic('chevR','chev')}</div>`}).join('')}</div>`,null);
@@ -1049,7 +1066,7 @@ function addForm(typ,vid,old,quick,tour){
   const B=(n,c,...a)=>segG(c,...a).replace(`class="seg g${c}"`,`class="seg g${c} big"`);
   const stp=(n,l)=>`<div class="qst"><span>${l}</span><div class="stepper"><button type="button" data-d="-1" aria-label="weniger">−</button><input type="number" name="${n}" min="0" inputmode="numeric" placeholder="–"><button type="button" data-d="1" aria-label="mehr">+</button></div></div>`;
   if(tour)title=esc(S.voelker.find(x=>x.id===vid)?.name||'Durchsicht');
-  body=(tour?`<div class="tour"><div class="row"><b>${ic('pin')}${esc(tour.stand||'Ohne Stand')}</b><span>Volk ${tour.i+1} von ${tour.q.length}</span></div><div class="tbar"><i style="width:${(tour.i+1)/tour.q.length*100}%"></i></div></div>`:'')+`${old?'':`<div class="qtop"><span class="small">${last?'Vorausgefüllt mit der Durchsicht vom '+fmt(last.datum):'Erste Durchsicht'}</span></div>`}<div class="dict"><button type="button" class="btn sec wide" id="micBtn">${ic('mic')}<span>Diktieren</span></button><textarea id="dictIn" class="dictin" rows="2" hidden placeholder="Jetzt sprechen …" aria-label="Diktat"></textarea><div id="dictOut" class="small"></div></div>`+dateF()+`
+  body=(tour?`<div class="tour"><div class="row"><b>${ic('pin')}${esc(tour.stand||'Ohne Stand')}</b><span>Volk ${tour.i+1} von ${tour.q.length}</span></div><div class="tbar"><i style="width:${(tour.i+1)/tour.q.length*100}%"></i></div><button type="button" class="hfb${HF.on?' on':''}" id="hfBtn">${ic('mic')}<span>${HF.on?'Freihändig an':'Freihändig'}</span></button><div class="small" id="hfInfo" ${HF.on?'':'hidden'}>${HF_TXT}</div></div>`:'')+`${old?'':`<div class="qtop"><span class="small">${last?'Vorausgefüllt mit der Durchsicht vom '+fmt(last.datum):'Erste Durchsicht'}</span></div>`}<div class="dict"><button type="button" class="btn sec wide" id="micBtn">${ic('mic')}<span>Diktieren</span></button><textarea id="dictIn" class="dictin" rows="2" hidden placeholder="Jetzt sprechen …" aria-label="Diktat"></textarea><div id="dictOut" class="small"></div></div>`+dateF()+`
   ${(()=>{const qk=[DSO('koenigin')&&`<div class="fld"><label class="l">Königin</label>${B('koenigin',2,'koenigin',[['ja','✓ Ja'],['nein','✗ Nein']],'')}</div>`,DSO('stifte')&&`<div class="fld"><label class="l">Stifte</label>${B('stifte',2,'stifte',[['ja','✓ Ja'],['nein','✗ Nein']],'')}</div>`].filter(Boolean);
    const st=[['waben','Besetzte Waben'],['brutw','Brutwaben'],['hr','Honigräume']].filter(x=>DSO(x[0])).map(x=>stp(...x)).join('');
    const VV=S.voelker.find(x=>x.id===vid),ask=DSO('koenigin')&&VV&&(VV.gez!==true||old?.gezeichnet);
@@ -1130,7 +1147,7 @@ function addForm(typ,vid,old,quick,tour){
  });
  fotoBind(old);
  if(typ==='ernte'){const f=$('#sf'),up=()=>{const W=wzSperre(old?old.voelker:[vid],f.datum.value);$('#wzWarn').innerHTML=W.length?`<div class="coach bad">${ic('alert')}<span><b>Wartezeit läuft noch bis ${fmt(W[0].bis)}.</b> Nach „${esc(W[0].mittel)}“ vom ${fmt(W[0].datum)} darf dieser Honig nicht in den Verkauf.</span></div>`:''};f.datum.addEventListener('change',up);up()}
- if(typ==='durchsicht'){bindDictat($('#sf'));const ga=$('#gezAsk');if(ga){const f=$('#sf'),u=()=>{ga.hidden=f.querySelector('[name=koenigin]:checked')?.value!=='ja'};f.addEventListener('change',u);u()}}
+ if(typ==='durchsicht'){bindDictat($('#sf'));if(tour)hfBind(tour,vid);const ga=$('#gezAsk');if(ga){const f=$('#sf'),u=()=>{ga.hidden=f.querySelector('[name=koenigin]:checked')?.value!=='ja'};f.addEventListener('change',u);u()}}
  if(typ==='behandlung'){const f=$('#sf'),ms=f.mittel,ap=()=>{const e=ms.selectedOptions[0]?.dataset.e;if(e)f.einheit.value=e;f.mittelX.hidden=ms.value!=='Anderes';if(ms.value==='Anderes')f.mittelX.focus()};ms.addEventListener('change',ap);if(!old)ap();else f.mittelX.hidden=ms.value!=='Anderes'}
  if(typ==='waben')$('#sf').querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+ +b.dataset.d)});
  if(quick&&typ==='durchsicht'){const f=$('#sf'),last=volkLog(vid).find(e=>e.typ==='durchsicht');
@@ -1278,26 +1295,31 @@ function bindDictat(f){
   ta.value=note0&&rest?note0+(/[.!?]$/.test(note0)?' ':'. ')+rest:note0||rest;const p=dictatLabel(r);
   out.innerHTML=(p.length?'Erkannt: '+p.map(x=>`<span class="pill ok" style="margin:2px 2px 0 0">${esc(x)}</span>`).join(''):di.value.trim()?'Noch nichts erkannt – wird als Notiz gespeichert.':'')+(rest&&p.length?`<div style="margin-top:4px">Als Notiz: ${esc(rest)}</div>`:'')};
  ta.addEventListener('input',()=>{if(di.hidden||!di.value.trim())note0=ta.value.trim()});
- let dt;di.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(apply,600)});di.addEventListener('change',apply);di.addEventListener('blur',apply);
+ let rec=null,on=false,fin='',local=false,fails=0,em='';
+ const CMD=[[/(?:^|[\s,.])(speichern|volk fertig|nächstes volk)[\s.!]*$/i,'save'],[/(?:^|[\s,.])(überspringen)[\s.!]*$/i,'skip'],[/(?:^|[\s,.])(abbrechen)[\s.!]*$/i,'stop']];
+ const cmd=()=>{for(const [re,c] of CMD){if(!re.test(di.value))continue;di.value=di.value.replace(re,'').trim();fin=di.value?di.value+' ':'';if(on){on=false;try{rec&&rec.stop()}catch(e){}}apply();HAP(15);
+   if(c==='save')f.requestSubmit();else if(c==='skip'){const sk=f.querySelector('#tSkip');if(sk)sk.click()}else{HF.on=false;$('#sheet').close()}return true}return false};
+ f._cmd=cmd;
+ let dt;di.addEventListener('input',()=>{if(cmd())return;clearTimeout(dt);dt=setTimeout(apply,600)});di.addEventListener('change',apply);di.addEventListener('blur',apply);
  const open=()=>{note0=ta.value.trim();di.hidden=false;di.focus()};
  const KB='Tippe auf das <b>Mikrofon deiner Tastatur</b> (z. B. FUTO, Gboard) und sprich, z. B. „Königin gesehen, Stifte, neun Waben, sanft, Futter knapp“. Erkanntes füllt die Felder, der Rest wird Notiz.';
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
  const kb=why=>{open();out.innerHTML=(why?why+'<br>':'')+KB};
- if(!SR||(ios&&standalone)){btn.onclick=()=>kb('');return}
+ if(!SR||(ios&&standalone)){btn.onclick=()=>kb('');f._mic=()=>kb('');return}
  let brave=false;if(navigator.brave?.isBrave)navigator.brave.isBrave().then(b=>{brave=b}).catch(()=>{});
  const BRAVE='Brave unterstützt das Diktat im Browser nicht, auch mit Mikrofon-Freigabe nicht.';
- let rec=null,on=false,fin='',local=false,fails=0,em='';
  const stopUI=()=>{on=false;btn.classList.remove('rec');lab.textContent=idle;apply();if(em){out.innerHTML=`<div style="color:var(--warn)">${em}</div>`+out.innerHTML;em=''}};
  const err={'not-allowed':'Das Mikrofon ist nicht freigegeben. Tippe oben in der Adresszeile auf das Schloss und erlaube das Mikrofon.','audio-capture':'Kein Mikrofon gefunden. Nutzt gerade eine andere App das Mikrofon?'};
  const go=()=>{rec=new SR();rec.lang='de-DE';rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1;if(local)try{rec.processLocally=true}catch(e){}
   rec.onresult=ev=>{let tmp='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)fin+=r[0].transcript.trim()+' ';else tmp+=r[0].transcript}
-   fails=0;di.value=fin.trim();out.innerHTML=tmp?`<i>${esc(tmp)}</i>`:''};
+   fails=0;di.value=fin.trim();out.innerHTML=tmp?`<i>${esc(tmp)}</i>`:'';cmd()};
   rec.onerror=ev=>{if(ev.error==='no-speech'||ev.error==='aborted')return;on=false;
    if(err[ev.error]){em=err[ev.error];return}
    em=(brave?BRAVE:ev.error==='network'&&!navigator.onLine?'Fürs Diktat im Browser braucht dein Handy Internet.':'Dieser Browser lässt kein Diktat zu.')+' Nimm das Tastatur-Mikrofon.';setTimeout(()=>{di.hidden=false;di.focus()},50)};
   rec.onend=()=>{rec=null;if(on&&fails++<20){setTimeout(()=>{if(on)try{go()}catch(e){stopUI()}},120);return}stopUI()};
   rec.start()};
+ f._mic=()=>{if(!on&&!(brave&&!local))btn.onclick();else if(!on)kb(BRAVE)};
  btn.onclick=async()=>{
   if(on){on=false;try{rec&&rec.stop()}catch(e){}return}
   if(brave&&!local)return kb(BRAVE);
@@ -1641,6 +1663,11 @@ async function notifyTest(){
 const eur=v=>(v||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
 const BEZ={'Frühtracht':'Blütenhonig','Raps':'Rapshonig','Sommertracht':'Sommertrachthonig','Linde':'Lindenhonig','Wald':'Waldhonig','Akazie':'Akazienhonig (Robinie)','Heide':'Heidehonig','Kastanie':'Kastanienhonig','Sonnenblume':'Sonnenblumenhonig','Löwenzahn':'Löwenzahnhonig','Obstblüte':'Obstblütenhonig','Blüte':'Blütenhonig','':'Blütenhonig'};
 const GLAS=[[500,'500 g'],[250,'250 g'],[1000,'1 kg'],[50,'50 g']];
+const wgLim=bez=>/heide|klee/i.test(bez||'')?23:20;
+function wgCheck(w,bez){if(w==null)return null;const L=wgLim(bez);
+ if(w>L)return ['bad',`Zu feucht. Über ${L} % darf ${L===23?'dieser ':''}Honig nicht verkauft werden und kann gären.`];
+ if(L===20&&w>18)return ['warn',`Erlaubt, aber über 18 %. Für das DIB-Glas ist das zu feucht, und der Honig kann gären.`];
+ return ['ok',L===23?`Passt. Für Heide- und Kleehonig gelten bis zu ${L} %.`:'Passt. Unter 18 %, auch fürs DIB-Glas.']}
 const losVerkauft=id=>S.verkauf.filter(v=>v.los===id).reduce((s,v)=>s+(v.anzahl||0),0);
 const losBestand=l=>Math.max(0,(l.anzahl||0)-losVerkauft(l.id));
 const losName=id=>{const l=S.lose.find(x=>x.id===id);return l?`${l.bez} · ${l.nr}`:'(gelöscht)'};
@@ -1663,11 +1690,12 @@ function viewHonig(){
  if(fehlt)h+=`<div class="banner" style="background:var(--badl,#FBE9E7);color:var(--bad);display:flex;gap:10px;align-items:center">${ic('alert')}<span>Für offene Vorbestellungen fehlen <b>${fehlt} ${fehlt===1?'Glas':'Gläser'}</b>${FL.length>1||S.lose.length>1?` (${FL.map(([l,n])=>esc(l.bez)+' '+n).join(', ')})`:''}. Abfüllen oder Vorbestellungen anpassen.</span></div>`;
  h+=`<h2>Lose <span>${S.lose.length||''}</span></h2>`;
  const L=S.lose.slice().sort((a,b)=>b.abf.localeCompare(a.abf));
- h+=L.length?`<div class="group">`+L.map(l=>{const b=losBestand(l),p=l.anzahl?b/l.anzahl:0,rl=RL[l.id]||0,ov=rl>b;return `<div class="rowi" data-act="losOpen" data-id="${l.id}"><div class="tile">${ic('jar')}</div><div class="t"><h3>${esc(l.bez)}</h3><div class="s">${esc(l.nr)} · ${GLAS.find(g=>g[0]===l.glas)?.[1]||l.glas+' g'} · ${eur(l.preis)}</div><div class="lbar"><i style="width:${p*100}%${ov?';background:var(--bad)':''}"></i></div><div class="lcount"><b>${b}</b> von ${l.anzahl} Gläsern im Lager${rl?` · <span style="color:${ov?'var(--bad)':'var(--honeyd)'};font-weight:600">${rl} reserviert${ov?`, ${rl-b} fehlen`:''}</span>`:''}</div></div>${ic('chevR','chev')}</div>`}).join('')+'</div>'
+ h+=L.length?`<div class="group">`+L.map(l=>{const b=losBestand(l),p=l.anzahl?b/l.anzahl:0,rl=RL[l.id]||0,ov=rl>b;return `<div class="rowi" data-act="losOpen" data-id="${l.id}"><div class="tile">${ic('jar')}</div><div class="t"><h3>${esc(l.bez)}</h3><div class="s">${esc(l.nr)} · ${GLAS.find(g=>g[0]===l.glas)?.[1]||l.glas+' g'} · ${eur(l.preis)}</div><div class="lbar"><i style="width:${p*100}%${ov?';background:var(--bad)':''}"></i></div><div class="lcount"><b>${b}</b> von ${l.anzahl} Gläsern im Lager${l.wasser!=null?` · <span style="${wgCheck(l.wasser,l.bez)[0]!=='ok'?'color:var(--'+(wgCheck(l.wasser,l.bez)[0]==='bad'?'bad':'warn')+');font-weight:600':''}">${n1(l.wasser)} % Wasser</span>`:''}${rl?` · <span style="color:${ov?'var(--bad)':'var(--honeyd)'};font-weight:600">${rl} reserviert${ov?`, ${rl-b} fehlen`:''}</span>`:''}</div></div>${ic('chevR','chev')}</div>`}).join('')+'</div>'
   :`<div class="card empty"><div class="ei">${ic('jar')}</div><h3>Noch kein Honig abgefüllt</h3>Lege ein Los an – aus deinen Ernten oder mit freier Menge. Danach kannst du Etiketten drucken und Verkäufe erfassen.</div>`;
  h+=`<h2>Vorbestellungen <span>${RO.length?RO.length+' offen':''}</span></h2>`+(RO.length?`<div class="group">${(()=>{const av={};S.lose.forEach(l=>av[l.id]=losBestand(l));return RO.map(r=>{const l=S.lose.find(x=>x.id===r.los),od=r.abholung&&r.abholung<today(),knapp=l&&(av[l.id]-=r.anzahl)<0;
   return `<div class="rowi res"><button class="chk" data-act="resDone" data-id="${r.id}" aria-label="Abgeholt">${ic('check')}</button><div class="t" data-act="resEdit" data-id="${r.id}"><h3>${esc(r.kunde)}</h3><div class="s">${r.anzahl} × ${esc(l?l.bez+' '+(GLAS.find(g=>g[0]===l.glas)?.[1]||''):'Honig')}${r.abholung?` · <span style="${od?'color:var(--warn);font-weight:600':''}">${od?'fällig seit':'Abholung'} ${fmt(r.abholung)}</span>`:''}</div>${knapp?`<div class="small" style="color:var(--bad);font-weight:600;margin-top:3px">Nicht genug im Lager</div>`:''}</div><b class="sum">${l?eur(r.anzahl*l.preis):''}</b></div>`}).join('')})()}</div>`:'')+
   `<button class="linkb" data-act="resNew" ${S.lose.length?'':'disabled'}>${ic('plus')}Vorbestellung erfassen</button>`;
+ {const k=kosten(HY);h+=`<div class="group" style="margin-top:12px"><div class="rowi" data-act="go" data-to="#/kosten"><div class="tile" style="${tint('#C9851A')}">${ic('euro')}</div><div class="t"><h3>Kosten & Gewinn ${HY}</h3><div class="s">${k.aus?`${eur(k.aus)} Ausgaben · ${k.gew>=0?'Gewinn':'Verlust'} ${eur(Math.abs(k.gew))}${k.proGl!=null?' · '+eur(k.proGl)+' pro Glas':''}`:'Ausgaben erfassen, Kosten pro Glas sehen'}</div></div>${ic('chevR','chev')}</div></div>`}
  {const K=kundenListe();if(K.length){const st=K.filter(k=>k.stamm).length;h+=`<h2>Kunden <span>${K.length}</span></h2><div class="group"><div class="rowi" data-act="go" data-to="#/kunden"><div class="tile" style="${tint('#C9851A')}">${ic('users')}</div><div class="t"><h3>${K.length} ${K.length===1?'Kunde':'Kunden'}${st?` · ${st} Stammkunden`:''}</h3><div class="s">Telefon, Käufe, Abhol-Nachricht</div></div>${ic('chevR','chev')}</div></div>`}}
  h+=`<h2>Verkaufsbuch <span>${V.length?V.length+' Verkäufe':''}</span></h2>`;
  if(years.length>1)h+=`<div class="yrs">${years.map(y=>`<button data-act="hy" data-y="${y}" class="${HY===y?'on':''}">${y}</button>`).join('')}</div>`;
@@ -1688,14 +1716,17 @@ function losForm(l){
    <div class="two"><div><label class="l">Abgefüllt am</label><input type="date" name="abf" value="${l?.abf||T}" required></div><div><label class="l">Mindestens haltbar bis</label><input type="date" name="mhd" value="${l?.mhd||addDays(T,730)}" required></div></div></div>
   <div class="fld"><label class="l">Glasgröße</label>${seg('glas',GLAS,l?.glas||500)}
    <div class="two"><div><label class="l">Anzahl Gläser</label><input type="number" name="anzahl" min="0" inputmode="numeric" value="${l?.anzahl??''}" required></div><div><label class="l">Preis pro Glas (€)</label><input type="text" name="preis" inputmode="decimal" value="${l?String(l.preis).replace('.',','):'7,50'}"></div></div></div>
-  <div class="fld"><label class="l">Notiz</label><textarea name="notiz" placeholder="z. B. cremig gerührt, Wassergehalt 17,2 %">${esc(l?.notiz||'')}</textarea></div>
-  ${l?`<div style="display:grid;gap:8px"><button type="button" class="btn sec wide" id="losLbl">${ic('print')}Etiketten drucken</button>${losVerkauft(l.id)?'':`<button type="button" class="btn danger wide" id="losDel">Los löschen</button>`}</div>`:''}`,d=>{
+  <div class="fld"><label class="l">Wassergehalt (%)</label><input type="text" name="wasser" inputmode="decimal" value="${l?.wasser!=null?String(l.wasser).replace('.',','):''}" placeholder="optional, mit dem Refraktometer gemessen"><div id="wgInfo"></div></div>
+  <div class="fld"><label class="l">Notiz</label><textarea name="notiz" placeholder="z. B. cremig gerührt">${esc(l?.notiz||'')}</textarea></div>
+  ${l?`<div style="display:grid;gap:8px"><button type="button" class="btn sec wide" id="losLbl">${ic('print')}Etiketten drucken</button><button type="button" class="btn sec wide" id="losRep">${ic('file')}Losbericht</button>${losVerkauft(l.id)?'':`<button type="button" class="btn danger wide" id="losDel">Los löschen</button>`}</div>`:''}`,d=>{
   const er=d._all.getAll('er'),kg=num(d.kg),anzahl=num(d.anzahl),preis=num(d.preis)??0;
   if(anzahl==null||anzahl<0){alert('Bitte Anzahl Gläser angeben.');return false}
   if(l&&anzahl<losVerkauft(l.id)){alert(`Es wurden schon ${losVerkauft(l.id)} Gläser aus diesem Los verkauft.`);return false}
   if(d.mhd<=d.abf){alert('Das Mindesthaltbarkeitsdatum muss nach dem Abfülldatum liegen.');return false}
   if(S.lose.some(x=>x!==l&&x.nr===d.nr.trim())){alert('Diese Los-Nummer gibt es schon.');return false}
-  const o={nr:d.nr.trim(),bez:d.bez.trim()||'Honig',abf:d.abf,mhd:d.mhd,glas:+d.glas||500,anzahl,preis,kg,ernten:er,notiz:d.notiz.trim()};
+  const wasser=num(d.wasser);if(wasser!=null&&(wasser<10||wasser>30)){alert('Der Wassergehalt liegt meist zwischen 15 und 20 %. Bitte den Wert prüfen.');return false}
+  if(wasser!=null&&wasser>wgLim(d.bez)&&!confirm(`${n1(wasser)} % Wasser ist zu feucht. Über ${wgLim(d.bez)} % darf dieser Honig nicht verkauft werden und kann gären.\n\nTrotzdem speichern?`))return false;
+  const o={nr:d.nr.trim(),bez:d.bez.trim()||'Honig',abf:d.abf,mhd:d.mhd,glas:+d.glas||500,anzahl,preis,kg,ernten:er,wasser,notiz:d.notiz.trim()};
   let ab=[];if(l)Object.assign(l,o);else{S.lose.push({id:uid(),t:Date.now(),...o});for(const m of S.material)if(m.abf&&(m.abf==='alle'||+m.abf===o.glas)&&m.bestand!=null){m.bestand=Math.max(0,m.bestand-anzahl);ab.push(m.name)}}
   if(ab.length){save();toast(`Los ${o.nr} angelegt · Material abgebucht (${ab.length})`);return}
   save();toast(l?'Los gespeichert':`Los ${o.nr} angelegt`);
@@ -1706,7 +1737,8 @@ function losForm(l){
  const calc=()=>{const kg=num(f.kg.value),g=+(f.querySelector('[name=glas]:checked')?.value||500);if(kg&&(!l||!f.anzahl.dataset.touched))f.anzahl.value=Math.floor(kg*1000/g)};
  f.querySelectorAll('[name=er]').forEach(c=>c.addEventListener('change',upd));f.kg.addEventListener('input',calc);f.querySelectorAll('[name=glas]').forEach(r=>r.addEventListener('change',calc));
  f.anzahl.addEventListener('input',()=>f.anzahl.dataset.touched=1);if(l)f.anzahl.dataset.touched=1;
- if(l){$('#losLbl').onclick=()=>labelForm(l);if($('#losDel'))$('#losDel').onclick=()=>{if(confirm(`Los ${l.nr} löschen?`)){S.lose=S.lose.filter(x=>x!==l);save();$('#sheet').close();render();toast('Los gelöscht')}}}
+ const wg=()=>{const c=wgCheck(num(f.wasser.value),f.bez.value);$('#wgInfo').innerHTML=c?`<div class="coach ${c[0]}" style="margin:10px 0 0">${ic(c[0]==='ok'?'check':'alert')}<span>${c[1]}</span></div>`:''};f.wasser.addEventListener('input',wg);f.bez.addEventListener('input',wg);wg();
+ if(l){$('#losLbl').onclick=()=>labelForm(l);$('#losRep').onclick=()=>losBericht(l);if($('#losDel'))$('#losDel').onclick=()=>{if(confirm(`Los ${l.nr} löschen?`)){S.lose=S.lose.filter(x=>x!==l);save();$('#sheet').close();render();toast('Los gelöscht')}}}
 }
 function lblCheck(l){const T=today(),yrs=(new Date(l.mhd)-new Date(l.abf))/(365.25*864e5);
  return [['Verkehrsbezeichnung „Honig“',/honig/i.test(l.bez),'Die Bezeichnung muss das Wort „Honig“ enthalten, z. B. „Rapshonig“ statt „Raps“. Im Los ändern.'],
@@ -1846,6 +1878,56 @@ function auswForm(vid,old){const v=S.voelker.find(x=>x.id===vid);if(!v)return;
  const f=$('#sf');if(old){f.datum.value=old.datum;if(old.notiz)f.notiz.value=old.notiz}
  if(old)$('#awDel').onclick=()=>{if(!confirm('Eintrag löschen?'))return;if(old.zustand==='tot'&&v.aufgeloest===old.datum){delete v.aufgeloest;delete v.verlust}S.log=S.log.filter(x=>x!==old);save();$('#sheet').close();render()};
 }
+/* ---------- Kosten & Gewinn ---------- */
+const AUSK=[['glas','Gläser & Deckel','jar'],['etikett','Etiketten','tag'],['futter','Futter','drop'],['mittel','Varroa-Mittel','flask'],['material','Beuten & Material','package'],['verein','Verein & Gebühren','flag'],['sonst','Sonstiges','note']];
+function kosten(Y){Y=String(Y);const A=S.ausgaben.filter(a=>a.datum.startsWith(Y)),V=S.verkauf.filter(v=>v.datum.startsWith(Y));
+ const aus=A.reduce((s,a)=>s+a.betrag,0),ein=V.reduce((s,v)=>s+v.anzahl*v.preis,0),gl=S.lose.filter(l=>l.abf.startsWith(Y)).reduce((s,l)=>s+(l.anzahl||0),0),vk=V.reduce((s,v)=>s+v.anzahl,0);
+ const K={};A.forEach(a=>K[a.kat]=(K[a.kat]||0)+a.betrag);return {A,aus,ein,gew:ein-aus,gl,vk,proGl:gl?aus/gl:null,preis:vk?ein/vk:null,K}}
+function viewKosten(){const k=kosten(HY),years=[...new Set([new Date().getFullYear(),...S.ausgaben.map(a=>+a.datum.slice(0,4)),...S.verkauf.map(v=>+v.datum.slice(0,4))])].sort().reverse();
+ let h=`<div class="navbar"><button class="back" data-act="go" data-to="#/honig">${ic('chevL')}Honig</button><button class="btn ghost" data-act="ausNew">${ic('plus')}Ausgabe</button></div><h1>Kosten & Gewinn</h1><p class="sub">Ausgaben und Einnahmen ${HY}</p>`;
+ if(years.length>1)h+=`<div class="yrs">${years.map(y=>`<button data-act="hy" data-y="${y}" class="${HY===y?'on':''}">${y}</button>`).join('')}</div>`;
+ h+=`<div class="kgrid"><div><div class="l">${ic('chart')}Einnahmen</div><div class="v" style="font-size:22px">${eur(k.ein)}</div></div><div><div class="l">${ic('package')}Ausgaben</div><div class="v" style="font-size:22px">${eur(k.aus)}</div></div>
+  <div><div class="l">${ic('spark')}${k.gew>=0?'Gewinn':'Verlust'}</div><div class="v" style="font-size:22px;color:var(--${k.gew>=0?'ok':'bad'})">${eur(Math.abs(k.gew))}</div></div><div><div class="l">${ic('jar')}Kosten pro Glas</div><div class="v" style="font-size:22px">${k.proGl!=null?eur(k.proGl):'–'}</div></div></div>`;
+ if(k.proGl!=null&&k.preis!=null&&k.aus)h+=`<div class="coach ${k.preis>k.proGl?'ok':'bad'}">${ic(k.preis>k.proGl?'check':'alert')}<span>Ein Glas kostet dich im Schnitt ${eur(k.proGl)}. Verkauft hast du für ${eur(k.preis)} pro Glas${k.preis>k.proGl?`, also ${eur(k.preis-k.proGl)} mehr.`:'. Das deckt die Kosten nicht.'}</span></div>`;
+ else if(!k.A.length)h+=`<div class="card empty"><div class="ei">${ic('package')}</div><h3>Noch keine Ausgaben in ${HY}</h3><p style="margin:0 0 16px">Trag ein, was du für Gläser, Etiketten, Futter und Mittel ausgibst. Dann rechnet die App aus, was ein Glas dich kostet.</p><button class="btn" data-act="ausNew">${ic('plus')}Ausgabe erfassen</button></div>`;
+ if(k.A.length){const mx=Math.max(...Object.values(k.K));
+  h+=`<h2>Wofür</h2><div class="card">${AUSK.filter(([kk])=>k.K[kk]).sort((a,b)=>k.K[b[0]]-k.K[a[0]]).map(([kk,l])=>`<div class="kbar"><span>${l}</span><b>${eur(k.K[kk])}</b><i style="width:${k.K[kk]/mx*100}%"></i></div>`).join('')}</div>
+  <h2>Ausgaben <span>${k.A.length}</span></h2><div class="group">${k.A.slice().sort((a,b)=>b.datum.localeCompare(a.datum)).map(a=>{const K=AUSK.find(x=>x[0]===a.kat)||AUSK[6];return `<div class="rowi" data-act="ausEdit" data-id="${a.id}"><div class="dtile" style="${NTINT}"><b>${+a.datum.slice(8)}</b><span>${MON[+a.datum.slice(5,7)-1]}</span></div><div class="t"><h3>${esc(a.notiz||K[1])}</h3><div class="s">${K[1]}</div></div><b class="sum">${eur(a.betrag)}</b></div>`}).join('')}</div>`}
+ return h+`<button class="linkb" data-act="eurCsv">${ic('file')}Einnahmen und Ausgaben ${HY} als CSV</button><p class="hint">Kosten pro Glas = Ausgaben im Jahr ÷ abgefüllte Gläser im Jahr. Die CSV-Liste hilft z. B. bei der Steuererklärung.</p>`}
+function ausForm(a){sheet(a?'Ausgabe bearbeiten':'Ausgabe erfassen',`<div class="fld"><div class="two"><div><label class="l">Datum</label><input type="date" name="datum" value="${a?.datum||today()}" required></div><div><label class="l">Betrag (€)</label><input type="text" name="betrag" inputmode="decimal" value="${a?String(a.betrag).replace('.',','):''}" placeholder="z. B. 48,90" required></div></div></div>
+  <div class="fld"><label class="l">Wofür</label>${segG(2,'kat',AUSK.map(([k,l])=>[k,l]),a?.kat||'glas').replace('data-clear','')}</div>
+  <div class="fld"><label class="l">Beschreibung (optional)</label><input type="text" name="notiz" value="${esc(a?.notiz||'')}" placeholder="z. B. 120 Gläser 500 g mit Deckel"></div>
+  ${a?`<button type="button" class="btn danger wide" id="ausDel">Ausgabe löschen</button>`:''}`,d=>{const b=num(d.betrag);if(b==null||b<=0){alert('Bitte einen Betrag eingeben.');return false}
+  const o={datum:d.datum,betrag:Math.round(b*100)/100,kat:d.kat||'sonst',notiz:(d.notiz||'').trim()};if(a)Object.assign(a,o);else S.ausgaben.push({id:uid(),t:Date.now(),...o});save();toast(a?'Gespeichert':`${eur(o.betrag)} eingetragen`,'check')});
+ if(a)$('#ausDel').onclick=()=>{if(confirm('Ausgabe löschen?')){S.ausgaben=S.ausgaben.filter(x=>x!==a);save();$('#sheet').close();render()}}}
+function eurCsv(){const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"',c=v=>String(Math.round(v*100)/100).replace('.',',');
+ const R=[['Datum','Art','Kategorie','Beschreibung','Betrag']];
+ S.verkauf.filter(v=>v.datum.startsWith(HY)).forEach(v=>{const l=S.lose.find(x=>x.id===v.los)||{};R.push([v.datum,'Einnahme','Honigverkauf',`${v.anzahl} × ${l.bez||'Honig'}${v.kaeufer?' an '+v.kaeufer:''}`,c(v.anzahl*v.preis)])});
+ S.ausgaben.filter(a=>a.datum.startsWith(HY)).forEach(a=>R.push([a.datum,'Ausgabe',(AUSK.find(x=>x[0]===a.kat)||AUSK[6])[1],a.notiz,c(-a.betrag)]));
+ const [h,...rows]=R;rows.sort((a,b)=>a[0].localeCompare(b[0]));download(`honig-einnahmen-ausgaben-${HY}.csv`,'\ufeff'+[h,...rows].map(r=>r.map(q).join(';')).join('\r\n'),'text/csv')}
+/* ---------- Losbericht ---------- */
+function standAt(vid,d){const W=S.log.filter(e=>e.typ==='wanderung'&&e.voelker.includes(vid)).sort((a,b)=>a.datum.localeCompare(b.datum));
+ const prev=W.filter(e=>e.datum<=d).pop();if(prev)return prev.nach;const next=W.find(e=>e.datum>d);if(next)return next.von?.[vid]||'';return S.voelker.find(v=>v.id===vid)?.stand||''}
+function losRep(l){const E=(l.ernten||[]).map(id=>S.log.find(e=>e.id===id)).filter(Boolean).sort((a,b)=>a.datum.localeCompare(b.datum));
+ const vids=[...new Set(E.flatMap(e=>e.voelker))],last=E.length?E[E.length-1].datum:l.abf,first=E.length?E[0].datum:l.abf;
+ const B=S.log.filter(e=>e.typ==='behandlung'&&e.voelker.some(i=>vids.includes(i))&&e.datum<=last&&e.datum>=addDays(first,-365)).sort((a,b)=>a.datum.localeCompare(b.datum));
+ const V=S.verkauf.filter(v=>v.los===l.id).sort((a,b)=>a.datum.localeCompare(b.datum)),vk=V.reduce((s,v)=>s+v.anzahl,0),rs=S.reserv.filter(r=>r.los===l.id&&!r.abgeholt).reduce((s,r)=>s+r.anzahl,0);
+ const gl=GLAS.find(g=>g[0]===l.glas)?.[1]||l.glas+' g',H={Deutschland:'Deutschland',EU:'EU-Länder','EU/Nicht-EU':'EU- und Nicht-EU-Länder'}[l.herkunft]||'Deutschland';
+ const KV=P=>`<div class="rkv">${P.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+ const T=(head,rows)=>`<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ const bad=B.filter(b=>E.some(e=>e.voelker.some(i=>b.voelker.includes(i))&&b.datum<=e.datum&&wzEnde(b)>=e.datum));
+ return `<div class="rep"><div class="rh"><div><div class="rk">Losbericht</div><h2>${esc(l.bez)} · Los ${esc(l.nr)}</h2></div><div class="ra">${esc(S.cfg.name||'')}<br>${esc(S.cfg.adresse||'')}${S.cfg.regnr?'<br>Reg.-Nr. '+esc(S.cfg.regnr):''}</div></div>
+ <h3>Abfüllung</h3>${KV([['Abgefüllt',fmt(l.abf)],['Mindestens haltbar',fmt(l.mhd)],['Glas',gl],['Gläser',l.anzahl],['Menge',l.kg!=null?n1(l.kg)+' kg':'–'],['Wassergehalt',l.wasser!=null?n1(l.wasser)+' %':'–'],['Herkunft',H]])}
+ <h3>Ernten</h3>${E.length?T(['Datum','Menge','Tracht','Völker','Stand'],E.map(e=>[fmt(e.datum),n1(e.kg)+' kg',esc(e.sorte||'–'),esc(e.voelker.map((i,k)=>volkName(i,e,k)).join(', ')),esc([...new Set(e.voelker.map(i=>standAt(i,e.datum)||'–'))].join(', '))])):'<p>Mit diesem Los ist keine Ernte verknüpft. Unter „Los bearbeiten“ die Ernten auswählen.</p>'}
+ <h3>Behandlungen der Völker <span>12 Monate vor der Ernte</span></h3>${B.length?T(['Datum','Mittel','Charge','Völker','Wartezeit bis'],B.map(b=>[fmt(b.datum),esc(b.mittel),esc(b.charge||'–'),esc(b.voelker.filter(i=>vids.includes(i)).map(i=>volkName(i,b,b.voelker.indexOf(i))).join(', ')),b.wartezeit?fmt(wzEnde(b)):'keine'])):'<p>Keine Behandlungen in diesem Zeitraum.</p>'}
+ <p class="${bad.length?'rbad':'rok'}">${bad.length?`Achtung: Bei ${bad.length===1?'einer Behandlung':bad.length+' Behandlungen'} lief die Wartezeit bei der Ernte noch.`:'Alle Wartezeiten waren vor der Ernte abgelaufen.'}</p>
+ <h3>Verbleib</h3>${KV([['Verkauft',vk+' Gläser'],['Reserviert',rs+' Gläser'],['Im Lager',losBestand(l)+' Gläser']])}
+ ${V.length?T(['Datum','Gläser','Käufer'],V.map(v=>[fmt(v.datum),v.anzahl,esc(v.kaeufer||'–')])):''}
+ <p class="rf">Erstellt am ${fmt(today())} mit WabenWerk</p></div>`}
+function losBericht(l){sheet('Losbericht',losRep(l)+`<button type="button" class="btn wide" id="repPrint" style="margin-top:12px">${ic('print')}Drucken oder als PDF sichern</button>`,null);
+ $('#repPrint').onclick=()=>{const box=document.createElement('div');box.id='losrep';box.innerHTML=losRep(l);document.body.appendChild(box);document.body.classList.add('printrep');$('#sheet').close();
+  const done=()=>{document.body.classList.remove('printrep');box.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+  setTimeout(()=>{window.print();setTimeout(()=>{if(!matchMedia('print').matches)done()},1500)},100)}}
 /* ---------- Kunden ---------- */
 const kKey=n=>String(n||'').trim().toLowerCase();
 const kTel=n=>{const k=kKey(n);if(!k)return '';const e=Object.entries(S.kunden).find(([x])=>kKey(x)===k);return e?.[1]?.tel||''};
@@ -2342,7 +2424,7 @@ function actGrid(id){const A=acts(),core=CORE.filter(t=>A.includes(t)),rest=A.fi
  const tog=fold?`<button class="act more${op?' open wide':''}" data-act="axMore" data-id="${id}" aria-expanded="${op}"><span class="ti2">${ic('chevD')}</span>${op?'Weniger anzeigen':'Mehr'}</button>`:'';
  return `<div class="actions n${N}">${L.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${op?'':tog}${'<span class="act nil"></span>'.repeat(pad)}${op?tog:''}</div>`}
 /* ---------- Neu in WabenWerk ---------- */
-const NEWS=[['Königin gezeichnet','Mit Farbe und Plättchen-Nummer. Wenn du bei der Durchsicht eine ungezeichnete Königin siehst, fragt die App, ob du sie gezeichnet hast. Ein leerer Ring am Volk heißt: noch nicht gezeichnet.'],['Dein Imkerjahr','Der Jahresrückblick unter „Werkzeuge“ – auch als Bild zum Teilen.'],['Auswinterung','Nach dem Winter pro Volk stark, schwach oder tot eintragen. Die App rechnet deine Verlustquote aus.'],['Kunden','Telefonnummer speichern und mit einem Tipp per WhatsApp oder SMS Bescheid geben, dass der Honig abholbereit ist.'],['Wartezeit und Etikett','Warnung, wenn du während einer Wartezeit Honig erntest. Das Etikett prüft die Pflichtangaben.']];
+const NEWS=[['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt das Volk an und hört zu. Am Ende „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und sehen, was ein Glas dich kostet. Unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometer-Wert pro Los mit Ampel. Der Losbericht zeigt Ernten, Völker und Behandlungen – auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
 function newsCard(){if(S.cfg.news===NEWSV||!S.voelker.length)return '';
  return `<div class="card news"><div class="nh"><span class="ti2" style="${tint('#C77A12')}">${ic('spark')}</span><b>Neu in WabenWerk</b></div><ul>${NEWS.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('')}</ul><button class="btn sec" style="width:100%" data-act="newsOk">Verstanden</button></div>`}
 /* ---------- Erste Schritte ---------- */
@@ -2394,6 +2476,7 @@ function render(){
  else if(h==='#/suche'){html=viewSuche();tab='suche'}
  else if(h==='#/honig'&&S.cfg.honig){html=viewHonig();tab='honig'}
  else if(h==='#/kunden'&&S.cfg.honig){html=viewKunden();tab='honig'}
+ else if(h==='#/kosten'&&S.cfg.honig){html=viewKosten();tab='honig'}
  else if(h==='#/auswinterung')html=viewAusw();
  else if(h==='#/rueckblick')html=viewRb();
  else if(h==='#/vergleich')html=viewVergleich();
@@ -2423,7 +2506,7 @@ function render(){
   $('#cfgBL').onchange=e=>{const k=e.target.value,B=TSKBL[k];S.cfg.tskBL=k;if(B&&!B.off){S.cfg.tskStichtag=B.st;S.cfg.tskFrist=B.fr}save();const y=scrollY;render();scrollTo(0,y);toast(B?.off?'Keine Meldung für Bienen nötig – Erinnerung aus':B?'Termine übernommen':'Bitte Stichtag und Frist eintragen','info')};
   $('#bkSeg').onchange=e=>{S.cfg.backupDays=+e.target.value;save()};
   $('#remSeg').onchange=e=>setRemind(e.target.value);remInfo();
-  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){toast('Sicherung wird geladen …','busy');const b=blank(),fo=d.fotos||{};delete d.fotos;for(const [id,u] of Object.entries(fo))fetch(u).then(r=>r.blob()).then(bl=>fPut(id,bl)).then(()=>{FDB.cache.delete(id);document.querySelectorAll(`img[data-foto="${id}"]`).forEach(im=>{im.removeAttribute('src');im.classList.remove('miss')});fillFotos()}).catch(()=>{});S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],kunden:d.kunden||{},cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Das ist keine WabenWerk-Sicherung. Bitte die .json-Datei wählen, die beim Sichern entstanden ist.')}};
+  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){toast('Sicherung wird geladen …','busy');const b=blank(),fo=d.fotos||{};delete d.fotos;for(const [id,u] of Object.entries(fo))fetch(u).then(r=>r.blob()).then(bl=>fPut(id,bl)).then(()=>{FDB.cache.delete(id);document.querySelectorAll(`img[data-foto="${id}"]`).forEach(im=>{im.removeAttribute('src');im.classList.remove('miss')});fillFotos()}).catch(()=>{});S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],kunden:d.kunden||{},ausgaben:d.ausgaben||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Das ist keine WabenWerk-Sicherung. Bitte die .json-Datei wählen, die beim Sichern entstanden ist.')}};
  }
 }
 function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -2488,6 +2571,9 @@ document.addEventListener('click',ev=>{
  else if(a==='matD'){const m=S.material.find(x=>x.id===el.dataset.id);if(m){m.bestand=Math.max(0,(m.bestand||0)+ +el.dataset.d);save();const sy=scrollY;render();scrollTo(0,sy)}}
  else if(a==='resNew')resForm();
  else if(a==='kunde')kundeSheet(el.dataset.n);
+ else if(a==='ausNew')ausForm();
+ else if(a==='ausEdit')ausForm(S.ausgaben.find(x=>x.id===el.dataset.id));
+ else if(a==='eurCsv')eurCsv();
  else if(a==='resEdit')resForm(S.reserv.find(r=>r.id===el.dataset.id));
  else if(a==='resDone'){const r=S.reserv.find(x=>x.id===el.dataset.id),l=r&&S.lose.find(x=>x.id===r.los);if(!r)return;
   if(!confirm(`${r.anzahl} ${r.anzahl===1?'Glas':'Gläser'} an ${r.kunde} übergeben${l?' und ins Verkaufsbuch eintragen':''}?`))return;
