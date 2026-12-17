@@ -930,8 +930,12 @@ function viewMehr(){
  <div class="fld"><label class="l">Vibration beim Tippen</label>${seg('hap',[['1','An'],['0','Aus']],S.cfg.hap===false?'0':'1').replace('class="seg"','class="seg" id="hapSeg"')}<p class="hint" style="margin:0 0 10px">Kurzes Feedback beim Speichern und Auswählen. Funktioniert auf Android, nicht auf dem iPhone.</p></div>
  <p class="hint">„System“ folgt automatisch der Einstellung deines Handys.</p>
  <h2>Meldungen & Behörden</h2><div class="fld"><label class="l">Registriernummer (Veterinäramt)</label><input type="text" id="cfgReg" value="${esc(S.cfg.regnr)}" placeholder="optional, z. B. 09 162 000 0001">
-  <div class="two"><div><label class="l">TSK-Stichtag</label><input type="text" id="cfgStich" value="${esc(S.cfg.tskStichtag)}" placeholder="TT.MM." inputmode="decimal"></div><div><label class="l">Meldefrist</label><input type="text" id="cfgFrist" value="${esc(S.cfg.tskFrist)}" placeholder="TT.MM." inputmode="decimal"></div></div></div>
- <p class="hint">Stichtag und Frist der Tierseuchenkasse unterscheiden sich je nach Bundesland – bitte prüfen und anpassen. Die App erinnert rechtzeitig und erstellt den Meldetext.${(()=>{const k=tsk();return k.done?` Meldung ${k.Y} erledigt am ${fmt(k.done)}.`:''})()}</p>
+  <label class="l">Mitgliedsnummer Tierseuchenkasse</label><input type="text" id="cfgTskNr" value="${esc(S.cfg.tskNr||'')}" placeholder="optional, steht auf dem Beitragsbescheid">
+  <label class="l">Telefon oder E-Mail</label><input type="text" id="cfgKontakt" value="${esc(S.cfg.kontakt||'')}" placeholder="optional, für Rückfragen"></div>
+ <div class="fld"><label class="l">Bundesland (Tierseuchenkasse)</label><select id="cfgBL"><option value="">Eigene Daten eintragen</option>${BLS.map(([k,n])=>`<option value="${k}" ${S.cfg.tskBL===k?'selected':''}>${n}${TSKBL[k]?'':' – eigene Daten'}</option>`).join('')}</select>
+  ${TSKBL[S.cfg.tskBL]?.off?'':`<div class="two"><div><label class="l">TSK-Stichtag</label><input type="text" id="cfgStich" value="${esc(S.cfg.tskStichtag)}" placeholder="TT.MM." inputmode="decimal"></div><div><label class="l">Meldefrist</label><input type="text" id="cfgFrist" value="${esc(S.cfg.tskFrist)}" placeholder="TT.MM." inputmode="decimal"></div></div>
+  ${TSKBL[S.cfg.tskBL]?.b==='max'?`<label class="l">Geplanter Höchstbesatz (Völker)</label><input type="number" id="cfgMax" value="${S.cfg.tskMax??''}" placeholder="${aktiv().length}" inputmode="numeric" min="0">`:''}`}</div>
+ <p class="hint">${TSKBL[S.cfg.tskBL]?esc(TSKBL[S.cfg.tskBL].note)+' ':'Stichtag und Frist unterscheiden sich je nach Bundesland – bitte bei deiner Tierseuchenkasse prüfen. '}${TSKBL[S.cfg.tskBL]?.off?'':'Die App erinnert einen Monat vorher und erstellt den Meldetext.'}${(()=>{const k=tsk();return k.done?` Meldung ${k.Y} erledigt am ${fmt(k.done)}.`:''})()}</p>
  <h2>Mein Imkerstil</h2><div class="group"><div class="lrow" data-act="go" data-to="#/profil"><span class="ti2" style="${tint('#C77A12')}">${ic('sliders')}</span><span class="t">Funktionen, Felder & Methoden<small class="small" style="display:block">${profSum()}</small></span>${ic('chevR','chev')}</div></div>
  <p class="hint">Blende aus, was du nicht brauchst – z. B. Weiselzellen, Zucht oder den Honigverkauf – und wähle deine Behandlungsmittel.</p>
  <h2>Bienenstände${PM('qr')?' & Etiketten':''}</h2><div class="group">${L('go','map','#2F7D4F','Bienenstände & Karte').replace('data-act="go"','data-act="go" data-to="#/staende"')}${PM('qr')?L('labels','qr','#78716C','QR-Etiketten für alle Völker drucken'):''}</div>
@@ -979,7 +983,7 @@ function volkForm(v){
   <div class="fld"><label class="l">Notiz</label><textarea name="notiz" placeholder="Herkunft, Rasse, Besonderheiten">${esc(v?.notiz||'')}</textarea></div>
   ${v?(v.aufgeloest?`<div style="display:grid;gap:8px"><button type="button" class="btn sec wide" id="reVolk">Wieder aktivieren</button><button type="button" class="btn danger wide" id="delVolk">Endgültig löschen</button></div>`:`<button type="button" class="btn danger wide" id="arVolk">Volk auflösen</button><p class="hint" style="margin-top:8px">Aufgelöste Völker bleiben im Archiv, damit Bestandsbuch und Stockkarte erhalten bleiben.</p>`):''}`,d=>{
   const o={name:d.name.trim(),stand:d.stand.trim(),beute:d.beute.trim(),br:num(d.br),tara:num(d.tara),qjahr:d.qjahr?+d.qjahr:null,notiz:d.notiz.trim(),herkunft:d.herkunft||'',mutter:d.mutter||''};if(!v&&(o.herkunft==='ableger'||o.herkunft==='schwarm'))o.gebildet=today();
-  if(v)Object.assign(v,o);else{const n={id:uid(),...o};S.voelker.push(n);location.hash='#/volk/'+n.id}
+  if(v)Object.assign(v,o);else{const n={id:uid(),angelegt:today(),...o};S.voelker.push(n);location.hash='#/volk/'+n.id}
   save();toast(v?'Gespeichert':'Volk angelegt');
  });
  if(v&&$('#arVolk'))$('#arVolk').onclick=()=>{if(confirm(`„${v.name}“ auflösen (z. B. abgestorben, verkauft, vereinigt)?`)){v.aufgeloest=today();save();$('#sheet').close();render();toast('Volk aufgelöst')}};
@@ -1476,21 +1480,41 @@ function backupDue(){
 
 /* ---------- 10. Seuchenkasse & Meldungen ---------- */
 function ddmm(s,def){const m=String(s||'').match(/^(\d{1,2})\.(\d{1,2})\.?$/);return m?[+m[2],+m[1]]:def}
+const BLS=[['bw','Baden-Württemberg'],['by','Bayern'],['be','Berlin'],['bb','Brandenburg'],['hb','Bremen'],['hh','Hamburg'],['he','Hessen'],['mv','Mecklenburg-Vorpommern'],['ni','Niedersachsen'],['nw','Nordrhein-Westfalen'],['rp','Rheinland-Pfalz'],['sl','Saarland'],['sn','Sachsen'],['st','Sachsen-Anhalt'],['sh','Schleswig-Holstein'],['th','Thüringen']];
+/* Stand der Recherche Dez. 2026 – Quellen: tsk-bw.de, Landkreis Lüneburg, Landkreis Gießen, recht.nrw.de, Thüringer Bekanntmachung 2025, lokalbee.com */
+const TSKBL={
+ bw:{st:'01.05.',fr:'15.05.',b:'stichtag',note:'Baden-Württemberg: Gemeldet wird der Bestand am 1. Mai, innerhalb von zwei Wochen. Für Bienen wird derzeit kein Beitrag erhoben, die Meldung ist trotzdem Pflicht.'},
+ by:{off:true,note:'Bayern: Laut verfügbaren Quellen erhebt die Bayerische Tierseuchenkasse keine Beiträge für Bienen. Im Zweifel beim Veterinäramt nachfragen.'},
+ he:{st:'15.01.',fr:'31.01.',b:'stichtag',note:'Hessen: Stichtag ist der 15. Januar. Die Frist 31.01. ist nicht bestätigt – bitte prüfen.'},
+ ni:{off:true,note:'Niedersachsen: Bienen sind bei der Niedersächsischen Tierseuchenkasse laut Merkblatt des Landkreises Lüneburg nicht meldepflichtig.'},
+ nw:{st:'01.01.',fr:'31.01.',b:'max',note:'Nordrhein-Westfalen: Gemeldet wird bis 31. Januar der Höchstbesatz, also die größte Zahl an Völkern, die du im Jahr halten willst.'},
+ sn:{st:'01.01.',fr:'15.01.',b:'stichtag',note:'Sachsen: Stichtag ist der 1. Januar. Die Frist 15.01. ist nicht bestätigt – bitte prüfen.'},
+ th:{st:'03.01.',fr:'17.01.',b:'herbst',note:'Thüringen: Maßgeblich ist die Zahl der im Herbst des Vorjahres eingewinterten Völker. Die Frist 17.01. ist nicht bestätigt – bitte prüfen.'}};
+const volkDa=(v,d)=>{const a=v.angelegt||v.gebildet||'';return (!a||a<=d)&&(!v.aufgeloest||v.aufgeloest>d)};
+function tskZahl(k){const B=TSKBL[S.cfg.tskBL]?.b||'stichtag';
+ const Z=(vs,l,s,n)=>({vs,n:n??vs.length,l,s});
+ if(B==='herbst')return Z(S.voelker.filter(v=>volkDa(v,`${k.Y-1}-10-31`)),`eingewintert Herbst ${k.Y-1}`,'eingewintert');
+ if(B==='max')return Z(aktiv(),'geplanter Höchstbesatz '+k.Y,'Höchstbesatz',S.cfg.tskMax??aktiv().length);
+ if(today()<k.stich)return Z(aktiv(),`voraussichtlich am Stichtag ${fmt(k.stich)}`,'voraussichtl.');
+ return Z(S.voelker.filter(v=>volkDa(v,k.stich)),`am Stichtag ${fmt(k.stich)}`,'am Stichtag')}
 function tsk(){
  const T=today(),y=new Date().getFullYear(),[sm,sd]=ddmm(S.cfg.tskStichtag,[1,1]),[fm,fd]=ddmm(S.cfg.tskFrist,[1,15]);
  const D=(Y,m,d)=>`${Y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
  let Y=y;if(T>D(y,fm,fd))Y=y+1;
  const stich=D(Y,sm,sd),frist=D(Y,fm,fd)<stich?D(Y+1,fm,fd):D(Y,fm,fd);
- const show=!S.cfg.tskGemeldet?.[Y]&&aktiv().length>0&&T>=addDays(stich,-31);
+ const show=!TSKBL[S.cfg.tskBL]?.off&&!S.cfg.tskGemeldet?.[Y]&&S.voelker.length>0&&T>=addDays(stich,-31);
  return {Y,stich,frist,show,done:S.cfg.tskGemeldet?.[Y]};
 }
 function tskText(k){
- const by={};aktiv().forEach(v=>{const s=v.stand||'ohne Stand';by[s]=(by[s]||0)+1});
- return `Meldung Bienenvölker – Stichtag ${fmt(k.stich)}\nTierhalter: ${S.cfg.name||'–'}\nAnschrift: ${S.cfg.adresse||'–'}${S.cfg.regnr?'\nRegistriernummer: '+S.cfg.regnr:''}\nAnzahl Bienenvölker: ${aktiv().length}\nStandorte: ${Object.entries(by).map(([s,n])=>`${s} (${n})`).join(', ')}`;
+ const z=tskZahl(k),by={};z.vs.forEach(v=>{const s=v.stand||'ohne Stand';by[s]=(by[s]||0)+1});const bl=BLS.find(x=>x[0]===S.cfg.tskBL)?.[1];
+ return [`Meldung Bienenvölker an die Tierseuchenkasse${bl?' '+bl:''}`,`Stichtag: ${k.stich.split('-').reverse().join('.')}`,'',
+  `Tierhalter: ${S.cfg.name||'–'}`,`Anschrift: ${S.cfg.adresse||'–'}`,S.cfg.kontakt?`Kontakt: ${S.cfg.kontakt}`:null,
+  S.cfg.tskNr?`Mitgliedsnummer TSK: ${S.cfg.tskNr}`:null,S.cfg.regnr?`Registriernummer: ${S.cfg.regnr}`:null,'',
+  `Anzahl Bienenvölker: ${z.n} (${z.l})`,`Standorte: ${Object.entries(by).map(([s,n])=>`${s} (${n})`).join(', ')}`,'',`Datum: ${today().split('-').reverse().join('.')}`].filter(x=>x!==null).join('\n');
 }
 function tskCard(){
  const k=tsk();if(!k.show||!PM('tsk'))return '';const n=daysUntil(k.frist);
- return `<div class="card tsk"><div class="tipc"><div class="ti" style="${tint('#7C4DDB')}">${ic('flag')}</div><div style="flex:1;min-width:0"><b style="color:#7C4DDB">Tierseuchenkasse ${k.Y}</b><p>Völkerzahl melden</p></div><div class="tskn"><b>${aktiv().length}</b><span>Völker</span></div></div>
+ return `<div class="card tsk"><div class="tipc"><div class="ti" style="${tint('#7C4DDB')}">${ic('flag')}</div><div style="flex:1;min-width:0"><b style="color:#7C4DDB">Tierseuchenkasse ${k.Y}</b><p>Völkerzahl melden</p></div><div class="tskn"><b>${tskZahl(k).n}</b><span>Völker ${tskZahl(k).s}</span></div></div>
  <div class="tskd"><div><span>Stichtag</span><b>${fmt(k.stich)}</b></div><div><span>Frist</span><b>${fmt(k.frist)}</b></div><div><span>Noch</span><b>${n<0?'überfällig':n===0?'heute':n===1?'1 Tag':n+' Tage'}</b></div></div>
  <div class="two" style="margin-top:12px"><button class="btn sec" data-act="tskCopy">${ic('file')}Text kopieren</button><button class="btn" data-act="tskDone">${ic('check')}Gemeldet</button></div></div>`;
 }
@@ -1559,20 +1583,22 @@ function viewHonig(){
  const years=[...new Set([new Date().getFullYear(),...S.verkauf.map(v=>+v.datum.slice(0,4))])].sort().reverse();
  const V=S.verkauf.filter(v=>v.datum.startsWith(HY)).sort((a,b)=>b.datum.localeCompare(a.datum)||b.t-a.t);
  const RO=S.reserv.filter(r=>!r.abgeholt).sort((a,b)=>(a.abholung||'9').localeCompare(b.abholung||'9')),resN=RO.reduce((s,r)=>s+r.anzahl,0);
- const lager=S.lose.reduce((s,l)=>s+losBestand(l),0),stk=V.reduce((s,v)=>s+v.anzahl,0),ums=V.reduce((s,v)=>s+v.anzahl*v.preis,0);
+ const RL={};RO.forEach(r=>{RL[r.los]=(RL[r.los]||0)+r.anzahl});
+ const lager=S.lose.reduce((s,l)=>s+losBestand(l),0),FL=S.lose.map(l=>[l,(RL[l.id]||0)-losBestand(l)]).filter(x=>x[1]>0),fehlt=FL.reduce((s,x)=>s+x[1],0),stk=V.reduce((s,v)=>s+v.anzahl,0),ums=V.reduce((s,v)=>s+v.anzahl*v.preis,0);
  const ernte=S.log.filter(e=>e.typ==='ernte'&&e.datum.startsWith(new Date().getFullYear())).reduce((s,e)=>s+(e.kg||0),0);
  const frei=S.log.filter(e=>e.typ==='ernte'&&e.datum>=addDays(today(),-365)&&!S.lose.some(l=>(l.ernten||[]).includes(e.id)));
  let h=`<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Waben<b>Werk</b></span></div></div><h1>Honig</h1><p class="sub">Abfüllung, Etiketten und Verkauf</p>
- <div class="kgrid"><div><div class="l">${ic('jar')}Im Lager</div><div class="v">${lager}<small>Gläser</small></div>${resN?`<div class="small" style="margin-top:2px;color:var(--honeyd);font-weight:600">davon ${resN} reserviert</div>`:''}</div><div><div class="l">${ic('spark')}Ernte ${new Date().getFullYear()}</div><div class="v">${n1(ernte)}<small>kg</small></div></div>
+ <div class="kgrid"><div><div class="l">${ic('jar')}Im Lager</div><div class="v">${lager}<small>Gläser</small></div>${resN?`<div class="small" style="margin-top:2px;color:${fehlt?'var(--bad)':'var(--honeyd)'};font-weight:600">${fehlt?`${resN} reserviert · ${fehlt} fehlen`:`davon ${resN} reserviert`}</div>`:''}</div><div><div class="l">${ic('spark')}Ernte ${new Date().getFullYear()}</div><div class="v">${n1(ernte)}<small>kg</small></div></div>
  <div><div class="l">${ic('chart')}Verkauft ${HY}</div><div class="v">${stk}<small>Gläser</small></div></div><div><div class="l">${ic('flag')}Umsatz ${HY}</div><div class="v" style="font-size:22px">${eur(ums)}</div></div></div>
  <div class="two2"><button class="btn" data-act="verkauf" ${S.lose.length?'':'disabled'}>${ic('plus')}Verkauf</button><button class="btn sec" data-act="los">${ic('jar')}Abfüllen</button></div>`;
  if(frei.length)h+=`<div class="banner" style="background:var(--honeyl);color:var(--honeyd);display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${n1(frei.reduce((s,e)=>s+(e.kg||0),0))} kg</b> geernteter Honig noch nicht abgefüllt.</span><button class="btn sec" style="padding:8px 12px;font-size:14px" data-act="los">Abfüllen</button></div>`;
+ if(fehlt)h+=`<div class="banner" style="background:var(--badl,#FBE9E7);color:var(--bad);display:flex;gap:10px;align-items:center">${ic('alert')}<span>Für offene Vorbestellungen fehlen <b>${fehlt} ${fehlt===1?'Glas':'Gläser'}</b>${FL.length>1||S.lose.length>1?` (${FL.map(([l,n])=>esc(l.bez)+' '+n).join(', ')})`:''}. Abfüllen oder Vorbestellungen anpassen.</span></div>`;
  h+=`<h2>Lose <span>${S.lose.length||''}</span></h2>`;
  const L=S.lose.slice().sort((a,b)=>b.abf.localeCompare(a.abf));
- h+=L.length?`<div class="group">`+L.map(l=>{const b=losBestand(l),p=l.anzahl?b/l.anzahl:0;return `<div class="rowi" data-act="losOpen" data-id="${l.id}"><div class="tile">${ic('jar')}</div><div class="t"><h3>${esc(l.bez)}</h3><div class="s">${esc(l.nr)} · ${GLAS.find(g=>g[0]===l.glas)?.[1]||l.glas+' g'} · ${eur(l.preis)}</div><div class="lbar"><i style="width:${p*100}%"></i></div><div class="lcount"><b>${b}</b> von ${l.anzahl} Gläsern im Lager</div></div>${ic('chevR','chev')}</div>`}).join('')+'</div>'
+ h+=L.length?`<div class="group">`+L.map(l=>{const b=losBestand(l),p=l.anzahl?b/l.anzahl:0,rl=RL[l.id]||0,ov=rl>b;return `<div class="rowi" data-act="losOpen" data-id="${l.id}"><div class="tile">${ic('jar')}</div><div class="t"><h3>${esc(l.bez)}</h3><div class="s">${esc(l.nr)} · ${GLAS.find(g=>g[0]===l.glas)?.[1]||l.glas+' g'} · ${eur(l.preis)}</div><div class="lbar"><i style="width:${p*100}%${ov?';background:var(--bad)':''}"></i></div><div class="lcount"><b>${b}</b> von ${l.anzahl} Gläsern im Lager${rl?` · <span style="color:${ov?'var(--bad)':'var(--honeyd)'};font-weight:600">${rl} reserviert${ov?`, ${rl-b} fehlen`:''}</span>`:''}</div></div>${ic('chevR','chev')}</div>`}).join('')+'</div>'
   :`<div class="card empty"><div class="ei">${ic('jar')}</div><h3>Noch kein Honig abgefüllt</h3>Lege ein Los an – aus deinen Ernten oder mit freier Menge. Danach kannst du Etiketten drucken und Verkäufe erfassen.</div>`;
- h+=`<h2>Vorbestellungen <span>${RO.length?RO.length+' offen':''}</span></h2>`+(RO.length?`<div class="group">${RO.map(r=>{const l=S.lose.find(x=>x.id===r.los),od=r.abholung&&r.abholung<today();
-  return `<div class="rowi res"><button class="chk" data-act="resDone" data-id="${r.id}" aria-label="Abgeholt">${ic('check')}</button><div class="t" data-act="resEdit" data-id="${r.id}"><h3>${esc(r.kunde)}</h3><div class="s">${r.anzahl} × ${esc(l?l.bez+' '+(GLAS.find(g=>g[0]===l.glas)?.[1]||''):'Honig')}${r.abholung?` · <span style="${od?'color:var(--warn);font-weight:600':''}">${od?'fällig seit':'Abholung'} ${fmt(r.abholung)}</span>`:''}</div></div><b class="sum">${l?eur(r.anzahl*l.preis):''}</b></div>`}).join('')}</div>`:'')+
+ h+=`<h2>Vorbestellungen <span>${RO.length?RO.length+' offen':''}</span></h2>`+(RO.length?`<div class="group">${(()=>{const av={};S.lose.forEach(l=>av[l.id]=losBestand(l));return RO.map(r=>{const l=S.lose.find(x=>x.id===r.los),od=r.abholung&&r.abholung<today(),knapp=l&&(av[l.id]-=r.anzahl)<0;
+  return `<div class="rowi res"><button class="chk" data-act="resDone" data-id="${r.id}" aria-label="Abgeholt">${ic('check')}</button><div class="t" data-act="resEdit" data-id="${r.id}"><h3>${esc(r.kunde)}</h3><div class="s">${r.anzahl} × ${esc(l?l.bez+' '+(GLAS.find(g=>g[0]===l.glas)?.[1]||''):'Honig')}${r.abholung?` · <span style="${od?'color:var(--warn);font-weight:600':''}">${od?'fällig seit':'Abholung'} ${fmt(r.abholung)}</span>`:''}</div>${knapp?`<div class="small" style="color:var(--bad);font-weight:600;margin-top:3px">Nicht genug im Lager</div>`:''}</div><b class="sum">${l?eur(r.anzahl*l.preis):''}</b></div>`}).join('')})()}</div>`:'')+
   `<button class="linkb" data-act="resNew" ${S.lose.length?'':'disabled'}>${ic('plus')}Vorbestellung erfassen</button>`;
  h+=`<h2>Verkaufsbuch <span>${V.length?V.length+' Verkäufe':''}</span></h2>`;
  if(years.length>1)h+=`<div class="yrs">${years.map(y=>`<button data-act="hy" data-y="${y}" class="${HY===y?'on':''}">${y}</button>`).join('')}</div>`;
@@ -2125,7 +2151,10 @@ function render(){
   const sv=()=>{S.cfg.name=$('#cfgName').value.trim();S.cfg.adresse=$('#cfgAdr').value.trim();save()};
   $('#cfgName').onchange=sv;$('#cfgAdr').onchange=sv;
   $('#cfgReg').onchange=e=>{S.cfg.regnr=e.target.value.trim();save()};
-  const dm=(el,k)=>{el.onchange=()=>{const v=el.value.trim();if(v&&!ddmm(v)){alert('Bitte als TT.MM. eingeben, z. B. 01.01.');el.value=S.cfg[k];return}S.cfg[k]=v;save()}};dm($('#cfgStich'),'tskStichtag');dm($('#cfgFrist'),'tskFrist');
+  const dm=(el,k)=>{el.onchange=()=>{const v=el.value.trim();if(v&&!ddmm(v)){alert('Bitte als TT.MM. eingeben, z. B. 01.01.');el.value=S.cfg[k];return}S.cfg[k]=v;save()}};if($('#cfgStich')){dm($('#cfgStich'),'tskStichtag');dm($('#cfgFrist'),'tskFrist')}
+  $('#cfgTskNr').onchange=e=>{S.cfg.tskNr=e.target.value.trim();save()};$('#cfgKontakt').onchange=e=>{S.cfg.kontakt=e.target.value.trim();save()};
+  if($('#cfgMax'))$('#cfgMax').onchange=e=>{const n=parseInt(e.target.value);if(n>=0)S.cfg.tskMax=n;else delete S.cfg.tskMax;save()};
+  $('#cfgBL').onchange=e=>{const k=e.target.value,B=TSKBL[k];S.cfg.tskBL=k;if(B&&!B.off){S.cfg.tskStichtag=B.st;S.cfg.tskFrist=B.fr}save();const y=scrollY;render();scrollTo(0,y);toast(B?.off?'Keine Meldung für Bienen nötig – Erinnerung aus':B?'Termine übernommen':'Bitte Stichtag und Frist eintragen','info')};
   $('#bkSeg').onchange=e=>{S.cfg.backupDays=+e.target.value;save()};
   $('#remSeg').onchange=e=>setRemind(e.target.value);remInfo();
   $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){toast('Sicherung wird geladen …','busy');const b=blank(),fo=d.fotos||{};delete d.fotos;for(const [id,u] of Object.entries(fo))fetch(u).then(r=>r.blob()).then(bl=>fPut(id,bl)).then(()=>{FDB.cache.delete(id);document.querySelectorAll(`img[data-foto="${id}"]`).forEach(im=>{im.removeAttribute('src');im.classList.remove('miss')});fillFotos()}).catch(()=>{});S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Keine gültige Sicherungsdatei.')}};
@@ -2214,7 +2243,7 @@ document.addEventListener('click',ev=>{
  else if(a==='notifyTest')notifyTest();
  else if(a==='allTermine')allTermine();
  else if(a==='tskCopy')copyText(tskText(tsk()));
- else if(a==='tskDone'){const k=tsk();if(confirm(`Meldung ${k.Y} (${aktiv().length} Völker) als erledigt markieren?`)){S.cfg.tskGemeldet={...S.cfg.tskGemeldet,[k.Y]:today()};save();render();toast('Als gemeldet markiert')}}
+ else if(a==='tskDone'){const k=tsk();if(confirm(`Meldung ${k.Y} (${tskZahl(k).n} Völker) als erledigt markieren?`)){S.cfg.tskGemeldet={...S.cfg.tskGemeldet,[k.Y]:today()};save();render();toast('Als gemeldet markiert')}}
  else if(a==='import')$('#imp').click();
  else if(a==='wipe'){if(confirm('Wirklich ALLE Völker und Einträge löschen?')&&confirm('Sicher? Das lässt sich nicht rückgängig machen.')){S=blank();save();location.hash='#/';render()}}
 });
