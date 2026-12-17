@@ -1072,7 +1072,7 @@ function addForm(typ,vid,old,quick,tour){
   <label class="l">Tierarzt (falls verschrieben)</label><input type="text" name="tierarzt" placeholder="optional"><label class="l">Anwender</label><input type="text" name="anwender" value="${esc(S.cfg.name)}"></div>
   <p class="hint">Wird automatisch ins Bestandsbuch übernommen.</p>`+noteF()}
  else if(typ==='fuetterung'){title='Fütterung';body=dateF()+volkChecks().replace('Behandelte Völker','Gefütterte Völker')+`<div class="fld"><label class="l">Futter</label>${(()=>{const F=[...prof().fu];if(old?.art&&!F.includes(old.art))F.push(old.art);return seg('art',F.map(x=>[x,x]),F.includes('Sirup')?'Sirup':F[0])})()}<label class="l">Menge je Volk (kg)</label><input type="text" name="kg" inputmode="decimal" placeholder="z. B. 5" required></div>`+noteF()}
- else if(typ==='ernte'){title='Ernte';body=dateF()+`<div class="fld"><label class="l">Menge (kg)</label><input type="text" name="kg" inputmode="decimal" placeholder="z. B. 12,5" required><label class="l">Sorte</label>${(()=>{const F=[...prof().so];if(old?.sorte&&!F.includes(old.sorte))F.push(old.sorte);return segG(0,'sorte',F.map(x=>[x,x]),'').replace('class="seg g0"','class="seg"')})()}</div>`+noteF()}
+ else if(typ==='ernte'){title='Ernte';body=dateF()+`<div id="wzWarn"></div><div class="fld"><label class="l">Menge (kg)</label><input type="text" name="kg" inputmode="decimal" placeholder="z. B. 12,5" required><label class="l">Sorte</label>${(()=>{const F=[...prof().so];if(old?.sorte&&!F.includes(old.sorte))F.push(old.sorte);return segG(0,'sorte',F.map(x=>[x,x]),'').replace('class="seg g0"','class="seg"')})()}</div>`+noteF()}
  else if(typ==='waben'){title='Waben & Rähmchen';const st=(n,l)=>`<div class="qst"><span>${l}</span><div class="stepper"><button type="button" data-d="-1" aria-label="weniger">−</button><input type="number" name="${n}" min="0" inputmode="numeric" placeholder="–"><button type="button" data-d="1" aria-label="mehr">+</button></div></div>`;
   body=dateF()+sech('down','#2F7D4F','Ins Volk gegeben')+`<div class="fld qsteps">${st('mw','Mittelwände')}${st('leer','Ausgebaute Leerwaben')}${st('futter','Futterwaben')}</div>`
   +sech('up','#D9622B','Aus dem Volk entnommen')+`<div class="fld qsteps">${st('altOut','Altwaben (einschmelzen)')}${st('leerOut','Leerwaben ins Lager')}${st('futterOut','Futterwaben ins Lager')}</div>
@@ -1099,7 +1099,8 @@ function addForm(typ,vid,old,quick,tour){
   if(typ==='varroa'){e.methode=d.methode;if(d.methode==='gemuell'){const m=num(d.milben),t=num(d.tage)||1;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,tage:t,proTag:m/t})}else{const m=num(d.milben2),b=num(d.bienen)||300;if(m==null){alert('Bitte Milbenzahl eingeben.');return false}Object.assign(e,{milben:m,bienen:b,prozent:m/b*100})}}
   if(typ==='behandlung')Object.assign(e,{namen:e.voelker.map(i=>{const v=S.voelker.find(x=>x.id===i);return v?v.name:(old?.namen?.[old.voelker.indexOf(i)]||'(gelöscht)')}),mittel:d.mittel==='Anderes'?((d.mittelX||'').trim()||'Anderes'):d.mittel,menge:d.menge.trim(),einheit:d.einheit,charge:d.charge.trim(),quelle:d.quelle.trim(),dauer:num(d.dauer),wartezeit:num(d.wartezeit)??0,tierarzt:d.tierarzt.trim(),anwender:d.anwender.trim()});
   if(typ==='fuetterung'){e.art=d.art;e.kg=num(d.kg);if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
-  if(typ==='ernte'){e.kg=num(d.kg);e.sorte=d.sorte||'';if(e.kg==null){alert('Bitte Menge eingeben.');return false}}
+  if(typ==='ernte'){e.kg=num(d.kg);e.sorte=d.sorte||'';if(e.kg==null){alert('Bitte Menge eingeben.');return false}
+   const W=wzSperre(e.voelker,d.datum);if(W.length&&!confirm(`Achtung: Die Wartezeit nach „${W[0].mittel}“ läuft noch bis ${fmt(W[0].bis)}. Honig aus dieser Zeit darf nicht in den Verkauf.\n\nTrotzdem eintragen?`))return false}
   if(typ==='wanderung')Object.assign(e,{von:old.von,nach:old.nach,zeugnis:!!d.zeugnis});
   if(typ==='waben'){for(const k of WBK)e[k]=num(d[k])||0;if(!WBK.some(k=>e[k])){alert('Bitte mindestens eine Anzahl eintragen.');return false}e.lager=!!d.lager;if(old)wlBook(old,-1);wlBook(e,1)}
   fotoSave(e,old);
@@ -1110,6 +1111,7 @@ function addForm(typ,vid,old,quick,tour){
   if(typ==='varroa'){const lv=varroaLevel(e);toast(lv==='bad'?'Über Richtwert – Behandlung prüfen':lv==='warn'?'Varroa beobachten':'Varroa im grünen Bereich')}else toast('Eingetragen');
  });
  fotoBind(old);
+ if(typ==='ernte'){const f=$('#sf'),up=()=>{const W=wzSperre(old?old.voelker:[vid],f.datum.value);$('#wzWarn').innerHTML=W.length?`<div class="coach bad">${ic('alert')}<span><b>Wartezeit läuft noch bis ${fmt(W[0].bis)}.</b> Nach „${esc(W[0].mittel)}“ vom ${fmt(W[0].datum)} darf dieser Honig nicht in den Verkauf.</span></div>`:''};f.datum.addEventListener('change',up);up()}
  if(typ==='durchsicht')bindDictat($('#sf'));
  if(typ==='behandlung'){const f=$('#sf'),ms=f.mittel,ap=()=>{const e=ms.selectedOptions[0]?.dataset.e;if(e)f.einheit.value=e;f.mittelX.hidden=ms.value!=='Anderes';if(ms.value==='Anderes')f.mittelX.focus()};ms.addEventListener('change',ap);if(!old)ap();else f.mittelX.hidden=ms.value!=='Anderes'}
  if(typ==='waben')$('#sf').querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+ +b.dataset.d)});
@@ -1197,7 +1199,7 @@ function termine(){
    if((b.dauer||0)>1&&end>=T)out.push({d:end,t:`Behandlung endet (${b.mittel.split(' ')[0]})`,v,k:'behandlung'});
    const bm=+b.datum.slice(5,7);
    if((b.dauer||0)>1&&bm>=6&&bm<=9){const kd=addDays(end,14);if(kd>=T&&!L.some(e=>e.typ==='varroa'&&e.datum>=end))out.push({d:kd,t:'Behandlungserfolg prüfen (Gemüll)',v,k:'varroa'})}
-   if((b.wartezeit||0)>0){const w=addDays(b.datum,b.wartezeit);if(w>=T)out.push({d:w,t:'Wartezeit endet – Honig wieder nutzbar',v,k:'ernte'})}
+   if((b.wartezeit||0)>0){const w=wzEnde(b);if(w>=T)out.push({d:w,t:'Wartezeit endet – Honig wieder nutzbar',v,k:'ernte'})}
   }
   if(PM('zucht'))for(const z of zuchtAktiv(v.id))for(const [o,l] of ZPLAN[z.zm].s){const d=addDays(z.datum,o);if(d>=T)out.push({d,t:'Zucht: '+l,v,k:'zucht'})}
   if(ds&&!zuchtAktiv(v.id).length&&ds.koenigin!=='ja'&&ds.stifte!=='ja'&&(ds.stifte==='nein'||ds.brut==='keine'||ds.brut==='buckel')&&daysSince(ds.datum)<=45){const d=addDays(ds.datum,7);out.push({d:d<T?T:d,t:'Weiselrichtigkeit prüfen',v,k:'durchsicht'})}
@@ -1687,19 +1689,29 @@ function losForm(l){
  f.anzahl.addEventListener('input',()=>f.anzahl.dataset.touched=1);if(l)f.anzahl.dataset.touched=1;
  if(l){$('#losLbl').onclick=()=>labelForm(l);if($('#losDel'))$('#losDel').onclick=()=>{if(confirm(`Los ${l.nr} löschen?`)){S.lose=S.lose.filter(x=>x!==l);save();$('#sheet').close();render();toast('Los gelöscht')}}}
 }
+function lblCheck(l){const T=today(),yrs=(new Date(l.mhd)-new Date(l.abf))/(365.25*864e5);
+ return [['Verkehrsbezeichnung „Honig“',/honig/i.test(l.bez),'Die Bezeichnung muss das Wort „Honig“ enthalten, z. B. „Rapshonig“ statt „Raps“. Im Los ändern.'],
+  ['Füllmenge',!!l.glas,'Glasgröße im Los angeben.'],
+  ['Mindesthaltbarkeit',!!l.mhd&&l.mhd>T,l.mhd&&l.mhd<=T?'Das Mindesthaltbarkeitsdatum ist abgelaufen.':'Im Los eintragen.'],
+  ['Los-Nummer',!!(l.nr||'').trim(),'Im Los eintragen.'],
+  ['Name des Imkers',!!(S.cfg.name||'').trim(),'In den Einstellungen unter „Tierhalter“ eintragen.'],
+  ['Anschrift mit PLZ',/\b\d{5}\b/.test(S.cfg.adresse||''),'Vollständige Anschrift mit Postleitzahl in den Einstellungen eintragen.'],
+  ['Ursprungsland',!!(l.herkunft||'Deutschland'),'']].concat(yrs>2.05?[['Haltbarkeit plausibel',false,'Mehr als zwei Jahre ab Abfüllung ist für Honig unüblich. Bitte prüfen.']]:[])}
 function labelForm(l){
- const miss=!S.cfg.name||!S.cfg.adresse;
+ const C=lblCheck(l),bad=C.filter(c=>!c[1]);
  sheet('Etiketten',`<div class="hlbl prev">${labelHtml(l)}</div>
-  ${miss?`<div class="banner"><b>Name und Anschrift fehlen</b> – sie sind auf dem Etikett Pflicht. In den Einstellungen unter „Tierhalter“ eintragen.</div>`:''}
+  ${bad.length?`<div class="coach bad">${ic('alert')}<span><b>${bad.length===1?'Eine Pflichtangabe fehlt':bad.length+' Pflichtangaben fehlen'}.</b> ${bad.map(c=>`${c[0]}: ${c[2]}`).join(' ')}</span></div>`:`<div class="coach ok">${ic('ccheck')}<span><b>Alle Pflichtangaben sind drauf.</b> ${C.map(c=>c[0]).join(', ')}.</span></div>`}
+  <div class="fld"><label class="l">Ursprungsland</label>${seg('herk',[['Deutschland','Deutschland'],['EU','EU'],['EU/Nicht-EU','EU und Nicht-EU']],l.herkunft||'Deutschland').replace('class="seg"','class="seg" id="herkSeg"')}</div>
   <div class="fld"><label class="l">Anzahl Etiketten</label><input type="number" name="n" min="1" max="200" value="${Math.max(1,losBestand(l))}" inputmode="numeric"></div>
   <button type="button" class="btn wide" id="lblGo">${ic('print')}Drucken / PDF</button>
-  <p class="hint" style="margin-top:10px">Enthält die Pflichtangaben: Verkehrsbezeichnung, Ursprungsland, Füllmenge, Mindesthaltbarkeit, Los-Nummer sowie Name und Anschrift. Format ca. 9 × 5 cm, 10 pro A4-Seite.</p>`,null);
- $('#lblGo').onclick=()=>{const n=Math.min(200,Math.max(1,num($('#sf').n.value)||1));printSheet(Array(n).fill(`<div class="hlbl">${labelHtml(l)}</div>`).join(''),'hlabels')};
+  <p class="hint" style="margin-top:10px">Format ca. 9 × 5 cm, 10 pro A4-Seite. Die Füllmenge muss bei Gläsern über 200 g mindestens 4 mm hoch gedruckt sein – das erfüllt die Vorlage.</p>`,null);
+ $('#herkSeg').onchange=e=>{l.herkunft=e.target.value;save();$('#sf .hlbl.prev').innerHTML=labelHtml(l)};
+ $('#lblGo').onclick=()=>{if(bad.length&&!confirm('Es fehlen noch Pflichtangaben. Trotzdem drucken?'))return;const n=Math.min(200,Math.max(1,num($('#sf').n.value)||1));printSheet(Array(n).fill(`<div class="hlbl">${labelHtml(l)}</div>`).join(''),'hlabels')};
 }
 function labelHtml(l){
  const g=GLAS.find(x=>x[0]===l.glas)?.[1]||l.glas+' g';
  return `<div class="in"><svg class="hc" viewBox="0 0 60 52"><path d="M15 1h30l15 25-15 25H15L0 26z" fill="#E5A12A"/><path d="M22 14h16l8 12-8 12H22l-8-12z" fill="#F6D27A"/></svg>
- <div class="lt"><div class="lb">${esc(l.bez)}</div><div class="lo">Honig aus Deutschland</div></div>
+ <div class="lt"><div class="lb">${esc(l.bez)}</div><div class="lo">${{EU:'Mischung von Honig aus EU-Ländern','EU/Nicht-EU':'Mischung von Honig aus EU- und Nicht-EU-Ländern'}[l.herkunft]||'Honig aus Deutschland'}</div></div>
  <div class="lg">${esc(g)} <span>℮</span></div>
  <div class="lf"><div>Mindestens haltbar bis: <b>${mhdF(l.mhd)}</b></div><div>Los: <b>${esc(l.nr)}</b></div></div>
  <div class="la">${esc(S.cfg.name||'Name Imker')}<br>${esc(S.cfg.adresse||'Anschrift')}</div></div>`;
@@ -2121,6 +2133,9 @@ function sectionize(h){const app=$('#app'),ok=WIDE.matches&&!/^#\/(buch|suche)/.
 WIDE.addEventListener?.('change',()=>render());
 
 /* ---------- Router & Events ---------- */
+/* ---------- Wartezeit ---------- */
+const wzEnde=b=>addDays(b.datum,Math.max(0,(b.dauer||1)-1)+(b.wartezeit||0));
+function wzSperre(vids,datum){return S.log.filter(b=>b.typ==='behandlung'&&b.datum<=datum&&b.voelker.some(i=>vids.includes(i))&&wzEnde(b)>=datum).map(b=>({mittel:b.mittel,datum:b.datum,bis:wzEnde(b)})).sort((a,b)=>b.bis.localeCompare(a.bis))}
 /* ---------- Klartext: was die Zahlen bedeuten ---------- */
 const LAGE=[['Durchsicht fällig','Die Durchsicht ist fällig.','In der Schwarmzeit alle 7 bis 9 Tage nachsehen.'],['Schwarmstimmung','Das Volk ist in Schwarmstimmung.','Ableger bilden oder Zellen brechen.'],['Buckelbrut','Buckelbrut gesehen.','Vielleicht drohnenbrütig: Stifte und Königin prüfen.'],['weisellos','Das Volk ist vielleicht weisellos.','Nach Stiften suchen oder eine Weiselprobe geben.'],['Brut lückig','Die Brut war lückig.','Bei der nächsten Durchsicht genau hinsehen.'],['Futter knapp','Das Futter ist knapp.','Bald füttern.'],['Varroa: behandeln','Zu viele Milben.','Eine Behandlung planen.'],['Varroa: beobachten','Die Milbenzahl steigt.','In zwei Wochen noch einmal messen.'],['Gewicht sinkt','Das Gewicht sinkt.','Das Volk zehrt, Futter prüfen.'],['Tracht läuft – Honigraum','Die Tracht läuft.','Honigraum geben, damit Platz ist.']];
 function lage(v){if(v.aufgeloest)return '';const cs=status(v),w=cs.find(c=>c[0]==='bad')||cs.find(c=>c[0]==='warn');
