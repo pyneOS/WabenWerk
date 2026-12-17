@@ -456,6 +456,42 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
  table{font-size:10pt;min-width:0}
  th,td{border:1px solid #999}
 }
+/* Gefühl & Feedback */
+.toast{display:flex;align-items:center;gap:9px;white-space:nowrap;max-width:calc(100vw - 32px)}
+.toast span{overflow:hidden;text-overflow:ellipsis}
+.toast svg.i{width:18px;height:18px;flex:none}
+.toast.on svg.i{animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;flex:none;display:inline-block}
+.spin.dk{border-color:color-mix(in srgb,var(--ink) 18%,transparent);border-top-color:var(--honey)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn,.act,.rowi,.lrow,.seg label,.iconbtn{-webkit-tap-highlight-color:transparent}
+.btn{transition:transform .12s,opacity .12s}.btn:active:not(:disabled){transform:scale(.97)}
+.act .ti2{transition:transform .15s}.act:active .ti2{transform:scale(.88)}
+.seg label{transition:transform .1s}.seg label:active{transform:scale(.96)}
+.rowi[data-act=open]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:background .15s,transform .35s}
+.rowi.hold{background:var(--bg);transform:scale(.985)}
+.sk{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--line) 25%,color-mix(in srgb,var(--line) 40%,var(--card)) 50%,var(--line) 75%);background-size:200% 100%;animation:shim 1.2s linear infinite;margin:6px 0}
+@keyframes shim{to{background-position:-200% 0}}
+.skwx{display:flex;gap:12px;align-items:center}.skwx .skc{width:44px;height:44px;border-radius:50%;margin:0;flex:none}
+.ft.busy{display:grid;place-items:center;background:var(--bg)}
+.act.more .ti2{background:var(--bg);color:var(--mute)}
+.act.more.open .ti2 svg{transform:rotate(180deg)}
+.act.more.wide{grid-column:1/-1;flex-direction:row;justify-content:center;padding:8px;color:var(--mute);font-size:13px}.act.more.wide .ti2{width:26px;height:26px;border-radius:8px;background:none}
+.news{border:1px solid color-mix(in srgb,var(--honey) 40%,transparent)}
+.news .nh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.news ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.news li{font-size:14.5px;color:var(--ink2);line-height:1.4}.news li b{color:var(--ink);display:block;font-size:15px}
+.steps .sh2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.steps .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:6px}
+.steps .bar i{display:block;height:100%;background:var(--ok);border-radius:3px;transition:width .5s}
+.steps .st{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.steps .st:first-of-type{border-top:0}
+.steps .st .ck{width:24px;height:24px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 22%,transparent);display:grid;place-items:center;flex:none;color:#fff}
+.steps .st .ck svg{width:14px;height:14px}
+.steps .st.done{cursor:default}.steps .st.done .ck{background:var(--ok);border-color:var(--ok)}.steps .st.done .tx{color:var(--mute);text-decoration:line-through}
+.steps .st .tx{flex:1;font-size:15.5px}
+.steps .st.nx .tx{font-weight:650}
+.steps .st .chev{width:18px;height:18px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -476,7 +512,8 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
 const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off',honig:true};
-const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],cfg:{...CFG0,created:Date.now()}});
+const NEWSV='2026-12';
+const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],cfg:{...CFG0,created:Date.now(),news:NEWSV}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
 S.staende=S.staende||{};S.lose=S.lose||[];S.verkauf=S.verkauf||[];S.material=S.material||[];S.reserv=S.reserv||[];S.waage=S.waage||[];S.cfg={...CFG0,created:Date.now(),...S.cfg};
@@ -493,7 +530,12 @@ const fmtL=d=>new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',d
 const daysSince=d=>Math.round((new Date(today()+'T12:00')-new Date(d+'T12:00'))/864e5);
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null};
 const n1=v=>v.toLocaleString('de-DE',{maximumFractionDigits:1});
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+const HAP=p=>{if(S.cfg.hap===false||!navigator.vibrate||Date.now()-(HAP.t||0)<150)return;HAP.t=Date.now();try{navigator.vibrate(p)}catch(e){}};
+function toast(t,ico){const e=$('#toast');clearTimeout(toast.t);
+ ico=ico||(/gelöscht|entfernt/i.test(t)?'trash':/nicht |fehlgeschlagen|prüfen|Über |voll|beobachten/i.test(t)?'alert':'check');
+ e.innerHTML=(ico==='busy'?'<span class="spin"></span>':ic(ico))+'<span>'+esc(t)+'</span>';e.classList.remove('on');void e.offsetWidth;e.classList.add('on');
+ if(ico==='busy')return;HAP(ico==='check'?12:[10,60,10]);toast.t=setTimeout(()=>e.classList.remove('on'),1900)}
+toast.off=()=>$('#toast').classList.remove('on');
 
 /* ---------- Fachlogik ---------- */
 // Internationaler Farbcode der Königinnen-Markierung nach Endziffer des Jahrgangs
@@ -699,6 +741,7 @@ function viewHome(){
   return h+TIP+`<div class="card empty"><div class="ei">${ic('hive')}</div><h3>Noch keine Völker</h3><p style="margin:0 0 16px">Lege dein erstes Volk an oder sieh dir die App mit Beispieldaten an.</p>
   <div style="display:grid;gap:8px"><button class="btn" data-act="newVolk">${ic('plus')}Volk anlegen</button><button class="btn sec" data-act="demo">${ic('spark')}Beispieldaten laden</button></div></div>`;
  }
+ h+=newsCard()+stepsCard();
  const todo=[];for(const v of aktiv())for(const c of status(v))if(c[0]==='bad'||c[0]==='warn')todo.push([v,c]);
  todo.sort((a,b)=>(a[1][0]==='bad'?0:1)-(b[1][0]==='bad'?0:1));
  const lowM=PM('material')?matLow():[];
@@ -810,7 +853,7 @@ function viewVolk(id){
  ${cs.length?`<div style="margin:0 0 12px">${pillsHtml(cs)}</div>`:''}
  ${v.notiz?`<p class="small" style="margin:-2px 4px 14px">${esc(v.notiz)}</p>`:''}
  <button class="cta" data-act="quick" data-id="${id}"><span class="lead">${ic('search')}</span><span class="tx">Durchsicht starten<small>${ds?'Letzte '+(daysSince(ds.datum)<=0?'heute':daysSince(ds.datum)===1?'gestern':'vor '+daysSince(ds.datum)+' Tagen'):'Noch keine Durchsicht erfasst'}</small></span>${ic('arrowc','arr')}</button>
- ${zuchtCard(v)}${einfCard(v)}${(()=>{const A=acts(),c=A.length<=4?4:A.length<=6||A.length===9?3:4,pad=(c-A.length%c)%c;return `<div class="actions n${A.length}">${A.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${'<span class="act nil"></span>'.repeat(pad)}</div>`})()}
+ ${zuchtCard(v)}${einfCard(v)}${actGrid(id)}
  <h2>Stockkarte <span id="skc"></span></h2>`;
  const WG=PM('waage')&&!v.aufgeloest?gewCard(v):'';
  const AN=`${L.length||WG?`<h2>Auswertung</h2>${WG}${L.length?spark(L)+jahrCard(v,L):''}`:''}${famCard(v)}${v.stand&&!v.aufgeloest?wxCard(v.stand):''}`;
@@ -884,6 +927,7 @@ function viewMehr(){
  <h2>Tierhalter</h2><div class="fld"><label class="l">Name</label><input type="text" id="cfgName" value="${esc(S.cfg.name)}" placeholder="Vor- und Nachname"><label class="l">Anschrift</label><input type="text" id="cfgAdr" value="${esc(S.cfg.adresse)}" placeholder="Straße, PLZ Ort"></div>
  <p class="hint">Erscheint im Kopf des Bestandsbuchs.</p>
  <h2>Darstellung</h2><div class="fld">${seg('theme',[['system','System'],['light','Hell'],['dark','Dunkel']],THEME.pref).replace('class="seg"','class="seg" id="themeSeg"')}</div>
+ <div class="fld"><label class="l">Vibration beim Tippen</label>${seg('hap',[['1','An'],['0','Aus']],S.cfg.hap===false?'0':'1').replace('class="seg"','class="seg" id="hapSeg"')}<p class="hint" style="margin:0 0 10px">Kurzes Feedback beim Speichern und Auswählen. Funktioniert auf Android, nicht auf dem iPhone.</p></div>
  <p class="hint">„System“ folgt automatisch der Einstellung deines Handys.</p>
  <h2>Meldungen & Behörden</h2><div class="fld"><label class="l">Registriernummer (Veterinäramt)</label><input type="text" id="cfgReg" value="${esc(S.cfg.regnr)}" placeholder="optional, z. B. 09 162 000 0001">
   <div class="two"><div><label class="l">TSK-Stichtag</label><input type="text" id="cfgStich" value="${esc(S.cfg.tskStichtag)}" placeholder="TT.MM." inputmode="decimal"></div><div><label class="l">Meldefrist</label><input type="text" id="cfgFrist" value="${esc(S.cfg.tskFrist)}" placeholder="TT.MM." inputmode="decimal"></div></div></div>
@@ -1098,7 +1142,7 @@ function demo(){
  const er=L.filter(e=>e.typ==='ernte'),l1={id:uid(),t:1,nr:nextLosNr(y),bez:'Rapshonig',abf:D(6,3),mhd:D(6,3).replace(String(y),String(y+2)),glas:500,anzahl:46,preis:7.5,kg:23.5,ernten:er.filter(e=>e.sorte==='Raps').map(e=>e.id),notiz:'cremig gerührt'};
  S.lose.push(l1);const l2={id:uid(),t:2,nr:nextLosNr(y),bez:'Sommertrachthonig',abf:D(7,28),mhd:D(7,28).replace(String(y),String(y+2)),glas:500,anzahl:58,preis:8,kg:29,ernten:er.filter(e=>e.sorte!=='Raps').map(e=>e.id),notiz:''};S.lose.push(l2);
  [[D(6,10),l1,6,'Nachbarin Müller'],[D(6,22),l1,12,'Hofladen Sommer'],[D(8,14),l2,4,''],[D(9,5),l2,10,'Hofladen Sommer'],[D(11,28),l1,8,'Weihnachtsmarkt'],[D(12,6),l2,15,'Weihnachtsmarkt']].forEach(([d,l,n,k],i)=>{if(d<=today())S.verkauf.push({id:uid(),t:i,datum:d,los:l.id,anzahl:n,preis:l.preis,kaeufer:k,notiz:''})});S.reserv.push({id:uid(),t:1,datum:today(),kunde:'Familie Schneider',los:l2.id,anzahl:3,abholung:addDays(today(),3),abgeholt:'',notiz:''},{id:uid(),t:2,datum:today(),kunde:'Hofladen Sommer',los:l1.id,anzahl:10,abholung:addDays(today(),9),abgeholt:'',notiz:'Für den Wochenmarkt'});if(!S.cfg.name)Object.assign(S.cfg,{name:'Demo Imker',adresse:'Musterweg 5, 12345 Musterstadt'});
- save();location.hash='#/';render();toast('Beispieldaten geladen');
+ S.cfg.introDone=true;save();location.hash='#/';render();toast('Beispieldaten geladen');
 }
 
 /* ---------- Hilfen ---------- */
@@ -1220,7 +1264,7 @@ function wxCard(st){
  if(!st||!PM('wetter'))return '';
  const c=S.staende[st];
  if(!c||c.lat==null)return `<div class="card wx empty-wx" data-act="standEdit" data-stand="${esc(st)}"><div class="wxi">${ic('sun')}</div><div class="t"><b>Wetter am Bienenstand</b><div class="small">Standort für „${esc(st)}“ festlegen, um Durchsicht- und Behandlungswetter zu sehen.</div></div>${ic('chevR','chev')}</div>`;
- return `<div class="card wx" id="wx" data-stand="${esc(st)}"><div class="small">Wetter wird geladen …</div></div>`;
+ return `<div class="card wx" id="wx" data-stand="${esc(st)}"><div class="skwx"><div class="sk skc"></div><div style="flex:1"><div class="sk" style="width:45%"></div><div class="sk" style="width:70%;height:20px"></div></div></div><div class="small" style="margin-top:8px">Wetter für „${esc(st)}“ wird geladen …</div></div>`;
 }
 async function fillWx(){
  const box=$('#wx');if(!box)return;const st=box.dataset.stand,c=S.staende[st];
@@ -1412,12 +1456,14 @@ function wanderForm(pre){
 
 /* ---------- 9. Sicherung ---------- */
 async function backup(){
- const F={};for(const id of fotoIds()){const b=await fGet(id);if(b)F[id]=await b2d(b)}
+ const F={},ids=fotoIds();toast('Sicherung wird vorbereitet …','busy');let i=0;
+ for(const id of ids){i++;if(ids.length>3)toast(`Fotos werden eingepackt … ${i} von ${ids.length}`,'busy');const b=await fGet(id);if(b)F[id]=await b2d(b)}
+ toast('Sicherung ist fertig – bitte speichern','busy');setTimeout(()=>{if($('#toast').textContent.startsWith('Sicherung ist fertig'))toast.off()},4000);
  const data=JSON.stringify(Object.keys(F).length?{...S,fotos:F}:S,null,1),name=`wabenwerk-sicherung-${today()}.json`;
  const done=()=>{S.cfg.lastBackup=Date.now();store();if((location.hash||'#/')==='#/'||location.hash==='#/mehr')render();toast('Sicherung erstellt')};
  try{const file=new File([data],name,{type:'application/json'});
   if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'WabenWerk-Sicherung'});done();return}}
- catch(e){if(e.name==='AbortError')return}
+ catch(e){if(e.name==='AbortError'){toast.off();return}}
  download(name,data,'application/json');done();
 }
 function backupDue(){
@@ -1916,7 +1962,7 @@ function fotoBind(old){FS={keep:[...(old?.fotos||[])],neu:[]};const g=$('#fgrid'
  const draw=()=>{g.innerHTML=FS.keep.map(id=>`<div class="ft"><img data-foto="${id}" alt=""><button type="button" data-k="${id}" aria-label="Foto entfernen">${ic('x')}</button></div>`).join('')+FS.neu.map(n=>`<div class="ft"><img src="${n.url}" alt=""><button type="button" data-n="${n.id}" aria-label="Foto entfernen">${ic('x')}</button></div>`).join('')+`<label class="fadd">${ic('camera')}<span>Foto</span><input type="file" accept="image/*" multiple hidden id="fIn"></label>`;
   g.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{FS.keep=FS.keep.filter(x=>x!==b.dataset.k);draw()});
   g.querySelectorAll('button[data-n]').forEach(b=>b.onclick=()=>{FS.neu=FS.neu.filter(x=>x.id!==b.dataset.n);draw()});
-  $('#fIn').onchange=async ev=>{const fs=[...ev.target.files];for(const f of fs){try{const blob=await shrink(f);FS.neu.push({id:'f'+uid(),blob,url:URL.createObjectURL(blob)})}catch(e){toast('Foto konnte nicht gelesen werden')}}draw()}};
+  $('#fIn').onchange=async ev=>{const fs=[...ev.target.files];g.querySelector('.fadd').insertAdjacentHTML('beforebegin',fs.map(()=>'<div class="ft busy"><span class="spin dk"></span></div>').join(''));for(const f of fs){try{const blob=await shrink(f);FS.neu.push({id:'f'+uid(),blob,url:URL.createObjectURL(blob)})}catch(e){toast('Foto konnte nicht gelesen werden')}}draw()}};
  draw()}
 function fotoSave(e,old){
  if(!$('#fgrid')){if(old?.fotos)e.fotos=old.fotos;return}
@@ -2001,6 +2047,57 @@ function sectionize(h){const app=$('#app'),ok=WIDE.matches&&!/^#\/(buch|suche)/.
 WIDE.addEventListener?.('change',()=>render());
 
 /* ---------- Router & Events ---------- */
+/* ---------- Weniger Auswahl: Aktionen ---------- */
+const AX={open:false},CORE=['varroa','behandlung','fuetterung','ernte','notiz'];
+function actGrid(id){const A=acts(),core=CORE.filter(t=>A.includes(t)),rest=A.filter(t=>!core.includes(t));
+ const fold=rest.length>1,op=fold&&AX.open,L=fold&&!op?core:[...core,...rest],N=L.length+(fold&&!op?1:0);
+ const c=N<=4?4:N===7||N===8?4:3,pad=(c-N%c)%c;
+ const tog=fold?`<button class="act more${op?' open wide':''}" data-act="axMore" data-id="${id}" aria-expanded="${op}"><span class="ti2">${ic('chevD')}</span>${op?'Weniger anzeigen':'Mehr'}</button>`:'';
+ return `<div class="actions n${N}">${L.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${op?'':tog}${'<span class="act nil"></span>'.repeat(pad)}${op?tog:''}</div>`}
+/* ---------- Neu in WabenWerk ---------- */
+const NEWS=[['Lange drücken für Schnellaktionen','Ein Volk in der Übersicht gedrückt halten: Durchsicht, Varroa oder Fütterung direkt eintragen.'],['Fenster nach unten wischen','Eingabefenster lassen sich wie gewohnt nach unten wegwischen.'],['Aufgeräumte Volksseite','Seltene Einträge wie Ableger, Schwarm oder Zucht liegen jetzt unter „Mehr“.']];
+function newsCard(){if(S.cfg.news===NEWSV||!S.voelker.length)return '';
+ return `<div class="card news"><div class="nh"><span class="ti2" style="${tint('#C77A12')}">${ic('spark')}</span><b>Neu in WabenWerk</b></div><ul>${NEWS.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('')}</ul><button class="btn sec" style="width:100%" data-act="newsOk">Verstanden</button></div>`}
+/* ---------- Erste Schritte ---------- */
+function stepsCard(){if(S.cfg.introDone||!S.voelker.length||S.log.length>30)return '';
+ const v0=aktiv()[0],st=allStands()[0];
+ const I=[['Erstes Volk anlegen',true,''],
+  ['Standort des Bienenstands festlegen',Object.values(S.staende).some(x=>x.lat!=null),st?`data-act="standEdit" data-stand="${esc(st)}"`:'data-act="go" data-to="#/staende"'],
+  ['Erste Durchsicht eintragen',S.log.some(e=>e.typ==='durchsicht'),v0?`data-act="quick" data-id="${v0.id}"`:''],
+  ['App an deine Imkerei anpassen',!!S.cfg.pSeen,'data-act="go" data-to="#/profil"'],
+  ['Erste Sicherung erstellen',!!S.cfg.lastBackup,'data-act="export"']];
+ const n=I.filter(x=>x[1]).length;if(n===I.length)return '';const nx=I.findIndex(x=>!x[1]);
+ return `<div class="card steps"><div class="sh2"><b>Erste Schritte</b><span class="small">${n} von ${I.length}</span></div><div class="bar"><i style="width:${n/I.length*100}%"></i></div>
+ ${I.map(([t,d,a],i)=>`<div class="st${d?' done':''}${i===nx?' nx':''}" ${d?'':a}><span class="ck">${d?ic('check'):''}</span><span class="tx">${t}</span>${d?'':ic('chevR','chev')}</div>`).join('')}
+ <button class="btn ghost" data-act="introOff" style="margin-top:6px;padding:6px 0;color:var(--mute);font-weight:500;font-size:14px">Ausblenden</button></div>`}
+/* ---------- Lange drücken: Schnellaktionen ---------- */
+function volkMenu(id){const v=S.voelker.find(x=>x.id===id);if(!v||v.aufgeloest||$('#sheet').open)return;HAP(15);
+ const R=(attrs,icon,t)=>`<div class="lrow" ${attrs}>${icon}<span class="t">${t}</span>${ic('chevR','chev')}</div>`;
+ sheet(esc(v.name),`<div class="group">${R(`data-act="quick" data-id="${id}"`,`<span class="ti2" style="${tint('#1F1A14')}">${ic('search')}</span>`,'Durchsicht')}${['varroa','behandlung','fuetterung'].filter(t=>acts().includes(t)).map(t=>R(`data-act="add" data-typ="${t}" data-id="${id}"`,tIcon(t),TYP[t].l)).join('')}</div>
+ <div class="group">${R(`data-act="stOpen" data-id="${id}"`,`<span class="ti2" style="${tint('#57534E')}">${ic('note')}</span>`,'Stockkarte öffnen')}</div>`,null);
+ $('#sf').querySelectorAll('.lrow[data-act]').forEach(el=>el.addEventListener('click',()=>$('#sheet').close()))}
+(()=>{let t=null,x0=0,y0=0,el=null,fired=false;
+ const stop=()=>{clearTimeout(t);t=null;el?.classList.remove('hold');el=null};
+ document.addEventListener('pointerdown',e=>{fired=false;const r=e.target.closest('.rowi[data-act=open]');if(!r||r.closest('dialog')||e.button>0)return;
+  el=r;x0=e.clientX;y0=e.clientY;t=setTimeout(()=>{const id=r.dataset.id;stop();fired=true;volkMenu(id)},480);setTimeout(()=>{if(t&&el===r)r.classList.add('hold')},120)});
+ document.addEventListener('pointermove',e=>{if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>10)stop()},{passive:true});
+ ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{if(t)stop()},true));
+ addEventListener('scroll',()=>{if(t)stop()},{passive:true});
+ document.addEventListener('click',e=>{if(fired){fired=false;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('contextmenu',e=>{const r=e.target.closest('.rowi[data-act=open]');if(!r||r.closest('dialog'))return;e.preventDefault();if(!$('#sheet').open){stop();volkMenu(r.dataset.id)}});
+})();
+/* ---------- Auswahl-Feedback ---------- */
+document.addEventListener('change',e=>{if(e.target.matches('.seg input,input[type=checkbox]'))HAP(6)});
+/* ---------- Fenster nach unten wegwischen ---------- */
+(()=>{const d=$('#sheet');let y0=null,dy=0,arm=false;
+ d.addEventListener('touchstart',e=>{y0=null;if(WIDE.matches||e.touches.length>1||d.scrollTop>0||e.target.closest('textarea,input[type=range],.leaflet-container'))return;y0=e.touches[0].clientY;dy=0;arm=false},{passive:true});
+ d.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(d.scrollTop>0||dy<0&&!d.style.transform){y0=null;return}if(dy<8&&!d.style.transform)return;
+  e.preventDefault();d.style.transition='none';d.style.transform=`translateY(${Math.max(0,dy)}px)`;if(dy>110&&!arm){arm=true;HAP(8)}else if(dy<110)arm=false},{passive:false});
+ const end=()=>{if(y0==null)return;y0=null;if(!d.style.transform)return;d.style.transition='transform .22s cubic-bezier(.2,.9,.3,1)';
+  if(dy>110){d.style.transform='translateY(110%)';setTimeout(()=>d.close(),200)}else d.style.transform='translateY(0)'};
+ d.addEventListener('touchend',end);d.addEventListener('touchcancel',end);
+ d.addEventListener('close',()=>{d.style.transform='';d.style.transition=''});
+})();
 function render(){
  const h=location.hash||'#/';let html,tab='home';
  if(h.startsWith('#/volk/'))html=viewVolk(h.slice(7));
@@ -2019,18 +2116,19 @@ function render(){
  document.querySelectorAll('nav.tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.tab===tab);if(a.dataset.tab==='honig')a.hidden=!S.cfg.honig});
  if(h.startsWith('#/volk/')&&$('#tl')){fillTL();$('#skq').oninput=e=>{SK.q=e.target.value;fillTL()}}
  fillWx();if(h==='#/staende')fillMap();if(h==='#/tracht'||h==='#/'||h==='')fillHoehe();
- if(h==='#/profil')bindProfil();
+ if(h==='#/profil'){bindProfil();if(!S.cfg.pSeen){S.cfg.pSeen=true;store()}}
  if(h.startsWith('#/volk/'))bindGew();
  if(tab==='suche'){fillSearch();const q=$('#gq');q.oninput=e=>{GQ=e.target.value;fillSearch()};if(!GQ)q.focus()}
  if(h==='#/mehr'){
   $('#themeSeg')?.addEventListener('change',e=>THEME.set(e.target.value));
+  $('#hapSeg').onchange=e=>{S.cfg.hap=e.target.value==='1';save();HAP(20)};
   const sv=()=>{S.cfg.name=$('#cfgName').value.trim();S.cfg.adresse=$('#cfgAdr').value.trim();save()};
   $('#cfgName').onchange=sv;$('#cfgAdr').onchange=sv;
   $('#cfgReg').onchange=e=>{S.cfg.regnr=e.target.value.trim();save()};
   const dm=(el,k)=>{el.onchange=()=>{const v=el.value.trim();if(v&&!ddmm(v)){alert('Bitte als TT.MM. eingeben, z. B. 01.01.');el.value=S.cfg[k];return}S.cfg[k]=v;save()}};dm($('#cfgStich'),'tskStichtag');dm($('#cfgFrist'),'tskFrist');
   $('#bkSeg').onchange=e=>{S.cfg.backupDays=+e.target.value;save()};
   $('#remSeg').onchange=e=>setRemind(e.target.value);remInfo();
-  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){const b=blank(),fo=d.fotos||{};delete d.fotos;for(const [id,u] of Object.entries(fo))fetch(u).then(r=>r.blob()).then(bl=>fPut(id,bl)).then(()=>{FDB.cache.delete(id);document.querySelectorAll(`img[data-foto="${id}"]`).forEach(im=>{im.removeAttribute('src');im.classList.remove('miss')});fillFotos()}).catch(()=>{});S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Keine gültige Sicherungsdatei.')}};
+  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){toast('Sicherung wird geladen …','busy');const b=blank(),fo=d.fotos||{};delete d.fotos;for(const [id,u] of Object.entries(fo))fetch(u).then(r=>r.blob()).then(bl=>fPut(id,bl)).then(()=>{FDB.cache.delete(id);document.querySelectorAll(`img[data-foto="${id}"]`).forEach(im=>{im.removeAttribute('src');im.classList.remove('miss')});fillFotos()}).catch(()=>{});S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Keine gültige Sicherungsdatei.')}};
  }
 }
 function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -2051,6 +2149,10 @@ document.addEventListener('click',ev=>{
   if(multi){if(!confirm(`Dieser Eintrag gilt für ${e.voelker.length} Völker. Nur bei „${volkName(vid)}“ entfernen?`))return;const k=e.voelker.indexOf(vid);e.voelker=e.voelker.filter(i=>i!==vid);if(e.namen)e.namen=e.namen.filter((_,i)=>i!==k);if(e.von)delete e.von[vid];save();render();toast('Bei diesem Volk entfernt');return}
   if(confirm(e.typ==='behandlung'?'Behandlung löschen? Sie verschwindet auch aus dem Bestandsbuch.':'Eintrag löschen?')){if(e.typ==='waben')wlBook(e,-1);(e.fotos||[]).forEach(fDel);S.log=S.log.filter(x=>x.id!==e.id);save();render();toast('Eintrag gelöscht')}}
  else if(a==='demo')demo();
+ else if(a==='axMore'){AX.open=!AX.open;const g=el.closest('.actions');if(g)g.outerHTML=actGrid(el.dataset.id)}
+ else if(a==='newsOk'){S.cfg.news=NEWSV;save();el.closest('.card').remove()}
+ else if(a==='introOff'){S.cfg.introDone=true;save();el.closest('.card').remove();toast('Erste Schritte ausgeblendet','info')}
+ else if(a==='stOpen')location.hash='#/volk/'+el.dataset.id;
  else if(a==='print')window.print();
  else if(a==='bj'){BJ=el.dataset.y;render()}
  else if(a==='sktyp'){SK.typ=el.dataset.t;document.querySelectorAll('.fchips button').forEach(b=>b.classList.toggle('on',b===el));fillTL()}
