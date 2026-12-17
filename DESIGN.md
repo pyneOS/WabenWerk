@@ -12,7 +12,7 @@ Wo Zahlen auftauchen (Varroa, Gewicht, Honig), gelten die Regeln des Daten-Genre
 
 ## Fünf Regeln
 
-1. **Eine Aufgabe pro Bildschirm.** Die Hauptaktion ist groß und dunkel (z. B. „Durchsicht starten“). Seltenes liegt hinter „Mehr“.
+1. **Eine Aufgabe pro Bildschirm.** Die Hauptaktion ist groß und honigfarben hinterlegt (z. B. „Durchsicht starten“). Seltenes liegt hinter „Mehr“.
 2. **Ein System.** Eine Schriftfamilie (Systemschrift), ein Icon-Satz (Lucide-Stil, 2 px Linie), ein Abstandsraster, ein Eckenradius pro Ebene.
 3. **Farbe nur mit Bedeutung.** Grün = gut, Bernstein = beobachten, Rot = handeln. Navigation und Einstellungen sind neutral. Honiggelb ist der einzige Akzent.
 4. **Bewegung wie echte Dinge.** Kurz, gedämpft und ohne Überschwingen, außer bei kleinen Erfolgsmomenten (Häkchen, Ernte). `prefers-reduced-motion` wird respektiert.
@@ -42,7 +42,7 @@ Die Farben der Eintragsarten (Durchsicht, Varroa, Behandlung …) sind Kategorie
 
 - **Karte:** weiß, weicher Schatten, keine Rahmen.
 - **Liste (group / rowi / lrow):** Zeilen mit neutralem Icon-Feld, Chevron rechts.
-- **Hauptaktion (cta):** dunkler Balken mit Pfeil, einer pro Bildschirm.
+- **Hauptaktion (cta):** heller Honig-Balken mit Honigrand, Symbol im kräftigen Honigkreis, Pfeil rechts. Einer pro Bildschirm. Keine Verläufe.
 - **Lagesatz (coach):** ein Satz über dem Volk mit Farbe nach Zustand: Was ist los, was ist zu tun.
 - **Bottom-Sheet:** für jede Eingabe; nach unten wegwischbar.
 - **Toast:** kurze Bestätigung mit Symbol (Häkchen, Papierkorb, Warnung).
