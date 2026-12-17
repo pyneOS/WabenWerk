@@ -95,7 +95,7 @@ html.nt .themebtn span{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opaci
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .dotl{width:8px;height:8px;border-radius:50%;flex:none}
 .archiv{opacity:.55}
-.btn{appearance:none;border:0;background:var(--brand);color:#fff;font:600 16px/1 var(--ff);padding:14px 18px;border-radius:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{text-decoration:none;appearance:none;border:0;background:var(--brand);color:#fff;font:600 16px/1 var(--ff);padding:14px 18px;border-radius:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn svg.i{width:18px;height:18px}
 .btn:not(.ghost){min-height:48px;line-height:1.2}
 .btn.sec{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
@@ -543,10 +543,10 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 const KEY='wabenwerk-v1';
 const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off',honig:true};
 const NEWSV='2026-12b';
-const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],cfg:{...CFG0,created:Date.now(),news:NEWSV}});
+const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],kunden:{},cfg:{...CFG0,created:Date.now(),news:NEWSV}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
-S.staende=S.staende||{};S.lose=S.lose||[];S.verkauf=S.verkauf||[];S.material=S.material||[];S.reserv=S.reserv||[];S.waage=S.waage||[];S.cfg={...CFG0,created:Date.now(),...S.cfg};
+S.staende=S.staende||{};S.lose=S.lose||[];S.verkauf=S.verkauf||[];S.material=S.material||[];S.reserv=S.reserv||[];S.waage=S.waage||[];S.kunden=S.kunden||{};S.cfg={...CFG0,created:Date.now(),...S.cfg};
 let storeWarn=0;
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));storeWarn=0}catch(e){if(Date.now()-storeWarn>6e4){storeWarn=Date.now();alert('Speichern fehlgeschlagen – der Speicher der App ist voll. Bitte sofort eine Sicherung erstellen (Einstellungen → Sicherung) und z. B. alte Waagen-Daten löschen.')}}};
 if(navigator.storage?.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()}).catch(()=>{});
@@ -700,6 +700,8 @@ const IC={
  file:'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
  spark:'<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>',
  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
  moon:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
@@ -723,7 +725,7 @@ const IC={
  comb:'<path d="m7.5 3 3 1.75v3.5L7.5 10l-3-1.75v-3.5z"/><path d="m16.5 3 3 1.75v3.5L16.5 10l-3-1.75v-3.5z"/><path d="m12 11 3 1.75v3.5L12 18l-3-1.75v-3.5z"/>'
 };
 const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
-const TYP={durchsicht:{l:'Durchsicht',i:'search',c:'#2557C9'},varroa:{l:'Varroa',i:'mite',c:'#BE3A2B'},behandlung:{l:'Behandlung',i:'flask',c:'#6D3FC0'},fuetterung:{l:'Fütterung',i:'drop',c:'#C77A12'},ernte:{l:'Ernte',i:'jar',c:'#A86E12'},notiz:{l:'Notiz',i:'note',c:'#57534E'},wanderung:{l:'Wanderung',i:'truck',c:'#2F7D4F'},ableger:{l:'Ableger',i:'split',c:'#0F7C74'},schwarm:{l:'Schwarm',i:'swarm',c:'#B4561E'},zucht:{l:'Zucht',i:'crown',c:'#B8860B'},waben:{l:'Waben',i:'comb',c:'#D9622B'}};
+const TYP={durchsicht:{l:'Durchsicht',i:'search',c:'#2557C9'},varroa:{l:'Varroa',i:'mite',c:'#BE3A2B'},behandlung:{l:'Behandlung',i:'flask',c:'#6D3FC0'},fuetterung:{l:'Fütterung',i:'drop',c:'#C77A12'},ernte:{l:'Ernte',i:'jar',c:'#A86E12'},notiz:{l:'Notiz',i:'note',c:'#57534E'},wanderung:{l:'Wanderung',i:'truck',c:'#2F7D4F'},ableger:{l:'Ableger',i:'split',c:'#0F7C74'},schwarm:{l:'Schwarm',i:'swarm',c:'#B4561E'},zucht:{l:'Zucht',i:'crown',c:'#B8860B'},waben:{l:'Waben',i:'comb',c:'#D9622B'},auswinterung:{l:'Auswinterung',i:'snow',c:'#2557C9'}};
 const ACTS0=['varroa','behandlung','fuetterung','waben','ernte','ableger','schwarm','zucht','notiz'];
 const acts=()=>ACTS0.filter(t=>(t!=='ableger'&&t!=='schwarm'||PM('ableger'))&&(t!=='zucht'||PM('zucht'))&&(t!=='waben'||PM('waben')));
 const tint=c=>`background:color-mix(in srgb,${c} 13%,var(--card));color:${c}`,NTINT='background:var(--bg);color:var(--ink2)';
@@ -776,7 +778,7 @@ function viewHome(){
  todo.sort((a,b)=>(a[1][0]==='bad'?0:1)-(b[1][0]==='bad'?0:1));
  const lowM=PM('material')?matLow():[];
  if(todo.length||lowM.length)h+=`<h2>Zu erledigen <span>${todo.length+(lowM.length?1:0)}</span></h2><div class="group">`+(lowM.length?`<div class="rowi" data-act="go" data-to="#/material"><div class="tile" style="background:var(--warnl);color:var(--warn)">${ic('package')}</div><div class="t"><h3>Material knapp</h3><div class="s">${lowM.map(m=>esc(m.name)+' ('+(m.bestand??0)+')').join(', ')}</div></div>${ic('chevR','chev')}</div>`:'')+todo.map(([v,[k,t]])=>`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile" style="background:var(--${k}l);color:var(--${k})">${ic('alert')}</div><div class="t"><h3>${esc(t)}</h3><div class="s">${esc(v.name)}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
- h+=tskCard()+backupBanner();
+ h+=auswCard()+tskCard()+backupBanner();
  const stands=[...new Set(aktiv().map(v=>v.stand||'Ohne Stand'))];
  for(const st of stands){
   const vs=aktiv().filter(v=>(v.stand||'Ohne Stand')===st);
@@ -791,7 +793,7 @@ function viewHome(){
   (S.cfg.remind==='calendar'?`<button class="linkb" data-act="ics">${ic('cal')}Termine in den Kalender übernehmen</button>`:S.cfg.remind==='notify'?`<button class="linkb" data-act="go" data-to="#/mehr" style="color:var(--mute)">${ic('bell')}Benachrichtigungen sind an</button>`:`<button class="linkb" data-act="go" data-to="#/mehr">${ic('bell')}Erinnerungen einrichten</button>`);
  {const wst=allStands().find(s=>S.staende[s]?.lat!=null&&standVoelker(s).length)||allStands().find(s=>standVoelker(s).length);const W=wxCard(wst),B=bloomCard(wst);if(W||B||TIP)h+=`<h2>Wetter & Saison</h2>`+W+B+TIP}
  const LR=(act,icon,c,t,sub)=>`<div class="lrow" data-act="${act}"><span class="ti2" style="${NTINT}">${ic(icon)}</span><span class="t">${t}${sub?`<small class="small" style="display:block">${sub}</small>`:''}</span>${ic('chevR','chev')}</div>`;
- h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#2557C9','Völker vergleichen','Ertrag, Sanftmut, Varroa, Schwarmneigung').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${PM('tracht')?LR('go','flower','#D9822B','Trachtkalender','Was blüht wann an deinem Stand').replace('data-act="go"','data-act="go" data-to="#/tracht"'):''}${LR('go','map','#2F7D4F','Bienenstände & Karte','Standorte, Trachten'+(PM('wanderung')?', Wanderung':'')).replace('data-act="go"','data-act="go" data-to="#/staende"')}${einfZeit()?LR('einfAll','drop','#C77A12','Einfütterung','Futtervorrat aller Völker'):''}${PM('waben')?LR('go','comb','#D9622B','Beuten & Waben',wabenSub()).replace('data-act="go"','data-act="go" data-to="#/waben"'):''}${PM('material')?LR('go','package','#0F7C74','Material-Lager',S.material.length?`${S.material.length} Artikel${matLow().length?' · '+matLow().length+' knapp':''}`:'Zargen, Rähmchen, Gläser …').replace('data-act="go"','data-act="go" data-to="#/material"'):''}${PM('qr')?LR('labels','qr','#78716C','QR-Etiketten drucken','Für alle Beuten'):''}</div>`;
+ h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#2557C9','Völker vergleichen','Ertrag, Sanftmut, Varroa, Schwarmneigung').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${LR('go','snow','#2557C9','Auswinterung & Winterverluste',(()=>{const w=winter(curW()-(new Date().getMonth()>=10?1:0));return w.n?`Winter ${w.W-1}/${String(w.W).slice(2)}: ${w.lost} von ${w.n} verloren`:'Völker nach dem Winter prüfen'})()).replace('data-act="go"','data-act="go" data-to="#/auswinterung"')}${PM('tracht')?LR('go','flower','#D9822B','Trachtkalender','Was blüht wann an deinem Stand').replace('data-act="go"','data-act="go" data-to="#/tracht"'):''}${LR('go','map','#2F7D4F','Bienenstände & Karte','Standorte, Trachten'+(PM('wanderung')?', Wanderung':'')).replace('data-act="go"','data-act="go" data-to="#/staende"')}${einfZeit()?LR('einfAll','drop','#C77A12','Einfütterung','Futtervorrat aller Völker'):''}${PM('waben')?LR('go','comb','#D9622B','Beuten & Waben',wabenSub()).replace('data-act="go"','data-act="go" data-to="#/waben"'):''}${PM('material')?LR('go','package','#0F7C74','Material-Lager',S.material.length?`${S.material.length} Artikel${matLow().length?' · '+matLow().length+' knapp':''}`:'Zargen, Rähmchen, Gläser …').replace('data-act="go"','data-act="go" data-to="#/material"'):''}${PM('qr')?LR('labels','qr','#78716C','QR-Etiketten drucken','Für alle Beuten'):''}</div>`;
  const arch=S.voelker.filter(v=>v.aufgeloest);
  if(arch.length)h+=`<h2>Archiv</h2><div class="group">`+arch.map(v=>`<div class="rowi archiv" data-act="open" data-id="${v.id}"><div class="tile">${ic('archive')}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">aufgelöst am ${fmt(v.aufgeloest)}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
  return h;
@@ -859,6 +861,7 @@ function evText(e){
   case 'ableger':return ['Ableger gebildet',`${volkName(e.mutter)} → ${volkName(e.kind)}${e.koenigin?' · '+KOEN[e.koenigin]:''}${e.brutw?' · '+e.brutw+' Brutwaben':''}${e.futterw?' · '+e.futterw+' Futterwaben':''}`];
   case 'schwarm':return ['Schwarm abgegangen',e.kind?`eingefangen als ${volkName(e.kind)}`:'nicht eingefangen'];
   case 'zucht':return ['Königinnenzucht',`${ZPLAN[e.zm]?.l||''}${e.larven?' · '+e.larven+' Larven':''}${e.ergebnis==='eilage'?' · Königin in Eilage ✓':e.ergebnis==='fertig'?' · abgeschlossen':e.ergebnis==='fehl'?' · nicht erfolgreich':''}`];
+  case 'auswinterung':return ['Auswinterung',[AZ[e.zustand],e.zustand==='tot'&&e.grund?'Ursache: '+AGR[e.grund]:'',AFU[e.futter]].filter(Boolean).join(' · ')];
   default:return ['Notiz',''];
  }
 }
@@ -1650,6 +1653,7 @@ function viewHonig(){
  h+=`<h2>Vorbestellungen <span>${RO.length?RO.length+' offen':''}</span></h2>`+(RO.length?`<div class="group">${(()=>{const av={};S.lose.forEach(l=>av[l.id]=losBestand(l));return RO.map(r=>{const l=S.lose.find(x=>x.id===r.los),od=r.abholung&&r.abholung<today(),knapp=l&&(av[l.id]-=r.anzahl)<0;
   return `<div class="rowi res"><button class="chk" data-act="resDone" data-id="${r.id}" aria-label="Abgeholt">${ic('check')}</button><div class="t" data-act="resEdit" data-id="${r.id}"><h3>${esc(r.kunde)}</h3><div class="s">${r.anzahl} × ${esc(l?l.bez+' '+(GLAS.find(g=>g[0]===l.glas)?.[1]||''):'Honig')}${r.abholung?` · <span style="${od?'color:var(--warn);font-weight:600':''}">${od?'fällig seit':'Abholung'} ${fmt(r.abholung)}</span>`:''}</div>${knapp?`<div class="small" style="color:var(--bad);font-weight:600;margin-top:3px">Nicht genug im Lager</div>`:''}</div><b class="sum">${l?eur(r.anzahl*l.preis):''}</b></div>`}).join('')})()}</div>`:'')+
   `<button class="linkb" data-act="resNew" ${S.lose.length?'':'disabled'}>${ic('plus')}Vorbestellung erfassen</button>`;
+ {const K=kundenListe();if(K.length){const st=K.filter(k=>k.stamm).length;h+=`<h2>Kunden <span>${K.length}</span></h2><div class="group"><div class="rowi" data-act="go" data-to="#/kunden"><div class="tile" style="${tint('#C9851A')}">${ic('users')}</div><div class="t"><h3>${K.length} ${K.length===1?'Kunde':'Kunden'}${st?` · ${st} Stammkunden`:''}</h3><div class="s">Telefon, Käufe, Abhol-Nachricht</div></div>${ic('chevR','chev')}</div></div>`}}
  h+=`<h2>Verkaufsbuch <span>${V.length?V.length+' Verkäufe':''}</span></h2>`;
  if(years.length>1)h+=`<div class="yrs">${years.map(y=>`<button data-act="hy" data-y="${y}" class="${HY===y?'on':''}">${y}</button>`).join('')}</div>`;
  h+=V.length?`<div class="group">`+V.map(v=>`<div class="rowi" data-act="verkaufEdit" data-id="${v.id}"><div class="dtile" style="${tint('#2F7D4F')}"><b>${+v.datum.slice(8)}</b><span>${MON[+v.datum.slice(5,7)-1]}</span></div><div class="t"><h3>${v.anzahl} × ${esc(S.lose.find(x=>x.id===v.los)?.bez||'(gelöscht)')}</h3><div class="s">${v.kaeufer?esc(v.kaeufer)+' · ':''}${esc(S.lose.find(x=>x.id===v.los)?.nr||'')} · ${eur(v.preis)}/Glas</div></div><b class="sum">${eur(v.anzahl*v.preis)}</b></div>`).join('')+'</div>'
@@ -1787,18 +1791,106 @@ function matForm(m){
   if(m)Object.assign(m,o);else S.material.push({id:uid(),...o});save();toast('Gespeichert')});
  if(m)$('#matDel').onclick=()=>{if(confirm(`„${m.name}“ löschen?`)){S.material=S.material.filter(x=>x!==m);save();$('#sheet').close();render()}};
 }
+/* ---------- Auswinterung ---------- */
+const AZ={stark:'stark',mittel:'mittel',schwach:'schwach',tot:'tot'},AGR={varroa:'Varroa',hunger:'verhungert',weisellos:'weisellos',raeuberei:'Räuberei',unbekannt:'unbekannt'},AFU={reich:'Futter reichlich',ok:'Futter ausreichend',knapp:'Futter knapp'};
+let AWW=0;
+const curW=()=>{const d=new Date();return d.getFullYear()+(d.getMonth()>=10?1:0)};
+function winter(W){const a=(W-1)+'-10-31',b=W+'-06-30';
+ const list=S.voelker.filter(v=>volkDa(v,a)).map(v=>{const e=S.log.filter(x=>x.typ==='auswinterung'&&x.voelker[0]===v.id&&x.datum>a&&x.datum<=b).sort((x,y)=>y.datum.localeCompare(x.datum))[0];
+  const tot=e?e.zustand==='tot':!!(v.aufgeloest&&v.aufgeloest>a&&v.aufgeloest<=W+'-05-31');return {v,e,tot}});
+ const lost=list.filter(x=>x.tot).length,checked=list.filter(x=>x.e||x.tot).length;
+ return {W,list,n:list.length,lost,checked,q:list.length?lost/list.length:0}}
+const pct=q=>Math.round(q*100)+' %';
+function auswCard(){const m=new Date().getMonth();if(m<1||m>4)return '';const w=winter(curW());if(!w.n||w.checked>=w.n)return '';
+ return `<div class="card tipc" data-act="go" data-to="#/auswinterung" style="cursor:pointer"><div class="ti" style="${tint('#2557C9')}">${ic('snow')}</div><div style="flex:1"><b>Auswinterung ${w.W}</b><p>${w.checked?`${w.checked} von ${w.n} Völkern geprüft${w.lost?` · ${w.lost} verloren`:''}.`:`Wie sind deine ${w.n} Völker durch den Winter gekommen?`} Kurz eintragen: stark, schwach oder tot.</p></div>${ic('chevR','chev')}</div>`}
+function viewAusw(){const W=AWW||curW(),w=winter(W);
+ const Ws=[...new Set([curW(),...S.log.filter(e=>e.typ==='auswinterung').map(e=>+e.datum.slice(0,4)+(+e.datum.slice(5,7)>=11?1:0))])].sort().reverse();
+ let h=`<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button></div><h1>Auswinterung</h1><p class="sub">Winter ${W-1}/${String(W).slice(2)} · eingewintert am 31.10.${W-1}</p>`;
+ if(Ws.length>1)h+=`<div class="yrs">${Ws.map(y=>`<button data-act="awW" data-w="${y}" class="${W===y?'on':''}">${y-1}/${String(y).slice(2)}</button>`).join('')}</div>`;
+ if(!w.n)return h+`<div class="card empty"><div class="ei">${ic('snow')}</div><h3>Keine Völker eingewintert</h3>Für diesen Winter sind keine Völker erfasst, die am 31. Oktober schon da waren.</div>`;
+ const prev=winter(W-1),alive=w.n-w.lost;
+ h+=`<div class="kgrid"><div><div class="l">${ic('hive')}Eingewintert</div><div class="v">${w.n}</div></div><div><div class="l">${ic('check')}Geprüft</div><div class="v">${w.checked}<small>von ${w.n}</small></div></div>
+  <div><div class="l">${ic('spark')}Ausgewintert</div><div class="v">${alive}</div></div><div><div class="l">${ic('alert')}Verlust</div><div class="v" style="${w.lost?'color:var(--bad)':''}">${pct(w.q)}<small>${w.lost} ${w.lost===1?'Volk':'Völker'}</small></div></div></div>`;
+ if(w.checked)h+=`<div class="coach ${w.q>0.2?'bad':'ok'}">${ic(w.q>0.2?'alert':'check')}<span>${w.lost?`${w.lost} von ${w.n} Völkern ${w.lost===1?'hat':'haben'} den Winter nicht überlebt.`:'Alle geprüften Völker haben den Winter überlebt.'}${prev.n&&prev.checked?` Im Winter davor waren es ${pct(prev.q)}.`:''}${w.lost?(()=>{const g={};w.list.filter(x=>x.tot&&x.e?.grund).forEach(x=>g[x.e.grund]=(g[x.e.grund]||0)+1);const t=Object.entries(g).sort((a,b)=>b[1]-a[1])[0];return t?` Häufigste Ursache: ${AGR[t[0]]}.`:''})():''}</span></div>`;
+ const stands=[...new Set(w.list.map(x=>x.v.stand||'Ohne Stand'))];
+ for(const st of stands){const L=w.list.filter(x=>(x.v.stand||'Ohne Stand')===st);
+  h+=`<h2><span style="display:flex;align-items:center;gap:5px">${ic('pin')}${esc(st)}</span><span>${L.filter(x=>x.e||x.tot).length} von ${L.length}</span></h2><div class="group">${L.map(({v,e,tot})=>{const z=e?.zustand||(tot?'tot':'');const col=z==='tot'?'var(--bad)':z==='schwach'?'var(--warn)':z?'var(--ok)':'var(--mute)';
+   return `<div class="rowi" data-act="ausw" data-id="${v.id}" ${e?`data-eid="${e.id}"`:''}><div class="tile">${ic(tot?'archive':'hive')}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">${z?`<b style="color:${col}">${AZ[z]}</b>${e?.grund&&tot?' · '+AGR[e.grund]:''}${e?.futter?' · '+AFU[e.futter]:''}${e?' · '+fmt(e.datum):tot?' · aufgelöst '+fmt(v.aufgeloest):''}`:'noch nicht geprüft'}</div></div>${ic('chevR','chev')}</div>`}).join('')}</div>`}
+ return h+`<p class="hint">Verlustquote = tote Völker ÷ eingewinterte Völker. Ein Volk, das du als tot einträgst, wird aufgelöst und bleibt im Archiv.</p>`}
+function auswForm(vid,old){const v=S.voelker.find(x=>x.id===vid);if(!v)return;
+ sheet(old?'Auswinterung bearbeiten':esc(v.name)+' · Auswinterung',`${dateF()}<div class="fld"><label class="l">Zustand</label>${seg('zustand',[['stark','Stark'],['mittel','Mittel'],['schwach','Schwach'],['tot','Tot']],old?.zustand||'').replace('class="seg"','class="seg" data-show="zustand"')}
+  <div data-when="tot"><label class="l">Vermutete Ursache</label>${segG(3,'grund',Object.entries(AGR),old?.grund||'')}</div>
+  <div data-when="stark mittel schwach"><label class="l">Futter</label>${seg('futter',[['reich','reichlich'],['ok','ausreichend'],['knapp','knapp']],old?.futter||'')}</div></div>${noteF()}
+  ${old?`<button type="button" class="btn danger wide" id="awDel">Eintrag löschen</button>`:''}`,d=>{
+  if(!d.zustand){alert('Bitte den Zustand wählen.');return false}
+  const o={datum:d.datum,zustand:d.zustand,grund:d.zustand==='tot'?(d.grund||'unbekannt'):'',futter:d.zustand==='tot'?'':(d.futter||''),notiz:(d.notiz||'').trim()};
+  if(old){if(old.zustand==='tot'&&o.zustand!=='tot'&&v.aufgeloest===old.datum){delete v.aufgeloest;delete v.verlust}Object.assign(old,o)}
+  else S.log.push({id:uid(),t:Date.now(),typ:'auswinterung',voelker:[vid],...o});
+  if(o.zustand==='tot'){v.aufgeloest=o.datum;v.verlust=o.grund}
+  save();HAP(o.zustand==='tot'?[20,40,20]:12);toast(o.zustand==='tot'?`${v.name} als Verlust eingetragen`:`${v.name}: ${AZ[o.zustand]}`,o.zustand==='tot'?'info':'check')});
+ const f=$('#sf');if(old){f.datum.value=old.datum;if(old.notiz)f.notiz.value=old.notiz}
+ if(old)$('#awDel').onclick=()=>{if(!confirm('Eintrag löschen?'))return;if(old.zustand==='tot'&&v.aufgeloest===old.datum){delete v.aufgeloest;delete v.verlust}S.log=S.log.filter(x=>x!==old);save();$('#sheet').close();render()};
+}
+/* ---------- Kunden ---------- */
+const kKey=n=>String(n||'').trim().toLowerCase();
+const kTel=n=>{const k=kKey(n);if(!k)return '';const e=Object.entries(S.kunden).find(([x])=>kKey(x)===k);return e?.[1]?.tel||''};
+function kSetTel(n,tel){n=String(n||'').trim();if(!n)return;tel=String(tel||'').trim();const e=Object.keys(S.kunden).find(x=>kKey(x)===kKey(n));
+ if(e){if(tel)S.kunden[e].tel=tel;else delete S.kunden[e].tel}else if(tel)S.kunden[n]={tel}}
+function kundenListe(){const M={},get=n=>{const k=kKey(n);return M[k]||(M[k]={name:n.trim(),gl:0,ums:0,kaeufe:0,last:'',offen:[],jahre:new Set()})};
+ for(const v of S.verkauf){if(!v.kaeufer?.trim())continue;const k=get(v.kaeufer);k.gl+=v.anzahl;k.ums+=v.anzahl*v.preis;k.kaeufe++;k.jahre.add(v.datum.slice(0,4));if(v.datum>k.last){k.last=v.datum;k.name=v.kaeufer.trim()}}
+ for(const r of S.reserv){if(!r.kunde?.trim())continue;const k=get(r.kunde);if(!r.abgeholt)k.offen.push(r)}
+ for(const n of Object.keys(S.kunden))get(n);
+ return Object.values(M).map(k=>({...k,tel:kTel(k.name),stamm:k.kaeufe>=3||k.jahre.size>=2}))}
+function kMsg(name){const O=S.reserv.filter(r=>!r.abgeholt&&kKey(r.kunde)===kKey(name));let sum=0;
+ const items=O.map(r=>{const l=S.lose.find(x=>x.id===r.los);if(l)sum+=r.anzahl*l.preis;return `${r.anzahl} × ${l?l.bez+' '+(GLAS.find(g=>g[0]===l.glas)?.[1]||''):'Honig'}`.trim()});
+ const ab=O.map(r=>r.abholung).filter(Boolean).sort()[0],an=name.trim();
+ return `Hallo ${an},\n\ndein Honig ist abholbereit: ${items.join(', ')||'deine Bestellung'}${sum?` (${eur(sum)})`:''}.${ab?`\nAbholung ${ab<=today()?'ab sofort':'ab '+fmtW(ab)}.`:''}\n\nViele Grüße\n${S.cfg.name||''}`.trim()}
+const fmtW=d=>new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+const telIntl=t=>{let d=String(t||'').replace(/[^\d+]/g,'');if(d.startsWith('+'))d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='49'+d.slice(1);return d};
+function kNotify(name){const tel=kTel(name),txt=kMsg(name),u=encodeURIComponent(txt);
+ sheet('Kunde benachrichtigen',`<div class="fld"><label class="l">Nachricht an ${esc(name)}</label><textarea name="msg" rows="7">${esc(txt)}</textarea></div>
+  <div style="display:grid;gap:8px"><a class="btn" id="kWa" href="https://wa.me/${telIntl(tel)}?text=${u}" target="_blank" rel="noopener">${ic('msg')}WhatsApp</a>
+  ${tel?`<a class="btn sec" id="kSms" href="sms:${esc(tel.replace(/\s/g,''))}?&body=${u}">${ic('msg')}SMS an ${esc(tel)}</a>`:''}
+  <button type="button" class="btn sec" id="kShare">${ic('share')}${navigator.share?'Teilen …':'Text kopieren'}</button></div>
+  ${tel?'':`<p class="hint">Keine Telefonnummer hinterlegt. WhatsApp fragt dann nach dem Empfänger. Die Nummer kannst du beim Kunden oder in der Vorbestellung eintragen.</p>`}`,null);
+ const f=$('#sf'),upd=()=>{const v=encodeURIComponent(f.msg.value);$('#kWa').href=`https://wa.me/${telIntl(tel)}?text=${v}`;const s=$('#kSms');if(s)s.href=`sms:${tel.replace(/\s/g,'')}?&body=${v}`};
+ f.msg.oninput=upd;
+ $('#kShare').onclick=async()=>{const t=f.msg.value;try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Text kopiert','check')}catch(e){}};
+}
+function viewKunden(){const K=kundenListe().sort((a,b)=>(b.offen.length>0)-(a.offen.length>0)||b.ums-a.ums||a.name.localeCompare(b.name,'de'));
+ let h=`<div class="navbar"><button class="back" data-act="go" data-to="#/honig">${ic('chevL')}Honig</button></div><h1>Kunden</h1><p class="sub">Wer bei dir kauft – mit Bestellungen und Umsatz</p>`;
+ if(!K.length)return h+`<div class="card empty"><div class="ei">${ic('users')}</div><h3>Noch keine Kunden</h3>Trage beim Verkauf oder bei einer Vorbestellung einen Namen ein. Dann erscheint der Kunde hier.</div>`;
+ const st=K.filter(k=>k.stamm).length;
+ h+=`<div class="kgrid"><div><div class="l">${ic('users')}Kunden</div><div class="v">${K.length}</div></div><div><div class="l">${ic('spark')}Stammkunden</div><div class="v">${st}</div></div></div>`;
+ return h+`<div class="group">${K.map(k=>`<div class="rowi" data-act="kunde" data-n="${esc(k.name)}"><div class="tile" style="${tint(k.stamm?'#C9851A':'#78716C')}">${ic(k.stamm?'spark':'user')}</div><div class="t"><h3>${esc(k.name)}</h3><div class="s">${k.gl?`${k.gl} ${k.gl===1?'Glas':'Gläser'} · zuletzt ${fmt(k.last)}`:'noch nichts gekauft'}${k.offen.length?` · <b style="color:var(--honeyd)">${k.offen.reduce((s,r)=>s+r.anzahl,0)} bestellt</b>`:''}</div></div><b class="sum">${k.ums?eur(k.ums):''}</b>${ic('chevR','chev')}</div>`).join('')}</div>
+ <p class="hint">Stammkunde heißt: mindestens drei Käufe oder Käufe in zwei Jahren.</p>`}
+function kundeSheet(name){const k=kundenListe().find(x=>kKey(x.name)===kKey(name));if(!k)return;
+ const V=S.verkauf.filter(v=>kKey(v.kaeufer)===kKey(name)).sort((a,b)=>b.datum.localeCompare(a.datum));
+ const fav=Object.entries(V.reduce((m,v)=>{const b=S.lose.find(l=>l.id===v.los)?.bez;if(b)m[b]=(m[b]||0)+v.anzahl;return m},{})).sort((a,b)=>b[1]-a[1])[0];
+ sheet(esc(k.name),`${k.stamm?`<div class="coach ok" style="margin-bottom:12px">${ic('spark')}<span>Stammkunde${fav?` · kauft am liebsten ${esc(fav[0])}`:''}</span></div>`:''}
+  <div class="kgrid" style="margin-bottom:12px"><div><div class="l">Gläser</div><div class="v">${k.gl}</div></div><div><div class="l">Umsatz</div><div class="v" style="font-size:22px">${eur(k.ums)}</div></div></div>
+  <div class="fld"><label class="l">Telefon</label><input type="tel" name="tel" value="${esc(k.tel)}" placeholder="z. B. 0170 1234567"></div>
+  ${k.offen.length?`<div class="fld"><label class="l">Offene Vorbestellungen</label>${k.offen.map(r=>{const l=S.lose.find(x=>x.id===r.los);return `<div class="small" style="padding:4px 0">${r.anzahl} × ${esc(l?.bez||'Honig')}${r.abholung?' · Abholung '+fmt(r.abholung):''}</div>`}).join('')}<button type="button" class="btn sec wide" id="kMsgB" style="margin-top:8px">${ic('msg')}Kunde benachrichtigen</button></div>`:''}
+  ${V.length?`<div class="fld"><label class="l">Käufe</label>${V.slice(0,30).map(v=>`<div class="small" style="display:flex;justify-content:space-between;padding:4px 0"><span>${fmt(v.datum)} · ${v.anzahl} × ${esc(S.lose.find(l=>l.id===v.los)?.bez||'Honig')}</span><b>${eur(v.anzahl*v.preis)}</b></div>`).join('')}</div>`:''}`,d=>{kSetTel(k.name,d.tel);save();toast('Gespeichert','check')});
+ $('#kMsgB')&&($('#kMsgB').onclick=()=>{kSetTel(k.name,$('#sf').tel.value);save();kNotify(k.name)});
+}
 /* ---------- Vorbestellungen ---------- */
 function resForm(r){
  const L=S.lose.filter(l=>losBestand(l)>0||l.id===r?.los).sort((a,b)=>b.abf.localeCompare(a.abf));if(!L.length){alert('Kein Honig im Lager.');return}
  const kunden=[...new Set([...S.verkauf.map(x=>x.kaeufer),...S.reserv.map(x=>x.kunde)].filter(Boolean))];
- sheet(r?'Vorbestellung':'Neue Vorbestellung',`<div class="fld"><label class="l">Kunde</label><input type="text" name="kunde" list="kdl2" value="${esc(r?.kunde||'')}" placeholder="z. B. Frau Müller" required><datalist id="kdl2">${kunden.map(k=>`<option value="${esc(k)}">`).join('')}</datalist></div>
+ sheet(r?'Vorbestellung':'Neue Vorbestellung',`<div class="fld"><label class="l">Kunde</label><input type="text" name="kunde" list="kdl2" value="${esc(r?.kunde||'')}" placeholder="z. B. Frau Müller" required><datalist id="kdl2">${kunden.map(k=>`<option value="${esc(k)}">`).join('')}</datalist>
+   <label class="l">Telefon (optional)</label><input type="tel" name="tel" value="${esc(kTel(r?.kunde))}" placeholder="für die Abhol-Nachricht" autocomplete="off"></div>
   <div class="fld"><label class="l">Honig</label><select name="los">${L.map(l=>`<option value="${l.id}" ${l.id===r?.los?'selected':''}>${esc(l.bez)} · ${esc(l.nr)} · ${GLAS.find(g=>g[0]===l.glas)?.[1]||l.glas+' g'} (${losBestand(l)} da)</option>`).join('')}</select>
    <div class="two"><div><label class="l">Anzahl Gläser</label><div class="stepper"><button type="button" data-d="-1">−</button><input type="number" name="anzahl" min="1" value="${r?.anzahl||1}" inputmode="numeric" required><button type="button" data-d="1">+</button></div></div><div><label class="l">Abholung</label><input type="date" name="abholung" value="${r?.abholung||''}"></div></div></div>
-  ${noteF()}${r?`<button type="button" class="btn danger wide" id="resDel">Vorbestellung löschen</button>`:''}`,d=>{
+  ${noteF()}${r&&!r.abgeholt?`<button type="button" class="btn sec wide" id="resMsg" style="margin-bottom:10px">${ic('msg')}Kunde benachrichtigen</button>`:''}${r?`<button type="button" class="btn danger wide" id="resDel">Vorbestellung löschen</button>`:''}`,d=>{
   const n=num(d.anzahl);if(!n||n<1){alert('Bitte Anzahl angeben.');return false}
   const o={kunde:d.kunde.trim(),los:d.los,anzahl:n,abholung:d.abholung||'',notiz:(d.notiz||'').trim()};
+  if(!o.kunde){alert('Bitte einen Namen angeben.');return false}
+  kSetTel(o.kunde,d.tel);
   if(r)Object.assign(r,o);else S.reserv.push({id:uid(),t:Date.now(),datum:today(),abgeholt:'',...o});save();toast(r?'Gespeichert':`Für ${o.kunde} reserviert`)});
  const f=$('#sf');if(r?.notiz)f.notiz.value=r.notiz;
+ f.kunde.addEventListener('change',()=>{if(!f.tel.value)f.tel.value=kTel(f.kunde.value)});
+ if(r&&!r.abgeholt)$('#resMsg').onclick=()=>{kSetTel(r.kunde,f.tel.value);save();kNotify(r.kunde)};
  f.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{f.anzahl.value=Math.max(1,(+f.anzahl.value||0)+ +b.dataset.d)});
  if(r)$('#resDel').onclick=()=>{if(confirm('Vorbestellung löschen?')){S.reserv=S.reserv.filter(x=>x!==r);save();$('#sheet').close();render()}};
 }
@@ -2222,6 +2314,8 @@ function render(){
  else if(h==='#/mehr'){html=viewMehr();tab='mehr'}
  else if(h==='#/suche'){html=viewSuche();tab='suche'}
  else if(h==='#/honig'&&S.cfg.honig){html=viewHonig();tab='honig'}
+ else if(h==='#/kunden'&&S.cfg.honig){html=viewKunden();tab='honig'}
+ else if(h==='#/auswinterung')html=viewAusw();
  else if(h==='#/vergleich')html=viewVergleich();
  else if(h==='#/staende')html=viewStaende();
  else if(h==='#/material')html=viewMaterial();
@@ -2248,7 +2342,7 @@ function render(){
   $('#cfgBL').onchange=e=>{const k=e.target.value,B=TSKBL[k];S.cfg.tskBL=k;if(B&&!B.off){S.cfg.tskStichtag=B.st;S.cfg.tskFrist=B.fr}save();const y=scrollY;render();scrollTo(0,y);toast(B?.off?'Keine Meldung für Bienen nötig – Erinnerung aus':B?'Termine übernommen':'Bitte Stichtag und Frist eintragen','info')};
   $('#bkSeg').onchange=e=>{S.cfg.backupDays=+e.target.value;save()};
   $('#remSeg').onchange=e=>setRemind(e.target.value);remInfo();
-  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){toast('Sicherung wird geladen …','busy');const b=blank(),fo=d.fotos||{};delete d.fotos;for(const [id,u] of Object.entries(fo))fetch(u).then(r=>r.blob()).then(bl=>fPut(id,bl)).then(()=>{FDB.cache.delete(id);document.querySelectorAll(`img[data-foto="${id}"]`).forEach(im=>{im.removeAttribute('src');im.classList.remove('miss')});fillFotos()}).catch(()=>{});S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Das ist keine WabenWerk-Sicherung. Bitte die .json-Datei wählen, die beim Sichern entstanden ist.')}};
+  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){toast('Sicherung wird geladen …','busy');const b=blank(),fo=d.fotos||{};delete d.fotos;for(const [id,u] of Object.entries(fo))fetch(u).then(r=>r.blob()).then(bl=>fPut(id,bl)).then(()=>{FDB.cache.delete(id);document.querySelectorAll(`img[data-foto="${id}"]`).forEach(im=>{im.removeAttribute('src');im.classList.remove('miss')});fillFotos()}).catch(()=>{});S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],kunden:d.kunden||{},cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Das ist keine WabenWerk-Sicherung. Bitte die .json-Datei wählen, die beim Sichern entstanden ist.')}};
  }
 }
 function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -2264,7 +2358,9 @@ document.addEventListener('click',ev=>{
  else if(a==='newVolk')volkForm();
  else if(a==='editVolk')volkForm(S.voelker.find(v=>v.id===el.dataset.id));
  else if(a==='add')addForm(el.dataset.typ,el.dataset.id);
- else if(a==='edit'){const e=S.log.find(x=>x.id===el.dataset.eid);if(e)addForm(e.typ,e.voelker[0],e)}
+ else if(a==='edit'){const e=S.log.find(x=>x.id===el.dataset.eid);if(e)e.typ==='auswinterung'?auswForm(e.voelker[0],e):addForm(e.typ,e.voelker[0],e)}
+ else if(a==='ausw')auswForm(el.dataset.id,S.log.find(x=>x.id===el.dataset.eid));
+ else if(a==='awW'){AWW=+el.dataset.w;render()}
  else if(a==='del'){const e=S.log.find(x=>x.id===el.dataset.eid);if(!e)return;const vid=SK.id,multi=e.voelker.length>1&&e.voelker.includes(vid);
   if(multi){if(!confirm(`Dieser Eintrag gilt für ${e.voelker.length} Völker. Nur bei „${volkName(vid)}“ entfernen?`))return;const k=e.voelker.indexOf(vid);e.voelker=e.voelker.filter(i=>i!==vid);if(e.namen)e.namen=e.namen.filter((_,i)=>i!==k);if(e.von)delete e.von[vid];save();render();toast('Bei diesem Volk entfernt');return}
   if(confirm(e.typ==='behandlung'?'Behandlung löschen? Sie verschwindet auch aus dem Bestandsbuch.':'Eintrag löschen?')){if(e.typ==='waben')wlBook(e,-1);(e.fotos||[]).forEach(fDel);S.log=S.log.filter(x=>x.id!==e.id);save();render();toast('Eintrag gelöscht')}}
@@ -2308,6 +2404,7 @@ document.addEventListener('click',ev=>{
  else if(a==='matSeed')matSeed();
  else if(a==='matD'){const m=S.material.find(x=>x.id===el.dataset.id);if(m){m.bestand=Math.max(0,(m.bestand||0)+ +el.dataset.d);save();const sy=scrollY;render();scrollTo(0,sy)}}
  else if(a==='resNew')resForm();
+ else if(a==='kunde')kundeSheet(el.dataset.n);
  else if(a==='resEdit')resForm(S.reserv.find(r=>r.id===el.dataset.id));
  else if(a==='resDone'){const r=S.reserv.find(x=>x.id===el.dataset.id),l=r&&S.lose.find(x=>x.id===r.los);if(!r)return;
   if(!confirm(`${r.anzahl} ${r.anzahl===1?'Glas':'Gläser'} an ${r.kunde} übergeben${l?' und ins Verkaufsbuch eintragen':''}?`))return;
