@@ -13,34 +13,50 @@ Wo Zahlen auftauchen (Varroa, Gewicht, Honig), gelten die Regeln des Daten-Genre
 ## Fünf Regeln
 
 1. **Eine Aufgabe pro Bildschirm.** Die Hauptaktion ist groß und honigfarben hinterlegt (z. B. „Durchsicht starten“). Seltenes liegt hinter „Mehr“.
-2. **Ein System.** Eine Schriftfamilie (Systemschrift), ein Icon-Satz (Lucide-Stil, 2 px Linie), ein Abstandsraster, ein Eckenradius pro Ebene.
+2. **Ein System.** Zwei Schriften (Sora für Titel, Inter für Text), ein Icon-Satz (Lucide-Stil, 2 px Linie), ein Abstandsraster, ein Eckenradius pro Ebene.
 3. **Farbe nur mit Bedeutung.** Grün = gut, Bernstein = beobachten, Rot = handeln. Navigation und Einstellungen sind neutral. Honiggelb ist der einzige Akzent.
 4. **Bewegung wie echte Dinge.** Kurz, gedämpft und ohne Überschwingen, außer bei kleinen Erfolgsmomenten (Häkchen, Ernte). `prefers-reduced-motion` wird respektiert.
 5. **Texte wie ein Mensch.** Kurze Sätze, du-Form, kein Amtsdeutsch. Sagen, was los ist und was jetzt zu tun ist.
 
+## Marke
+
+Die verbindliche Vorlage ist `zargo-brand/README.md`. Farben, Schriften und Radien kommen aus `zargo-brand/tokens/tokens.css`. Neue Regeln nutzen die `--z-*`-Rollen direkt. Die alten Kurznamen in `index.html` (`--bg`, `--ink`, `--honey` …) sind nur noch Verweise auf diese Rollen.
+
 ## Farben
 
-| Token | Hell | Verwendung |
+| Rolle | Hell / Dunkel | Verwendung |
 |---|---|---|
-| `--bg` | #F5F2ED | Hintergrund, warmes Papier |
-| `--card` | #FFFFFF | Karten |
-| `--ink` / `--ink2` / `--mute` | #1C1917 / #57534E / #8C857C | Text in drei Stufen |
-| `--brand` | #1F1A14 | Hauptknopf, dunkel |
-| `--honey` / `--honeyd` / `--honeyl` | #E5A12A / #A86E12 / #FBF1DC | einziger Akzent |
-| `--ok` / `--warn` / `--bad` | Grün / Bernstein / Rot | nur für Zustände |
+| `--z-bg` | #FBF6EC / #17130E | Hintergrund (Wachs bzw. Propolis) |
+| `--z-surface` / `--z-surface-raised` | #FFFFFF / #231D16, #F2EADB / #2A231A | Karten, hervorgehobene Flächen |
+| `--z-text` / `--z-text-muted` | #1E1A14 / #FBF6EC, #5C5244 / #B3A68F | Text |
+| `--z-accent` | #E8A317 | Honig: Knöpfe, aktive Zustände. Text darauf immer `--z-on-accent` (#17130E) |
+| `--z-accent-text` | #A06C0B / #EFBC45 | Links und Akzent-Text. Honig nie als Textfarbe auf hellem Grund |
+| `--z-good` / `--z-warn` / `--z-critical` | Grün / Bernstein / Rot | nur für Zustände, z. B. Varroa-Ampel |
+| `--z-queen-*` | Weiß, Gelb, Rot, Grün, Blau | Königinnen-Farbcode. Weiße Punkte mit `--z-line`-Kontur |
 
 Die Farben der Eintragsarten (Durchsicht, Varroa, Behandlung …) sind Kategorien. Sie dürfen nur in der Stockkarte und bei den Aktionen auftauchen, nie als Dekoration.
 
+Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus hell.
+
 ## Schrift und Abstände
 
-- Titel 27–34 px, fett, enge Laufweite. Abschnittsüberschriften 12 px in Versalien mit Sperrung.
+- **Sora** 600/700 für Titel, Volksnamen, große Zahlen und die Wortmarke (Laufweite −3 %). **Inter** für Fließtext, 16 px.
+- Größen: 12 / 14 / 16 / 18 / 22 / 30 / 40 px. Abschnittsüberschriften 13 px in Versalien mit Sperrung.
 - Zahlen groß und fett, Einheit klein und grau daneben (`52,5 kg`).
-- Abstände in 4er-Schritten (4, 8, 12, 16, 20, 24). Karten mit 16 px Radius, Knöpfe mit 13 px.
-- Tippflächen mindestens 44 px, Hauptknöpfe 48 px hoch.
+- Abstände in 4er-Schritten. Radien: Knöpfe 14 px, Karten 18 px, Sheets 24 px, Badges als Pille.
+- Tippflächen mindestens 44 px, Hauptknöpfe 48 px, Tasten der Schnell-Durchsicht 56 px.
+- Schriften liegen lokal in `zargo-brand/fonts/`, kein Google-Fonts-Aufruf.
+
+## Logo und Icons
+
+- Kopfzeile: `zargo-logo-light.svg` bzw. `-dark.svg`, umgeschaltet über `data-theme`. Logo mit Biene nur, wenn die Marke mindestens 32 px hoch ist.
+- App-Icon und Favicon zeigen nur die Zarge ohne Biene (`icons/`).
+- Symbole im Lucide-Stil, 2 px Linie. Keine Emojis als Icons.
 
 ## Komponenten
 
-- **Karte:** weiß, weicher Schatten, keine Rahmen.
+- **Karte:** `--z-surface`, weicher Schatten, keine Rahmen, keine farbigen Seitenränder.
+- **Knopf:** Honig mit dunkler Schrift. Zweitknopf: Fläche mit Linie.
 - **Liste (group / rowi / lrow):** Zeilen mit neutralem Icon-Feld, Chevron rechts.
 - **Hauptaktion (cta):** heller Honig-Balken mit Honigrand, Symbol im kräftigen Honigkreis, Pfeil rechts. Einer pro Bildschirm. Keine Verläufe.
 - **Lagesatz (coach):** ein Satz über dem Volk mit Farbe nach Zustand: Was ist los, was ist zu tun.
@@ -65,7 +81,7 @@ Die Farben der Eintragsarten (Durchsicht, Varroa, Behandlung …) sind Kategorie
 
 ## Nicht machen
 
-- Keine Verläufe, Emojis oder Deko-Farben ohne Bedeutung, außer im Startbild (Wabe, Wiese, Biene).
+- Keine Verläufe, Emojis oder Deko-Farben ohne Bedeutung. Ausnahme: die Wiese im Startbild und in den teilbaren Bildern.
 - Kein Lila oder Blau als Akzent.
 - Keine zweite Hauptaktion auf demselben Bildschirm.
 - Keine neuen Gesten erfinden. Vertraut sind: tippen, lange drücken, nach unten wischen, zurück.

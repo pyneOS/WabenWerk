@@ -1,0 +1,121 @@
+/* Zargo – Design-Tokens
+   Hell ist Standard. Dunkel greift automatisch über das System
+   oder erzwungen über <html data-theme="dark"> bzw. data-theme="light". */
+
+:root {
+  /* Marke (in beiden Modi gleich) */
+  --z-honey-50:  #FDF6E3;
+  --z-honey-100: #FAE7B3;
+  --z-honey-200: #F5D27A;
+  --z-honey-300: #EFBC45;
+  --z-honey-400: #E8A317; /* Honig – Primärakzent */
+  --z-honey-500: #C98A0E;
+  --z-honey-600: #A06C0B;
+  --z-honey-700: #77500B;
+  --z-honey-800: #4D350A;
+
+  --z-neutral-50:  #FBF6EC; /* Wachs */
+  --z-neutral-100: #EFE6D6;
+  --z-neutral-200: #D9CDB8;
+  --z-neutral-300: #B3A68F;
+  --z-neutral-400: #857963;
+  --z-neutral-500: #5C5244;
+  --z-neutral-600: #3B342A;
+  --z-neutral-700: #2A231A; /* Beute */
+  --z-neutral-800: #17130E; /* Propolis */
+
+  /* Königinnen-Farbcode (international, Endziffer des Jahrgangs) */
+  --z-queen-1-6: #F4F1EA; /* Weiß */
+  --z-queen-2-7: #F2C230; /* Gelb */
+  --z-queen-3-8: #D23C32; /* Rot */
+  --z-queen-4-9: #3E9A4E; /* Grün */
+  --z-queen-5-0: #2F6FC4; /* Blau */
+
+  /* Typografie */
+  --z-font-display: "Sora", system-ui, sans-serif;
+  --z-font-body: "Inter", system-ui, sans-serif;
+  --z-text-xs: 0.75rem;   /* 12 */
+  --z-text-sm: 0.875rem;  /* 14 */
+  --z-text-md: 1rem;      /* 16 */
+  --z-text-lg: 1.125rem;  /* 18 */
+  --z-text-xl: 1.375rem;  /* 22 */
+  --z-text-2xl: 1.875rem; /* 30 */
+  --z-text-3xl: 2.5rem;   /* 40 */
+  --z-tracking-display: -0.03em;
+
+  /* Form & Abstand */
+  --z-radius-sm: 10px;
+  --z-radius-md: 14px;  /* Buttons */
+  --z-radius-lg: 18px;  /* Karten */
+  --z-radius-xl: 24px;  /* Sheets, große Flächen */
+  --z-radius-pill: 999px;
+  --z-space-1: 4px;
+  --z-space-2: 8px;
+  --z-space-3: 12px;
+  --z-space-4: 16px;
+  --z-space-5: 20px;
+  --z-space-6: 24px;
+  --z-space-8: 32px;
+  --z-tap: 44px; /* Mindestgröße Touch-Ziel; große Durchsicht-Tasten 56px */
+
+  /* Rollen – Hellmodus */
+  --z-bg: #FBF6EC;
+  --z-surface: #FFFFFF;
+  --z-surface-raised: #F2EADB;
+  --z-line: #E3D8C4;
+  --z-text: #1E1A14;
+  --z-text-muted: #5C5244;
+  --z-accent: #E8A317;         /* Flächen: Buttons, aktive Tabs */
+  --z-accent-text: #A06C0B;    /* Links und Akzent-Text auf hellem Grund */
+  --z-on-accent: #17130E;      /* Text auf Honig – immer dunkel */
+  --z-hint-bg: #FAE7B3;
+  --z-hint-text: #4D350A;
+  --z-good: #2F7A4B;      --z-good-bg: #E1EFE5;
+  --z-warn: #B8650F;      --z-warn-bg: #FBE6CC;  --z-warn-text: #8F4E0A;
+  --z-critical: #B83A2B;  --z-critical-bg: #F6DDD8; --z-critical-text: #9A2E21;
+  --z-info: #3A6EA5;
+  --z-shadow: 0 1px 2px rgba(23, 19, 14, 0.06), 0 8px 24px rgba(23, 19, 14, 0.08);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --z-bg: #17130E;
+    --z-surface: #231D16;
+    --z-surface-raised: #2A231A;
+    --z-line: #3B342A;
+    --z-text: #FBF6EC;
+    --z-text-muted: #B3A68F;
+    --z-accent: #E8A317;
+    --z-accent-text: #EFBC45;
+    --z-on-accent: #17130E;
+    --z-hint-bg: #3A2C12;
+    --z-hint-text: #F5D27A;
+    --z-good: #7CC596;      --z-good-bg: #1E3326;
+    --z-warn: #F0B465;      --z-warn-bg: #3A2A14;  --z-warn-text: #F0B465;
+    --z-critical: #E8705E;  --z-critical-bg: #3D1E19; --z-critical-text: #F08C7C;
+    --z-info: #7FA8D6;
+    --z-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --z-bg: #17130E;
+  --z-surface: #231D16;
+  --z-surface-raised: #2A231A;
+  --z-line: #3B342A;
+  --z-text: #FBF6EC;
+  --z-text-muted: #B3A68F;
+  --z-accent: #E8A317;
+  --z-accent-text: #EFBC45;
+  --z-on-accent: #17130E;
+  --z-hint-bg: #3A2C12;
+  --z-hint-text: #F5D27A;
+  --z-good: #7CC596;      --z-good-bg: #1E3326;
+  --z-warn: #F0B465;      --z-warn-bg: #3A2A14;  --z-warn-text: #F0B465;
+  --z-critical: #E8705E;  --z-critical-bg: #3D1E19; --z-critical-text: #F08C7C;
+  --z-info: #7FA8D6;
+  --z-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}

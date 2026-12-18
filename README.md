@@ -1,4 +1,4 @@
-<p align="center"><img src="logo.svg" alt="Zargo" width="520"></p>
+<p align="center"><img src="zargo-brand/logo/zargo-logo-light.svg" alt="Zargo" width="420"></p>
 
 # Zargo – die digitale Stockkarte für Imker
 
@@ -49,4 +49,5 @@ Prototyp. Varroa-Richtwerte dienen nur der Orientierung – regionale Empfehlung
 - Button „Durchsicht starten“ (Form) adaptiert von [Uiverse.io](https://uiverse.io) (satyamchaudharydev), MIT-Lizenz.
 - Icons: [Lucide](https://lucide.dev) (ISC-Lizenz), Bienenbeute, Honigglas und Wabe eigene Zeichnungen im selben Stil.
 - Bibliotheken in `vendor/`: qrcode-generator (MIT), jsQR (Apache-2.0), Leaflet (BSD-2-Clause) – siehe `vendor/README.txt`.
+- Schriften: Sora und Inter (SIL Open Font License), lokal in `zargo-brand/fonts/`.
 - Wetter: [Open-Meteo](https://open-meteo.com) (CC BY 4.0), Karten: © OpenStreetMap-Mitwirkende.

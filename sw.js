@@ -1,4 +1,4 @@
-const V='wabenwerk-v55',DATA='wabenwerk-data',CORE=['./','index.html','manifest.json','icon.svg','icon-180.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','vendor/qrcode.js','vendor/jsQR.js','vendor/leaflet.js','vendor/leaflet.css'];
+const V='wabenwerk-v56',DATA='wabenwerk-data',CORE=['./','index.html','manifest.json','icons/favicon.svg','icons/favicon.ico','icons/favicon-32.png','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-192.png','icons/icon-maskable-512.png','zargo-brand/tokens/tokens.css','zargo-brand/tokens/fonts.css','zargo-brand/fonts/Inter-Variable.woff2','zargo-brand/fonts/Sora-Variable.woff2','zargo-brand/logo/zargo-logo-light.svg','zargo-brand/logo/zargo-logo-dark.svg','vendor/qrcode.js','vendor/jsQR.js','vendor/leaflet.js','vendor/leaflet.css'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==DATA).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
@@ -16,7 +16,7 @@ async function pruefen(force){
  const due=data.items.filter(i=>i.d<=t&&!done[i.id]);
  if(!due.length)return;
  const base=data.base||self.registration.scope;
- const opt={icon:base+'icon-192.png',badge:base+'icon-192.png',tag:'wabenwerk-termine',renotify:true};
+ const opt={icon:base+'icons/icon-192.png',badge:base+'icons/favicon-32.png',tag:'wabenwerk-termine',renotify:true};
  if(due.length===1){const i=due[0];await self.registration.showNotification('🐝 '+i.t,{...opt,body:(i.v?i.v+' · ':'')+(i.d<t?(n=>`seit ${n} ${n===1?'Tag':'Tagen'} fällig`)(Math.round((new Date(t)-new Date(i.d))/864e5)):'heute dran'),data:{url:base+(i.vid?'#/volk/'+i.vid:'#/')}})}
  else await self.registration.showNotification(`🐝 ${due.length} Dinge stehen an`,{...opt,body:due.slice(0,4).map(i=>i.t+(i.v?' – '+i.v:'')).join('\n')+(due.length>4?'\n…':''),data:{url:base+'#/'}});
  due.forEach(i=>done[i.id]=t);
