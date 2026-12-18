@@ -82,7 +82,7 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 
 ## Nicht machen
 
-- Keine Verläufe, Emojis oder Deko-Farben ohne Bedeutung. Ausnahme: die Wiese im Startbild und in den teilbaren Bildern.
+- Keine Verläufe, Emojis oder Deko-Farben ohne Bedeutung. Ausnahme: die Wiese in den teilbaren Bildern. Das Startbild zeigt nur das Logo, das sich zusammensetzt (Zarge, Schrift, Flugbahn, Biene).
 - Kein Lila oder Blau als Akzent.
 - Keine zweite Hauptaktion auf demselben Bildschirm.
 - Keine neuen Gesten erfinden. Vertraut sind: tippen, lange drücken, nach unten wischen, zurück.
