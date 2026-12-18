@@ -49,8 +49,10 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 
 ## Logo und Icons
 
-- Kopfzeile: `zargo-logo-light.svg` bzw. `-dark.svg`, umgeschaltet über `data-theme`. Logo mit Biene nur, wenn die Marke mindestens 32 px hoch ist.
-- App-Icon und Favicon zeigen nur die Zarge ohne Biene (`icons/`).
+- Zeichen: Beute aus drei Zargen mit Walnuss-Deckel (Markenpaket v2, Logo-System in `zargo-brand/README.md`).
+- Kopfzeile: `zargo-logo-light.svg` bzw. `-dark.svg` (quer, ohne Biene), umgeschaltet über `data-theme`, mindestens 96 px breit. Unter 48 px keine Biene.
+- Druck (Bestandsbuch, Losbericht): immer `logo/svg/zargo-logo-einfarbig-schwarz.svg`, mindestens 20 mm breit.
+- App-Icon: 3D-Beute auf Propolis; Favicon: flache Beute (`icons/`).
 - Symbole im Lucide-Stil, 2 px Linie. Keine Emojis als Icons.
 
 ## Komponenten
@@ -85,7 +87,7 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 - Keine Verläufe, Emojis oder Deko-Farben ohne Bedeutung.
 - Teilbare Bilder (Jahresrückblick, Steckbrief) nutzen denselben Kartenstil wie die App: Wachs-Hintergrund, weiße Karten mit feiner Linie, Zahlen in Sora. Die Renders (Wabe, Biene) sind die einzige Deko.
 - Honiggläser (leer, halbvoll, voll) zeigen Mengen: Das Ernte-Fenster füllt das leere Glas, die Honig-Seite zeigt den Lagerstand, der leere Zustand das leere Glas.
-- Startbild: die gerenderte Beute erscheint, eine Biene fliegt ins Flugloch, dann schrumpft die Beute in die flache Zarge des Logos und die Schrift kommt dazu.
+- Startbild: die gerenderte Beute erscheint, eine Biene fliegt ins Flugloch, dann schrumpft die Beute deckungsgleich in die flache Beute des Logos und die Schrift kommt dazu.
 - Kein Lila oder Blau als Akzent.
 - Keine zweite Hauptaktion auf demselben Bildschirm.
 - Keine neuen Gesten erfinden. Vertraut sind: tippen, lange drücken, nach unten wischen, zurück.
