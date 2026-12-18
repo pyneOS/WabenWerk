@@ -55,6 +55,7 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 
 ## Komponenten
 
+- **Begrüßungskarte (Startseite):** `zargo-greeting/` – Gruß, Wetter, Honig des Jahres mit Wabenbild, Saisontipp, Völker als Waben mit Königinnenfarbe. Daten kommen aus `fillGreet()` in `index.html`.
 - **Karte:** `--z-surface`, weicher Schatten, keine Rahmen, keine farbigen Seitenränder.
 - **Knopf:** Honig mit dunkler Schrift. Zweitknopf: Fläche mit Linie.
 - **Liste (group / rowi / lrow):** Zeilen mit neutralem Icon-Feld, Chevron rechts.

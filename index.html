@@ -29,12 +29,20 @@ THEME.apply(false);m.addEventListener('change',function(){if(THEME.pref==='syste
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="zargo-brand/tokens/fonts.css">
 <link rel="stylesheet" href="zargo-brand/tokens/tokens.css">
+<link rel="stylesheet" href="zargo-greeting/greeting-card.css">
+<script src="zargo-greeting/greeting-card.js"></script>
 <style>
 :root{--ff:var(--z-font-body);--fd:var(--z-font-display);--bg:var(--z-bg);--card:var(--z-surface);--ink:var(--z-text);--ink2:color-mix(in srgb,var(--z-text) 35%,var(--z-text-muted));--mute:var(--z-text-muted);--line:var(--z-line);--brand:var(--z-neutral-800);--brand2:var(--z-neutral-700);--honey:var(--z-accent);--honeyd:var(--z-accent-text);--honeyl:var(--z-hint-bg);--ok:color-mix(in srgb,var(--z-good) 85%,var(--z-text));--okl:var(--z-good-bg);--warn:var(--z-warn-text);--warnl:var(--z-warn-bg);--bad:var(--z-critical-text);--badl:var(--z-critical-bg);--info:var(--z-info);--infol:color-mix(in srgb,var(--z-info) 14%,var(--z-surface));--r:var(--z-radius-lg);--sh:var(--z-shadow)}
 /* Akzent-Text im Hellmodus etwas dunkler als im Token, damit er auch auf Wachs und Honig-Hinweis 4,5:1 schafft */
 :root:not([data-theme=dark]){--z-accent-text:#875B0B}
+/* Begrüßungskarte: App-Regeln für h2 nicht übernehmen, lange Namen kürzen, Fuß darf umbrechen */
+#greet{margin:6px 0 14px}
+.z-greet .z-greet__hello{display:block;margin:0;text-transform:none;color:var(--z-text);font-size:clamp(17px,5vw,20px);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.z-greet__head>div:first-child{min-width:0}.z-greet__date{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:340px){.z-greet--comb .z-greet__art{width:140px;right:-40px;top:70px}.z-greet .z-greet__amount{font-size:44px}.z-greet .z-greet__hero{max-width:64%}}
+.z-greet__foot{flex-wrap:wrap;row-gap:8px}.z-greet__foot span,.z-greet__colonies>span{white-space:nowrap}
 .logo-dark{display:none}[data-theme=dark] .logo-dark{display:inline-block}[data-theme=dark] .logo-light{display:none}
-h1,.hero h1,.kpis b,.kgrid b,.jk b,.rowi h3,.rep .rh h2,.gwk b{font-family:var(--fd);letter-spacing:var(--z-tracking-display)}
+h1,.kgrid b,.jk b,.rowi h3,.rep .rh h2,.gwk b{font-family:var(--fd);letter-spacing:var(--z-tracking-display)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--ff);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
 main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 110px)}
@@ -61,22 +69,10 @@ html.nt .themebtn span{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opaci
 .iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--z-accent);color:var(--z-on-accent);display:grid;place-items:center;cursor:pointer}
 .iconbtn svg.i{width:20px;height:20px;stroke-width:2.2}
 .card{background:var(--card);border-radius:var(--r);padding:16px;margin:0 0 12px;box-shadow:var(--sh)}
-.hero{position:relative;overflow:hidden;border-radius:var(--z-radius-xl);background:var(--z-surface-raised);color:var(--z-text);padding:20px 20px 92px;margin:6px 0 14px}
-.hero .pat{position:absolute;inset:0;opacity:.07;pointer-events:none;color:var(--z-honey-700)}[data-theme=dark] .hero .pat{color:var(--z-honey-200)}
-.hero .date{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--z-accent-text)}
-.hero h1{color:var(--z-text);font-size:30px;margin:4px 0 14px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);position:relative;z-index:2}
-.kpis div{padding:0 12px;border-left:1px solid var(--z-line)}
-.kpis div:first-child{padding-left:0;border:0}
-.kpis b{display:block;font-size:22px;font-weight:700;color:var(--z-text)}
-.kpis span,.kpis small{font-size:12px;color:var(--z-text-muted)}.kpis small{font-size:14px;font-weight:600}
 .mdark{display:none}[data-theme=dark] .mdark{display:block}[data-theme=dark] .mlight{display:none}
-.hero .meadow{position:absolute;left:0;right:0;bottom:0;height:86px}
-.hero .hb{position:absolute;right:22px;top:20px;width:40px;opacity:.95;animation:hover 3s ease-in-out infinite}
 .meadow svg{width:100%;height:100%;display:block}
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
-@keyframes hover{50%{transform:translate(-6px,-5px) rotate(-4deg)}}
 .wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap .08s linear infinite alternate}
 @keyframes flap{to{transform:scaleY(.55)}}
 .tipc{display:flex;gap:12px;align-items:flex-start}
@@ -475,7 +471,6 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
  th,td{border:1px solid #999}
 }
 /* Ruhiges Genre: Klartext, Ernte-Moment */
-.hl{font-size:15px;font-weight:500;color:var(--ink2);margin:-8px 0 14px}
 .coach{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;margin:0 0 12px;font-size:15px;line-height:1.4;background:var(--okl);color:var(--ink)}
 .coach svg.i{width:20px;height:20px;flex:none;margin-top:1px;color:var(--ok)}
 .coach.warn{background:var(--warnl)}.coach.warn svg.i{color:var(--warn)}
@@ -559,7 +554,7 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
 const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off',honig:true};
-const NEWSV='2026-12h';
+const NEWSV='2026-12i';
 const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],kunden:{},ausgaben:[],cfg:{...CFG0,created:Date.now(),news:NEWSV}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
@@ -779,7 +774,6 @@ function meadow(w,h,n,seed,dark){
  for(let i=0;i<n*.5;i++)g+=flower(r()*w,h*.88+r()*h*.12,1);
  return g+'</svg>';
 }
-const honeycomb=`<svg class="pat" width="100%" height="100%"><defs><pattern id="hc" width="28" height="48.5" patternUnits="userSpaceOnUse" patternTransform="scale(.9)"><path d="M14 0l14 8.1v16.2L14 32.4 0 24.3V8.1zM14 32.4v16.2" fill="none" stroke="currentColor" stroke-width="1.2"/></pattern></defs><rect width="100%" height="100%" fill="url(#hc)"/></svg>`;
 
 /* ---------- Ansichten ---------- */
 const pillsHtml=c=>c.length?'<div class="pills">'+c.map(([k,t])=>`<span class="pill ${k}">${esc(t)}</span>`).join('')+'</div>':'';
@@ -789,18 +783,10 @@ const worst=cs=>cs.find(c=>c[0]==='bad')||cs.find(c=>c[0]==='warn')||cs.find(c=>
 
 function viewHome(){
  const y=new Date().getFullYear(),m=new Date().getMonth();
- const honig=S.log.filter(e=>e.typ==='ernte'&&e.datum.startsWith(y)).reduce((s,e)=>s+(e.kg||0),0);
- const beh=S.log.filter(e=>e.typ==='behandlung'&&e.datum.startsWith(y)).length;
- const hr=new Date().getHours(),gr=hr<5?'Gute Nacht':hr<11?'Guten Morgen':hr<18?'Guten Tag':'Guten Abend';
- const vn=(S.cfg.name||'').trim().split(' ')[0];
  let h=`<div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg" alt="Zargo"></div><div class="topr">${S.voelker.length&&PM('qr')?`<button class="iconbtn" data-act="scan" aria-label="QR-Code scannen">${ic('scan')}</button>`:''}<button class="iconbtn themebtn" data-act="theme" aria-label="Hell / Dunkel umschalten"><span class="ts">${ic('sun')}</span><span class="tm">${ic('moon')}</span></button>${S.voelker.length?`<button class="iconbtn" data-act="newVolk" aria-label="Volk hinzufügen">${ic('plus')}</button>`:''}</div></div>
- <div class="hero">${honeycomb}<div class="date">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</div><h1>${gr}${vn&&vn!=='Demo'?', '+esc(vn):''}</h1>
- ${S.voelker.length?`<p class="hl">${homeLine()}</p>`:''}<div class="hb">${beeSvg(true)}</div>
- <div class="kpis"><div><b>${aktiv().length}</b><span>Völker</span></div><div><b>${n1(honig)}<small> kg</small></b><span>Honig ${y}</span></div><div><b>${beh}</b><span>Behandlungen</span></div></div>
- <div class="meadow mlight">${meadow(400,86,18,m+3,false)}</div><div class="meadow mdark">${meadow(400,86,18,m+3,true)}</div></div>`;
- const TIP=!PM('tipp')?'':`<div class="card tipc"><div class="ti">${ic('cal')}</div><div><b>${TIPS[m][0]}</b><p>${TIPS[m][1]}</p></div></div>`;
+ <div id="greet"></div>`;
  if(!S.voelker.length){
-  return h+TIP+`<div class="card empty"><div class="ei">${ic('hive')}</div><h3>Noch keine Völker</h3><p style="margin:0 0 16px">Lege dein erstes Volk an oder sieh dir die App mit Beispieldaten an.</p>
+  return h+`<div class="card empty"><div class="ei">${ic('hive')}</div><h3>Noch keine Völker</h3><p style="margin:0 0 16px">Lege dein erstes Volk an oder sieh dir die App mit Beispieldaten an.</p>
   <div style="display:grid;gap:8px"><button class="btn" data-act="newVolk">${ic('plus')}Volk anlegen</button><button class="btn sec" data-act="demo">${ic('spark')}Beispieldaten laden</button></div></div>`;
  }
  h+=newsCard()+stepsCard();
@@ -821,7 +807,7 @@ function viewHome(){
  const TT=termine(),T14=TT.filter(x=>daysUntil(x.d)<=14),TS=T14.length?T14:TT.slice(0,2);
  h+=`<h2>Termine <span>${T14.length?'nächste 14 Tage':TS.length?'demnächst':''}</span></h2>`+(TS.length?`<div class="group">${TS.slice(0,6).map(termRow).join('')}${TT.length>TS.slice(0,6).length?`<div class="lrow small" data-act="allTermine" style="justify-content:center;color:var(--honeyd);font-weight:600">Alle ${TT.length} Termine anzeigen</div>`:''}</div>`:`<div class="card small" style="margin-bottom:12px">Keine anstehenden Termine.</div>`)+
   (S.cfg.remind==='calendar'?`<button class="linkb" data-act="ics">${ic('cal')}Termine in den Kalender übernehmen</button>`:S.cfg.remind==='notify'?`<button class="linkb" data-act="go" data-to="#/mehr" style="color:var(--mute)">${ic('bell')}Benachrichtigungen sind an</button>`:`<button class="linkb" data-act="go" data-to="#/mehr">${ic('bell')}Erinnerungen einrichten</button>`);
- {const wst=allStands().find(s=>S.staende[s]?.lat!=null&&standVoelker(s).length)||allStands().find(s=>standVoelker(s).length);const W=wxCard(wst),B=bloomCard(wst);if(W||B||TIP)h+=`<h2>Wetter & Saison</h2>`+W+B+TIP}
+ {const wst=allStands().find(s=>S.staende[s]?.lat!=null&&standVoelker(s).length)||allStands().find(s=>standVoelker(s).length);const W=wxCard(wst),B=bloomCard(wst);if(W||B)h+=`<h2>Wetter & Saison</h2>`+W+B}
  const LR=(act,icon,c,t,sub)=>`<div class="lrow" data-act="${act}"><span class="ti2" style="${NTINT}">${ic(icon)}</span><span class="t">${t}${sub?`<small class="small" style="display:block">${sub}</small>`:''}</span>${ic('chevR','chev')}</div>`;
  h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#2557C9','Völker vergleichen','Ertrag, Sanftmut, Varroa, Schwarmneigung').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${LR('go','spark','#A06C0B','Jahresrückblick','Dein Imkerjahr in Zahlen – auch als Bild').replace('data-act="go"','data-act="go" data-to="#/rueckblick"')}${LR('go','snow','#2557C9','Auswinterung & Winterverluste',(()=>{const w=winter(curW()-(new Date().getMonth()>=10?1:0));return w.n?`Winter ${w.W-1}/${String(w.W).slice(2)}: ${w.lost} von ${w.n} verloren`:'Völker nach dem Winter prüfen'})()).replace('data-act="go"','data-act="go" data-to="#/auswinterung"')}${PM('tracht')?LR('go','flower','#D9822B','Trachtkalender','Was blüht wann an deinem Stand').replace('data-act="go"','data-act="go" data-to="#/tracht"'):''}${LR('vertretung','ucheck','','Vertretungsblatt','Für Urlaub: alles Wichtige für deine Vertretung')}${LR('go','map','#2F7A4B','Bienenstände & Karte','Standorte, Trachten'+(PM('wanderung')?', Wanderung':'')).replace('data-act="go"','data-act="go" data-to="#/staende"')}${einfZeit()?LR('einfAll','drop','#C77A12','Einfütterung','Futtervorrat aller Völker'):''}${PM('waben')?LR('go','comb','#D9622B','Beuten & Waben',wabenSub()).replace('data-act="go"','data-act="go" data-to="#/waben"'):''}${PM('material')?LR('go','package','#0F7C74','Material-Lager',S.material.length?`${S.material.length} Artikel${matLow().length?' · '+matLow().length+' knapp':''}`:'Zargen, Rähmchen, Gläser …').replace('data-act="go"','data-act="go" data-to="#/material"'):''}${PM('qr')?LR('labels','qr','#78716C','QR-Etiketten drucken','Für alle Beuten'):''}</div>`;
  const arch=S.voelker.filter(v=>v.aufgeloest);
@@ -1374,7 +1360,7 @@ function wxCard(st){
 }
 async function fillWx(){
  const box=$('#wx');if(!box)return;const st=box.dataset.stand,c=S.staende[st];
- try{const w=await wetter(c.lat,c.lon),d=w.d,cur=d.current,u=wxUrteil(d);if(!box.isConnected)return;
+ try{const w=await wetter(c.lat,c.lon),d=w.d,cur=d.current,u=wxUrteil(d);if(!box.isConnected)return;fillGreet();
   box.innerHTML=`<div class="wxh"><div class="wxi big">${ic(wxIcon(cur.weather_code))}</div><div class="wxt"><div class="small">${ic('pin')}${esc(st)}${w.stale?' · offline, Stand '+new Date(w.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):''}</div><div class="temp">${Math.round(cur.temperature_2m)}°<span>${WXT(cur.weather_code)}</span></div></div><div class="wxm"><div>${ic('wind')}${Math.round(cur.wind_speed_10m)} km/h</div><div>${ic('rain')}${d.daily.precipitation_probability_max[0]??0} %</div><div>${Math.round(d.daily.temperature_2m_min[0])}° / ${Math.round(d.daily.temperature_2m_max[0])}°</div></div></div>
   <div class="pills" style="margin-top:10px">${pillsHtml([u.ds,...(u.beh?[u.beh]:[]),u.flug?['ok','Flugwetter']:['','kein Flugwetter']]).replace(/^<div class="pills">|<\/div>$/g,'')}</div>
   <div class="wxdays">${[1,2].map(i=>`<div><span>${i===1?'Morgen':new Date(d.daily.time[i]+'T12:00').toLocaleDateString('de-DE',{weekday:'short'})}</span>${ic(wxIcon(Math.max(...d.hourly.weather_code.slice(i*24+9,i*24+18))))}<b>${Math.round(d.daily.temperature_2m_max[i])}°</b><small>${Math.round(d.daily.temperature_2m_min[i])}°</small></div>`).join('')}<a class="small" href="https://open-meteo.com/" target="_blank" rel="noopener">Daten: Open-Meteo</a></div>`;
@@ -2537,9 +2523,6 @@ function lage(v){if(v.aufgeloest)return '';const cs=status(v),w=cs.find(c=>c[0]=
  if(inf)return C('info','info',`<b>${esc(inf[1])}.</b> Sonst ist alles im grünen Bereich.`);
  const tr=cs.find(c=>c[0]==='ok'&&/Tracht/.test(c[1]));
  return C('ok','ccheck',`<b>Alles im grünen Bereich.</b>${tr?' Die Tracht läuft.':''}`)}
-function homeLine(){const A=aktiv(),n=A.filter(v=>status(v).some(c=>c[0]==='bad'||c[0]==='warn')).length,b=A.filter(v=>status(v).some(c=>c[0]==='bad')).length;
- if(!A.length)return '';if(!n)return 'Alles ruhig an deinen Ständen.';
- return b?`${b===1?'Ein Volk braucht':b+' Völker brauchen'} dich bald.`:`Bei ${n===1?'einem Volk':n+' Völkern'} lohnt ein Blick.`}
 /* ---------- Ernte: der Moment zum Herzeigen ---------- */
 function rollNum(el,to,ms=900){if(!el)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=n1(to);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=n1(to*e);if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function ernteWin(e){const y=+e.datum.slice(0,4),E=S.log.filter(x=>x.typ==='ernte'),sum=Y=>E.filter(x=>x.datum.startsWith(String(Y))).reduce((a,x)=>a+(x.kg||0),0);
@@ -2560,7 +2543,7 @@ function actGrid(id){const A=acts(),core=CORE.filter(t=>A.includes(t)),rest=A.fi
  const tog=fold?`<button class="act more${op?' open wide':''}" data-act="axMore" data-id="${id}" aria-expanded="${op}"><span class="ti2">${ic('chevD')}</span>${op?'Weniger anzeigen':'Mehr'}</button>`:'';
  return `<div class="actions n${N}">${L.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${op?'':tog}${'<span class="act nil"></span>'.repeat(pad)}${op?tog:''}</div>`}
 /* ---------- Neu in Zargo ---------- */
-const NEWS=[['Neues Aussehen','Zargo hat ein eigenes Logo, eigene Schriften und Farben bekommen. Hauptknöpfe sind jetzt honigfarben. Deine Daten bleiben, wie sie sind.'],['WabenWerk heißt jetzt Zargo','Neuer Name, gleiche App.'],['Vertretungsblatt, Quittung, NFC','Vertretungsblatt unter Werkzeuge, Quittung beim Verkauf, NFC-Aufkleber im QR-Code-Blatt eines Volks.'],['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt das Volk an und hört zu. Am Ende „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und sehen, was ein Glas dich kostet. Unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometer-Wert pro Los mit Ampel. Der Losbericht zeigt Ernten, Völker und Behandlungen – auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
+const NEWS=[['Neue Begrüßung','Oben auf der Startseite: dein Honig des Jahres, der Saisontipp, das Wetter und deine Völker mit Königinnenfarbe. Antippen öffnet den Jahresrückblick.'],['Neues Aussehen','Zargo hat ein eigenes Logo, eigene Schriften und Farben bekommen. Hauptknöpfe sind jetzt honigfarben. Deine Daten bleiben, wie sie sind.'],['WabenWerk heißt jetzt Zargo','Neuer Name, gleiche App.'],['Vertretungsblatt, Quittung, NFC','Vertretungsblatt unter Werkzeuge, Quittung beim Verkauf, NFC-Aufkleber im QR-Code-Blatt eines Volks.'],['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt das Volk an und hört zu. Am Ende „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und sehen, was ein Glas dich kostet. Unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometer-Wert pro Los mit Ampel. Der Losbericht zeigt Ernten, Völker und Behandlungen – auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
 function newsCard(){if(S.cfg.news===NEWSV||!S.voelker.length)return '';
  return `<div class="card news"><div class="nh"><span class="ti2" style="${tint('#C77A12')}">${ic('spark')}</span><b>Neu in Zargo</b></div><ul>${NEWS.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('')}</ul><button class="btn sec" style="width:100%" data-act="newsOk">Verstanden</button></div>`}
 /* ---------- Erste Schritte ---------- */
@@ -2608,6 +2591,31 @@ document.addEventListener('change',e=>{if(e.target.matches('.seg input,input[typ
  d.addEventListener('touchend',end);d.addEventListener('touchcancel',end);
  d.addEventListener('close',()=>{d.style.transform='';d.style.transition=''});
 })();
+/* Begrüßungskarte (zargo-greeting) mit Daten aus der App füllen */
+function greetWx(){
+ if(!PM('wetter'))return null;
+ const st=allStands().find(s=>S.staende[s]?.lat!=null&&standVoelker(s).length);if(!st)return null;
+ const c=S.staende[st];let w=null;try{w=JSON.parse(localStorage.getItem('wabenwerk-wx-'+(+c.lat).toFixed(2)+','+(+c.lon).toFixed(2)))}catch(e){}
+ const t=w?.d?.current?.temperature_2m;
+ return w&&typeof t==='number'&&Date.now()-w.t<3*36e5?{tempC:t,place:st}:null;
+}
+function greetTip(){
+ if(!PM('tipp'))return null;
+ const t=TIPS[new Date().getMonth()][1],i=t.indexOf('. ');
+ return i>0&&i<=28?{title:t.slice(0,i),text:t.slice(i+2)}:{text:t};
+}
+function fillGreet(){
+ const box=$('#greet');if(!box||typeof renderGreetingCard!=='function')return;
+ const y=String(new Date().getFullYear()),vn=(S.cfg.name||'').trim().split(' ')[0];
+ renderGreetingCard(box,{
+  name:vn&&vn!=='Demo'?vn:'',
+  honeyKg:S.log.filter(e=>e.typ==='ernte'&&e.datum.startsWith(y)).reduce((s,e)=>s+(e.kg||0),0),
+  colonies:aktiv().map(v=>{const q=qc(v);return {name:v.name,queenYear:v.qjahr||null,queenColor:q?q[1]:null,queenColorName:q?q[0][0].toUpperCase()+q[0].slice(1):''}}),
+  treatments:S.log.filter(e=>e.typ==='behandlung'&&e.datum.startsWith(y)).length,
+  weather:greetWx(),
+  seasonTip:greetTip()
+ },{variant:'comb',href:'#/rueckblick',assetBase:'img/'});
+}
 function render(){
  if(location.hash==='#/scan'){history.replaceState(null,'','#/');setTimeout(()=>S.voelker.length&&scanStart(),300)}
  const h=location.hash||'#/';let html,tab='home';
@@ -2630,7 +2638,7 @@ function render(){
  $('#app').innerHTML=html;sectionize(h);
  document.querySelectorAll('nav.tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.tab===tab);if(a.dataset.tab==='honig')a.hidden=!S.cfg.honig});
  if(h.startsWith('#/volk/')&&$('#tl')){fillTL();$('#skq').oninput=e=>{SK.q=e.target.value;fillTL()}}
- fillWx();if(h==='#/staende')fillMap();if(h==='#/tracht'||h==='#/'||h==='')fillHoehe();
+ fillGreet();fillWx();if(h==='#/staende')fillMap();if(h==='#/tracht'||h==='#/'||h==='')fillHoehe();
  if(h==='#/rueckblick'){const k=$('#rbKg');if(k)rollNum(k,+k.dataset.kg)}
  if(h==='#/profil'){bindProfil();if(!S.cfg.pSeen){S.cfg.pSeen=true;store()}}
  if(h.startsWith('#/volk/'))bindGew();
@@ -2756,7 +2764,7 @@ document.addEventListener('themechange',()=>{const r=document.querySelector(`#th
  const hide=()=>{if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(()=>sp.remove(),700)};
  sp.addEventListener('click',hide);setTimeout(hide,matchMedia('(prefers-reduced-motion:reduce)').matches?600:2600)})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>{syncReminders();bgSync();pruefeTermine()}).catch(()=>{});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pruefeTermine()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pruefeTermine();fillGreet()}});
 </script>
 </body>
 </html>
