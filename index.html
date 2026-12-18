@@ -333,9 +333,14 @@ h1{font-size:clamp(22px,7.2vw,30px)}
 @media (min-width:640px) and (max-width:979px){main{max-width:720px}}
 @media (min-width:980px){
  main{max-width:1180px;padding-left:28px;padding-right:28px}
- #app.cols{column-count:2;column-gap:24px}
- #app.cols>.shead{column-span:all}
- #app.cols>.sec{break-inside:avoid;display:block;padding-top:1px}
+ #app.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
+ #app.cols>.shead{grid-column:1/-1;min-width:0}
+ #app.cols>.sec{display:block;padding-top:1px;min-width:0}
+ #app.cols>.sec.fill{align-self:stretch;display:flex;flex-direction:column}
+ #app.cols>.sec.fill>.zfill{flex:1}
+ #app.cols>.sec.span{grid-column:1/-1}
+ #app.cols>.sec.span>.group{display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+ #app.cols>.sec.span>.group>.rowi:nth-child(2)::before{display:none}
  #app.cols>.sec>h2:first-child{margin-top:14px}
  #app.cols>.shead .kgrid{grid-template-columns:repeat(4,1fr)}
  #app.cols>.shead .actions{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}#app.cols>.shead .actions .nil{display:none}
@@ -1353,7 +1358,8 @@ function wxCard(st){
  if(!c||c.lat==null)return `<div class="card wx empty-wx" data-act="standEdit" data-stand="${esc(st)}"><div class="wxi">${ic('sun')}</div><div class="t"><b>Wetter am Bienenstand</b><div class="small">Standort für „${esc(st)}“ festlegen, um Durchsicht- und Behandlungswetter zu sehen.</div></div>${ic('chevR','chev')}</div>`;
  return `<div class="card wx" id="wx" data-stand="${esc(st)}"><div class="skwx"><div class="sk skc"></div><div style="flex:1"><div class="sk" style="width:45%"></div><div class="sk" style="width:70%;height:20px"></div></div></div><div class="small" style="margin-top:8px">Wetter für „${esc(st)}“ wird geladen …</div></div>`;
 }
-async function fillWx(){
+async function fillWx(){await fillWx0();balance()}
+async function fillWx0(){
  const box=$('#wx');if(!box)return;const st=box.dataset.stand,c=S.staende[st];
  try{const w=await wetter(c.lat,c.lon),d=w.d,cur=d.current,u=wxUrteil(d);if(!box.isConnected)return;fillGreet();
   box.innerHTML=`<div class="wxh"><div class="wxi big">${ic(wxIcon(cur.weather_code))}</div><div class="wxt"><div class="small">${ic('pin')}${esc(st)}${w.stale?' · offline, Stand '+new Date(w.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):''}</div><div class="temp">${Math.round(cur.temperature_2m)}°<span>${WXT(cur.weather_code)}</span></div></div><div class="wxm"><div>${ic('wind')}${Math.round(cur.wind_speed_10m)} km/h</div><div>${ic('rain')}${d.daily.precipitation_probability_max[0]??0} %</div><div>${Math.round(d.daily.temperature_2m_min[0])}° / ${Math.round(d.daily.temperature_2m_max[0])}°</div></div></div>
@@ -2494,7 +2500,18 @@ function sectionize(h){const app=$('#app'),ok=WIDE.matches&&!/^#\/(buch|suche)/.
  const kids=[...app.children];if(!kids.some(k=>k.tagName==='H2'))return;
  let cur=document.createElement('div');cur.className='shead';const out=[cur];
  for(const k of kids){if(k.tagName==='H2'){cur=document.createElement('section');cur.className='sec';out.push(cur)}cur.appendChild(k)}
- app.replaceChildren(...out.filter(x=>x.childNodes.length))}
+ let L=out.filter(x=>x.childNodes.length);
+ if(h==='#/'||h===''){const ti=x=>x.firstElementChild?.textContent||'',pick=f=>L.filter(x=>x.className==='sec'&&f(ti(x))),hd=L.filter(x=>x.className==='shead'),
+  todo=pick(t=>t.startsWith('Zu erledigen')),term=pick(t=>t.startsWith('Termine')),wx=pick(t=>t.startsWith('Wetter')),tools=pick(t=>t.startsWith('Werkzeuge')),
+  rest=L.filter(x=>![...hd,...todo,...term,...wx,...tools].includes(x));tools.forEach(x=>x.classList.add('span'));let side=term;if(term.length&&wx.length){term[0].append(...wx[0].childNodes);side=term}else if(wx.length)side=wx;L=[...hd,...todo,...side,...rest,...tools]}
+ app.replaceChildren(...L);balance()}
+/* Laptop: Abschnitte stehen paarweise nebeneinander. Sind beide ähnlich hoch, wird die letzte Karte gestreckt, damit die Unterkanten bündig sind. */
+function balance(){const app=$('#app');if(!app.classList.contains('cols'))return;const S=[...app.querySelectorAll(':scope>.sec')];
+ S.forEach(x=>{x.classList.remove('fill');x.querySelectorAll(':scope>.zfill').forEach(c=>c.classList.remove('zfill'))});
+ const rows={};S.forEach(x=>{(rows[x.offsetTop]=rows[x.offsetTop]||[]).push(x)});
+ for(const r of Object.values(rows)){if(r.length!==2)continue;const[h1,h2]=r.map(x=>x.offsetHeight);if(Math.min(h1,h2)/Math.max(h1,h2)<.6)continue;
+  for(const x of r){const c=[...x.children].filter(k=>/\b(card|group)\b/.test(k.className)).pop();if(c){c.classList.add('zfill');x.classList.add('fill')}}}}
+addEventListener('resize',()=>{clearTimeout(balance.t);balance.t=setTimeout(balance,150)});
 WIDE.addEventListener?.('change',()=>render());
 
 /* ---------- Router & Events ---------- */
