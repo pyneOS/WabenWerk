@@ -118,7 +118,8 @@ html.nt .themebtn span{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opaci
 .back{display:inline-flex;align-items:center;gap:2px;color:var(--honeyd);font:500 17px var(--ff);cursor:pointer;background:none;border:0;padding:0 8px 0 0;margin-left:-6px;min-height:44px}
 .back svg.i{width:22px;height:22px}
 .kgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin-bottom:12px}
-.kgrid>div{background:var(--card);padding:13px 14px}
+.kgrid>div,.kgrid>button{background:var(--card);padding:13px 14px}.kgrid>button{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 0 var(--honey);transition:box-shadow .15s}.kgrid>button.on{box-shadow:inset 0 -3px 0 var(--honey)}.kgrid>button:not(.on) .v{color:var(--ink2)}
+.kbuy{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;font-size:14px;color:var(--ink2);padding:10px 0;min-height:44px;border-bottom:1px solid var(--line);cursor:pointer;text-align:left}.kbuy span{flex:1}.kbuy b{color:var(--ink)}.kbuy .chev{width:16px;height:16px;color:var(--mute)}
 .kgrid .l{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
 .kgrid .l svg.i{width:14px;height:14px}
 .kgrid .v{font-size:19px;font-weight:650;letter-spacing:-.01em;margin-top:2px;display:flex;align-items:center;gap:7px}
@@ -162,7 +163,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.9,.3,1)}
 .shh .btn.ghost[value=ok]{font-weight:700}
 .fld{background:var(--card);border-radius:14px;padding:2px 14px;margin-bottom:12px;box-shadow:var(--sh)}
 .fld label.l{display:block;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding-top:11px}
-.fld input[type=text],.fld input[type=number],.fld input[type=date],.fld select,.fld textarea{width:100%;border:0;background:none;color:var(--ink);font:17px var(--ff);padding:5px 0 11px;outline:none;border-bottom:1px solid transparent}
+.fld input[type=text],.fld input[type=tel],.fld input[type=number],.fld input[type=date],.fld select,.fld textarea{width:100%;border:0;background:none;color:var(--ink);font:17px var(--ff);padding:5px 0 11px;outline:none;border-bottom:1px solid transparent}
 .fld input:focus,.fld textarea:focus,.fld select:focus{border-bottom-color:var(--honey)}
 .fld textarea{resize:vertical;min-height:56px}
 .fld .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -2048,7 +2049,11 @@ function kundenListe(){const M={},get=n=>{const k=kKey(n);return M[k]||(M[k]={na
  for(const v of S.verkauf){if(!v.kaeufer?.trim())continue;const k=get(v.kaeufer);k.gl+=v.anzahl;k.ums+=v.anzahl*v.preis;k.kaeufe++;k.jahre.add(v.datum.slice(0,4));if(v.datum>k.last){k.last=v.datum;k.name=v.kaeufer.trim()}}
  for(const r of S.reserv){if(!r.kunde?.trim())continue;const k=get(r.kunde);if(!r.abgeholt)k.offen.push(r)}
  for(const n of Object.keys(S.kunden))get(n);
- return Object.values(M).map(k=>({...k,tel:kTel(k.name),stamm:k.kaeufe>=3||k.jahre.size>=2}))}
+ return Object.values(M).map(k=>{const o=kRec(k.name)[1]||{},auto=k.kaeufe>=3||k.jahre.size>=2;return {...k,tel:kTel(k.name),notiz:o.notiz||'',sm:o.stamm||'',auto,stamm:o.stamm==='ja'?true:o.stamm==='nein'?false:auto}})}
+const kRec=n=>{const e=Object.keys(S.kunden).find(x=>kKey(x)===kKey(n));return e?[e,S.kunden[e]]:[null,null]};
+function kRename(alt,neu){if(kKey(alt)===kKey(neu)&&alt===neu)return;
+ for(const v of S.verkauf)if(kKey(v.kaeufer)===kKey(alt))v.kaeufer=neu;for(const r of S.reserv)if(kKey(r.kunde)===kKey(alt))r.kunde=neu;
+ const [e,o]=kRec(alt);if(e){delete S.kunden[e];const [t,to]=kRec(neu);if(t)S.kunden[t]={...o,...to};else S.kunden[neu]=o}}
 function kMsg(name){const O=S.reserv.filter(r=>!r.abgeholt&&kKey(r.kunde)===kKey(name));let sum=0;
  const items=O.map(r=>{const l=S.lose.find(x=>x.id===r.los);if(l)sum+=r.anzahl*l.preis;return `${r.anzahl} × ${l?l.bez+' '+(GLAS.find(g=>g[0]===l.glas)?.[1]||''):'Honig'}`.trim()});
  const ab=O.map(r=>r.abholung).filter(Boolean).sort()[0],an=name.trim();
@@ -2065,21 +2070,40 @@ function kNotify(name){const tel=kTel(name),txt=kMsg(name),u=encodeURIComponent(
  f.msg.oninput=upd;
  $('#kShare').onclick=async()=>{const t=f.msg.value;try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Text kopiert','check')}catch(e){}};
 }
-function viewKunden(){const K=kundenListe().sort((a,b)=>(b.offen.length>0)-(a.offen.length>0)||b.ums-a.ums||a.name.localeCompare(b.name,'de'));
+let KF='alle';
+function viewKunden(){const KA=kundenListe(),K=KA.filter(k=>KF!=='stamm'||k.stamm).sort((a,b)=>(b.offen.length>0)-(a.offen.length>0)||b.ums-a.ums||a.name.localeCompare(b.name,'de'));
  let h=`<div class="navbar"><button class="back" data-act="go" data-to="#/honig">${ic('chevL')}Honig</button></div><h1>Kunden</h1><p class="sub">Wer bei dir kauft – mit Bestellungen und Umsatz</p>`;
- if(!K.length)return h+`<div class="card empty"><div class="ei">${ic('users')}</div><h3>Noch keine Kunden</h3>Trage beim Verkauf oder bei einer Vorbestellung einen Namen ein. Dann erscheint der Kunde hier.</div>`;
- const st=K.filter(k=>k.stamm).length;
- h+=`<div class="kgrid"><div><div class="l">${ic('users')}Kunden</div><div class="v">${K.length}</div></div><div><div class="l">${ic('spark')}Stammkunden</div><div class="v">${st}</div></div></div>`;
- return h+`<div class="group">${K.map(k=>`<div class="rowi" data-act="kunde" data-n="${esc(k.name)}"><div class="tile" style="${tint(k.stamm?'#C9851A':'#78716C')}">${ic(k.stamm?'spark':'user')}</div><div class="t"><h3>${esc(k.name)}</h3><div class="s">${k.gl?`${k.gl} ${k.gl===1?'Glas':'Gläser'} · zuletzt ${fmt(k.last)}`:'noch nichts gekauft'}${k.offen.length?` · <b style="color:var(--honeyd)">${k.offen.reduce((s,r)=>s+r.anzahl,0)} bestellt</b>`:''}</div></div><b class="sum">${k.ums?eur(k.ums):''}</b>${ic('chevR','chev')}</div>`).join('')}</div>
- <p class="hint">Stammkunde heißt: mindestens drei Käufe oder Käufe in zwei Jahren.</p>`}
+ if(!KA.length)return h+`<div class="card empty"><div class="ei">${ic('users')}</div><h3>Noch keine Kunden</h3>Trage beim Verkauf oder bei einer Vorbestellung einen Namen ein. Dann erscheint der Kunde hier.</div><button class="linkb" data-act="kundeNeu">${ic('plus')}Kunde anlegen</button>`;
+ const st=KA.filter(k=>k.stamm).length;
+ h+=`<div class="kgrid kf"><button type="button" data-act="kf" data-f="alle" class="${KF==='alle'?'on':''}" aria-pressed="${KF==='alle'}"><div class="l">${ic('users')}Alle Kunden</div><div class="v">${KA.length}</div></button><button type="button" data-act="kf" data-f="stamm" class="${KF==='stamm'?'on':''}" aria-pressed="${KF==='stamm'}"><div class="l">${ic('spark')}Stammkunden</div><div class="v">${st}</div></button></div>`;
+ if(!K.length)return h+`<div class="card empty"><div class="ei">${ic('spark')}</div><h3>Noch keine Stammkunden</h3>Wer dreimal kauft oder in zwei Jahren, wird automatisch Stammkunde. Du kannst Kunden auch selbst als Stammkunde markieren.</div>`;
+ return h+`<div class="group">${K.map(k=>`<div class="rowi" data-act="kunde" data-n="${esc(k.name)}"><div class="tile" style="${tint(k.stamm?'#C9851A':'#78716C')}">${ic(k.stamm?'spark':'user')}</div><div class="t"><h3>${esc(k.name)}</h3><div class="s">${k.gl?`${k.gl} ${k.gl===1?'Glas':'Gläser'} · zuletzt ${fmt(k.last)}`:'noch nichts gekauft'}${k.notiz?' · '+esc(k.notiz.split('\n')[0].slice(0,40)):''}${k.offen.length?` · <b style="color:var(--honeyd)">${k.offen.reduce((s,r)=>s+r.anzahl,0)} bestellt</b>`:''}</div></div><b class="sum">${k.ums?eur(k.ums):''}</b>${ic('chevR','chev')}</div>`).join('')}</div>
+ <button class="linkb" data-act="kundeNeu">${ic('plus')}Kunde anlegen</button>
+ <p class="hint">Stammkunde heißt: mindestens drei Käufe oder Käufe in zwei Jahren. Du kannst es beim Kunden auch selbst festlegen.</p>`}
+function kundeNeu(){sheet('Neuer Kunde',`<div class="fld"><label class="l">Name</label><input type="text" name="name" required placeholder="z. B. Familie Schneider"><label class="l">Telefon</label><input type="tel" name="tel" placeholder="optional"><label class="l">Notiz</label><textarea name="notiz" rows="2" placeholder="z. B. mag cremigen Honig, bringt Gläser zurück"></textarea></div>
+  <div class="fld"><label class="l">Stammkunde</label>${seg('stamm',[['','Automatisch'],['ja','Ja'],['nein','Nein']],'')}</div>`,d=>{
+  const n=d.name.trim();if(!n){alert('Bitte einen Namen eingeben.');return false}
+  if(kundenListe().some(k=>kKey(k.name)===kKey(n))){alert(`„${n}“ gibt es schon.`);return false}
+  const o={};if(d.tel.trim())o.tel=d.tel.trim();if(d.notiz.trim())o.notiz=d.notiz.trim();if(d.stamm)o.stamm=d.stamm;S.kunden[n]=o;save();toast('Kunde angelegt','check')})}
 function kundeSheet(name){const k=kundenListe().find(x=>kKey(x.name)===kKey(name));if(!k)return;
  const V=S.verkauf.filter(v=>kKey(v.kaeufer)===kKey(name)).sort((a,b)=>b.datum.localeCompare(a.datum));
  const fav=Object.entries(V.reduce((m,v)=>{const b=S.lose.find(l=>l.id===v.los)?.bez;if(b)m[b]=(m[b]||0)+v.anzahl;return m},{})).sort((a,b)=>b[1]-a[1])[0];
  sheet(esc(k.name),`${k.stamm?`<div class="coach ok" style="margin-bottom:12px">${ic('spark')}<span>Stammkunde${fav?` · kauft am liebsten ${esc(fav[0])}`:''}</span></div>`:''}
   <div class="kgrid" style="margin-bottom:12px"><div><div class="l">Gläser</div><div class="v">${k.gl}</div></div><div><div class="l">Umsatz</div><div class="v" style="font-size:22px">${eur(k.ums)}</div></div></div>
-  <div class="fld"><label class="l">Telefon</label><input type="tel" name="tel" value="${esc(k.tel)}" placeholder="z. B. 0170 1234567"></div>
+  <div class="fld"><label class="l">Name</label><input type="text" name="name" value="${esc(k.name)}" required><label class="l">Telefon</label><input type="tel" name="tel" value="${esc(k.tel)}" placeholder="z. B. 0170 1234567"><label class="l">Notiz</label><textarea name="notiz" rows="2" placeholder="z. B. mag cremigen Honig, bringt Gläser zurück">${esc(k.notiz)}</textarea></div>
+  <div class="fld"><label class="l">Stammkunde</label>${seg('stamm',[['','Automatisch'],['ja','Ja'],['nein','Nein']],k.sm)}<div class="small" style="margin-top:6px">Automatisch: ab drei Käufen oder Käufen in zwei Jahren${k.sm?'':` – gerade ${k.auto?'ja':'nein'}`}.</div></div>
   ${k.offen.length?`<div class="fld"><label class="l">Offene Vorbestellungen</label>${k.offen.map(r=>{const l=S.lose.find(x=>x.id===r.los);return `<div class="small" style="padding:4px 0">${r.anzahl} × ${esc(l?.bez||'Honig')}${r.abholung?' · Abholung '+fmt(r.abholung):''}</div>`}).join('')}<button type="button" class="btn sec wide" id="kMsgB" style="margin-top:8px">${ic('msg')}Kunde benachrichtigen</button></div>`:''}
-  ${V.length?`<div class="fld"><label class="l">Käufe</label>${V.slice(0,30).map(v=>`<div class="small" style="display:flex;justify-content:space-between;padding:4px 0"><span>${fmt(v.datum)} · ${v.anzahl} × ${esc(S.lose.find(l=>l.id===v.los)?.bez||'Honig')}</span><b>${eur(v.anzahl*v.preis)}</b></div>`).join('')}</div>`:''}`,d=>{kSetTel(k.name,d.tel,true);save();toast('Gespeichert','check')});
+  ${V.length?`<div class="fld"><label class="l">Käufe</label>${V.slice(0,30).map(v=>`<button type="button" class="kbuy" data-vid="${v.id}"><span>${fmt(v.datum)} · ${v.anzahl} × ${esc(S.lose.find(l=>l.id===v.los)?.bez||'Honig')}</span><b>${eur(v.anzahl*v.preis)}</b>${ic('chevR','chev')}</button>`).join('')}</div>`:''}
+  ${!V.length&&!k.offen.length?`<button type="button" class="btn danger wide" id="kDel">Kunde löschen</button>`:''}`,d=>{
+  const n=d.name.trim();if(!n){alert('Bitte einen Namen eingeben.');return false}
+  const dup=kundenListe().find(x=>kKey(x.name)===kKey(n)&&kKey(x.name)!==kKey(k.name));
+  if(dup&&!confirm(`„${dup.name}“ gibt es schon. Beide Kunden zusammenführen?`))return false;
+  if(n!==k.name)kRename(k.name,n);
+  kSetTel(n,d.tel,true);const [e]=kRec(n),o=e?S.kunden[e]:(S.kunden[n]={});
+  if(d.notiz.trim())o.notiz=d.notiz.trim();else delete o.notiz;if(d.stamm)o.stamm=d.stamm;else delete o.stamm;
+  save();toast('Gespeichert','check')});
+ $('#sf').querySelectorAll('.kbuy').forEach(b=>b.onclick=()=>{const v=S.verkauf.find(x=>x.id===b.dataset.vid);if(v)verkaufForm(v)});
+ $('#kDel')&&($('#kDel').onclick=()=>{if(confirm(`${k.name} löschen?`)){const [e]=kRec(k.name);if(e)delete S.kunden[e];save();$('#sheet').close();render();toast('Kunde gelöscht')}});
  $('#kMsgB')&&($('#kMsgB').onclick=()=>{kSetTel(k.name,$('#sf').tel.value);save();kNotify(k.name)});
 }
 /* ---------- Vorbestellungen ---------- */
@@ -2688,6 +2712,8 @@ document.addEventListener('click',ev=>{
  else if(a==='matD'){const m=S.material.find(x=>x.id===el.dataset.id);if(m){m.bestand=Math.max(0,(m.bestand||0)+ +el.dataset.d);save();const sy=scrollY;render();scrollTo(0,sy)}}
  else if(a==='resNew')resForm();
  else if(a==='kunde')kundeSheet(el.dataset.n);
+ else if(a==='kf'){KF=el.dataset.f;render()}
+ else if(a==='kundeNeu')kundeNeu();
  else if(a==='ausNew')ausForm();
  else if(a==='ausEdit')ausForm(S.ausgaben.find(x=>x.id===el.dataset.id));
  else if(a==='eurCsv')eurCsv();
