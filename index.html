@@ -646,7 +646,7 @@ const TIPS=[
  ['Februar','Totenfall am Flugloch beobachten. Bei leichten Völkern Futterteig nachlegen, Beuten nicht öffnen.'],
  ['März','Reinigungsflüge. An warmen Tagen (>12 °C) kurze Frühjahrsdurchsicht: Königin, Brut, Futter. Varroa-Windel einlegen.'],
  ['April','Volksentwicklung. Honigraum geben, Drohnenrahmen einhängen und regelmäßig ausschneiden.'],
- ['Mai','Schwarmzeit! Alle 7–9 Tage auf Weiselzellen kontrollieren, Ableger bilden, Frühtracht ernten.'],
+ ['Mai','Schwarmzeit: Alle 7–9 Tage auf Weiselzellen kontrollieren, Ableger bilden, Frühtracht ernten.'],
  ['Juni','Schwarmkontrolle fortsetzen, Varroa-Gemüll prüfen (Richtwert >10 Milben/Tag). Frühjahrshonig schleudern.'],
  ['Juli','Sommerernte, danach sofort Varroa-Behandlung (z. B. Ameisensäure) und Auffüttern beginnen.'],
  ['August','Zweite Ameisensäure-Behandlung, Einfüttern auf ca. 15–20 kg Wintervorrat. Räuberei vermeiden.'],
@@ -816,7 +816,7 @@ function viewHome(){
 }
 
 const HF={on:false,wl:null};
-const HF_TXT='Sprich, was du siehst, dann <b>„speichern“</b>. Außerdem: <b>„überspringen“</b>, <b>„abbrechen“</b>. Kein Browser-Diktat? Das Tastatur-Mikro geht genauso.';
+const HF_TXT='Sprich, was du siehst, dann <b>„speichern“</b>. Außerdem: <b>„überspringen“</b>, <b>„abbrechen“</b>. Falls der Browser kein Diktat unterstützt, funktioniert das Mikrofon der Tastatur genauso.';
 function say(t,cb){let d=false;const go=()=>{if(!d){d=true;cb&&cb()}};try{if(!window.speechSynthesis||S.cfg.tts===false)return go();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=1.05;u.onend=go;u.onerror=go;speechSynthesis.speak(u);setTimeout(go,Math.min(6000,800+t.length*70))}catch(e){go()}}
 async function hfLock(on){try{if(on&&!HF.wl&&navigator.wakeLock)HF.wl=await navigator.wakeLock.request('screen');else if(!on&&HF.wl){HF.wl.release();HF.wl=null}}catch(e){}}
 function hfBind(t,vid){const f=$('#sf'),b=$('#hfBtn');if(!b)return;
@@ -1003,7 +1003,7 @@ function viewMehr(){
   ${L('export','share','#2F7A4B','Sicherung erstellen'+(S.cfg.lastBackup?`<small class="small" style="display:block">zuletzt am ${new Date(S.cfg.lastBackup).toLocaleDateString('de-DE')}</small>`:''))}${L('import','up','#2557C9','Sicherung importieren')}
  </div>
  <div class="fld"><label class="l">An Sicherung erinnern</label>${seg('bkd',[[0,'Nie'],[7,'Wöchentlich'],[30,'Monatlich'],[90,'Vierteljährlich']],S.cfg.backupDays).replace('class="seg"','class="seg" id="bkSeg"')}</div>
- <p class="hint">Alle Daten bleiben nur auf diesem Gerät, ohne Konto. Auf dem iPhone im Teilen-Menü „In Dateien sichern“ → iCloud Drive wählen, dann ist die Sicherung in der Cloud.</p>
+ <p class="hint">Alle Daten bleiben auf diesem Gerät, ein Konto ist nicht nötig. Um die Sicherung in der Cloud abzulegen, auf dem iPhone im Teilen-Menü „In Dateien sichern“ und dann iCloud Drive wählen.</p>
  <h2>Daten</h2><div class="group">${L('demo','spark','#C77A12','Beispieldaten laden')}${L('wipe','trash','#B83A2B','Alle Daten löschen','red')}</div>
  <h2>Info</h2><div class="card small" style="line-height:1.55"><b style="color:var(--ink)">Zargo</b> · Prototyp ${new Date().getFullYear()} · <a href="info/" style="color:var(--honeyd)">Über die App</a><br>Varroa-Ampel nach Richtwerten für den natürlichen Milbenfall (Mai 3, Juni–August 10, September 5 Milben/Tag; Befall ab 3 % bei Auswaschung). Regionale Empfehlungen der Bieneninstitute haben Vorrang.<br>Königinnen-Farben nach internationalem Farbcode (1/6 weiß, 2/7 gelb, 3/8 rot, 4/9 grün, 5/0 blau).</div>
  <input type="file" id="imp" accept="application/json,.json" hidden>`;
@@ -1164,7 +1164,7 @@ function addForm(typ,vid,old,quick,tour){
   if(typ==='varroa')set(old.methode==='gemuell'?'milben':'milben2',old.milben);
   if(typ==='wanderung'&&old.notiz)set('notiz',old.notiz);
   f.querySelector('[name=methode]:checked')?.dispatchEvent(new Event('change',{bubbles:true}));
-  $('#delEntry').onclick=()=>{if(confirm(typ==='behandlung'?'Behandlung löschen? Sie verschwindet auch aus dem Bestandsbuch.':'Eintrag löschen?')){if(typ==='waben')wlBook(old,-1);(old.fotos||[]).forEach(fDel);S.log=S.log.filter(x=>x.id!==old.id);save();$('#sheet').close();render();toast('Eintrag gelöscht')}};
+  $('#delEntry').onclick=()=>{if(confirm(typ==='behandlung'?'Behandlung löschen? Sie wird auch aus dem Bestandsbuch entfernt.':'Eintrag löschen?')){if(typ==='waben')wlBook(old,-1);(old.fotos||[]).forEach(fDel);S.log=S.log.filter(x=>x.id!==old.id);save();$('#sheet').close();render();toast('Eintrag gelöscht')}};
  }
 }
 
@@ -1306,15 +1306,15 @@ function bindDictat(f){
  const kb=why=>{open();out.innerHTML=(why?why+'<br>':'')+KB};
  if(!SR||(ios&&standalone)){btn.onclick=()=>kb('');f._mic=()=>kb('');return}
  let brave=false;if(navigator.brave?.isBrave)navigator.brave.isBrave().then(b=>{brave=b}).catch(()=>{});
- const BRAVE='Brave unterstützt das Diktat im Browser nicht, auch mit Mikrofon-Freigabe nicht.';
+ const BRAVE='Brave unterstützt das Diktat im Browser nicht, auch nicht mit Mikrofon-Freigabe.';
  const stopUI=()=>{on=false;btn.classList.remove('rec');lab.textContent=idle;apply();if(em){out.innerHTML=`<div style="color:var(--warn)">${em}</div>`+out.innerHTML;em=''}};
- const err={'not-allowed':'Das Mikrofon ist nicht freigegeben. Tippe oben in der Adresszeile auf das Schloss und erlaube das Mikrofon.','audio-capture':'Kein Mikrofon gefunden. Nutzt gerade eine andere App das Mikrofon?'};
+ const err={'not-allowed':'Das Mikrofon ist nicht freigegeben. Tippe oben in der Adresszeile auf das Schloss und erlaube das Mikrofon.','audio-capture':'Kein Mikrofon gefunden. Möglicherweise nutzt eine andere App das Mikrofon.'};
  const go=()=>{rec=new SR();rec.lang='de-DE';rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1;if(local)try{rec.processLocally=true}catch(e){}
   rec.onresult=ev=>{let tmp='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)fin+=r[0].transcript.trim()+' ';else tmp+=r[0].transcript}
    fails=0;di.value=fin.trim();out.innerHTML=tmp?`<i>${esc(tmp)}</i>`:'';cmd()};
   rec.onerror=ev=>{if(ev.error==='no-speech'||ev.error==='aborted')return;on=false;
    if(err[ev.error]){em=err[ev.error];return}
-   em=(brave?BRAVE:ev.error==='network'&&!navigator.onLine?'Fürs Diktat im Browser braucht dein Handy Internet.':'Dieser Browser lässt kein Diktat zu.')+' Nimm das Tastatur-Mikrofon.';setTimeout(()=>{di.hidden=false;di.focus()},50)};
+   em=(brave?BRAVE:ev.error==='network'&&!navigator.onLine?'Für das Diktat im Browser ist eine Internetverbindung nötig.':'Dieser Browser lässt kein Diktat zu.')+' Nutze stattdessen das Mikrofon der Tastatur.';setTimeout(()=>{di.hidden=false;di.focus()},50)};
   rec.onend=()=>{rec=null;if(on&&fails++<20){setTimeout(()=>{if(on)try{go()}catch(e){stopUI()}},120);return}stopUI()};
   rec.start()};
  f._mic=()=>{if(!on&&!(brave&&!local))btn.onclick();else if(!on)kb(BRAVE)};
@@ -1323,7 +1323,7 @@ function bindDictat(f){
   if(brave&&!local)return kb(BRAVE);
   note0=ta.value.trim();di.hidden=false;fin=di.value?di.value.trim()+' ':'';on=true;fails=0;em='';out.innerHTML='';btn.classList.add('rec');lab.textContent='Zuhören … zum Beenden tippen';HAP(10);
   if(SR.available&&!local)try{const a=await SR.available({langs:['de-DE'],processLocally:true});if(a==='available')local=true;else if(a==='downloadable'&&navigator.onLine&&SR.install){SR.install({langs:['de-DE'],processLocally:true}).then(ok=>{if(ok)local=true}).catch(()=>{})}}catch(e){}
-  if(!local&&!navigator.onLine){on=false;btn.classList.remove('rec');lab.textContent=idle;return kb('Ohne Netz geht das Browser-Diktat nicht.')}
+  if(!local&&!navigator.onLine){on=false;btn.classList.remove('rec');lab.textContent=idle;return kb('Ohne Internetverbindung funktioniert das Diktat im Browser nicht.')}
   try{go()}catch(e){stopUI();kb('')}
  };
 }
@@ -1375,7 +1375,7 @@ async function qrSheet(id){
  const v=S.voelker.find(x=>x.id===id);if(!v)return;
  sheet('QR-Code',`<div class="qrbox"><div id="qrimg" class="qrimg"></div><h3 style="margin:12px 0 2px">${esc(v.name)}</h3><div class="small">${esc(v.stand||'')}${v.beute?' · '+esc(v.beute):''}</div></div>
   <div style="display:grid;gap:8px;margin-top:16px"><button type="button" class="btn wide" id="qrPrint">${ic('print')}Etikett drucken</button><button type="button" class="btn sec wide" id="qrAll">Etiketten für alle Völker</button><button type="button" class="btn sec wide" id="nfcW">${ic('nfc')}Auf NFC-Aufkleber schreiben</button></div><div id="nfcInfo"></div>
-  <p class="hint" style="margin-top:12px">Etikett an die Beute kleben. Scannen mit dem Scan-Symbol oben auf der Startseite öffnet direkt die Stockkarte – auch in der installierten App. Die Handy-Kamera öffnet den Link im Browser.</p>`,null);
+  <p class="hint" style="margin-top:12px">Etikett an die Beute kleben. Der Scan über das Symbol oben auf der Startseite öffnet direkt die Stockkarte – auch in der installierten App. Die Handy-Kamera öffnet den Link im Browser.</p>`,null);
  $('#qrimg').innerHTML=await qrSvg(volkUrl(id));
  $('#qrPrint').onclick=()=>printLabels([id]);$('#qrAll').onclick=()=>printLabels(aktiv().map(v=>v.id));$('#nfcW').onclick=()=>nfcWrite(id);
 }
@@ -1383,8 +1383,8 @@ async function nfcWrite(id){const u=volkUrl(id),box=$('#nfcInfo'),C=(k,i,t)=>`<d
  if(!('NDEFReader' in window)){box.innerHTML=C('info','info','<b>Dieser Browser kann keine NFC-Aufkleber beschreiben.</b> Das geht in Chrome auf Android. Sonst mit einer NFC-App (z. B. „NFC Tools“) diesen Link auf den Aufkleber schreiben:')+`<div class="fld" style="margin-top:8px"><input type="text" readonly value="${esc(u)}" onfocus="this.select()"><button type="button" class="btn sec wide" id="nfcCopy" style="margin-top:8px">Link kopieren</button></div>`;
   $('#nfcCopy').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('Link kopiert','check')}catch(e){}};return}
  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),30000);box.innerHTML=C('info','nfc','<b>Halte das Handy jetzt an den Aufkleber.</b> Oben oder hinten, je nach Handy.');
- try{await new NDEFReader().write({records:[{recordType:'url',data:u}]},{signal:ac.signal});HAP(12);box.innerHTML=C('ok','check','<b>Aufkleber beschrieben.</b> Handy an die Beute halten öffnet jetzt die Stockkarte.')}
- catch(e){box.innerHTML=C('warn','alert',e.name==='AbortError'?'<b>Kein Aufkleber gefunden.</b> Nochmal tippen und das Handy ruhig an den Aufkleber halten.':e.name==='NotAllowedError'?'<b>NFC ist aus oder nicht erlaubt.</b> In den Handy-Einstellungen NFC einschalten und die Frage im Browser erlauben.':'<b>Das hat nicht geklappt.</b> Ist der Aufkleber beschreibbar (z. B. NTAG213/215) und nicht gesperrt?')}
+ try{await new NDEFReader().write({records:[{recordType:'url',data:u}]},{signal:ac.signal});HAP(12);box.innerHTML=C('ok','check','<b>Aufkleber beschrieben.</b> Wird das Handy an die Beute gehalten, öffnet sich jetzt die Stockkarte.')}
+ catch(e){box.innerHTML=C('warn','alert',e.name==='AbortError'?'<b>Kein Aufkleber gefunden.</b> Erneut tippen und das Handy ruhig an den Aufkleber halten.':e.name==='NotAllowedError'?'<b>NFC ist aus oder nicht erlaubt.</b> In den Handy-Einstellungen NFC einschalten und die Frage im Browser erlauben.':'<b>Das hat nicht funktioniert.</b> Ist der Aufkleber beschreibbar (z. B. NTAG213/215) und nicht gesperrt?')}
  finally{clearTimeout(t)}}
 async function printLabels(ids){
  if(!ids.length){toast('Keine Völker');return}
@@ -1558,7 +1558,7 @@ function wanderForm(pre){
 /* ---------- 9. Sicherung ---------- */
 async function backup(){
  const F={},ids=fotoIds();toast('Sicherung wird vorbereitet …','busy');let i=0;
- for(const id of ids){i++;if(ids.length>3)toast(`Fotos werden eingepackt … ${i} von ${ids.length}`,'busy');const b=await fGet(id);if(b)F[id]=await b2d(b)}
+ for(const id of ids){i++;if(ids.length>3)toast(`Fotos werden hinzugefügt … ${i} von ${ids.length}`,'busy');const b=await fGet(id);if(b)F[id]=await b2d(b)}
  toast('Sicherung ist fertig – bitte speichern','busy');setTimeout(()=>{if($('#toast').textContent.startsWith('Sicherung ist fertig'))toast.off()},4000);
  const data=JSON.stringify(Object.keys(F).length?{...S,fotos:F}:S,null,1),name=`zargo-sicherung-${today()}.json`;
  const done=()=>{S.cfg.lastBackup=Date.now();store();if((location.hash||'#/')==='#/'||location.hash==='#/mehr')render();toast('Sicherung erstellt')};
@@ -1658,7 +1658,7 @@ async function remInfo(){
  const inst=matchMedia('(display-mode: standalone)').matches;
  el.innerHTML=(perm==='granted'?'✓ Benachrichtigungen erlaubt. ':'⚠ Benachrichtigungen nicht erlaubt. ')+
   (bg==='ok'?'✓ Erinnerung auch im Hintergrund (etwa einmal täglich).':
-   `Erinnerung kommt beim Öffnen der App.${inst?'':' Tipp: Als App auf dem Startbildschirm installieren'}${bg==='denied'&&!inst?' – dann klappt es auf Android auch im Hintergrund.':bg==='denied'?' Hintergrund-Erinnerungen sind in diesem Browser gesperrt.':inst?'':'.'}`);
+   `Die Erinnerung erscheint beim Öffnen der App.${inst?'':' Tipp: Als App auf dem Startbildschirm installieren'}${bg==='denied'&&!inst?' – dann funktioniert es auf Android auch im Hintergrund.':bg==='denied'?' Hintergrund-Erinnerungen sind in diesem Browser gesperrt.':inst?'':'.'}`);
 }
 async function notifyTest(){
  if(!NOTE_OK()||Notification.permission!=='granted'){alert('Benachrichtigungen sind nicht erlaubt.');return}
@@ -1674,8 +1674,8 @@ const matBook=(glas,n)=>{const ab=[];if(!n)return ab;for(const m of S.material)i
 const wgLim=bez=>/heide|klee/i.test(bez||'')?23:20;
 function wgCheck(w,bez){if(w==null)return null;const L=wgLim(bez);
  if(w>L)return ['bad',`Zu feucht. Über ${L} % darf ${L===23?'dieser ':''}Honig nicht verkauft werden und kann gären.`];
- if(L===20&&w>18)return ['warn',`Erlaubt, aber über 18 %. Für das DIB-Glas ist das zu feucht, und der Honig kann gären.`];
- return ['ok',L===23?`Passt. Für Heide- und Kleehonig gelten bis zu ${L} %.`:'Passt. Unter 18 %, auch fürs DIB-Glas.']}
+ if(L===20&&w>18)return ['warn',`Zulässig, aber über 18 %. Für das DIB-Glas ist der Honig zu feucht und kann gären.`];
+ return ['ok',L===23?`In Ordnung. Für Heide- und Kleehonig gelten bis zu ${L} %.`:'In Ordnung. Unter 18 %, auch für das DIB-Glas geeignet.']}
 const losVerkauft=id=>S.verkauf.filter(v=>v.los===id).reduce((s,v)=>s+(v.anzahl||0),0);
 const losBestand=l=>Math.max(0,(l.anzahl||0)-losVerkauft(l.id));
 const losName=id=>{const l=S.lose.find(x=>x.id===id);return l?`${l.bez} · ${l.nr}`:'(gelöscht)'};
@@ -1759,7 +1759,7 @@ function lblCheck(l){const T=today(),yrs=(new Date(l.mhd)-new Date(l.abf))/(365.
 function labelForm(l){
  const C=lblCheck(l),bad=C.filter(c=>!c[1]);
  sheet('Etiketten',`<div class="hlbl prev">${labelHtml(l)}</div>
-  ${bad.length?`<div class="coach bad">${ic('alert')}<span><b>${bad.length===1?'Eine Pflichtangabe fehlt':bad.length+' Pflichtangaben fehlen'}.</b> ${bad.map(c=>`${c[0]}: ${c[2]}`).join(' ')}</span></div>`:`<div class="coach ok">${ic('ccheck')}<span><b>Alle Pflichtangaben sind drauf.</b> ${C.map(c=>c[0]).join(', ')}.</span></div>`}
+  ${bad.length?`<div class="coach bad">${ic('alert')}<span><b>${bad.length===1?'Eine Pflichtangabe fehlt':bad.length+' Pflichtangaben fehlen'}.</b> ${bad.map(c=>`${c[0]}: ${c[2]}`).join(' ')}</span></div>`:`<div class="coach ok">${ic('ccheck')}<span><b>Alle Pflichtangaben sind vorhanden.</b> ${C.map(c=>c[0]).join(', ')}.</span></div>`}
   <div class="fld"><label class="l">Ursprungsland</label>${seg('herk',[['Deutschland','Deutschland'],['EU','EU'],['EU/Nicht-EU','EU und Nicht-EU']],l.herkunft||'Deutschland').replace('class="seg"','class="seg" id="herkSeg"')}</div>
   <div class="fld"><label class="l">Anzahl Etiketten</label><input type="number" name="n" min="1" max="200" value="${Math.max(1,losBestand(l))}" inputmode="numeric"></div>
   <button type="button" class="btn wide" id="lblGo">${ic('print')}Drucken / PDF</button>
@@ -1914,7 +1914,7 @@ function viewKosten(){const k=kosten(HY),years=[...new Set([new Date().getFullYe
  h+=`<div class="kgrid"><div><div class="l">${ic('chart')}Einnahmen</div><div class="v" style="font-size:22px">${eur(k.ein)}</div></div><div><div class="l">${ic('package')}Ausgaben</div><div class="v" style="font-size:22px">${eur(k.aus)}</div></div>
   <div><div class="l">${ic('spark')}${k.gew>=0?'Gewinn':'Verlust'}</div><div class="v" style="font-size:22px;color:var(--${k.gew>=0?'ok':'bad'})">${eur(Math.abs(k.gew))}</div></div><div><div class="l">${ic('jar')}Kosten pro Glas</div><div class="v" style="font-size:22px">${k.proGl!=null?eur(k.proGl):'–'}</div></div></div>`;
  if(k.proGl!=null&&k.preis!=null&&k.aus)h+=`<div class="coach ${k.preis>k.proGl?'ok':'bad'}">${ic(k.preis>k.proGl?'check':'alert')}<span>Ein Glas kostet dich im Schnitt ${eur(k.proGl)}. Verkauft hast du für ${eur(k.preis)} pro Glas${k.preis>k.proGl?`, also ${eur(k.preis-k.proGl)} mehr.`:'. Das deckt die Kosten nicht.'}</span></div>`;
- else if(!k.A.length)h+=`<div class="card empty"><div class="ei">${ic('package')}</div><h3>Noch keine Ausgaben in ${HY}</h3><p style="margin:0 0 16px">Trag ein, was du für Gläser, Etiketten, Futter und Mittel ausgibst. Dann rechnet die App aus, was ein Glas dich kostet.</p><button class="btn" data-act="ausNew">${ic('plus')}Ausgabe erfassen</button></div>`;
+ else if(!k.A.length)h+=`<div class="card empty"><div class="ei">${ic('package')}</div><h3>Noch keine Ausgaben in ${HY}</h3><p style="margin:0 0 16px">Erfasse deine Ausgaben für Gläser, Etiketten, Futter und Behandlungsmittel. Die App berechnet daraus die Kosten pro Glas.</p><button class="btn" data-act="ausNew">${ic('plus')}Ausgabe erfassen</button></div>`;
  if(k.A.length){const mx=Math.max(...Object.values(k.K));
   h+=`<h2>Wofür</h2><div class="card">${AUSK.filter(([kk])=>k.K[kk]).sort((a,b)=>k.K[b[0]]-k.K[a[0]]).map(([kk,l])=>`<div class="kbar"><span>${l}</span><b>${eur(k.K[kk])}</b><i style="width:${k.K[kk]/mx*100}%"></i></div>`).join('')}</div>
   <h2>Ausgaben <span>${k.A.length}</span></h2><div class="group">${k.A.slice().sort((a,b)=>b.datum.localeCompare(a.datum)).map(a=>{const K=AUSK.find(x=>x[0]===a.kat)||AUSK[6];return `<div class="rowi" data-act="ausEdit" data-id="${a.id}"><div class="dtile" style="${NTINT}"><b>${+a.datum.slice(8)}</b><span>${MON[+a.datum.slice(5,7)-1]}</span></div><div class="t"><h3>${esc(a.notiz||K[1])}</h3><div class="s">${K[1]}</div></div><b class="sum">${eur(a.betrag)}</b></div>`}).join('')}</div>`}
@@ -1983,7 +1983,7 @@ function vtText(o){const D=vtData(o.st,o.von,o.bis),L=[`Vertretung Bienen ${fmt(
 function vertretung(st0){
  const SS=allStands().filter(s=>standVoelker(s).some(v=>!v.aufgeloest));if(!SS.length){alert('Lege zuerst ein Volk an. Dann steht hier, was deine Vertretung wissen muss.');return}
  const V=S.cfg.vert||{};
- sheet('Vertretungsblatt',`<p class="hint" style="margin:0 0 12px">Für Urlaub oder Krankheit: alles, was deine Vertretung am Stand wissen muss. Zum Ausdrucken oder per WhatsApp.</p>
+ sheet('Vertretungsblatt',`<p class="hint" style="margin:0 0 12px">Für Urlaub oder Krankheit: alles, was deine Vertretung am Stand wissen muss. Zum Ausdrucken oder Versenden per WhatsApp.</p>
   <div id="vtF"><div class="fld"><label class="l">Bienenstand</label><select name="st">${SS.length>1?'<option value="">Alle Stände</option>':''}${SS.map(s=>`<option value="${esc(s)}" ${s===st0?'selected':''}>${esc(s)}</option>`).join('')}</select>
    <div class="two"><div><label class="l">Von</label><input type="date" name="von" value="${today()}"></div><div><label class="l">Bis</label><input type="date" name="bis" value="${addDays(today(),14)}"></div></div></div>
   <div class="fld"><label class="l">Bei Fragen erreichbar unter</label><input type="text" name="tel" value="${esc(V.tel??S.cfg.kontakt??'')}" placeholder="Telefon"><label class="l">Was zu tun ist</label><textarea name="todo" rows="3" placeholder="z. B. Einmal pro Woche aufs Flugloch schauen. Bei einem Schwarm mich anrufen.">${esc(V.todo||'')}</textarea></div></div>
@@ -2020,7 +2020,7 @@ async function qImg(v){const q=qData(v),W=1080,c=document.createElement('canvas'
 function quittung(v){
  if(!v.qnr){const y=v.datum.slice(0,4),mx=Math.max(0,...S.verkauf.filter(x=>x.qnr?.startsWith('Q'+y+'-')).map(x=>+x.qnr.split('-')[1]||0));v.qnr=`Q${y}-${String(mx+1).padStart(3,'0')}`;save()}
  const miss=!S.cfg.name||!S.cfg.adresse;
- sheet('Quittung',`${miss?`<div class="coach warn" style="margin:0 0 12px">${ic('alert')}<span><b>Name und Anschrift fehlen.</b> Trag sie unter Einstellungen → Tierhalter ein, dann stehen sie auf der Quittung.</span></div>`:''}
+ sheet('Quittung',`${miss?`<div class="coach warn" style="margin:0 0 12px">${ic('alert')}<span><b>Name und Anschrift fehlen.</b> Trage sie unter Einstellungen → Tierhalter ein, dann erscheinen sie auf der Quittung.</span></div>`:''}
   <div class="fld"><label class="checkrow"><input type="checkbox" id="qKu" ${S.cfg.kleinU!==false?'checked':''}> Kleinunternehmer (§ 19 UStG)</label></div>
   <div id="qPrev"></div>
   <div class="two" style="margin-top:12px"><button type="button" class="btn sec" id="qPrint">${ic('print')}Drucken / PDF</button><button type="button" class="btn" id="qShare">${ic('share')}Als Bild teilen</button></div>`,null);
@@ -2066,10 +2066,10 @@ function viewKunden(){const KA=kundenListe(),K=KA.filter(k=>KF!=='stamm'||k.stam
  if(!KA.length)return h+`<div class="card empty"><div class="ei">${ic('users')}</div><h3>Noch keine Kunden</h3>Trage beim Verkauf oder bei einer Vorbestellung einen Namen ein. Dann erscheint der Kunde hier.</div><button class="linkb" data-act="kundeNeu">${ic('plus')}Kunde anlegen</button>`;
  const st=KA.filter(k=>k.stamm).length;
  h+=`<div class="kgrid kf"><button type="button" data-act="kf" data-f="alle" class="${KF==='alle'?'on':''}" aria-pressed="${KF==='alle'}"><div class="l">${ic('users')}Alle Kunden</div><div class="v">${KA.length}</div></button><button type="button" data-act="kf" data-f="stamm" class="${KF==='stamm'?'on':''}" aria-pressed="${KF==='stamm'}"><div class="l">${ic('spark')}Stammkunden</div><div class="v">${st}</div></button></div>`;
- if(!K.length)return h+`<div class="card empty"><div class="ei">${ic('spark')}</div><h3>Noch keine Stammkunden</h3>Wer dreimal kauft oder in zwei Jahren, wird automatisch Stammkunde. Du kannst Kunden auch selbst als Stammkunde markieren.</div>`;
+ if(!K.length)return h+`<div class="card empty"><div class="ei">${ic('spark')}</div><h3>Noch keine Stammkunden</h3>Wer mindestens dreimal oder in zwei verschiedenen Jahren kauft, wird automatisch Stammkunde. Kunden lassen sich auch manuell als Stammkunde markieren.</div>`;
  return h+`<div class="group">${K.map(k=>`<div class="rowi" data-act="kunde" data-n="${esc(k.name)}"><div class="tile" style="${tint(k.stamm?'#A06C0B':'#78716C')}">${ic(k.stamm?'spark':'user')}</div><div class="t"><h3>${esc(k.name)}</h3><div class="s">${k.gl?`${k.gl} ${k.gl===1?'Glas':'Gläser'} · zuletzt ${fmt(k.last)}`:'noch nichts gekauft'}${k.notiz?' · '+esc(k.notiz.split('\n')[0].slice(0,40)):''}${k.offen.length?` · <b style="color:var(--honeyd)">${k.offen.reduce((s,r)=>s+r.anzahl,0)} bestellt</b>`:''}</div></div><b class="sum">${k.ums?eur(k.ums):''}</b>${ic('chevR','chev')}</div>`).join('')}</div>
  <button class="linkb" data-act="kundeNeu">${ic('plus')}Kunde anlegen</button>
- <p class="hint">Stammkunde heißt: mindestens drei Käufe oder Käufe in zwei Jahren. Du kannst es beim Kunden auch selbst festlegen.</p>`}
+ <p class="hint">Als Stammkunde gilt, wer mindestens dreimal oder in zwei verschiedenen Jahren gekauft hat. Beim Kunden lässt sich das auch manuell festlegen.</p>`}
 function kundeNeu(){sheet('Neuer Kunde',`<div class="fld"><label class="l">Name</label><input type="text" name="name" required placeholder="z. B. Familie Schneider"><label class="l">Telefon</label><input type="tel" name="tel" placeholder="optional"><label class="l">Notiz</label><textarea name="notiz" rows="2" placeholder="z. B. mag cremigen Honig, bringt Gläser zurück"></textarea></div>
   <div class="fld"><label class="l">Stammkunde</label>${seg('stamm',[['','Automatisch'],['ja','Ja'],['nein','Nein']],'')}</div>`,d=>{
   const n=d.name.trim();if(!n){alert('Bitte einen Namen eingeben.');return false}
@@ -2081,7 +2081,7 @@ function kundeSheet(name){const k=kundenListe().find(x=>kKey(x.name)===kKey(name
  sheet(esc(k.name),`${k.stamm?`<div class="coach ok" style="margin-bottom:12px">${ic('spark')}<span>Stammkunde${fav?` · kauft am liebsten ${esc(fav[0])}`:''}</span></div>`:''}
   <div class="kgrid" style="margin-bottom:12px"><div><div class="l">Gläser</div><div class="v">${k.gl}</div></div><div><div class="l">Umsatz</div><div class="v" style="font-size:22px">${eur(k.ums)}</div></div></div>
   <div class="fld"><label class="l">Name</label><input type="text" name="name" value="${esc(k.name)}" required><label class="l">Telefon</label><input type="tel" name="tel" value="${esc(k.tel)}" placeholder="z. B. 0170 1234567"><label class="l">Notiz</label><textarea name="notiz" rows="2" placeholder="z. B. mag cremigen Honig, bringt Gläser zurück">${esc(k.notiz)}</textarea></div>
-  <div class="fld"><label class="l">Stammkunde</label>${seg('stamm',[['','Automatisch'],['ja','Ja'],['nein','Nein']],k.sm)}<div class="small" style="margin-top:6px">Automatisch: ab drei Käufen oder Käufen in zwei Jahren${k.sm?'':` – gerade ${k.auto?'ja':'nein'}`}.</div></div>
+  <div class="fld"><label class="l">Stammkunde</label>${seg('stamm',[['','Automatisch'],['ja','Ja'],['nein','Nein']],k.sm)}<div class="small" style="margin-top:6px">Automatisch ab drei Käufen oder bei Käufen in zwei verschiedenen Jahren${k.sm?'':` – gerade ${k.auto?'ja':'nein'}`}.</div></div>
   ${k.offen.length?`<div class="fld"><label class="l">Offene Vorbestellungen</label>${k.offen.map(r=>{const l=S.lose.find(x=>x.id===r.los);return `<div class="small" style="padding:4px 0">${r.anzahl} × ${esc(l?.bez||'Honig')}${r.abholung?' · Abholung '+fmt(r.abholung):''}</div>`}).join('')}<button type="button" class="btn sec wide" id="kMsgB" style="margin-top:8px">${ic('msg')}Kunde benachrichtigen</button></div>`:''}
   ${V.length?`<div class="fld"><label class="l">Käufe</label>${V.slice(0,30).map(v=>`<button type="button" class="kbuy" data-vid="${v.id}"><span>${fmt(v.datum)} · ${v.anzahl} × ${esc(S.lose.find(l=>l.id===v.los)?.bez||'Honig')}</span><b>${eur(v.anzahl*v.preis)}</b>${ic('chevR','chev')}</button>`).join('')}</div>`:''}
   ${!V.length&&!k.offen.length?`<button type="button" class="btn danger wide" id="kDel">Kunde löschen</button>`:''}`,d=>{
@@ -2179,7 +2179,7 @@ function viewRb(){const Ys=[...new Set(S.log.map(e=>+e.datum.slice(0,4)))].sort(
  const K=(i,l,v,u='')=>`<div><div class="l">${ic(i)}${l}</div><div class="v">${v}${u?`<small>${u}</small>`:''}</div></div>`;
  h+=`<div class="kgrid">${K('hive','Völker',j.voelker)}${K('search','Durchsichten',j.ds)}${K('mite','Varroa-Kontrollen',j.varroa)}${K('flask','Behandlungen',j.beh)}${K('drop','Futter',n1(j.futter),'kg')}${K('split','Neue Völker',j.neu)}${S.cfg.honig&&j.gl?K('jar','Gläser verkauft',j.gl)+K('euro','Umsatz',eur(j.ums)).replace('class="v"','class="v" style="font-size:22px"'):''}</div>`;
  const C=[];
- if(j.best?.v&&j.best.kg>0)C.push(['spark',`Fleißigstes Volk: <b>${esc(j.best.v.name)}</b> mit ${n1(j.best.kg)} kg Honig.`]);
+ if(j.best?.v&&j.best.kg>0)C.push(['spark',`Ertragreichstes Volk: <b>${esc(j.best.v.name)}</b> mit ${n1(j.best.kg)} kg Honig.`]);
  if(j.w.n&&j.w.checked)C.push(['snow',`Winter ${Y-1}/${String(Y).slice(2)}: ${j.w.lost?`${j.w.lost} von ${j.w.n} Völkern verloren (${pct(j.w.q)})`:`alle ${j.w.n} Völker gut durchgekommen`}.`]);
  if(j.kunden)C.push(['users',`${j.kunden} ${j.kunden===1?'Kunde hat':'Kunden haben'} deinen Honig gekauft.`]);
  if(j.dsLast)C.push(['cal',`Letzte Durchsicht am ${fmt(j.dsLast)}.`]);
@@ -2285,7 +2285,7 @@ function beobForm(st,k){
 }
 
 /* ---------- Mein Imkerstil ---------- */
-const PMODS=[['zucht','crown','#B8860B','Königinnenzucht','Zuchtkalender & Erinnerungen'],['ableger','split','#0F7C74','Ableger & Schwärme','mit Stammbaum'],['wanderung','truck','#2F7A4B','Wanderung','Völker an andere Stände umsetzen'],['honig','jar','#A06C0B','Honig & Verkauf','Abfüllung, Etiketten, Verkaufsbuch'],['material','package','#0F7C74','Material-Lager','Bestand & Warnung bei Knappheit'],['waben','comb','#D9622B','Beuten & Waben','Wabenlager, Wabenerneuerung, Zargen im Einsatz'],['waage','weight','#2557C9','Stockwaage','Gewichtskurve, Eintrag & CSV-Import'],['tracht','flower','#D9822B','Trachtkalender','Blühzeiten am Stand'],['wetter','cloudsun','#2557C9','Wetter am Stand','Durchsicht- & Behandlungswetter'],['tipp','cal','#C77A12','Saisontipp','Monatlicher Hinweis'],['tsk','flag','#7C4DDB','Tierseuchenkasse','Erinnerung an die Meldung'],['qr','qr','#78716C','QR-Codes','Scanner & Beuten-Etiketten']];
+const PMODS=[['zucht','crown','#B8860B','Königinnenzucht','Zuchtkalender & Erinnerungen'],['ableger','split','#0F7C74','Ableger & Schwärme','mit Stammbaum'],['wanderung','truck','#2F7A4B','Wanderung','Völker an andere Stände umsetzen'],['honig','jar','#A06C0B','Honig & Verkauf','Abfüllung, Etiketten, Verkaufsbuch'],['material','package','#0F7C74','Material-Lager','Bestand & Warnung bei Mindestmenge'],['waben','comb','#D9622B','Beuten & Waben','Wabenlager, Wabenerneuerung, Zargen im Einsatz'],['waage','weight','#2557C9','Stockwaage','Gewichtskurve, Eintrag & CSV-Import'],['tracht','flower','#D9822B','Trachtkalender','Blühzeiten am Stand'],['wetter','cloudsun','#2557C9','Wetter am Stand','Durchsicht- & Behandlungswetter'],['tipp','cal','#C77A12','Saisontipp','Monatlicher Hinweis'],['tsk','flag','#7C4DDB','Tierseuchenkasse','Erinnerung an die Meldung'],['qr','qr','#78716C','QR-Codes','Scanner & Beuten-Etiketten']];
 const DSF=[['Königin & Weisel',[['koenigin','Königin gesehen'],['weisel','Weiselzellen','Schwarmkontrolle']]],['Brut',[['stifte','Stifte (Eier)'],['brutw','Anzahl Brutwaben'],['brut','Brutbild'],['drohn','Drohnenrahmen','Drohnenbrut schneiden']]],['Volk & Futter',[['waben','Besetzte Waben'],['hr','Honigräume'],['pollen','Polleneintrag','wenig · mittel · viel'],['sanft','Sanftmut'],['futter','Futtervorrat'],['gewicht','Gewicht (kg)','z. B. Stockwaage oder Kofferwaage']]]];
 const VAM=[['gemuell','Gemüllwindel','Natürlicher Milbenfall pro Tag'],['auswaschung','Auswaschung','Alkohol oder Spülmittel, Befall in %'],['puder','Puderzucker','Befall in %']];
 const swr=(path,on,icon,c,t,sub)=>`<label class="lrow swr">${icon?`<span class="ti2" style="${NTINT}">${ic(icon)}</span>`:''}<span class="t">${t}${sub?`<small class="small" style="display:block">${sub}</small>`:''}</span><input type="checkbox" class="sw" data-p="${esc(path)}" ${on?'checked':''}></label>`;
@@ -2295,7 +2295,7 @@ function viewProfil(){
  const p=prof();
  const mi=MITTELN.map(m=>swr('mi.'+m.n,p.mi[m.n]??!!m.on,'','',esc(m.n),m.e)).join('')+p.mx.map(m=>`<div class="lrow swr"><span class="t">${esc(m.n)}<small class="small" style="display:block">${esc(m.e||'')} · eigenes Mittel</small></span><button class="btn ghost" data-act="pMxDel" data-v="${esc(m.n)}" aria-label="Entfernen">${ic('trash')}</button></div>`).join('');
  const tags=(l,sug)=>`<div class="tags">${p[l].map(x=>`<span class="tg">${esc(x)}<button data-act="pDel" data-l="${l}" data-v="${esc(x)}" aria-label="${esc(x)} entfernen">${ic('x')}</button></span>`).join('')}${sug.filter(x=>!p[l].includes(x)).map(x=>`<button class="sug" data-act="pSug" data-l="${l}" data-v="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div><div class="addrow"><input type="text" id="pin-${l}" placeholder="Eigene hinzufügen" enterkeyhint="done"><button class="btn sec" data-act="pAdd" data-l="${l}" aria-label="Hinzufügen">${ic('plus')}</button></div>`;
- return `<div class="navbar"><button class="back" data-act="go" data-to="#/mehr">${ic('chevL')}Einstellungen</button></div><h1>Mein Imkerstil</h1><p class="sub">Stell die App auf deine Betriebsweise ein. Ausgeblendetes bleibt gespeichert.</p>
+ return `<div class="navbar"><button class="back" data-act="go" data-to="#/mehr">${ic('chevL')}Einstellungen</button></div><h1>Mein Imkerstil</h1><p class="sub">Passe die App an deine Betriebsweise an. Ausgeblendete Daten bleiben gespeichert.</p>
  <h2>Funktionen</h2><div class="group">${PMODS.map(([k,i,c,t,sub])=>swr('mod.'+k,PM(k),i,c,t,sub)).join('')}</div>
  <h2>Durchsicht · Felder</h2><div class="group">${DSF.map(([cap,fs])=>`<div class="gcap">${cap}</div>`+fs.map(([k,t,sub])=>swr('ds.'+k,p.ds[k],'','',t,sub)).join('')).join('')}</div>
  <p class="hint">Gilt für die Durchsicht und die Stand-Durchsicht. Bereits erfasste Werte bleiben erhalten.</p>
@@ -2303,7 +2303,7 @@ function viewProfil(){
  <h2>Behandlung · meine Mittel</h2><div class="group">${mi}<div class="addrow" style="padding-top:12px"><input type="text" id="pin-mx" placeholder="Eigenes Mittel" enterkeyhint="done"><select id="pin-mxe" aria-label="Einheit"><option>ml</option><option>g</option><option>Stück</option><option>Tabletten</option></select><button class="btn sec" data-act="pMxAdd" aria-label="Hinzufügen">${ic('plus')}</button></div></div>
  <p class="hint">Diese Mittel stehen im Behandlungs-Formular zur Auswahl, die Einheit wird vorausgefüllt. Nur zugelassene Tierarzneimittel nach Gebrauchsinformation anwenden.</p>
  <h2>Futterarten</h2><div class="group">${tags('fu',FU_SUG)}</div>
- <h2>Honigsorten bei der Ernte</h2><div class="group">${tags('so',SO_SUG)}</div><p class="hint">Die Sorte schlägt beim Abfüllen die Verkehrsbezeichnung vor, z. B. Raps → Rapshonig.</p>
+ <h2>Honigsorten bei der Ernte</h2><div class="group">${tags('so',SO_SUG)}</div><p class="hint">Aus der Sorte wird beim Abfüllen die Verkehrsbezeichnung vorgeschlagen, z. B. Raps → Rapshonig.</p>
  <button class="btn sec wide" data-act="pReset" style="margin:6px 0 10px">Auf Standard zurücksetzen</button>`;
 }
 function bindProfil(){
@@ -2352,7 +2352,7 @@ function gewData(id){const M={};for(const e of volkLog(id))if(e.typ==='durchsich
 const sgn=x=>(x>0?'+':x<0?'−':'±')+n1(Math.abs(x));
 function gewCard(v){
  const all=gewData(v.id),btns=`<div class="two" style="margin-top:12px"><button class="btn sec" data-act="gwAdd" data-id="${v.id}">${ic('plus')}Gewicht</button><button class="btn sec" data-act="gwImp" data-id="${v.id}">${ic('up')}CSV-Import</button></div><input type="file" id="gwFile" data-id="${v.id}" accept=".csv,.txt,text/csv,text/plain" hidden>`;
- if(!all.length)return `<div class="card chart"><div class="row"><h3>Gewicht</h3><span class="small">Stockwaage</span></div><p class="small" style="margin:6px 0 0">Noch keine Gewichte. Trag das Gewicht ein oder importiere die CSV-Datei deiner Stockwaage.</p>${btns}</div>`;
+ if(!all.length)return `<div class="card chart"><div class="row"><h3>Gewicht</h3><span class="small">Stockwaage</span></div><p class="small" style="margin:6px 0 0">Noch keine Gewichte. Trage das Gewicht ein oder importiere die CSV-Datei deiner Stockwaage.</p>${btns}</div>`;
  const last=all[all.length-1][0],from=GW.r?addDays(last,-GW.r):'0',P=all.filter(p=>p[0]>=from);
  const t=d=>new Date(d+'T12:00').getTime(),t0=t(P[0][0]),t1=Math.max(t(last),t0+864e5),W=320,H=150,L0=30;
  const vs=P.map(p=>p[1]),mn=Math.floor(Math.min(...vs)-1),mx=Math.ceil(Math.max(...vs)+1);
@@ -2526,7 +2526,7 @@ function lage(v){if(v.aufgeloest)return '';const cs=status(v),w=cs.find(c=>c[0]=
   const t=m?`<b>${m[1]}</b> ${m[2]}`:q?`<b>Die Königin ist ${q[1]} Jahre alt.</b> Über eine Umweiselung nachdenken.`:`<b>${esc(w[1])}.</b>`;
   return C(w[0],'alert',t+(n>0?` <span style="color:var(--mute)">Dazu ${n} ${n===1?'weiterer Punkt':'weitere Punkte'}.</span>`:''))}
  const inf=cs.find(c=>c[0]==='info'),ds=volkLog(v.id).find(e=>e.typ==='durchsicht');
- if(!ds)return C('info','info','<b>Noch keine Durchsicht.</b> Mit der ersten weiß die App, wie es dem Volk geht.');
+ if(!ds)return C('info','info','<b>Noch keine Durchsicht.</b> Danach kann die App den Zustand des Volks einschätzen.');
  if(inf)return C('info','info',`<b>${esc(inf[1])}.</b> Sonst ist alles im grünen Bereich.`);
  const tr=cs.find(c=>c[0]==='ok'&&/Tracht/.test(c[1]));
  return C('ok','ccheck',`<b>Alles im grünen Bereich.</b>${tr?' Die Tracht läuft.':''}`)}
@@ -2549,7 +2549,7 @@ function actGrid(id){const A=acts(),core=CORE.filter(t=>A.includes(t)),rest=A.fi
  const tog=fold?`<button class="act more${op?' open wide':''}" data-act="axMore" data-id="${id}" aria-expanded="${op}"><span class="ti2">${ic('chevD')}</span>${op?'Weniger anzeigen':'Mehr'}</button>`:'';
  return `<div class="actions n${N}">${L.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${op?'':tog}${'<span class="act nil"></span>'.repeat(pad)}${op?tog:''}</div>`}
 /* ---------- Neu in Zargo ---------- */
-const NEWS=[['Neue Begrüßung','Oben auf der Startseite: dein Honig des Jahres, der Saisontipp, das Wetter und deine Völker mit Königinnenfarbe. Antippen öffnet den Jahresrückblick.'],['Neues Aussehen','Zargo hat ein eigenes Logo, eigene Schriften und Farben bekommen. Hauptknöpfe sind jetzt honigfarben. Deine Daten bleiben, wie sie sind.'],['WabenWerk heißt jetzt Zargo','Neuer Name, gleiche App.'],['Vertretungsblatt, Quittung, NFC','Vertretungsblatt unter Werkzeuge, Quittung beim Verkauf, NFC-Aufkleber im QR-Code-Blatt eines Volks.'],['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt das Volk an und hört zu. Am Ende „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und sehen, was ein Glas dich kostet. Unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometer-Wert pro Los mit Ampel. Der Losbericht zeigt Ernten, Völker und Behandlungen – auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
+const NEWS=[['Neue Begrüßung','Oben auf der Startseite: dein Honig des Jahres, der Saisontipp, das Wetter und deine Völker mit Königinnenfarbe. Antippen öffnet den Jahresrückblick.'],['Neues Aussehen','Zargo hat ein eigenes Logo, eigene Schriften und Farben erhalten. Die Hauptschaltflächen sind jetzt honigfarben. Deine Daten bleiben unverändert.'],['WabenWerk heißt jetzt Zargo','Neuer Name, gleiche App.'],['Vertretungsblatt, Quittung, NFC','Vertretungsblatt unter Werkzeuge, Quittung beim Verkauf, NFC-Aufkleber im QR-Code-Blatt eines Volks.'],['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt jedes Volk an und nimmt die Angaben per Sprache auf. Zum Abschluss „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und die Kosten pro Glas sehen. Zu finden unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometerwert je Los mit Ampelbewertung. Der Losbericht zeigt Ernten, Völker und Behandlungen, auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
 function newsCard(){if(S.cfg.news===NEWSV||!S.voelker.length)return '';
  return `<div class="card news"><div class="nh"><span class="ti2" style="${tint('#C77A12')}">${ic('spark')}</span><b>Neu in Zargo</b></div><ul>${NEWS.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('')}</ul><button class="btn sec" style="width:100%" data-act="newsOk">Verstanden</button></div>`}
 /* ---------- Erste Schritte ---------- */
@@ -2684,7 +2684,7 @@ document.addEventListener('click',ev=>{
  else if(a==='rbImg')rbImg(+el.dataset.y);
  else if(a==='del'){const e=S.log.find(x=>x.id===el.dataset.eid);if(!e)return;const vid=SK.id,multi=e.voelker.length>1&&e.voelker.includes(vid);
   if(multi){if(!confirm(`Dieser Eintrag gilt für ${e.voelker.length} Völker. Nur bei „${volkName(vid)}“ entfernen?`))return;const k=e.voelker.indexOf(vid);e.voelker=e.voelker.filter(i=>i!==vid);if(e.namen)e.namen=e.namen.filter((_,i)=>i!==k);if(e.von)delete e.von[vid];save();render();toast('Bei diesem Volk entfernt');return}
-  if(confirm(e.typ==='behandlung'?'Behandlung löschen? Sie verschwindet auch aus dem Bestandsbuch.':'Eintrag löschen?')){if(e.typ==='waben')wlBook(e,-1);(e.fotos||[]).forEach(fDel);S.log=S.log.filter(x=>x.id!==e.id);save();render();toast('Eintrag gelöscht')}}
+  if(confirm(e.typ==='behandlung'?'Behandlung löschen? Sie wird auch aus dem Bestandsbuch entfernt.':'Eintrag löschen?')){if(e.typ==='waben')wlBook(e,-1);(e.fotos||[]).forEach(fDel);S.log=S.log.filter(x=>x.id!==e.id);save();render();toast('Eintrag gelöscht')}}
  else if(a==='demo')demo();
  else if(a==='axMore'){AX.open=!AX.open;const g=el.closest('.actions');if(g)g.outerHTML=actGrid(el.dataset.id)}
  else if(a==='newsOk'){S.cfg.news=NEWSV;save();el.closest('.card').remove()}
@@ -2709,7 +2709,7 @@ document.addEventListener('click',ev=>{
  else if(a==='gwR'){GW.r=+el.dataset.r;render()}
  else if(a==='gwAdd')gewForm(el.dataset.id);
  else if(a==='gwImp')$('#gwFile').click();
- else if(a==='gwDel'){if(confirm('Alle Waagen-Daten dieses Volks löschen? Gewichte aus Durchsichten bleiben.')){S.waage=S.waage.filter(w=>w.v!==el.dataset.id);save();render()}}
+ else if(a==='gwDel'){if(confirm('Alle Waagen-Daten dieses Volks löschen? Gewichte aus Durchsichten bleiben erhalten.')){S.waage=S.waage.filter(w=>w.v!==el.dataset.id);save();render()}}
  else if(a==='wlD'){const m=wlItem(el.dataset.k);m.bestand=Math.max(0,(m.bestand??0)+ +el.dataset.d);save();render()}
  else if(a==='wmOk'){S.cfg.wmCheck=today();save();render();toast('Wabenlager geprüft')}
  else if(a==='trSt'){TR.st=el.dataset.stand;render()}
@@ -2760,7 +2760,7 @@ document.addEventListener('click',ev=>{
  else if(a==='tskCopy')copyText(tskText(tsk()));
  else if(a==='tskDone'){const k=tsk();if(confirm(`Meldung ${k.Y} (${tskZahl(k).n} Völker) als erledigt markieren?`)){S.cfg.tskGemeldet={...S.cfg.tskGemeldet,[k.Y]:today()};save();render();toast('Als gemeldet markiert')}}
  else if(a==='import')$('#imp').click();
- else if(a==='wipe'){if(confirm('Wirklich ALLE Völker und Einträge löschen?')&&confirm('Sicher? Das lässt sich nicht rückgängig machen.')){S=blank();save();location.hash='#/';render()}}
+ else if(a==='wipe'){if(confirm('Wirklich ALLE Völker und Einträge löschen?')&&confirm('Bist du sicher? Das lässt sich nicht rückgängig machen.')){S=blank();save();location.hash='#/';render()}}
 });
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.close()});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
