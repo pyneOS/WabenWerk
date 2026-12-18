@@ -84,6 +84,7 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 
 - Keine Verläufe, Emojis oder Deko-Farben ohne Bedeutung.
 - Teilbare Bilder (Jahresrückblick, Steckbrief) nutzen denselben Kartenstil wie die App: Wachs-Hintergrund, weiße Karten mit feiner Linie, Zahlen in Sora. Die Renders (Wabe, Biene) sind die einzige Deko.
+- Honiggläser (leer, halbvoll, voll) zeigen Mengen: Das Ernte-Fenster füllt das leere Glas, die Honig-Seite zeigt den Lagerstand, der leere Zustand das leere Glas.
 - Startbild: die gerenderte Beute erscheint, eine Biene fliegt ins Flugloch, dann schrumpft die Beute in die flache Zarge des Logos und die Schrift kommt dazu.
 - Kein Lila oder Blau als Akzent.
 - Keine zweite Hauptaktion auf demselben Bildschirm.

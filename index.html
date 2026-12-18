@@ -492,17 +492,19 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 .coach.info{background:var(--card);box-shadow:var(--sh)}.coach.info svg.i{color:var(--mute)}
 .coach b{font-weight:650}
 .win{text-align:center;padding:6px 8px 4px}
-.wjar{width:132px;height:160px;display:block;margin:4px auto 6px;overflow:visible}
-.wjar .fill{transform:translateY(var(--y));animation:fillup 1.5s cubic-bezier(.2,.8,.2,1)}
-@keyframes fillup{from{transform:translateY(150px)}}
-.wjar .wave{animation:wave 2.4s ease-in-out infinite alternate}
-@keyframes wave{to{transform:translateX(-30px)}}
+.wjar{position:relative;width:176px;aspect-ratio:400/387;margin:0 auto 2px;transform:translateX(7%)}
+.wjar img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.wjar .wfull{clip-path:inset(0 0 0 0);animation:jarfill 1.6s cubic-bezier(.3,.7,.2,1) .15s both}
+@keyframes jarfill{from{clip-path:inset(92% 0 0 0)}}
+.hhead{position:relative;padding-right:96px}
+.hjar{position:absolute;right:-6px;top:-10px;width:96px;height:auto}
+.empty .ejar{width:120px;height:auto;margin:-6px auto 4px;display:block;transform:translateX(7%)}
 .win .wk{font-size:44px;font-weight:750;letter-spacing:-.03em;line-height:1;margin:4px 0 6px;font-variant-numeric:tabular-nums}
 .win .wk small{font-size:20px;font-weight:600;color:var(--mute);margin-left:4px}
 .win p{margin:0 0 4px;color:var(--ink2)}
 .win .wd{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:99px;font-size:14px;font-weight:600;background:var(--okl);color:var(--ok)}
 .win .wd.dn{background:var(--bg);color:var(--mute)}
-@media (prefers-reduced-motion:reduce){.wjar .fill,.wjar .wave{animation:none}}
+@media (prefers-reduced-motion:reduce){.wjar .wfull{animation:none}}
 /* Durchsicht: mehr erfassen */
 .qmore{background:var(--card);border-radius:14px;box-shadow:var(--sh);margin-bottom:12px}
 .qmore>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;font-weight:600}
@@ -1685,7 +1687,7 @@ function viewHonig(){
  const lager=S.lose.reduce((s,l)=>s+losBestand(l),0),FL=S.lose.map(l=>[l,(RL[l.id]||0)-losBestand(l)]).filter(x=>x[1]>0),fehlt=FL.reduce((s,x)=>s+x[1],0),stk=V.reduce((s,v)=>s+v.anzahl,0),ums=V.reduce((s,v)=>s+v.anzahl*v.preis,0);
  const ernte=S.log.filter(e=>e.typ==='ernte'&&e.datum.startsWith(new Date().getFullYear())).reduce((s,e)=>s+(e.kg||0),0);
  const frei=S.log.filter(e=>e.typ==='ernte'&&e.datum>=addDays(today(),-365)&&!S.lose.some(l=>(l.ernten||[]).includes(e.id)));
- let h=`<div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg" alt="Zargo"></div></div><h1>Honig</h1><p class="sub">Abfüllung, Etiketten und Verkauf</p>
+ let h=`<div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg" alt="Zargo"></div></div><div class="hhead">${S.lose.length?`<img class="hjar" src="img/honigglas-${(()=>{const t=S.lose.reduce((s,l)=>s+(+l.anzahl||0),0);return !lager?'leer':lager>=t*.5?'voll':'halbvoll'})()}.webp" alt="" width="400" height="387">`:''}<h1>Honig</h1><p class="sub">Abfüllung, Etiketten und Verkauf</p></div>
  <div class="kgrid"><div><div class="l">${ic('jar')}Im Lager</div><div class="v">${lager}<small>Gläser</small></div>${resN?`<div class="small" style="margin-top:2px;color:${fehlt?'var(--bad)':'var(--honeyd)'};font-weight:600">${fehlt?`${resN} reserviert · ${fehlt} fehlen`:`davon ${resN} reserviert`}</div>`:''}</div><div><div class="l">${ic('spark')}Ernte ${new Date().getFullYear()}</div><div class="v">${n1(ernte)}<small>kg</small></div></div>
  <div><div class="l">${ic('chart')}Verkauft ${HY}</div><div class="v">${stk}<small>Gläser</small></div></div><div><div class="l">${ic('flag')}Umsatz ${HY}</div><div class="v" style="font-size:22px">${eur(ums)}</div></div></div>
  <div class="two2"><button class="btn" data-act="verkauf" ${S.lose.length?'':'disabled'}>${ic('plus')}Verkauf</button><button class="btn sec" data-act="los">${ic('jar')}Abfüllen</button></div>`;
@@ -1694,7 +1696,7 @@ function viewHonig(){
  h+=`<h2>Lose <span>${S.lose.length||''}</span></h2>`;
  const L=S.lose.slice().sort((a,b)=>b.abf.localeCompare(a.abf));
  h+=L.length?`<div class="group">`+L.map(l=>{const b=losBestand(l),p=l.anzahl?b/l.anzahl:0,rl=RL[l.id]||0,ov=rl>b;return `<div class="rowi" data-act="losOpen" data-id="${l.id}"><div class="tile">${ic('jar')}</div><div class="t"><h3>${esc(l.bez)}</h3><div class="s">${esc(l.nr)} · ${GLAS.find(g=>g[0]===l.glas)?.[1]||l.glas+' g'} · ${eur(l.preis)}</div><div class="lbar"><i style="width:${p*100}%${ov?';background:var(--bad)':''}"></i></div><div class="lcount"><b>${b}</b> von ${l.anzahl} Gläsern im Lager${l.wasser!=null?` · <span style="${wgCheck(l.wasser,l.bez)[0]!=='ok'?'color:var(--'+(wgCheck(l.wasser,l.bez)[0]==='bad'?'bad':'warn')+');font-weight:600':''}">${n1(l.wasser)} % Wasser</span>`:''}${rl?` · <span style="color:${ov?'var(--bad)':'var(--honeyd)'};font-weight:600">${rl} reserviert${ov?`, ${rl-b} fehlen`:''}</span>`:''}</div></div>${ic('chevR','chev')}</div>`}).join('')+'</div>'
-  :`<div class="card empty"><div class="ei">${ic('jar')}</div><h3>Noch kein Honig abgefüllt</h3>Lege ein Los an – aus deinen Ernten oder mit freier Menge. Danach kannst du Etiketten drucken und Verkäufe erfassen.</div>`;
+  :`<div class="card empty"><img class="ejar" src="img/honigglas-leer.webp" alt="" width="400" height="387"><h3>Noch kein Honig abgefüllt</h3>Lege ein Los an – aus deinen Ernten oder mit freier Menge. Danach kannst du Etiketten drucken und Verkäufe erfassen.</div>`;
  h+=`<h2>Vorbestellungen <span>${RO.length?RO.length+' offen':''}</span></h2>`+(RO.length?`<div class="group">${(()=>{const av={};S.lose.forEach(l=>av[l.id]=losBestand(l));return RO.map(r=>{const l=S.lose.find(x=>x.id===r.los),od=r.abholung&&r.abholung<today(),knapp=l&&(av[l.id]-=r.anzahl)<0;
   return `<div class="rowi res"><button class="chk" data-act="resDone" data-id="${r.id}" aria-label="Abgeholt">${ic('check')}</button><div class="t" data-act="resEdit" data-id="${r.id}"><h3>${esc(r.kunde)}</h3><div class="s">${r.anzahl} × ${esc(l?l.bez+' '+(GLAS.find(g=>g[0]===l.glas)?.[1]||''):'Honig')}${r.abholung?` · <span style="${od?'color:var(--warn);font-weight:600':''}">${od?'fällig seit':'Abholung'} ${fmt(r.abholung)}</span>`:''}</div>${knapp?`<div class="small" style="color:var(--bad);font-weight:600;margin-top:3px">Nicht genug im Lager</div>`:''}</div><b class="sum">${l?eur(r.anzahl*l.preis):''}</b></div>`}).join('')})()}</div>`:'')+
   `<button class="linkb" data-act="resNew" ${S.lose.length?'':'disabled'}>${ic('plus')}Vorbestellung erfassen</button>`;
@@ -2518,10 +2520,9 @@ function lage(v){if(v.aufgeloest)return '';const cs=status(v),w=cs.find(c=>c[0]=
 function rollNum(el,to,ms=900){if(!el)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=n1(to);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=n1(to*e);if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function ernteWin(e){const y=+e.datum.slice(0,4),E=S.log.filter(x=>x.typ==='ernte'),sum=Y=>E.filter(x=>x.datum.startsWith(String(Y))).reduce((a,x)=>a+(x.kg||0),0);
  const tot=sum(y),prev=sum(y-1),nV=new Set(E.filter(x=>x.datum.startsWith(String(y))).flatMap(x=>x.voelker)).size,lv=Math.min(.9,.3+.6*(prev?Math.min(1,tot/Math.max(tot,prev)):1));
- const jar='M28 40h64v4c10 5 14 12 14 22v60c0 11-9 20-20 20H34c-11 0-20-9-20-20V66c0-10 4-17 14-22z';
  const diff=prev?(tot>=prev?`<span class="wd">${tot>prev?Math.round((tot/prev-1)*100)+' % mehr als '+(y-1):'genauso viel wie '+(y-1)}</span>`:`<span class="wd dn">${n1(prev-tot)} kg weniger als ${y-1}</span>`):'';
  HAP([15,70,25]);
- sheet('Ernte eingetragen',`<div class="win"><svg class="wjar" viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="jc"><path d="${jar}"/></clipPath></defs><g clip-path="url(#jc)"><rect width="120" height="150" fill="var(--honeyl)"/><g class="fill" style="--y:${Math.round(44+(1-lv)*102)}px"><path class="wave" d="M-10 6q15-8 30 0t30 0 30 0 30 0 30 0 30 0V160H-10z" fill="#E8A317"/><rect x="-10" y="40" width="200" height="120" fill="#D99419" opacity=".35"/></g></g><path d="${jar}" fill="none" stroke="var(--honeyd)" stroke-width="3"/><rect x="24" y="22" width="72" height="18" rx="5" fill="var(--brand)"/></svg>
+ sheet('Ernte eingetragen',`<div class="win"><div class="wjar" aria-hidden="true"><img src="img/honigglas-leer.webp" alt="" width="400" height="387"><img class="wfull" src="img/honigglas-${lv>=.75?'voll':'halbvoll'}.webp" alt="" width="400" height="387"></div>
   <div class="wk"><span id="wkN">0</span><small>kg</small></div><p>Dein Honigjahr ${y}: <b><span id="wkT">${n1(tot)}</span> kg</b> aus ${nV} ${nV===1?'Volk':'Völkern'}.</p>${diff}</div>
   ${PM('honig')?`<button type="button" class="btn" style="width:100%;margin-top:16px" data-act="los">${ic('jar')}Jetzt abfüllen</button>`:''}`,null);
  $('#sf').querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>$('#sheet').close()));
