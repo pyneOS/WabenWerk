@@ -595,6 +595,13 @@ toast.off=()=>$('#toast').classList.remove('on');
 const QCOL=[['blau','#0a84ff'],['weiß','#f2f2f2'],['gelb','#ffd60a'],['rot','#ff3b30'],['grün','#34c759']];
 const qcol=y=>QCOL[((y%5)+5)%5];
 const qc=v=>v.gez&&v.gezF?QCOL.find(c=>c[0]===v.gezF)||null:v.qjahr?qcol(v.qjahr):null;
+function qLegBind(){const f=$('#sf'),leg=$('#qLeg');if(!leg)return;const Y=new Date().getFullYear();
+ const gv=()=>f.querySelector('[name=qjahr]:checked')?.value,fv=()=>f.querySelector('[name=gezF]:checked')?.value;
+ const up=()=>{const j=+gv(),c=j?qcol(j)[0]:null,g=f.querySelector('[name=gez]:checked')?.value==='ja'?fv():null;
+  leg.innerHTML=(j?`Für ${j} ist <b>${c}</b> üblich.${g&&g!==c?` Gewählt ist ${g} – passt, wenn die Königin bewusst anders gezeichnet ist.`:''} `:'')+`Farben im 5-Jahres-Takt: ${[0,1,2,3,4].map(i=>Y-i).map(x=>`<span style="white-space:nowrap"><span class="cdot" style="background:${qcol(x)[1]}"></span>${x} ${qcol(x)[0]}</span>`).join(' · ')}`};
+ let last=+gv();f.querySelectorAll('[name=qjahr]').forEach(r=>r.addEventListener('change',()=>{const j=+gv(),cur=fv();
+  if(j&&(!cur||cur===qcol(last||Y)[0])){const t=f.querySelector(`[name=gezF][value="${qcol(j)[0]}"]`);if(t)t.checked=true}last=j;up()}));
+ f.querySelectorAll('[name=gezF],[name=gez]').forEach(r=>r.addEventListener('change',up));up()}
 const fSeg=(name,val)=>seg(name,QCOL.map(([n,c])=>[n,`<span class="cdot" style="background:${c}"></span>${n}`]),val).replace('class="seg"','class="seg cseg"');
 // Richtwerte natürlicher Milbenfall (Milben/Tag) je Monat – Orientierung, regionale Empfehlungen beachten
 const VTH=[1,1,1,1,3,10,10,10,5,1,1,1];
@@ -1046,10 +1053,10 @@ function volkForm(v){
   <div class="fld"><label class="l">Bienenstand</label><input type="text" name="stand" list="stands" value="${esc(v?.stand||stands[0]||'')}" placeholder="z. B. Garten"><datalist id="stands">${stands.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
   <div class="fld"><div class="two"><div><label class="l">Beute</label><input type="text" name="beute" list="beutl" value="${esc(v?.beute||'')}" placeholder="z. B. Zander"><datalist id="beutl">${[...new Set(['Zander','Deutsch Normalmaß','Dadant','Langstroth','Segeberger',...S.voelker.map(x=>x.beute).filter(Boolean)])].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div><div><label class="l">Bruträume (Zargen)</label><input type="number" name="br" min="0" max="4" inputmode="numeric" value="${v?.br??''}" placeholder="z. B. 2"></div></div>
    <label class="l">Leergewicht Beute (kg)</label><input type="text" name="tara" inputmode="decimal" value="${v?.tara!=null?String(v.tara).replace('.',','):''}" placeholder="für Futtervorrat aus dem Gewicht, z. B. 22"></div>
-  <div class="fld"><label class="l">Königin – Jahrgang</label>${seg('qjahr',[[y,y],[y-1,y-1],[y-2,y-2],[y-3,y-3],...(v?.qjahr&&v.qjahr<y-3?[[v.qjahr,v.qjahr]]:[]),['','unbekannt']],v?v.qjahr??'':y)}
+  <div class="fld"><label class="l">Königin – Jahrgang</label>${seg('qjahr',[...[y,y-1,y-2,y-3,...(v?.qjahr&&v.qjahr<y-3?[v.qjahr]:[])].map(j=>[j,`<span class="cdot" style="background:${qcol(j)[1]}"></span>${j}`]),['','unbekannt']],v?v.qjahr??'':y).replace('class="seg"','class="seg cseg"')}
    <label class="l">Gezeichnet</label>${seg('gez',[['ja','Ja'],['nein','Nein'],['','Weiß nicht']],v?.gez===true?'ja':v?.gez===false?'nein':'').replace('class="seg"','class="seg" data-show="gez"')}
    <div data-when="ja"><label class="l">Farbe des Zeichens</label>${fSeg('gezF',v?.gezF||qcol(v?.qjahr||y)[0])}<label class="l">Plättchen-Nr. (optional)</label><input type="text" name="gezNr" value="${esc(v?.gezNr||'')}" placeholder="z. B. 17" inputmode="numeric"></div>
-   <p class="hint" style="margin:8px 0 0">Internationale Farben nach Jahrgang: 1/6 weiß, 2/7 gelb, 3/8 rot, 4/9 grün, 5/0 blau.</p></div>
+   <p class="hint" id="qLeg" style="margin:8px 0 0"></p></div>
   <div class="fld"><label class="l">Herkunft</label>${segG(3,'herkunft',[['ableger','Ableger'],['schwarm','Schwarm'],['kauf','Gekauft']],v?.herkunft||'')}
    <label class="l">Muttervolk (optional)</label><select name="mutter"><option value="">–</option>${S.voelker.filter(x=>x!==v).map(x=>`<option value="${x.id}" ${v?.mutter===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
   <div class="fld"><label class="l">Notiz</label><textarea name="notiz" placeholder="Herkunft, Rasse, Besonderheiten">${esc(v?.notiz||'')}</textarea></div>
@@ -1058,6 +1065,7 @@ function volkForm(v){
   if(v)Object.assign(v,o);else{const n={id:uid(),angelegt:today(),...o};S.voelker.push(n);location.hash='#/volk/'+n.id}
   save();toast(v?'Gespeichert':'Volk angelegt');
  });
+ qLegBind();
  if(v&&$('#arVolk'))$('#arVolk').onclick=()=>{if(confirm(`„${v.name}“ auflösen (z. B. abgestorben, verkauft, vereinigt)?`)){v.aufgeloest=today();save();$('#sheet').close();render();toast('Volk aufgelöst')}};
  if(v&&$('#reVolk'))$('#reVolk').onclick=()=>{delete v.aufgeloest;save();$('#sheet').close();render();toast('Volk wieder aktiv')};
  if(v&&$('#delVolk'))$('#delVolk').onclick=()=>{if(confirm(`„${v.name}“ endgültig löschen? Einträge im Bestandsbuch bleiben erhalten.`)){
@@ -1081,7 +1089,7 @@ function addForm(typ,vid,old,quick,tour){
    const st=[['waben','Besetzte Waben'],['brutw','Brutwaben'],['hr','Honigräume']].filter(x=>DSO(x[0])).map(x=>stp(...x)).join('');
    const VV=S.voelker.find(x=>x.id===vid),ask=DSO('koenigin')&&VV&&(VV.gez!==true||old?.gezeichnet);
    return (qk.length===2?`<div class="qgrid2">${qk.join('')}</div>`:qk.join(''))
-   +(ask?`<div class="fld" id="gezAsk" hidden><label class="l">Königin jetzt gezeichnet?</label>${seg('gezJ',[['ja','Ja, gezeichnet'],['nein','Nein']],old?.gezeichnet?'ja':'').replace('class="seg"','class="seg" data-show="gezJ"')}<div data-when="ja"><label class="l">Farbe</label>${fSeg('gezF',old?.gezeichnet||VV.gezF||qcol(VV.qjahr||new Date().getFullYear())[0])}</div></div>`:'')
+   +(ask?`<div class="fld" id="gezAsk" hidden><label class="l">Königin jetzt gezeichnet?</label>${seg('gezJ',[['ja','Ja, gezeichnet'],['nein','Nein']],old?.gezeichnet?'ja':'').replace('class="seg"','class="seg" data-show="gezJ"')}<div data-when="ja"><label class="l">Farbe</label>${fSeg('gezF',old?.gezeichnet||VV.gezF||qcol(VV.qjahr||new Date().getFullYear())[0])}<p class="hint" style="margin:6px 0 0">Für ${VV.qjahr||new Date().getFullYear()} ist <b>${qcol(VV.qjahr||new Date().getFullYear())[0]}</b> üblich.</p></div></div>`:'')
    +(DSO('brut')?`<div class="fld"><label class="l">Brut</label>${B('brut',2,'brut',[['geschlossen','Geschlossen'],['lueckig','Lückig'],['keine','Keine Brut'],['buckel','Buckelbrut']],'')}</div>`:'')
    +(DSO('weisel')?`<div class="fld"><label class="l">Weiselzellen</label>${B('weisel',2,'weisel',[['keine','Keine'],['napf','Näpfchen'],['bestiftet','Bestiftet'],['verdeckelt','Verdeckelt']],'keine')}</div>`:'')
 +(DSO('sanft')||DSO('futter')?`<div class="fld">${DSO('sanft')?`<label class="l">Sanftmut</label>${B('sanft',2,'sanft',[[1,'Sehr sanft'],[2,'Sanft'],[3,'Nervös'],[4,'Stechlustig']],'')}`:''}${DSO('futter')?`<label class="l">Futter</label>${B('futter',3,'futter',[['knapp','Knapp'],['ok','Ok'],['reich','Reichlich']],'')}`:''}</div>`:'')
