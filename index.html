@@ -209,18 +209,18 @@ html.nt *,html.nt *::before,html.nt *::after{transition:none!important}
 #splash .sp-stage{position:relative;width:260px;z-index:1}
 #splash .sp-logo{width:260px;height:auto;display:block;position:relative;overflow:visible}
 #splash .sp-t{fill:var(--sp-top);stroke:var(--sp-top)}
-#splash .sp-wm{fill:var(--sp-ink);animation:spWm .5s ease-out 2.1s both}
-#splash .sp-mk{animation:spMk 2.4s cubic-bezier(.65,0,.35,1) both}
-#splash .sp-mark{transform-box:fill-box;transform-origin:50% 50%;animation:spMark 1.9s ease-in-out both}
+#splash .sp-wm{fill:var(--sp-ink);animation:spWm .5s ease-out 2.75s both}
+#splash .sp-mk{animation:spMk 2.9s cubic-bezier(.65,0,.35,1) both}
+#splash .sp-mark{transform-box:fill-box;transform-origin:50% 50%;animation:spMark 2.4s ease-in-out both}
 /* Beute: 280 px breit; Mitte des Korpus (45,56 % / 42,22 % des Bildes) liegt genau auf der Mitte der Zarge im Logo, Endgröße = Höhe der Zarge */
-#splash .sp-beute{position:absolute;left:10.3px;top:-40.2px;width:280px;height:auto;transform-origin:45.56% 42.22%;opacity:0;pointer-events:none;filter:drop-shadow(0 18px 28px rgba(60,40,10,.18));animation:spBeute 1.9s linear both}
+#splash .sp-beute{position:absolute;left:10.3px;top:-40.2px;width:280px;height:auto;transform-origin:45.56% 42.22%;opacity:0;pointer-events:none;filter:drop-shadow(0 18px 28px rgba(60,40,10,.18));animation:spBeute 2.4s linear both}
 [data-theme=dark] #splash .sp-beute{filter:drop-shadow(0 0 1px rgba(251,246,236,.25)) drop-shadow(0 18px 28px rgba(0,0,0,.5))}
-#splash .sp-glow{position:absolute;left:50%;top:48px;width:300px;height:240px;margin:-120px 0 0 -150px;border-radius:50%;background:var(--z-accent);filter:blur(70px);opacity:0;pointer-events:none;animation:spGlow 1.9s ease-in-out both}
-#splash .claim{z-index:1;color:var(--z-text-muted);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:10px;animation:rise .5s 2.35s both;position:relative}
-@keyframes spBeute{0%{opacity:0;transform:scale(.9) translateY(12px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}22%{opacity:1;transform:none}46%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.65,0,.35,1)}80%{opacity:1;transform:scale(.28)}96%,100%{opacity:0;transform:scale(.28)}}
-@keyframes spGlow{0%{opacity:0}22%,46%{opacity:.2}80%,100%{opacity:0}}
-@keyframes spMark{0%,78%{opacity:0}96%,100%{opacity:1}}
-@keyframes spMk{0%,80%{transform:translateX(94px)}100%{transform:none}}
+#splash .sp-glow{position:absolute;left:50%;top:48px;width:300px;height:240px;margin:-120px 0 0 -150px;border-radius:50%;background:var(--z-accent);filter:blur(70px);opacity:0;pointer-events:none;animation:spGlow 2.4s ease-in-out both}
+#splash .claim{z-index:1;color:var(--z-text-muted);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:10px;animation:rise .5s 2.95s both;position:relative}
+@keyframes spBeute{0%{opacity:0;transform:scale(.9) translateY(12px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}20%{opacity:1;transform:none}56%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.65,0,.35,1)}84%{opacity:1;transform:scale(.28)}97%,100%{opacity:0;transform:scale(.28)}}
+@keyframes spGlow{0%{opacity:0}20%,56%{opacity:.2}84%,100%{opacity:0}}
+@keyframes spMark{0%,82%{opacity:0}97%,100%{opacity:1}}
+@keyframes spMk{0%,81%{transform:translateX(94px)}100%{transform:none}}
 @keyframes spWm{from{transform:translateX(-8px);opacity:0}}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 @keyframes rise{from{transform:translateY(10px);opacity:0}}
@@ -2751,7 +2751,7 @@ render();
 document.addEventListener('themechange',()=>{const r=document.querySelector(`#themeSeg input[value=${THEME.pref}]`);if(r)r.checked=true});
 (()=>{const sp=$('#splash');if(sessionStorage.wwSplash){sp.remove();return}sessionStorage.wwSplash=1;
  const hide=()=>{if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(()=>sp.remove(),700)};
- sp.addEventListener('click',hide);setTimeout(hide,matchMedia('(prefers-reduced-motion:reduce)').matches?600:3100)})();
+ sp.addEventListener('click',hide);setTimeout(hide,matchMedia('(prefers-reduced-motion:reduce)').matches?600:4950)})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>{syncReminders();bgSync();pruefeTermine()}).catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pruefeTermine();fillGreet()}});
 </script>
