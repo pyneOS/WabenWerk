@@ -178,6 +178,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zM5 20h14"/></symbol>
   <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M8 3H3v5M12 22v-8.3a4 4 0 0 0-1.2-2.8L3 3M21 3l-7.8 7.8"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+  <symbol id="i-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></symbol>
+  <symbol id="i-ucheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/></symbol>
   <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4h-4"/></symbol>
   <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
@@ -326,6 +329,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
      <li><span class="ic"><svg><use href="#i-msg"/></svg></span><div><b>Kunde benachrichtigen</b><p>Fertige Nachricht „Dein Honig ist abholbereit“ mit Menge, Preis und Abholtag. Mit einem Tipp per WhatsApp, SMS oder Teilen verschicken.</p></div></li>
      <li><span class="ic"><svg><use href="#i-users"/></svg></span><div><b>Stammkunden</b><p>Wer wie oft kauft, was am liebsten und wie viel. Mit Telefonnummer und offenen Bestellungen.</p></div></li>
      <li><span class="ic"><svg><use href="#i-trend"/></svg></span><div><b>Kosten und Gewinn</b><p>Ausgaben für Gläser, Etiketten, Futter und Mittel erfassen. Die App zeigt, was ein Glas kostet und was im Jahr übrig bleibt. Export als CSV.</p></div></li>
+     <li><span class="ic"><svg><use href="#i-receipt"/></svg></span><div><b>Quittung</b><p>Aus jedem Verkauf eine Quittung mit fortlaufender Nummer, mit Hinweis nach § 19 UStG oder mit ausgewiesener Umsatzsteuer. Drucken, als PDF sichern oder als Bild schicken.</p></div></li>
     </ul>
    </div>
    <div class="phone sm"><img src="img/kunden.webp" alt="Kundenliste mit fertiger Abhol-Nachricht für WhatsApp und SMS" loading="lazy" width="585" height="1266"></div>
@@ -397,6 +401,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   </div>
   <div class="grid">
    <div class="card rv"><div class="ic"><svg><use href="#i-qr"/></svg></div><h3>QR-Stockkarten</h3><p>QR-Etikett an der Beute scannen und direkt das passende Volk öffnen.</p></div>
+   <div class="card rv"><div class="ic"><svg><use href="#i-nfc"/></svg></div><h3>NFC-Aufkleber</h3><p>Handy an die Beute halten und die Stockkarte öffnet sich. Den Aufkleber beschreibt die App selbst (Android) oder eine NFC-App.</p></div>
+   <div class="card rv"><div class="ic"><svg><use href="#i-ucheck"/></svg></div><h3>Vertretungsblatt</h3><p>Für Urlaub oder Krankheit: Völker, Hinweise, Termine und Zufahrt pro Stand. Zum Drucken oder per WhatsApp.</p></div>
    <div class="card rv"><div class="ic"><svg><use href="#i-cal"/></svg></div><h3>Aufgaben und Termine</h3><p>Anstehende Durchsichten, Behandlungen und Wartezeiten werden automatisch angezeigt.</p></div>
    <div class="card rv"><div class="ic"><svg><use href="#i-layers"/></svg></div><h3>Beuten und Waben</h3><p>Bestand an Mittelwänden und Waben, mit Hinweis bei Knappheit.</p></div>
    <div class="card rv"><div class="ic"><svg><use href="#i-truck"/></svg></div><h3>Wanderung</h3><p>Völker zwischen Ständen umsetzen. Der Verlauf bleibt erhalten.</p></div>
@@ -406,7 +412,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
    <div class="card rv"><div class="ic"><svg><use href="#i-trend"/></svg></div><h3>Völker vergleichen</h3><p>Ertrag, Sanftmut, Varroa und Schwarmneigung nebeneinander, als Grundlage für die Auslese.</p></div>
    <div class="card rv"><div class="ic"><svg><use href="#i-crown"/></svg></div><h3>Königin gezeichnet</h3><p>Mit Zeichenfarbe nach Jahrgang und Plättchen-Nummer. Bei der Durchsicht fragt die App nach.</p></div>
    <div class="card rv"><div class="ic"><svg><use href="#i-box"/></svg></div><h3>Material-Lager</h3><p>Bestand direkt eintippen oder mit Plus und Minus ändern. Gläser und Deckel werden beim Abfüllen abgebucht.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-moon"/></svg></div><h3>Hell und dunkel</h3><p>Folgt der Einstellung des Handys. Kurze Vibration als Rückmeldung, abschaltbar.</p></div>
   </div>
  </div>
 </section>
@@ -445,6 +450,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
    <details class="rv"><summary>Wird eine Stockwaage benötigt?</summary><p>Nein. Gewichte können auch von Hand eingetragen werden.</p></details>
    <details class="rv"><summary>Ersetzt der Etiketten-Check eine rechtliche Prüfung?</summary><p>Nein. Die App prüft, ob die Pflichtangaben nach der Honigverordnung auf dem Etikett stehen. Für Sonderfälle, etwa Sortenhonig oder Angaben zur Region, gelten zusätzliche Regeln. Auskunft geben der Imkerverband und die Lebensmittelüberwachung.</p></details>
    <details class="rv"><summary>Funktioniert die freihändige Durchsicht in jedem Browser?</summary><p>Das Zuhören ohne Tippen klappt in Chrome und Edge. Browser wie Brave lassen das nicht zu. Dort tippt man einmal pro Volk aufs Mikrofon der Tastatur, die Sprachbefehle funktionieren genauso.</p></details>
+   <details class="rv"><summary>Mit welchen Handys lassen sich NFC-Aufkleber beschreiben?</summary><p>Direkt aus der App geht das mit Chrome auf Android. Auf dem iPhone und in anderen Browsern zeigt die App den Link an, den man mit einer NFC-App auf den Aufkleber schreibt. Öffnen lässt sich die Stockkarte danach mit fast jedem Handy, das NFC hat. Geeignet sind beschreibbare Aufkleber, etwa NTAG213 oder NTAG215.</p></details>
+   <details class="rv"><summary>Ersetzt die Quittung eine Rechnung?</summary><p>Für den Verkauf an Privatkunden reicht eine Quittung meist aus. Für Firmenkunden oder größere Beträge gelten eigene Vorgaben an Rechnungen. Ob die Kleinunternehmerregelung passt, klärt man mit dem Finanzamt oder einer Steuerberatung.</p></details>
    <details class="rv"><summary>Wie wird die Winterverlustquote berechnet?</summary><p>Gezählt werden alle Völker, die am 31. Oktober vorhanden waren. Davon wird der Anteil der Völker berechnet, die im Frühjahr als tot eingetragen oder im Winter aufgelöst wurden.</p></details>
   </div>
  </div>
