@@ -135,6 +135,10 @@ html.nt .themebtn span{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opaci
 .ev .x svg.i{width:16px;height:16px}
 .ev:active{opacity:.7}
 .empty{text-align:center;color:var(--mute);padding:28px 18px}
+/* Erster Start: gerenderte Biene schwebt sanft über dem Leerzustand */
+.empty .ebee{display:block;width:150px;height:auto;margin:-4px auto 8px;animation:bfloat 5s ease-in-out infinite}
+[data-theme=dark] .empty .ebee{filter:drop-shadow(0 0 1px rgba(251,246,236,.2))}
+@keyframes bfloat{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-4px,-7px) rotate(-3deg)}}
 .empty .ei{width:56px;height:56px;border-radius:16px;background:var(--honeyl);color:var(--honeyd);display:grid;place-items:center;margin:0 auto 12px}
 .empty .ei svg.i{width:28px;height:28px}
 .empty h3{color:var(--ink);margin-bottom:4px}
@@ -775,7 +779,7 @@ function viewHome(){
  let h=`<div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg" alt="Zargo"></div><div class="topr">${S.voelker.length&&PM('qr')?`<button class="iconbtn" data-act="scan" aria-label="QR-Code scannen">${ic('scan')}</button>`:''}<button class="iconbtn themebtn" data-act="theme" aria-label="Hell / Dunkel umschalten"><span class="ts">${ic('sun')}</span><span class="tm">${ic('moon')}</span></button>${S.voelker.length?`<button class="iconbtn" data-act="newVolk" aria-label="Volk hinzufügen">${ic('plus')}</button>`:''}</div></div>
  <div id="greet"></div>`;
  if(!S.voelker.length){
-  return h+`<div class="card empty"><div class="ei">${ic('hive')}</div><h3>Noch keine Völker</h3><p style="margin:0 0 16px">Lege dein erstes Volk an oder sieh dir die App mit Beispieldaten an.</p>
+  return h+`<div class="card empty"><img class="ebee" src="img/zargo-biene.webp" alt="" width="420" height="310" decoding="async"><h3>Noch keine Völker</h3><p style="margin:0 0 16px">Lege dein erstes Volk an oder sieh dir die App mit Beispieldaten an.</p>
   <div style="display:grid;gap:8px"><button class="btn" data-act="newVolk">${ic('plus')}Volk anlegen</button><button class="btn sec" data-act="demo">${ic('spark')}Beispieldaten laden</button></div></div>`;
  }
  h+=newsCard()+stepsCard();
