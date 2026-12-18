@@ -107,7 +107,7 @@ h3{font-size:18px;letter-spacing:-.01em;font-weight:600;margin-bottom:6px}
 /* moment */
 .duo{display:flex;gap:20px;align-items:center;justify-content:center}
 .duo .phone{margin:0;flex:none}
-.share{width:min(250px,40vw);height:auto;border-radius:18px;box-shadow:0 30px 60px -28px rgba(60,40,10,.45),0 0 0 1px var(--line);transform:rotate(3deg)}
+.duo .phone.tilt{transform:rotate(3deg)}
 /* privacy */
 .priv{background:var(--z-neutral-700);color:var(--z-neutral-50);border-radius:var(--z-radius-xl);padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .priv .kick{color:var(--honey)}
@@ -184,7 +184,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
  .stack .phone.back{display:none}.stack .phone.front{transform:none}
  .ctas .btn{flex:1 1 100%}
  .feat+.feat{margin-top:80px}
- .duo{gap:12px}.duo .phone.sm{width:48vw}.share{width:34vw}
+ .duo{gap:12px}.duo .phone.sm{width:44vw;border-radius:30px;padding:7px}.duo .phone.sm img{border-radius:24px}
 }
 </style>
 </head>
@@ -413,7 +413,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
      <li><span class="ic"><svg><use href="#i-share"/></svg></span><div><b>Als Bild teilen</b><p>Der Jahresrückblick als Bild für Verein, Familie oder Kunden. Ohne Standorte.</p></div></li>
     </ul>
    </div>
-   <div class="duo"><div class="phone sm"><img src="img/ernte.webp" alt="Ernte eingetragen: Honigglas mit 14,5 kg" loading="lazy" width="585" height="1266"></div><img class="share" src="img/jahr.webp" alt="Teilbares Bild „Mein Imkerjahr 2026“ mit Honigmenge und Kennzahlen" loading="lazy" width="810" height="1013"></div>
+   <div class="duo"><div class="phone sm"><img src="img/ernte.webp" alt="Ernte eingetragen: Honigglas mit 14,5 kg" loading="lazy" width="585" height="1266"></div><div class="phone sm tilt"><img src="img/jahr.webp" alt="Jahresrückblick „Mein Imkerjahr 2026“ mit Honigmenge, Kennzahlen und Teilen-Knopf" loading="lazy" width="585" height="1266"></div></div>
   </div>
 
   <div class="feat rv">
