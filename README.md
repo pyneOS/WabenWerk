@@ -4,7 +4,7 @@
 
 Offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbs-Imker. Kein Konto, keine Cloud: alle Daten bleiben auf dem eigenen Gerät.
 
-**App:** https://pyneos.github.io/WabenWerk/ · **Vorstellung:** https://pyneos.github.io/WabenWerk/info/
+**Vorstellung:** https://pyneos.github.io/WabenWerk/info/
 
 ## Funktionen
 - **Völker & Bienenstände** – mit Königinnen-Jahrgang und internationalem Farbcode
