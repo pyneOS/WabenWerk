@@ -173,6 +173,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
  .stack{margin-top:12px}
 }
 @media (max-width:720px){.nav nav a.opt{display:none}.nav nav{gap:18px}}
+@media (min-width:921px){
+ .hero{padding:40px 0 48px}
+ h1{font-size:clamp(42px,4.3vw,60px)}
+ .lead{font-size:19px;margin-bottom:24px}
+ .ctas{margin-bottom:22px}
+ .stack .phone.front{width:clamp(240px,calc((100vh - 190px)/2.16),310px)}
+ .stack .phone.back{width:clamp(200px,calc((100vh - 190px)/2.6),250px)}
+ .stack .hive{left:auto;right:-64px;bottom:-26px;width:clamp(170px,15vw,210px)}
+ .stack .bee{left:auto;right:-30px;bottom:calc(clamp(170px,15vw,210px) * .95);width:clamp(84px,7vw,104px)}
+}
+@media (min-width:921px) and (max-width:1180px){.stack .phone.back{right:0}.stack .hive{right:-24px}.stack .bee{right:0}}
 @media (max-width:920px){.stack .hive{left:calc(50% - 200px);bottom:-30px;width:min(190px,40vw)}.stack .bee{left:calc(50% - 230px);bottom:170px;width:min(100px,22vw)}}
 @media (max-width:440px){.stack .hive{left:-6px;width:38vw;bottom:-24px}.stack .bee{left:-10px;bottom:36vw;width:22vw}.intro{zoom:.82}}
 @media (max-width:560px){
