@@ -1,6 +1,8 @@
-<p align="center"><img src="logo.svg" alt="WabenWerk" width="520"></p>
+<p align="center"><img src="logo.svg" alt="Zargo" width="520"></p>
 
-# WabenWerk – die digitale Stockkarte für Imker
+# Zargo – die digitale Stockkarte für Imker
+
+*Früher WabenWerk.*
 
 Offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbs-Imker. Kein Konto, keine Cloud: alle Daten bleiben auf dem eigenen Gerät.
 

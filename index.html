@@ -21,7 +21,7 @@ window.THEME={get pref(){return localStorage.getItem('wabenwerk-theme')||'system
  get dark(){return document.documentElement.dataset.theme==='dark'}};
 THEME.apply(false);m.addEventListener('change',function(){if(THEME.pref==='system')THEME.apply(true)});})();
 </script>
-<title>WabenWerk – digitale Stockkarte für Imker</title>
+<title>Zargo – digitale Stockkarte für Imker</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -548,7 +548,7 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="glow"></div><img class="logo" src="icon.svg" alt=""><div class="name">Waben<span>Werk</span></div><div class="claim">Digitale Stockkarte</div><div class="meadow" id="spm"></div><div class="flybee" id="spb"></div></div>
+<div id="splash" aria-hidden="true"><div class="glow"></div><img class="logo" src="icon.svg" alt=""><div class="name">Zar<span>go</span></div><div class="claim">Digitale Stockkarte</div><div class="meadow" id="spm"></div><div class="flybee" id="spb"></div></div>
 <main id="app"></main>
 <nav class="tabs">
  <a href="#/" data-tab="home"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 9 6 4h12l2.5 5z"/><rect x="4" y="9" width="16" height="11.5" rx="1.5"/><path d="M4 14.5h16"/><path d="M10 20.5v-1.5a2 2 0 0 1 4 0v1.5"/></svg>Völker</a>
@@ -565,7 +565,7 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
 const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off',honig:true};
-const NEWSV='2026-12f';
+const NEWSV='2026-12g';
 const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],kunden:{},ausgaben:[],cfg:{...CFG0,created:Date.now(),news:NEWSV}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
@@ -799,7 +799,7 @@ function viewHome(){
  const beh=S.log.filter(e=>e.typ==='behandlung'&&e.datum.startsWith(y)).length;
  const hr=new Date().getHours(),gr=hr<5?'Gute Nacht':hr<11?'Guten Morgen':hr<18?'Guten Tag':'Guten Abend';
  const vn=(S.cfg.name||'').trim().split(' ')[0];
- let h=`<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Waben<b>Werk</b></span></div><div class="topr">${S.voelker.length&&PM('qr')?`<button class="iconbtn" data-act="scan" aria-label="QR-Code scannen">${ic('scan')}</button>`:''}<button class="iconbtn themebtn" data-act="theme" aria-label="Hell / Dunkel umschalten"><span class="ts">${ic('sun')}</span><span class="tm">${ic('moon')}</span></button>${S.voelker.length?`<button class="iconbtn" data-act="newVolk" aria-label="Volk hinzufügen">${ic('plus')}</button>`:''}</div></div>
+ let h=`<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Zar<b>go</b></span></div><div class="topr">${S.voelker.length&&PM('qr')?`<button class="iconbtn" data-act="scan" aria-label="QR-Code scannen">${ic('scan')}</button>`:''}<button class="iconbtn themebtn" data-act="theme" aria-label="Hell / Dunkel umschalten"><span class="ts">${ic('sun')}</span><span class="tm">${ic('moon')}</span></button>${S.voelker.length?`<button class="iconbtn" data-act="newVolk" aria-label="Volk hinzufügen">${ic('plus')}</button>`:''}</div></div>
  <div class="hero">${honeycomb}<div class="date">${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</div><h1>${gr}${vn&&vn!=='Demo'?', '+esc(vn):''}</h1>
  ${S.voelker.length?`<p class="hl">${homeLine()}</p>`:''}<div class="hb">${beeSvg(true)}</div>
  <div class="kpis"><div><b>${aktiv().length}</b><span>Völker</span></div><div><b>${n1(honig)}<small> kg</small></b><span>Honig ${y}</span></div><div><b>${beh}</b><span>Behandlungen</span></div></div>
@@ -966,7 +966,7 @@ function fillTL(){
  box.innerHTML=L.length?'<div class="card tl">'+LS.map(e=>evRow(e,t)).join('')+'</div>'+(cut?`<button class="morebtn" data-act="skAll">${ic('chevD')}Alle ${L.length} Einträge anzeigen</button>`:!t.length&&SK.all&&L.length>SKN+1?`<button class="morebtn" data-act="skAll">${ic('chevU')}Weniger anzeigen</button>`:''):`<div class="card empty"><div class="ei">${ic('search')}</div><h3>Nichts gefunden</h3>Andere Suchbegriffe oder Filter probieren.</div>`;
 }
 function viewSuche(){
- return `<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Waben<b>Werk</b></span></div></div><h1>Suche</h1><p class="sub">Völker, Einträge, Mittel, Chargen und Notizen</p>
+ return `<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Zar<b>go</b></span></div></div><h1>Suche</h1><p class="sub">Völker, Einträge, Mittel, Chargen und Notizen</p>
  <label class="search">${ic('search')}<input id="gq" type="search" placeholder="z. B. Ameisensäure, Weiselzellen, Juli" value="${esc(GQ)}" autocomplete="off"></label><div id="gres"></div>`;
 }
 function fillSearch(){
@@ -984,14 +984,14 @@ function viewBuch(){
  if(BJ!=='alle'&&!years.includes(BJ))BJ='alle';
  const R=BJ==='alle'?ALL:ALL.filter(e=>e.datum.startsWith(BJ));
  let h=`<div class="printhead"><h2 style="margin:0;color:#000;font-size:16px;text-transform:none;letter-spacing:0">Bestandsbuch über Tierarzneimittel (Bienen)</h2><div>Tierhalter: ${esc(S.cfg.name||'—')}, ${esc(S.cfg.adresse||'—')}${S.cfg.regnr?' · Registriernummer: '+esc(S.cfg.regnr):''}</div><div>${BJ==="alle"?"Alle Jahre":"Jahr "+BJ} · Stand: ${fmt(today())}</div></div>
- <div class="noprint"><div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Waben<b>Werk</b></span></div></div><h1>Bestandsbuch</h1><p class="sub">Tierarzneimittel nach Art. 108 VO (EU) 2019/6 · 5 Jahre aufbewahren</p></div>`;
+ <div class="noprint"><div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Zar<b>go</b></span></div></div><h1>Bestandsbuch</h1><p class="sub">Tierarzneimittel nach Art. 108 VO (EU) 2019/6 · 5 Jahre aufbewahren</p></div>`;
  if(years.length>1)h+=`<div class="yrs noprint">${['alle',...years].map(y=>`<button data-act="bj" data-y="${y}" class="${BJ===y?'on':''}">${y==='alle'?'Alle':y}</button>`).join('')}</div>`;
  if(!R.length)return h+`<div class="card empty"><div class="ei">${ic('book')}</div><h3>Noch keine Behandlungen</h3>Trage eine Behandlung bei einem Volk ein. Sie erscheint automatisch hier.</div>`;
  if(!S.cfg.name)h+=`<div class="banner noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>Name und Anschrift fehlen</b> für den Ausdruck.</span><button class="btn sec" style="padding:8px 12px;font-size:14px" data-act="go" data-to="#/mehr">Eintragen</button></div>`;
  h+=`<div class="card tcard"><div class="scroll"><table><thead><tr><th>Datum</th><th>Arzneimittel</th><th>Charge</th><th>Menge</th><th>Völker</th><th>Bezugsquelle</th><th>Dauer</th><th>Wartezeit</th><th>Tierarzt</th><th>Anwender</th></tr></thead><tbody>`+
  R.map(e=>`<tr data-act="edit" data-eid="${e.id}"><td>${fmt(e.datum)}</td><td><b>${esc(e.mittel)}</b></td><td>${esc(e.charge||'–')}</td><td>${esc((e.menge||'')+' '+(e.einheit||''))}</td><td>${e.voelker.map((i,k)=>esc(volkName(i,e,k))).join(', ')}</td><td>${esc(e.quelle||'–')}</td><td>${e.dauer?e.dauer+' T.':'–'}</td><td>${e.wartezeit??0} T.</td><td>${esc(e.tierarzt||'–')}</td><td>${esc(e.anwender||'–')}</td></tr>`).join('')+
  `</tbody></table></div></div><div class="blist noprint">${R.slice().reverse().map(e=>`<div class="card bentry" data-act="edit" data-eid="${e.id}"><div class="bh">${tIcon('behandlung')}<div style="flex:1;min-width:0"><div class="small">${fmtL(e.datum)}</div><h3>${esc(e.mittel)}</h3></div>${ic('chevR','chev')}</div><dl><div><dt>Charge</dt><dd>${esc(e.charge||'–')}</dd></div><div><dt>Menge je Volk</dt><dd>${esc(((e.menge||'')+' '+(e.einheit||'')).trim()||'–')}</dd></div><div><dt>Dauer</dt><dd>${e.dauer?e.dauer+(e.dauer===1?' Tag':' Tage'):'–'}</dd></div><div><dt>Wartezeit</dt><dd>${e.wartezeit??0} ${(e.wartezeit??0)===1?'Tag':'Tage'}</dd></div><div class="full"><dt>Völker</dt><dd>${e.voelker.map((i,k)=>esc(volkName(i,e,k))).join(', ')}</dd></div><div class="full"><dt>Bezugsquelle</dt><dd>${esc(e.quelle||'–')}</dd></div>${e.tierarzt?`<div class="full"><dt>Tierarzt</dt><dd>${esc(e.tierarzt)}</dd></div>`:''}<div class="full"><dt>Anwender</dt><dd>${esc(e.anwender||'–')}</dd></div></dl></div>`).join('')}</div><p class="hint noprint">${R.length} ${R.length===1?'Eintrag':'Einträge'} · antippen zum Bearbeiten</p>
- <div class="printfoot"><div><span></span>Ort, Datum</div><div><span></span>Unterschrift Tierhalter</div><div><span></span>Unterschrift Tierarzt (falls verschrieben)</div></div><p class="printnote">Bestandsbuch nach Art. 108 VO (EU) 2019/6 · erstellt mit WabenWerk am ${fmt(today())}</p>
+ <div class="printfoot"><div><span></span>Ort, Datum</div><div><span></span>Unterschrift Tierhalter</div><div><span></span>Unterschrift Tierarzt (falls verschrieben)</div></div><p class="printnote">Bestandsbuch nach Art. 108 VO (EU) 2019/6 · erstellt mit Zargo am ${fmt(today())}</p>
  <div class="noprint" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" data-act="print">${ic('print')}PDF / Drucken</button><button class="btn sec" data-act="csv">${ic('file')}CSV-Export</button></div>
  <p class="hint noprint" style="margin-top:10px">PDF: Im Druckmenü „Als PDF sichern“ wählen (iPhone: Vorschau mit zwei Fingern aufziehen, dann teilen). Mit Unterschriftsfeldern für Tierhalter und Tierarzt.</p><p class="hint noprint" style="margin-top:4px">Prototyp. Ersetzt keine Prüfung durch Veterinäramt oder Bienengesundheitsdienst.</p>`;
  return h;
@@ -999,7 +999,7 @@ function viewBuch(){
 
 function viewMehr(){
  const L=(act,icon,c,t,cls='')=>`<div class="lrow ${cls}" data-act="${act}"><span class="ti2" style="${cls==='red'?tint(c):NTINT}">${ic(icon)}</span><span class="t">${t}</span>${ic('chevR','chev')}</div>`;
- return `<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Waben<b>Werk</b></span></div></div><h1>Einstellungen</h1><p class="sub">Tierhalter, Daten und Info</p>
+ return `<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Zar<b>go</b></span></div></div><h1>Einstellungen</h1><p class="sub">Tierhalter, Daten und Info</p>
  <h2>Tierhalter</h2><div class="fld"><label class="l">Name</label><input type="text" id="cfgName" value="${esc(S.cfg.name)}" placeholder="Vor- und Nachname"><label class="l">Anschrift</label><input type="text" id="cfgAdr" value="${esc(S.cfg.adresse)}" placeholder="Straße, PLZ Ort"></div>
  <p class="hint">Erscheint im Kopf des Bestandsbuchs.</p>
  <h2>Darstellung</h2><div class="fld">${seg('theme',[['system','System'],['light','Hell'],['dark','Dunkel']],THEME.pref).replace('class="seg"','class="seg" id="themeSeg"')}</div>
@@ -1025,7 +1025,7 @@ function viewMehr(){
  <div class="fld"><label class="l">An Sicherung erinnern</label>${seg('bkd',[[0,'Nie'],[7,'Wöchentlich'],[30,'Monatlich'],[90,'Vierteljährlich']],S.cfg.backupDays).replace('class="seg"','class="seg" id="bkSeg"')}</div>
  <p class="hint">Alle Daten bleiben nur auf diesem Gerät, ohne Konto. Auf dem iPhone im Teilen-Menü „In Dateien sichern“ → iCloud Drive wählen, dann ist die Sicherung in der Cloud.</p>
  <h2>Daten</h2><div class="group">${L('demo','spark','#C77A12','Beispieldaten laden')}${L('wipe','trash','#BE3A2B','Alle Daten löschen','red')}</div>
- <h2>Info</h2><div class="card small" style="line-height:1.55"><b style="color:var(--ink)">WabenWerk</b> · Prototyp ${new Date().getFullYear()} · <a href="info/" style="color:var(--honeyd)">Über die App</a><br>Varroa-Ampel nach Richtwerten für den natürlichen Milbenfall (Mai 3, Juni–August 10, September 5 Milben/Tag; Befall ab 3 % bei Auswaschung). Regionale Empfehlungen der Bieneninstitute haben Vorrang.<br>Königinnen-Farben nach internationalem Farbcode (1/6 weiß, 2/7 gelb, 3/8 rot, 4/9 grün, 5/0 blau).</div>
+ <h2>Info</h2><div class="card small" style="line-height:1.55"><b style="color:var(--ink)">Zargo</b> · Prototyp ${new Date().getFullYear()} · <a href="info/" style="color:var(--honeyd)">Über die App</a><br>Varroa-Ampel nach Richtwerten für den natürlichen Milbenfall (Mai 3, Juni–August 10, September 5 Milben/Tag; Befall ab 3 % bei Auswaschung). Regionale Empfehlungen der Bieneninstitute haben Vorrang.<br>Königinnen-Farben nach internationalem Farbcode (1/6 weiß, 2/7 gelb, 3/8 rot, 4/9 grün, 5/0 blau).</div>
  <input type="file" id="imp" accept="application/json,.json" hidden>`;
 }
 
@@ -1272,12 +1272,12 @@ function termRow(x){
 function icsExport(){
  const T=termine(),st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  const e=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
- const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WabenWerk//DE','CALSCALE:GREGORIAN','X-WR-CALNAME:WabenWerk'];
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zargo//DE','CALSCALE:GREGORIAN','X-WR-CALNAME:Zargo'];
  for(const x of T){const d=x.d.replace(/-/g,''),d2=addDays(x.d,1).replace(/-/g,'');
-  lines.push('BEGIN:VEVENT',`UID:${d}-${x.k}-${x.v?.id||'all'}-${encodeURIComponent(x.t).slice(0,30)}@wabenwerk`,`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${d2}`,`SUMMARY:${e('🐝 '+x.t+(x.v?' – '+x.v.name:''))}`,`DESCRIPTION:${e('Aus WabenWerk'+(x.v?' · Stand: '+(x.v.stand||'–'):''))}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:WabenWerk','TRIGGER;RELATED=START:PT8H','END:VALARM','END:VEVENT')}
+  lines.push('BEGIN:VEVENT',`UID:${d}-${x.k}-${x.v?.id||'all'}-${encodeURIComponent(x.t).slice(0,30)}@wabenwerk`,`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${d2}`,`SUMMARY:${e('🐝 '+x.t+(x.v?' – '+x.v.name:''))}`,`DESCRIPTION:${e('Aus Zargo'+(x.v?' · Stand: '+(x.v.stand||'–'):''))}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Zargo','TRIGGER;RELATED=START:PT8H','END:VALARM','END:VEVENT')}
  lines.push('END:VCALENDAR');
  if(!T.length){toast('Keine anstehenden Termine');return}
- download(`wabenwerk-termine-${today()}.ics`,lines.join('\r\n'),'text/calendar');toast(`${T.length} ${T.length===1?'Termin':'Termine'} exportiert`);
+ download(`zargo-termine-${today()}.ics`,lines.join('\r\n'),'text/calendar');toast(`${T.length} ${T.length===1?'Termin':'Termine'} exportiert`);
 }
 
 /* ---------- 2. Diktat ---------- */
@@ -1408,7 +1408,7 @@ async function nfcWrite(id){const u=volkUrl(id),box=$('#nfcInfo'),C=(k,i,t)=>`<d
 async function printLabels(ids){
  if(!ids.length){toast('Keine Völker');return}
  const box=document.createElement('div');box.id='labels';
- box.innerHTML=(await Promise.all(ids.map(async id=>{const v=S.voelker.find(x=>x.id===id);return `<div class="lbl">${await qrSvg(volkUrl(id))}<div><b>${esc(v.name)}</b><span>${esc(v.stand||'')}${v.qjahr?' · Kgn. '+v.qjahr+(v.gez===true?' gez.':''):''}</span><small>WabenWerk</small></div></div>`}))).join('');
+ box.innerHTML=(await Promise.all(ids.map(async id=>{const v=S.voelker.find(x=>x.id===id);return `<div class="lbl">${await qrSvg(volkUrl(id))}<div><b>${esc(v.name)}</b><span>${esc(v.stand||'')}${v.qjahr?' · Kgn. '+v.qjahr+(v.gez===true?' gez.':''):''}</span><small>Zargo</small></div></div>`}))).join('');
  document.body.appendChild(box);document.body.classList.add('printlabels');$('#sheet').open&&$('#sheet').close();
  const done=()=>{document.body.classList.remove('printlabels');box.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);
  setTimeout(()=>{window.print();setTimeout(()=>{if(!matchMedia('print').matches)done()},1500)},100);
@@ -1579,10 +1579,10 @@ async function backup(){
  const F={},ids=fotoIds();toast('Sicherung wird vorbereitet …','busy');let i=0;
  for(const id of ids){i++;if(ids.length>3)toast(`Fotos werden eingepackt … ${i} von ${ids.length}`,'busy');const b=await fGet(id);if(b)F[id]=await b2d(b)}
  toast('Sicherung ist fertig – bitte speichern','busy');setTimeout(()=>{if($('#toast').textContent.startsWith('Sicherung ist fertig'))toast.off()},4000);
- const data=JSON.stringify(Object.keys(F).length?{...S,fotos:F}:S,null,1),name=`wabenwerk-sicherung-${today()}.json`;
+ const data=JSON.stringify(Object.keys(F).length?{...S,fotos:F}:S,null,1),name=`zargo-sicherung-${today()}.json`;
  const done=()=>{S.cfg.lastBackup=Date.now();store();if((location.hash||'#/')==='#/'||location.hash==='#/mehr')render();toast('Sicherung erstellt')};
  try{const file=new File([data],name,{type:'application/json'});
-  if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'WabenWerk-Sicherung'});done();return}}
+  if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Zargo-Sicherung'});done();return}}
  catch(e){if(e.name==='AbortError'){toast.off();return}}
  download(name,data,'application/json');done();
 }
@@ -1682,7 +1682,7 @@ async function remInfo(){
 async function notifyTest(){
  if(!NOTE_OK()||Notification.permission!=='granted'){alert('Benachrichtigungen sind nicht erlaubt.');return}
  const reg=await navigator.serviceWorker.ready;const T=termine()[0];
- await reg.showNotification('🐝 WabenWerk',{body:T?`Nächster Termin: ${T.t}${T.v?' – '+T.v.name:''} (${fmt(T.d)})`:'So sehen deine Erinnerungen aus.',icon:'icon-192.png',badge:'icon-192.png',tag:'wabenwerk-test',data:{url:location.href}});
+ await reg.showNotification('🐝 Zargo',{body:T?`Nächster Termin: ${T.t}${T.v?' – '+T.v.name:''} (${fmt(T.d)})`:'So sehen deine Erinnerungen aus.',icon:'icon-192.png',badge:'icon-192.png',tag:'wabenwerk-test',data:{url:location.href}});
 }
 
 /* ---------- Honig: Lose, Etiketten, Verkauf ---------- */
@@ -1709,7 +1709,7 @@ function viewHonig(){
  const lager=S.lose.reduce((s,l)=>s+losBestand(l),0),FL=S.lose.map(l=>[l,(RL[l.id]||0)-losBestand(l)]).filter(x=>x[1]>0),fehlt=FL.reduce((s,x)=>s+x[1],0),stk=V.reduce((s,v)=>s+v.anzahl,0),ums=V.reduce((s,v)=>s+v.anzahl*v.preis,0);
  const ernte=S.log.filter(e=>e.typ==='ernte'&&e.datum.startsWith(new Date().getFullYear())).reduce((s,e)=>s+(e.kg||0),0);
  const frei=S.log.filter(e=>e.typ==='ernte'&&e.datum>=addDays(today(),-365)&&!S.lose.some(l=>(l.ernten||[]).includes(e.id)));
- let h=`<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Waben<b>Werk</b></span></div></div><h1>Honig</h1><p class="sub">Abfüllung, Etiketten und Verkauf</p>
+ let h=`<div class="top"><div class="brand"><img src="icon.svg" alt=""><span>Zar<b>go</b></span></div></div><h1>Honig</h1><p class="sub">Abfüllung, Etiketten und Verkauf</p>
  <div class="kgrid"><div><div class="l">${ic('jar')}Im Lager</div><div class="v">${lager}<small>Gläser</small></div>${resN?`<div class="small" style="margin-top:2px;color:${fehlt?'var(--bad)':'var(--honeyd)'};font-weight:600">${fehlt?`${resN} reserviert · ${fehlt} fehlen`:`davon ${resN} reserviert`}</div>`:''}</div><div><div class="l">${ic('spark')}Ernte ${new Date().getFullYear()}</div><div class="v">${n1(ernte)}<small>kg</small></div></div>
  <div><div class="l">${ic('chart')}Verkauft ${HY}</div><div class="v">${stk}<small>Gläser</small></div></div><div><div class="l">${ic('flag')}Umsatz ${HY}</div><div class="v" style="font-size:22px">${eur(ums)}</div></div></div>
  <div class="two2"><button class="btn" data-act="verkauf" ${S.lose.length?'':'disabled'}>${ic('plus')}Verkauf</button><button class="btn sec" data-act="los">${ic('jar')}Abfüllen</button></div>`;
@@ -1967,7 +1967,7 @@ function losRep(l){const E=(l.ernten||[]).map(id=>S.log.find(e=>e.id===id)).filt
  <p class="${bad.length?'rbad':'rok'}">${bad.length?`Achtung: Bei ${bad.length===1?'einer Behandlung':bad.length+' Behandlungen'} lief die Wartezeit bei der Ernte noch.`:'Alle Wartezeiten waren vor der Ernte abgelaufen.'}</p>
  <h3>Verbleib</h3>${KV([['Verkauft',vk+' Gläser'],['Reserviert',rs+' Gläser'],['Im Lager',losBestand(l)+' Gläser']])}
  ${V.length?T(['Datum','Gläser','Käufer'],V.map(v=>[fmt(v.datum),v.anzahl,esc(v.kaeufer||'–')])):''}
- <p class="rf">Erstellt am ${fmt(today())} mit WabenWerk</p></div>`}
+ <p class="rf">Erstellt am ${fmt(today())} mit Zargo</p></div>`}
 function losBericht(l){sheet('Losbericht',losRep(l)+`<button type="button" class="btn wide" id="repPrint" style="margin-top:12px">${ic('print')}Drucken oder als PDF sichern</button>`,null);
  $('#repPrint').onclick=()=>printRep(losRep(l))}
 function printRep(html){const box=document.createElement('div');box.id='losrep';box.innerHTML=html;document.body.appendChild(box);document.body.classList.add('printrep');$('#sheet').open&&$('#sheet').close();
@@ -1992,7 +1992,7 @@ function vtHtml(o){const D=vtData(o.st,o.von,o.bis);
   ${d.m.notiz?`<p>${esc(d.m.notiz)}</p>`:''}${d.m.lat!=null?`<p class="small">Standort: ${d.m.lat}, ${d.m.lon}</p>`:''}
   ${d.T.length?repT(['Wann','Was','Volk'],d.T.map(x=>[fmt(x.d),esc(x.t),esc(x.v.name)])):''}
   ${d.vs.map(x=>`<div class="rvv"><b>${esc(x.v.name)}</b><div>${[...x.W.map(w=>`<b class="rw">${esc(w)}</b>`),...x.p.map(esc),x.wz?`<b class="rw">Kein Honig entnehmen bis ${fmt(x.wz.bis)}</b>`:'',x.notiz?'„'+esc(x.notiz)+'“':''].filter(Boolean).join(' · ')}</div></div>`).join('')}`).join('')}
- <p class="rf">Bei einer allergischen Reaktion nach einem Stich sofort 112 anrufen. · Erstellt am ${fmt(today())} mit WabenWerk</p></div>`}
+ <p class="rf">Bei einer allergischen Reaktion nach einem Stich sofort 112 anrufen. · Erstellt am ${fmt(today())} mit Zargo</p></div>`}
 function vtText(o){const D=vtData(o.st,o.von,o.bis),L=[`Vertretung Bienen ${fmt(o.von)} – ${fmt(o.bis)}`];
  if(o.tel)L.push('Bei Fragen: '+o.tel);if(o.todo)L.push('','Was zu tun ist:',o.todo);
  for(const d of D){L.push('',`Stand ${d.s} (${d.vs.length} ${d.vs.length===1?'Volk':'Völker'})`);if(d.m.notiz)L.push(d.m.notiz);if(d.m.lat!=null)L.push(`https://www.google.com/maps/search/?api=1&query=${d.m.lat},${d.m.lon}`);
@@ -2033,7 +2033,7 @@ async function qImg(v){const q=qData(v),W=1080,c=document.createElement('canvas'
  y+=80;g.fillStyle='#1C1917';g.font=F(700,44);g.fillText('Gesamt',80,y);g.textAlign='right';g.fillText(eur(q.sum),W-80,y);g.textAlign='left';
  y+=70;g.fillStyle='#57534E';g.font=F(500,28);g.fillText(q.ku?'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.':`Im Betrag sind 7 % Umsatzsteuer enthalten (${eur(q.ust)}).`,80,y);
  y+=60;g.fillStyle='#1C1917';g.font=F(500,32);g.fillText('Betrag dankend erhalten.',80,y);
- g.fillStyle='#8C857C';g.font=F(500,24);g.textAlign='right';g.fillText('erstellt mit WabenWerk',W-80,c.height-50);g.textAlign='left';
+ g.fillStyle='#8C857C';g.font=F(500,24);g.textAlign='right';g.fillText('erstellt mit Zargo',W-80,c.height-50);g.textAlign='left';
  return new Promise(r=>c.toBlob(r,'image/png'))}
 function quittung(v){
  if(!v.qnr){const y=v.datum.slice(0,4),mx=Math.max(0,...S.verkauf.filter(x=>x.qnr?.startsWith('Q'+y+'-')).map(x=>+x.qnr.split('-')[1]||0));v.qnr=`Q${y}-${String(mx+1).padStart(3,'0')}`;save()}
@@ -2151,7 +2151,7 @@ async function steckbrief(id){
  const fc=['#F2B6C8','#FFFFFF','#F6D27A','#C9B6F2','#F29A6B'];for(let i=0;i<26;i++){const x=20+i*41+(i*37%23),yy=H-88-(i*53%26)+Math.sin(i)*5;g.fillStyle=fc[i%5];for(let k=0;k<5;k++){g.beginPath();g.arc(x+9*Math.cos(k*1.26),yy+9*Math.sin(k*1.26),6,0,7);g.fill()}g.fillStyle='#E5A12A';g.beginPath();g.arc(x,yy,5,0,7);g.fill()}
  // Kopf
  try{const im=new Image();im.src='icon.svg';await im.decode();g.drawImage(im,72,70,96,96)}catch(e){}
- g.fillStyle='#1F1A14';g.font=F(700,40);g.fillText('Waben',190,132);const ww=g.measureText('Waben').width;g.fillStyle='#C9851A';g.fillText('Werk',190+ww,132);
+ g.fillStyle='#1F1A14';g.font=F(700,40);g.fillText('Zar',190,132);const ww=g.measureText('Zar').width;g.fillStyle='#C9851A';g.fillText('go',190+ww,132);
  g.fillStyle='#7A6A52';g.font=F(600,28);g.textAlign='right';g.fillText('VOLK-STECKBRIEF',W-72,128);g.textAlign='left';
  // Titel
  g.fillStyle='#1C1917';g.font=F(800,v.name.length>16?70:84);let yy=wrap(v.name,72,290,W-144,v.name.length>16?78:92,false,2);
@@ -2167,7 +2167,7 @@ async function steckbrief(id){
   g.fillStyle='#1C1917';g.font=F(700,40);if(g.measureText(val).width>tw-60-(tx-x-30)){g.font=F(700,29);wrap(val,tx,y0+86,tw-60-(tx-x-30),34,false,2)}else g.fillText(val,tx,y0+102)});
  ty+=3*(th+20)+8;
  const last=ds[0],mxL=Math.max(1,Math.floor((H-150-ty-86)/44)+1);if(last&&mxL>=1&&ty<H-260){const tx=dsTags(last).map(x=>x[1]).join(' · ')||'–';g.font=F(500,32);const hh=wrap(tx,0,0,W-204,44,true,mxL)+86;g.fillStyle='rgba(255,255,255,.88)';rr(72,ty,W-144,hh,28);g.fill();g.fillStyle='#8C857C';g.font=F(700,24);g.fillText('LETZTE DURCHSICHT · '+fmt(last.datum),102,ty+50);g.fillStyle='#1C1917';g.font=F(500,32);wrap(tx,102,ty+100,W-204,44,false,mxL)}
- g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=6;g.fillStyle='#FFFFFF';g.font=F(600,28);g.fillText(S.cfg.name&&S.cfg.name!=='Demo Imker'?'Imkerei '+S.cfg.name:'',72,H-40);g.textAlign='right';g.fillStyle='rgba(255,255,255,.9)';g.font=F(500,24);g.fillText('erstellt mit WabenWerk',W-72,H-40);g.textAlign='left';g.shadowBlur=0;
+ g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=6;g.fillStyle='#FFFFFF';g.font=F(600,28);g.fillText(S.cfg.name&&S.cfg.name!=='Demo Imker'?'Imkerei '+S.cfg.name:'',72,H-40);g.textAlign='right';g.fillStyle='rgba(255,255,255,.9)';g.font=F(500,24);g.fillText('erstellt mit Zargo',W-72,H-40);g.textAlign='left';g.shadowBlur=0;
  const blob=await new Promise(r=>c.toBlob(r,'image/png')),url=URL.createObjectURL(blob),name=`steckbrief-${v.name.replace(/[^\wäöüÄÖÜß-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')}.png`;
  sheet('Steckbrief',`<img src="${url}" alt="Steckbrief ${esc(v.name)}" style="width:100%;border-radius:16px;box-shadow:var(--sh);display:block;margin-bottom:14px">
   <div class="two"><button type="button" class="btn sec" id="sbSave">${ic('down')}Speichern</button><button type="button" class="btn" id="sbShare">${ic('share')}Teilen</button></div>
@@ -2216,7 +2216,7 @@ async function rbImg(Y){const j=jahr(Y),pj=jahr(Y-1);toast('Bild wird erstellt �
  g.fillStyle='#9CB86F';g.beginPath();g.moveTo(0,H-100);g.bezierCurveTo(300,H-140,700,H-80,W,H-125);g.lineTo(W,H);g.lineTo(0,H);g.fill();g.fillStyle='#7E9F57';g.beginPath();g.moveTo(0,H-62);g.bezierCurveTo(350,H-100,650,H-40,W,H-75);g.lineTo(W,H);g.lineTo(0,H);g.fill();
  const fc=['#F2B6C8','#FFFFFF','#F6D27A','#C9B6F2','#F29A6B'];for(let i=0;i<26;i++){const x=20+i*41+(i*37%23),yy=H-88-(i*53%26)+Math.sin(i)*5;g.fillStyle=fc[i%5];for(let k=0;k<5;k++){g.beginPath();g.arc(x+9*Math.cos(k*1.26),yy+9*Math.sin(k*1.26),6,0,7);g.fill()}g.fillStyle='#E5A12A';g.beginPath();g.arc(x,yy,5,0,7);g.fill()}
  try{const im=new Image();im.src='icon.svg';await im.decode();g.drawImage(im,72,70,96,96)}catch(e){}
- g.fillStyle='#1F1A14';g.font=F(700,40);g.fillText('Waben',190,132);const ww=g.measureText('Waben').width;g.fillStyle='#C9851A';g.fillText('Werk',190+ww,132);
+ g.fillStyle='#1F1A14';g.font=F(700,40);g.fillText('Zar',190,132);const ww=g.measureText('Zar').width;g.fillStyle='#C9851A';g.fillText('go',190+ww,132);
  g.fillStyle='#7A6A52';g.font=F(600,28);g.textAlign='right';g.fillText('JAHRESRÜCKBLICK',W-72,128);g.textAlign='left';
  g.fillStyle='#1C1917';g.font=F(800,84);g.fillText('Mein Imkerjahr',72,290);g.fillStyle='#C9851A';g.fillText(String(Y),72,384);
  // Honig
@@ -2231,7 +2231,7 @@ async function rbImg(Y){const j=jahr(Y),pj=jahr(Y-1);toast('Bild wird erstellt �
  if(j.w.n&&j.w.checked)T.push(['WINTERVERLUST',pct(j.w.q)]);else if(j.best?.v&&j.best.kg>0)T.push(['BESTES VOLK',n1(j.best.kg)+' kg']);else T.push(['NEUE VÖLKER',j.neu]);
  const tw=(W-144-24)/2,th=128;y0+=356;
  T.forEach(([l,val],i)=>{const x=72+(i%2)*(tw+24),yy=y0+Math.floor(i/2)*(th+18);g.fillStyle='rgba(255,255,255,.9)';rr(x,yy,tw,th,28);g.fill();g.fillStyle='#8C857C';g.font=F(700,22);g.fillText(l,x+30,yy+44);g.fillStyle='#1C1917';g.font=F(800,48);g.fillText(String(val),x+30,yy+102)});
- g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=6;g.fillStyle='#FFFFFF';g.font=F(600,28);g.fillText(S.cfg.name&&S.cfg.name!=='Demo Imker'?'Imkerei '+S.cfg.name:'',72,H-40);g.textAlign='right';g.fillStyle='rgba(255,255,255,.9)';g.font=F(500,24);g.fillText('erstellt mit WabenWerk',W-72,H-40);g.textAlign='left';g.shadowBlur=0;
+ g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=6;g.fillStyle='#FFFFFF';g.font=F(600,28);g.fillText(S.cfg.name&&S.cfg.name!=='Demo Imker'?'Imkerei '+S.cfg.name:'',72,H-40);g.textAlign='right';g.fillStyle='rgba(255,255,255,.9)';g.font=F(500,24);g.fillText('erstellt mit Zargo',W-72,H-40);g.textAlign='left';g.shadowBlur=0;
  const blob=await new Promise(r=>c.toBlob(r,'image/png')),url=URL.createObjectURL(blob),name=`imkerjahr-${Y}.png`;toast.off();
  sheet('Jahresrückblick',`<img src="${url}" alt="Mein Imkerjahr ${Y}" style="width:100%;border-radius:16px;box-shadow:var(--sh);display:block;margin-bottom:14px">
   <div class="two"><button type="button" class="btn sec" id="sbSave">${ic('down')}Speichern</button><button type="button" class="btn" id="sbShare">${ic('share')}Teilen</button></div>
@@ -2457,7 +2457,7 @@ function fotoView(eid,id){const e=S.log.find(x=>x.id===eid);if(!e?.fotos)return;
  sheet(`${TYP[e.typ].l} · ${fmt(e.datum)}`,`<p class="small" style="margin:0 4px 10px">${esc(e.voelker.map((i,k)=>volkName(i,e,k)).join(', '))}</p>${e.fotos.map(f=>`<img class="fview" data-foto="${f}" id="fv-${f}" alt="Foto">`).join('')}<div class="two"><button type="button" class="btn sec" id="fvShare">${ic('share')}Teilen</button><button type="button" class="btn sec" id="fvEdit">Eintrag öffnen</button></div>`,null);
  setTimeout(()=>$('#fv-'+id)?.scrollIntoView({block:'start'}),80);
  $('#fvEdit').onclick=()=>{$('#sheet').close();addForm(e.typ,e.voelker[0],e)};
- $('#fvShare').onclick=async()=>{const files=[];for(const f of e.fotos){const b=await fGet(f);if(b)files.push(new File([b],`wabenwerk-${e.datum}-${files.length+1}.jpg`,{type:'image/jpeg'}))}
+ $('#fvShare').onclick=async()=>{const files=[];for(const f of e.fotos){const b=await fGet(f);if(b)files.push(new File([b],`zargo-${e.datum}-${files.length+1}.jpg`,{type:'image/jpeg'}))}
   if(files.length&&navigator.canShare?.({files})){try{await navigator.share({files})}catch(x){}}else for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}};
 }
 const fotoIds=()=>new Set(S.log.flatMap(e=>e.fotos||[]));
@@ -2566,10 +2566,10 @@ function actGrid(id){const A=acts(),core=CORE.filter(t=>A.includes(t)),rest=A.fi
  const c=N<=4?4:N===7||N===8?4:3,pad=(c-N%c)%c;
  const tog=fold?`<button class="act more${op?' open wide':''}" data-act="axMore" data-id="${id}" aria-expanded="${op}"><span class="ti2">${ic('chevD')}</span>${op?'Weniger anzeigen':'Mehr'}</button>`:'';
  return `<div class="actions n${N}">${L.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${op?'':tog}${'<span class="act nil"></span>'.repeat(pad)}${op?tog:''}</div>`}
-/* ---------- Neu in WabenWerk ---------- */
-const NEWS=[['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt das Volk an und hört zu. Am Ende „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und sehen, was ein Glas dich kostet. Unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometer-Wert pro Los mit Ampel. Der Losbericht zeigt Ernten, Völker und Behandlungen – auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
+/* ---------- Neu in Zargo ---------- */
+const NEWS=[['WabenWerk heißt jetzt Zargo','Neuer Name, gleiche App. Deine Daten bleiben, wie sie sind.'],['Vertretungsblatt, Quittung, NFC','Vertretungsblatt unter Werkzeuge, Quittung beim Verkauf, NFC-Aufkleber im QR-Code-Blatt eines Volks.'],['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt das Volk an und hört zu. Am Ende „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und sehen, was ein Glas dich kostet. Unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometer-Wert pro Los mit Ampel. Der Losbericht zeigt Ernten, Völker und Behandlungen – auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
 function newsCard(){if(S.cfg.news===NEWSV||!S.voelker.length)return '';
- return `<div class="card news"><div class="nh"><span class="ti2" style="${tint('#C77A12')}">${ic('spark')}</span><b>Neu in WabenWerk</b></div><ul>${NEWS.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('')}</ul><button class="btn sec" style="width:100%" data-act="newsOk">Verstanden</button></div>`}
+ return `<div class="card news"><div class="nh"><span class="ti2" style="${tint('#C77A12')}">${ic('spark')}</span><b>Neu in Zargo</b></div><ul>${NEWS.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('')}</ul><button class="btn sec" style="width:100%" data-act="newsOk">Verstanden</button></div>`}
 /* ---------- Erste Schritte ---------- */
 function stepsCard(){if(S.cfg.introDone||!S.voelker.length||S.log.length>30)return '';
  const v0=aktiv()[0],st=allStands()[0];
@@ -2654,7 +2654,7 @@ function render(){
   $('#cfgBL').onchange=e=>{const k=e.target.value,B=TSKBL[k];S.cfg.tskBL=k;if(B&&!B.off){S.cfg.tskStichtag=B.st;S.cfg.tskFrist=B.fr}save();const y=scrollY;render();scrollTo(0,y);toast(B?.off?'Keine Meldung für Bienen nötig – Erinnerung aus':B?'Termine übernommen':'Bitte Stichtag und Frist eintragen','info')};
   $('#bkSeg').onchange=e=>{S.cfg.backupDays=+e.target.value;save()};
   $('#remSeg').onchange=e=>setRemind(e.target.value);remInfo();
-  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(!cleanBackup(d)){alert('Diese Sicherung enthält ungültige Daten und wurde nicht geladen. Sie stammt vermutlich nicht aus WabenWerk oder ist beschädigt.');ev.target.value='';return}if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){toast('Sicherung wird geladen …','busy');const b=blank(),fo=d.fotos||{};delete d.fotos;for(const [id,u] of Object.entries(fo).filter(([id,u])=>SAFEID.test(id)&&/^data:image\/(jpeg|png|webp);base64,/.test(String(u))))fetch(u).then(r=>r.blob()).then(bl=>fPut(id,bl)).then(()=>{FDB.cache.delete(id);document.querySelectorAll(`img[data-foto="${id}"]`).forEach(im=>{im.removeAttribute('src');im.classList.remove('miss')});fillFotos()}).catch(()=>{});S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],kunden:d.kunden||{},ausgaben:d.ausgaben||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Das ist keine WabenWerk-Sicherung. Bitte die .json-Datei wählen, die beim Sichern entstanden ist.')}};
+  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(!cleanBackup(d)){alert('Diese Sicherung enthält ungültige Daten und wurde nicht geladen. Sie stammt vermutlich nicht aus Zargo bzw. WabenWerk oder ist beschädigt.');ev.target.value='';return}if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){toast('Sicherung wird geladen …','busy');const b=blank(),fo=d.fotos||{};delete d.fotos;for(const [id,u] of Object.entries(fo).filter(([id,u])=>SAFEID.test(id)&&/^data:image\/(jpeg|png|webp);base64,/.test(String(u))))fetch(u).then(r=>r.blob()).then(bl=>fPut(id,bl)).then(()=>{FDB.cache.delete(id);document.querySelectorAll(`img[data-foto="${id}"]`).forEach(im=>{im.removeAttribute('src');im.classList.remove('miss')});fillFotos()}).catch(()=>{});S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],kunden:d.kunden||{},ausgaben:d.ausgaben||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Das ist keine Zargo-Sicherung. Bitte die .json-Datei wählen, die beim Sichern entstanden ist.')}};
  }
 }
 function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}

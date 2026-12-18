@@ -1,10 +1,10 @@
-# WabenWerk – Designsprache
+# Zargo – Designsprache
 
-Diese Datei legt fest, wie WabenWerk aussieht, sich bewegt und spricht. Jede neue Ansicht richtet sich danach.
+Diese Datei legt fest, wie Zargo aussieht, sich bewegt und spricht. Jede neue Ansicht richtet sich danach.
 
 ## Genre: ruhig, mit Daten-Kern
 
-WabenWerk ist ein Werkzeug. Man öffnet es am Bienenstand, oft mit Handschuhen, und will schnell etwas erledigen.
+Zargo ist ein Werkzeug. Man öffnet es am Bienenstand, oft mit Handschuhen, und will schnell etwas erledigen.
 Deshalb gilt: **ruhige Oberfläche, eine Akzentfarbe, die Schrift trägt die Gestaltung.**
 Wo Zahlen auftauchen (Varroa, Gewicht, Honig), gelten die Regeln des Daten-Genres: eine Hauptzahl, Farbe mit Bedeutung, und immer ein Satz, der sagt, was die Zahl bedeutet.
 
@@ -58,7 +58,7 @@ Die Farben der Eintragsarten (Durchsicht, Varroa, Behandlung …) sind Kategorie
 
 | Statt | Besser |
 |---|---|
-| Keine gültige Sicherungsdatei. | Das ist keine WabenWerk-Sicherung. Bitte die .json-Datei wählen, die beim Sichern entstanden ist. |
+| Keine gültige Sicherungsdatei. | Das ist keine Zargo-Sicherung. Bitte die .json-Datei wählen, die beim Sichern entstanden ist. |
 | Termin überfällig | seit 3 Tagen fällig |
 | Varroa: behandeln | Zu viele Milben. Eine Behandlung planen. |
 | 2 Warnungen | Bei 2 Völkern lohnt ein Blick. |
