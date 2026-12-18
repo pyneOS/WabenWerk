@@ -51,6 +51,7 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 
 - Zeichen: Beute aus drei Zargen mit Walnuss-Deckel (Markenpaket v2, Logo-System in `zargo-brand/README.md`).
 - Kopfzeile: `zargo-logo-light.svg` bzw. `-dark.svg` (quer, ohne Biene), umgeschaltet über `data-theme`, mindestens 96 px breit. Unter 48 px keine Biene.
+- Schriftzug steht mittig neben der Beute (Mitte der Versalhöhe = Mitte der Beute), nicht auf der Unterkante. So in allen queren Logo-Dateien, im Startbild und auf der Infoseite.
 - Druck (Bestandsbuch, Losbericht): immer `logo/svg/zargo-logo-einfarbig-schwarz.svg`, mindestens 20 mm breit.
 - App-Icon: 3D-Beute auf Propolis; Favicon: flache Beute (`icons/`).
 - Symbole im Lucide-Stil, 2 px Linie. Keine Emojis als Icons.
