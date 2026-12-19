@@ -2,52 +2,76 @@
 
 # Zargo – die digitale Stockkarte für Imker
 
-*Früher WabenWerk.*
+*Ehemals WabenWerk.*
 
-Offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbs-Imker. Kein Konto, keine Cloud: alle Daten bleiben auf dem eigenen Gerät.
+Zargo ist eine offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbsimker. Sie benötigt kein Benutzerkonto und keinen Server: Alle Daten werden ausschließlich auf dem eigenen Gerät gespeichert.
 
-**Vorstellung:** https://pyneos.github.io/WabenWerk/info/
+**Projektvorstellung:** https://pyneos.github.io/WabenWerk/info/
 
 ## Funktionen
-- **Völker & Bienenstände** – mit Königinnen-Jahrgang und internationalem Farbcode
-- **Stockkarte** – Durchsicht, Varroa-Kontrolle, Behandlung, Fütterung, Ernte, Notizen
-- **Varroa-Ampel & Verlauf** – Gemüllwindel, Auswaschung oder Puderzucker, mit monatlichen Richtwerten
-- **Bestandsbuch über Tierarzneimittel** (Art. 108 VO (EU) 2019/6) – automatisch geführt, Druck/PDF und CSV-Export
-- **Hinweise** – Schwarmstimmung, weisellos?, Futter knapp, Durchsicht fällig
+
+### Völker und Durchsicht
+- **Völker und Bienenstände** mit Königinnen-Jahrgang nach internationalem Farbcode
+- **Stockkarte** für Durchsicht, Varroa-Kontrolle, Behandlung, Fütterung, Ernte und Notizen
+- **Schnell-Durchsicht** mit großen Schaltflächen; die Werte der letzten Durchsicht werden übernommen
+- **Stand-Durchsicht** aller Völker eines Standes nacheinander, mit Fortschrittsanzeige und Zusammenfassung
+- **Freihändige Durchsicht**: Die App sagt jedes Volk an, Befehle wie „speichern“ oder „überspringen“ erfolgen per Sprache
+- **Spracheingabe**: Angaben zu Königin, Stiften, Weiselzellen, Waben, Sanftmut und Futter werden aus dem Diktat übernommen
+- **Fotos** zu Durchsicht, Varroa-Kontrolle und Notiz, lokal gespeichert und Teil der Sicherung
+- **Hinweise** bei Schwarmstimmung, möglicher Weisellosigkeit, knappem Futter oder fälliger Durchsicht
+
+### Varroa und Bestandsbuch
+- **Varroa-Ampel und Verlauf** für Gemüllwindel, Auswaschung oder Puderzucker, mit monatlichen Richtwerten
+- **Bestandsbuch über Tierarzneimittel** nach Art. 108 VO (EU) 2019/6, automatisch geführt; Ausdruck mit Unterschriftsfeldern, PDF und CSV-Export
+- **Wartezeiten**: Warnung, wenn während einer Wartezeit eine Ernte eingetragen wird
+
+### Planung und Saison
+- **Termine** für Schwarmkontrolle, Varroa-Kontrolle, Behandlungsende und Wartezeit; Export als ICS-Datei mit Erinnerung
 - **Saisontipp** für jeden Monat
-- **Termine & Kalender** – Schwarmkontrolle, Varroa-Kontrolle, Behandlungsende, Wartezeit; Export als .ics mit Erinnerung
-- **Durchsicht diktieren** – Spracheingabe füllt Königin, Stifte, Weiselzellen, Waben, Sanftmut und Futter automatisch aus
-- **Wetter am Bienenstand** (Open-Meteo) – Durchsicht-, Flug- und Behandlungswetter
-- **QR-Etiketten & Scanner** – Code an die Beute, scannen öffnet die Stockkarte
-- **Jahresübersicht** pro Volk und **Völker-Vergleich** mit Nachzucht-Empfehlung
-- **Bienenstände & Karte** (OpenStreetMap) mit Trachten und **Wanderung**
-- **Bestandsbuch als PDF** mit Unterschriftsfeldern
-- **Sicherung** über das Teilen-Menü (z. B. iCloud Drive) mit Erinnerung
-- **Tierseuchenkasse** – Erinnerung an die jährliche Meldung und fertiger Meldetext
-- **Schnell-Durchsicht** – große Tasten, mit den Werten der letzten Durchsicht vorausgefüllt
-- **Stand-Durchsicht am Stück** – alle Völker eines Stands nacheinander, mit Fortschritt und Zusammenfassung
-- **Ableger & Schwärme** – legen neue Völker an, mit Stammbaum (Herkunft & Nachkommen)
-- **Königinnenzucht** – Zuchtkalender für Umlarven, Nachschaffung, Weiselzelle oder zugesetzte Königin mit Erinnerungen
-- **Honig-Lose & Etiketten** – Abfüllung aus Ernten mit Losnummer und MHD, Etiketten mit Pflichtangaben (10 pro A4, Druck/PDF)
-- **Vorbestellungen** – reservierte Gläser mit Abholtermin, beim Abholen direkt ins Verkaufsbuch
-- **Material-Lager** – Zargen, Rähmchen, Mittelwände, Gläser … mit Mindestmenge und Warnung, Gläser/Deckel werden beim Abfüllen abgebucht
-- **Volk-Steckbrief** – schöne Karte als Bild zum Teilen
-- **Verkaufsbuch** – Verkäufe mit Lagerbestand, Umsatz pro Jahr und CSV-Export
-- **Beuten & Waben** – Beuten und Zargen im Einsatz, Wabenlager (Mittelwände, Leer-, Futter-, Altwaben, Wachs) mit automatischer Buchung, Wabenerneuerung pro Volk, Wachsmotten-Erinnerung
-- **Stockwaage** – Gewichtskurve pro Volk mit Ernte- und Fütterungsmarken, manueller Eintrag und CSV-Import
-- **Tracht-Erkennung** – erkennt aus der Gewichtskurve Tracht (mit Hinweis „Honigraum geben?“) und Trachtlücken
-- **Einfütterungs-Rechner** – Futtervorrat aus Gewicht und Leergewicht, fehlende Futtermenge, Übersicht aller Völker
-- **Fotos zur Durchsicht** – Fotos an Durchsicht, Varroa-Kontrolle und Notiz, lokal gespeichert und in der Sicherung enthalten
-- **Trachtkalender** – was blüht wann am Stand, angepasst an Breitengrad und Höhe; lernt aus deinen Beobachtungen
-- **Mein Imkerstil** – Funktionen, Durchsicht-Felder (z. B. Weiselzellen, Gewicht, Pollen), Varroa-Methoden, eigene Behandlungsmittel, Futterarten und Honigsorten ein- und ausblenden
-- Hell-/Dunkelmodus
+- **Wetter am Bienenstand** (Open-Meteo) mit Bewertung für Durchsicht, Flug und Behandlung
+- **Trachtkalender** mit Blühzeiten, angepasst an Breitengrad und Höhe des Standes und an eigene Beobachtungen
+- **Bienenstände auf der Karte** (OpenStreetMap) mit Trachten und **Wanderung** zwischen Ständen
+- **Tierseuchenkasse**: Erinnerung an die jährliche Meldung mit vorbereitetem Meldetext
+- **Auswinterung**: Zustand je Volk, Verlustursachen und Winterverlustquote im Vergleich zum Vorjahr
+
+### Zucht und Völkerführung
+- **Ableger und Schwärme** als neue Völker, mit Stammbaum (Herkunft und Nachkommen)
+- **Königinnenzucht** mit Zuchtkalender für Umlarven, Nachschaffung, Weiselzelle oder zugesetzte Königin
+- **Völkervergleich** nach Ertrag, Sanftmut, Varroa und Schwarmneigung als Grundlage für die Auslese
+- **Jahresübersicht** je Volk
+
+### Stockwaage und Einfütterung
+- **Gewichtskurve** je Volk mit Markierungen für Ernte und Fütterung; manuelle Eingabe oder CSV-Import
+- **Tracht-Erkennung** aus dem Gewichtsverlauf, mit Hinweis auf den Honigraum und auf Trachtlücken
+- **Einfütterungs-Rechner**: Futtervorrat aus Gewicht und Leergewicht, fehlende Futtermenge, Übersicht aller Völker
+
+### Honig und Verkauf
+- **Lose und Etiketten**: Abfüllung aus Ernten mit Losnummer und Mindesthaltbarkeitsdatum; Etiketten mit Prüfung der Pflichtangaben nach der Honigverordnung (10 je A4-Seite)
+- **Wassergehalt** je Los mit Ampelbewertung und **Losbericht** zur Rückverfolgung
+- **Verkaufsbuch** mit Lagerbestand, Jahresumsatz und CSV-Export
+- **Vorbestellungen** mit Abholtermin; beim Abholen direkte Übernahme ins Verkaufsbuch
+- **Kunden und Stammkunden** mit vorbereiteter Abholnachricht per WhatsApp oder SMS
+- **Quittung** mit fortlaufender Nummer, wahlweise mit Hinweis nach § 19 UStG
+- **Kosten und Gewinn**: Ausgaben, Kosten pro Glas und Jahresüberschuss, CSV-Export
+
+### Material und Werkzeuge
+- **Material-Lager** mit Mindestmengen und Warnung; Gläser und Deckel werden beim Abfüllen abgebucht
+- **Beuten und Waben**: Beuten und Zargen im Einsatz, Wabenlager mit automatischer Buchung, Wabenerneuerung je Volk, Erinnerung zur Wachsmotten-Kontrolle
+- **QR-Etiketten und Scanner** sowie **NFC-Aufkleber**: Beim Scannen öffnet sich direkt die Stockkarte des Volks
+- **Vertretungsblatt** für Urlaub oder Krankheit, zum Ausdrucken oder Versenden
+- **Jahresrückblick** und **Volk-Steckbrief** als teilbares Bild, ohne Standortangaben
+- **Sicherung** als Datei über das Teilen-Menü (z. B. iCloud Drive), mit Erinnerung
+
+### Anpassung
+- **Mein Imkerstil**: Funktionen, Durchsichtsfelder, Varroa-Methoden, eigene Behandlungsmittel, Futterarten und Honigsorten lassen sich ein- und ausblenden
+- Hell- und Dunkelmodus
 
 ## Status
-Prototyp. Varroa-Richtwerte dienen nur der Orientierung – regionale Empfehlungen der Bieneninstitute haben Vorrang.
+Prototyp in Entwicklung. Die Varroa-Richtwerte dienen nur der Orientierung; regionale Empfehlungen der Bieneninstitute haben Vorrang. Die App ersetzt keine Prüfung durch Veterinäramt, Bienengesundheitsdienst oder Lebensmittelüberwachung.
 
 ## Credits
-- Button „Durchsicht starten“ (Form) adaptiert von [Uiverse.io](https://uiverse.io) (satyamchaudharydev), MIT-Lizenz.
-- Icons: [Lucide](https://lucide.dev) (ISC-Lizenz), Bienenbeute, Honigglas und Wabe eigene Zeichnungen im selben Stil.
-- Bibliotheken in `vendor/`: qrcode-generator (MIT), jsQR (Apache-2.0), Leaflet (BSD-2-Clause) – siehe `vendor/README.txt`.
+- Schaltfläche „Durchsicht starten“ (Form) adaptiert von [Uiverse.io](https://uiverse.io) (satyamchaudharydev), MIT-Lizenz.
+- Icons: [Lucide](https://lucide.dev) (ISC-Lizenz); Bienenbeute, Honigglas und Wabe als eigene Zeichnungen im selben Stil.
+- Bibliotheken in `vendor/`: qrcode-generator (MIT), jsQR (Apache-2.0), Leaflet (BSD-2-Clause), siehe `vendor/README.txt`.
 - Schriften: Sora und Inter (SIL Open Font License), lokal in `zargo-brand/fonts/`.
-- Wetter: [Open-Meteo](https://open-meteo.com) (CC BY 4.0), Karten: © OpenStreetMap-Mitwirkende.
+- Wetter: [Open-Meteo](https://open-meteo.com) (CC BY 4.0); Karten: © OpenStreetMap-Mitwirkende.
