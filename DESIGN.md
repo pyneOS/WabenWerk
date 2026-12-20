@@ -65,7 +65,9 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 - **Hauptaktion (cta):** heller Honig-Balken mit Honigrand, Symbol im kräftigen Honigkreis, Pfeil rechts. Einer pro Bildschirm. Keine Verläufe.
 - **Lagesatz (coach):** ein Satz über dem Volk mit Farbe nach Zustand: Was ist los, was ist zu tun.
 - **Bottom-Sheet:** für jede Eingabe; nach unten wegwischbar.
-- **Toast:** kurze Bestätigung mit Symbol (Häkchen, Papierkorb, Warnung).
+- **Toast:** kurze Bestätigung mit Symbol (Häkchen, Papierkorb, Warnung). Jede Änderung bekommt einen, auch kleine Löschungen.
+- **Rückgängig statt Nachfrage:** Löschen, Auflösen, Abschließen und Zurücksetzen passieren sofort, der Toast bietet sechs Sekunden lang „Rückgängig“. Fotos werden erst danach endgültig gelöscht. Eine Rückfrage vorher gibt es nur noch, wenn etwas ersetzt wird (Sicherung laden, alles löschen) oder eine Regel verletzt wird (Wartezeit, Wassergehalt).
+- **Hinweisfenster:** Hinweise erscheinen im App-Fenster mit Warnsymbol und „OK“, nie als Browser-Meldung.
 - **Zargo Pro:** Eine gesperrte Pro-Funktion öffnet ein Sheet, das sagt, was fehlt, was immer kostenlos bleibt und wie man freischaltet. Gespeicherte Daten werden nie gesperrt, Sicherung und Export bleiben immer frei. Fehler beim Schlüssel sagen konkret, was zu tun ist (unvollständig kopiert, abgelaufen …).
 
 ## Momente, die nicht vergessen werden dürfen
@@ -74,6 +76,8 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 - **Fehler:** Erklären, was passiert ist und was hilft. Nicht „Fehler“, sondern „Gerade kein Wetter, vermutlich kein Netz. Es kommt von selbst wieder.“
 - **Erfolg:** Kurz bestätigen (Häkchen, Vibration). Die Ernte bekommt die große Bühne.
 - **Warten:** Immer zeigen, was gerade passiert („Fotos werden eingepackt … 3 von 12“).
+- **Speicher voll:** Feste Leiste oben mit „Jetzt sichern“, bis wieder gespeichert werden kann.
+- **Kein Netz:** Kurz sagen, dass alles weiterläuft und nur Wetter und Karte warten.
 
 ## Stimme
 
