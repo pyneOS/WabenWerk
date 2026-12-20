@@ -497,8 +497,10 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 .win{text-align:center;padding:6px 8px 4px}
 .wjar{position:relative;width:176px;aspect-ratio:400/387;margin:0 auto 2px;transform:translateX(7%)}
 .wjar img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.wjar .wfull{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Crect y='100' width='100' height='100'/%3E%3Cellipse cx='47' cy='100' rx='31' ry='4.6'/%3E%3C/svg%3E") 0 100%/100% 200% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Crect y='100' width='100' height='100'/%3E%3Cellipse cx='47' cy='100' rx='31' ry='4.6'/%3E%3C/svg%3E") 0 100%/100% 200% no-repeat;animation:jarfill 3.4s cubic-bezier(.42,0,.25,1) .25s both}
-@keyframes jarfill{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
+.wjar .wfull{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 387' preserveAspectRatio='none'%3E%3Cpath d='M100 62L270 62C292 64 301 78 301 100L301 296C301 319 262 333 183 333C104 333 65 319 65 296L65 100C65 78 76 64 100 62Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Crect y='100' width='100' height='100'/%3E%3Cellipse cx='47' cy='100' rx='31' ry='4.6'/%3E%3C/svg%3E") 0 100%/100% 200% no-repeat;-webkit-mask-composite:source-in;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 387' preserveAspectRatio='none'%3E%3Cpath d='M100 62L270 62C292 64 301 78 301 100L301 296C301 319 262 333 183 333C104 333 65 319 65 296L65 100C65 78 76 64 100 62Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Crect y='100' width='100' height='100'/%3E%3Cellipse cx='47' cy='100' rx='31' ry='4.6'/%3E%3C/svg%3E") 0 100%/100% 200% no-repeat;mask-composite:intersect;animation:jarfill 3.4s cubic-bezier(.42,0,.25,1) .25s both}
+.wjar .wshad{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 387' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0H400V387H0ZM100 62L270 62C292 64 301 78 301 100L301 296C301 319 262 333 183 333C104 333 65 319 65 296L65 100C65 78 76 64 100 62Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 387' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0H400V387H0ZM100 62L270 62C292 64 301 78 301 100L301 296C301 319 262 333 183 333C104 333 65 319 65 296L65 100C65 78 76 64 100 62Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;animation:jarshad 3.4s cubic-bezier(.42,0,.25,1) .25s both}
+@keyframes jarshad{from{opacity:0}}
+@keyframes jarfill{from{-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0}to{-webkit-mask-position:0 0,0 100%;mask-position:0 0,0 100%}}
 .hhead{position:relative;padding-right:96px}
 .hjar{position:absolute;right:-6px;top:-10px;width:96px;height:auto}
 .empty .ejar{width:120px;height:auto;margin:-6px auto 4px;display:block;transform:translateX(7%)}
@@ -507,7 +509,7 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 .win p{margin:0 0 4px;color:var(--ink2)}
 .win .wd{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:99px;font-size:14px;font-weight:600;background:var(--okl);color:var(--ok)}
 .win .wd.dn{background:var(--bg);color:var(--mute)}
-@media (prefers-reduced-motion:reduce){.wjar .wfull{animation:none}}
+@media (prefers-reduced-motion:reduce){.wjar .wfull,.wjar .wshad{animation:none}}
 /* Durchsicht: mehr erfassen */
 .qmore{background:var(--card);border-radius:14px;box-shadow:var(--sh);margin-bottom:12px}
 .qmore>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;font-weight:600}
@@ -2639,7 +2641,7 @@ function ernteWin(e){const y=+e.datum.slice(0,4),E=S.log.filter(x=>x.typ==='ernt
  const tot=sum(y),prev=sum(y-1),nV=new Set(E.filter(x=>x.datum.startsWith(String(y))).flatMap(x=>x.voelker)).size,lv=Math.min(.9,.3+.6*(prev?Math.min(1,tot/Math.max(tot,prev)):1));
  const diff=prev?(tot>=prev?`<span class="wd">${tot>prev?Math.round((tot/prev-1)*100)+' % mehr als '+(y-1):'genauso viel wie '+(y-1)}</span>`:`<span class="wd dn">${n1(prev-tot)} kg weniger als ${y-1}</span>`):'';
  HAP([15,70,25]);
- sheet('Ernte eingetragen',`<div class="win"><div class="wjar" aria-hidden="true"><img src="img/honigglas-leer.webp" alt="" width="400" height="387"><img class="wfull" src="img/honigglas-${lv>=.75?'voll':'halbvoll'}.webp" alt="" width="400" height="387"></div>
+ sheet('Ernte eingetragen',`<div class="win"><div class="wjar" aria-hidden="true"><img src="img/honigglas-leer.webp" alt="" width="400" height="387"><img class="wshad" src="img/honigglas-${lv>=.75?'voll':'halbvoll'}.webp" alt="" width="400" height="387"><img class="wfull" src="img/honigglas-${lv>=.75?'voll':'halbvoll'}.webp" alt="" width="400" height="387"></div>
   <div class="wk"><span id="wkN">0</span><small>kg</small></div><p>Dein Honigjahr ${y}: <b><span id="wkT">${n1(tot)}</span> kg</b> aus ${nV} ${nV===1?'Volk':'Völkern'}.</p>${diff}</div>
   ${PM('honig')?`<button type="button" class="btn" style="width:100%;margin-top:16px" data-act="los">${ic('jar')}Jetzt abfüllen</button>`:''}`,null);
  $('#sf').querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>$('#sheet').close()));
