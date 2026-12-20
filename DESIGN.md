@@ -66,6 +66,7 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 - **Lagesatz (coach):** ein Satz über dem Volk mit Farbe nach Zustand: Was ist los, was ist zu tun.
 - **Bottom-Sheet:** für jede Eingabe; nach unten wegwischbar.
 - **Toast:** kurze Bestätigung mit Symbol (Häkchen, Papierkorb, Warnung).
+- **Zargo Pro:** Eine gesperrte Pro-Funktion öffnet ein Sheet, das sagt, was fehlt, was immer kostenlos bleibt und wie man freischaltet. Gespeicherte Daten werden nie gesperrt, Sicherung und Export bleiben immer frei. Fehler beim Schlüssel sagen konkret, was zu tun ist (unvollständig kopiert, abgelaufen …).
 
 ## Momente, die nicht vergessen werden dürfen
 

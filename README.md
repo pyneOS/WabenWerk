@@ -66,6 +66,11 @@ Zargo ist eine offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbsimker. 
 - **Mein Imkerstil**: Funktionen, Durchsichtsfelder, Varroa-Methoden, eigene Behandlungsmittel, Futterarten und Honigsorten lassen sich ein- und ausblenden
 - Hell- und Dunkelmodus
 
+## Zargo Pro
+Grundfunktionen sind kostenlos: Stockkarte, Durchsichten, Behandlungen, Bestandsbuch mit Druck, Termine, Wetter, Sicherung und Export. Pro schaltet weitere Funktionen frei, etwa mehr als drei aktive Völker, Honig-Etiketten, Kundenkartei und teilbare Bilder.
+
+Die Freischaltung läuft über einen Lizenzschlüssel, den die App offline per digitaler Signatur prüft. Es gibt weder Konto noch Server, und gespeicherte Daten werden nie gesperrt. Während der Testphase sind alle Funktionen frei (`LIZ.pflicht` in `index.html`).
+
 ## Status
 Prototyp in Entwicklung. Die Varroa-Richtwerte dienen nur der Orientierung; regionale Empfehlungen der Bieneninstitute haben Vorrang. Die App ersetzt keine Prüfung durch Veterinäramt, Bienengesundheitsdienst oder Lebensmittelüberwachung.
 

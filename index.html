@@ -765,6 +765,7 @@ const IC={
  flower:'<circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5V9"/><path d="M7.5 12H9"/><path d="M16.5 12H15"/><path d="M12 16.5V15"/><path d="m8 8 1.88 1.88"/><path d="M14.12 9.88 16 8"/><path d="m8 16 1.88-1.88"/><path d="M14.12 14.12 16 16"/>',
  hive:'<path d="M3.5 9 6 4h12l2.5 5z"/><rect x="4" y="9" width="16" height="11.5" rx="1.5"/><path d="M4 14.5h16"/><path d="M10 20.5v-1.5a2 2 0 0 1 4 0v1.5"/>',
  jar:'<rect x="7" y="2.5" width="10" height="3.5" rx="1"/><path d="M6 9a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="m12 11 2.2 1.25v2.5L12 16l-2.2-1.25v-2.5z"/>',
+ key:'<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',
  comb:'<path d="m7.5 3 3 1.75v3.5L7.5 10l-3-1.75v-3.5z"/><path d="m16.5 3 3 1.75v3.5L16.5 10l-3-1.75v-3.5z"/><path d="m12 11 3 1.75v3.5L12 18l-3-1.75v-3.5z"/>'
 };
 const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
@@ -1006,8 +1007,76 @@ function viewMehr(){
  <div class="fld"><label class="l">An Sicherung erinnern</label>${seg('bkd',[[0,'Nie'],[7,'Wöchentlich'],[30,'Monatlich'],[90,'Vierteljährlich']],S.cfg.backupDays).replace('class="seg"','class="seg" id="bkSeg"')}</div>
  <p class="hint">Alle Daten bleiben auf diesem Gerät, ein Konto ist nicht nötig. Um die Sicherung in der Cloud abzulegen, auf dem iPhone im Teilen-Menü „In Dateien sichern“ und dann iCloud Drive wählen.</p>
  <h2>Daten</h2><div class="group">${L('demo','spark','#C77A12','Beispieldaten laden')}${L('wipe','trash','#B83A2B','Alle Daten löschen','red')}</div>
+ ${proBox()}
  <h2>Info</h2><div class="card small" style="line-height:1.55"><b style="color:var(--ink)">Zargo</b> · Prototyp ${new Date().getFullYear()} · <a href="info/" style="color:var(--honeyd)">Über die App</a><br>Varroa-Ampel nach Richtwerten für den natürlichen Milbenfall (Mai 3, Juni–August 10, September 5 Milben/Tag; Befall ab 3 % bei Auswaschung). Regionale Empfehlungen der Bieneninstitute haben Vorrang.<br>Königinnen-Farben nach internationalem Farbcode (1/6 weiß, 2/7 gelb, 3/8 rot, 4/9 grün, 5/0 blau).</div>
  <input type="file" id="imp" accept="application/json,.json" hidden>`;
+}
+
+/* ---------- Zargo Pro: Lizenzschlüssel, offline geprüft (ECDSA P-256) ---------- */
+const LIZ={
+ pflicht:false, // true: Pro-Funktionen nur mit Lizenz. false: Testphase, alles frei
+ frei:3,        // aktive Völker ohne Lizenz
+ mail:'',       // Adresse für Lizenzanfragen, z. B. 'lizenz@zargo-app.de'
+ keys:[{x:'0_Mgu5enWTfDgR4UOGEMdapar0Tt15e1r6uYXlm-DQk',y:'75BCOopdVXuJyMDZJVu1_XqpBu3NEb8ROkpFmOIYh5o'}], // öffentliche Schlüssel; der private bleibt beim Herausgeber
+ ok:null,alt:null
+};
+const PRO_FKT=[`Mehr als ${LIZ.frei} aktive Völker`,'Honig-Etiketten und Losberichte','QR-Etiketten für die Völker','Kundenkartei','Jahresrückblick und Steckbrief als Bild','CSV-Export für Verkauf und Kosten'];
+const LIZ_ERR={
+ leer:'Bitte den Schlüssel aus der Mail einfügen.',
+ fremd:'Das ist kein Zargo-Schlüssel. Er beginnt mit „ZARGO-“ und steht in der Mail zu deiner Lizenz.',
+ kurz:'Der Schlüssel ist unvollständig. Bitte ihn noch einmal ganz aus der Mail kopieren, von „ZARGO-“ bis zum Ende.',
+ falsch:'Dieser Schlüssel ist nicht gültig. Bitte prüfen, ob er vollständig kopiert wurde. Hilft das nicht, kurz per Mail melden.',
+ alt:d=>`Diese Lizenz ist am ${lizD(d.x)} abgelaufen. Deine Daten bleiben vollständig erhalten.`,
+ krypto:'Dieser Browser kann den Schlüssel nicht prüfen. Bitte Zargo in einem aktuellen Browser öffnen.'
+};
+const lizD=d=>new Date(d+'T12:00').toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+function lizParse(raw){
+ const s=String(raw||'').replace(/\s+/g,'');if(!s)return {e:'leer'};
+ const m=s.match(/ZARGO-[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{86}/);if(!m)return {e:/ZARGO-/i.test(s)?'kurz':'fremd'};
+ const [p,g]=m[0].slice(6).split('.');
+ try{const d=JSON.parse(new TextDecoder().decode(b64u(p)));if(!d||typeof d.n!=='string'||!d.n)throw 0;return {s:m[0],p,g,d}}catch(e){return {e:'kurz'}}
+}
+async function lizCheck(raw){
+ const r=lizParse(raw);if(r.e)return r;
+ if(!window.crypto?.subtle)return {e:'krypto'};
+ let sig;try{sig=b64u(r.g)}catch(e){return {e:'kurz'}}if(sig.length!==64)return {e:'kurz'};
+ for(const k of LIZ.keys){try{
+  const key=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:k.x,y:k.y,ext:true},{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,sig,new TextEncoder().encode(r.p)))return r.d.x&&r.d.x<today()?{e:'alt',d:r.d}:{s:r.s,d:r.d}}catch(e){}}
+ return {e:'falsch'};
+}
+async function lizInit(){LIZ.ok=LIZ.alt=null;if(!S.cfg.lic)return;const r=await lizCheck(S.cfg.lic);if(!r.e)LIZ.ok=r.d;else if(r.e==='alt')LIZ.alt=r.d}
+const pro=what=>{if(!LIZ.pflicht||LIZ.ok)return true;proSheet(what);return false};
+const proWrap=(f,what)=>function(...a){return pro(what)?f.apply(this,a):undefined};
+function proBox(){
+ const o=LIZ.ok,t=o?`Lizenziert für ${esc(o.n)}<small class="small" style="display:block">${o.t==='v'?'Vereinslizenz':'Einzellizenz'}${o.i?' · Nr. '+esc(o.i):''}${o.x?' · gültig bis '+lizD(o.x):''}</small>`
+  :LIZ.alt?`Lizenz abgelaufen<small class="small" style="display:block">am ${lizD(LIZ.alt.x)} · Daten bleiben erhalten</small>`
+  :LIZ.pflicht?`Ohne Lizenz<small class="small" style="display:block">Grundfunktionen frei, Pro-Funktionen mit Schlüssel</small>`:`Testphase<small class="small" style="display:block">Alle Funktionen sind freigeschaltet</small>`;
+ return `<h2>Zargo Pro</h2><div class="group"><div class="lrow" data-act="pro"><span class="ti2" style="${o?tint('#2F7A4B'):NTINT}">${ic(o?'check':'key')}</span><span class="t">${t}</span>${ic('chevR','chev')}</div></div>`;
+}
+function proSheet(what){
+ const o=LIZ.ok,mail=LIZ.mail&&`mailto:${LIZ.mail}?subject=${encodeURIComponent('Zargo Pro: Lizenzanfrage')}&body=${encodeURIComponent('Name für die Lizenz:\nPrivat oder Verein:\nRechnungsanschrift:\n')}`;
+ sheet('Zargo Pro',`
+ ${what?`<div class="coach info">${ic('key')}<span>${esc(what)} Mit einem Lizenzschlüssel schaltest du Pro frei.</span></div>`:''}
+ ${o?`<div class="coach">${ic('check')}<span>Freigeschaltet für <b>${esc(o.n)}</b>${o.t==='v'?' (Vereinslizenz)':''}.${o.x?' Gültig bis '+lizD(o.x)+'.':''}</span></div>`
+  :LIZ.alt?`<div class="coach warn">${ic('alert')}<span>${LIZ_ERR.alt(LIZ.alt)} Mit einem neuen Schlüssel geht es weiter.</span></div>`
+  :LIZ.pflicht?'':`<div class="coach info">${ic('info')}<span>Während der Testphase sind alle Funktionen frei. Einen Schlüssel kannst du trotzdem schon eingeben.</span></div>`}
+ <h2>In Pro enthalten</h2><div class="card small" style="line-height:1.65">${PRO_FKT.map(t=>'· '+t).join('<br>')}</div>
+ <p class="hint">Immer kostenlos: Stockkarte, Durchsichten, Behandlungen, Bestandsbuch mit Druck, Termine, Wetter sowie Sicherung und Export. Deine Daten werden nie gesperrt.</p>
+ ${o?`<button type="button" class="btn sec wide" id="lizDel">Lizenz von diesem Gerät entfernen</button>`:`
+ <div class="fld"><label class="l" for="lizIn">Lizenzschlüssel</label><textarea id="lizIn" rows="3" placeholder="ZARGO-…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all"></textarea>
+  <p class="hint" id="lizMsg" role="status" style="margin:6px 0 0" hidden></p></div>
+ <button type="button" class="btn wide" id="lizOk">${ic('key')}Freischalten</button>
+ ${mail?`<a class="btn sec wide" style="margin-top:8px" href="${mail}">${ic('msg')}Lizenz anfragen</a>`:''}
+ <p class="hint" style="margin-top:12px">Den Schlüssel bekommst du per Mail, sobald die Zahlung eingegangen ist. Er wird in der Sicherung mitgespeichert und zieht so auf ein neues Gerät mit um.</p>`}`);
+ const b=$('#lizOk'),m=$('#lizMsg'),inp=$('#lizIn');
+ if(b){inp.oninput=()=>{m.hidden=true};b.onclick=async()=>{
+  m.hidden=false;m.style.color='';m.textContent='Schlüssel wird geprüft …';b.disabled=true;
+  const r=await lizCheck(inp.value);b.disabled=false;
+  if(r.e){m.textContent=r.e==='alt'?LIZ_ERR.alt(r.d):LIZ_ERR[r.e];m.style.color='var(--bad)';HAP([10,60,10]);return}
+  S.cfg.lic=r.s;LIZ.ok=r.d;LIZ.alt=null;save();$('#sheet').close();render();toast('Zargo Pro freigeschaltet')}}
+ const d=$('#lizDel');if(d)d.onclick=()=>{if(!confirm('Lizenz von diesem Gerät entfernen? Du kannst den Schlüssel aus der Mail jederzeit wieder eingeben.'))return;delete S.cfg.lic;LIZ.ok=null;save();$('#sheet').close();render();toast('Lizenz entfernt')};
 }
 
 let BJ='alle';
@@ -1027,6 +1096,7 @@ function sheet(title,body,onSave){
  f.querySelectorAll('[data-show]').forEach(sel=>{const upd=()=>f.querySelectorAll('[data-when]').forEach(x=>x.hidden=!x.dataset.when.split(' ').includes(f.querySelector(`[name=${sel.dataset.show}]:checked`)?.value));sel.addEventListener('change',upd);upd()});
 }
 function volkForm(v){
+ if(!v&&aktiv().length>=LIZ.frei&&!pro(`Ohne Lizenz sind ${LIZ.frei} aktive Völker frei. Für weitere Völker brauchst du Zargo Pro.`))return;
  const y=new Date().getFullYear();
  const stands=[...new Set(S.voelker.map(x=>x.stand).filter(Boolean))];
  sheet(v?'Volk bearbeiten':'Neues Volk',`
@@ -2662,7 +2732,7 @@ function render(){
   $('#cfgBL').onchange=e=>{const k=e.target.value,B=TSKBL[k];S.cfg.tskBL=k;if(B&&!B.off){S.cfg.tskStichtag=B.st;S.cfg.tskFrist=B.fr}save();const y=scrollY;render();scrollTo(0,y);toast(B?.off?'Keine Meldung für Bienen nötig – Erinnerung aus':B?'Termine übernommen':'Bitte Stichtag und Frist eintragen','info')};
   $('#bkSeg').onchange=e=>{S.cfg.backupDays=+e.target.value;save()};
   $('#remSeg').onchange=e=>setRemind(e.target.value);remInfo();
-  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(!cleanBackup(d)){alert('Diese Sicherung enthält ungültige Daten und wurde nicht geladen. Sie stammt vermutlich nicht aus Zargo bzw. WabenWerk oder ist beschädigt.');ev.target.value='';return}if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){toast('Sicherung wird geladen …','busy');const b=blank(),fo=d.fotos||{};delete d.fotos;for(const [id,u] of Object.entries(fo).filter(([id,u])=>SAFEID.test(id)&&/^data:image\/(jpeg|png|webp);base64,/.test(String(u))))fetch(u).then(r=>r.blob()).then(bl=>fPut(id,bl)).then(()=>{FDB.cache.delete(id);document.querySelectorAll(`img[data-foto="${id}"]`).forEach(im=>{im.removeAttribute('src');im.classList.remove('miss')});fillFotos()}).catch(()=>{});S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],kunden:d.kunden||{},ausgaben:d.ausgaben||[],cfg:{...b.cfg,...d.cfg}};S.cfg.lastBackup=Date.now();store();render();toast('Sicherung geladen')}}catch(e){alert('Das ist keine Zargo-Sicherung. Bitte die .json-Datei wählen, die beim Sichern entstanden ist.')}};
+  $('#imp').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.voelker)||!Array.isArray(d.log))throw 0;if(!cleanBackup(d)){alert('Diese Sicherung enthält ungültige Daten und wurde nicht geladen. Sie stammt vermutlich nicht aus Zargo bzw. WabenWerk oder ist beschädigt.');ev.target.value='';return}if(confirm(`Sicherung mit ${d.voelker.length} Völkern laden? Aktuelle Daten werden ersetzt.`)){toast('Sicherung wird geladen …','busy');const b=blank(),fo=d.fotos||{};delete d.fotos;for(const [id,u] of Object.entries(fo).filter(([id,u])=>SAFEID.test(id)&&/^data:image\/(jpeg|png|webp);base64,/.test(String(u))))fetch(u).then(r=>r.blob()).then(bl=>fPut(id,bl)).then(()=>{FDB.cache.delete(id);document.querySelectorAll(`img[data-foto="${id}"]`).forEach(im=>{im.removeAttribute('src');im.classList.remove('miss')});fillFotos()}).catch(()=>{});S={...b,...d,staende:d.staende||{},lose:d.lose||[],verkauf:d.verkauf||[],material:d.material||[],reserv:d.reserv||[],waage:d.waage||[],kunden:d.kunden||{},ausgaben:d.ausgaben||[],cfg:{...b.cfg,...d.cfg,lic:d.cfg?.lic||S.cfg.lic}};S.cfg.lastBackup=Date.now();store();render();lizInit().then(()=>{if(location.hash==='#/mehr')render()});toast('Sicherung geladen')}}catch(e){alert('Das ist keine Zargo-Sicherung. Bitte die .json-Datei wählen, die beim Sichern entstanden ist.')}};
  }
 }
 function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -2687,6 +2757,7 @@ document.addEventListener('click',ev=>{
   if(multi){if(!confirm(`Dieser Eintrag gilt für ${e.voelker.length} Völker. Nur bei „${volkName(vid)}“ entfernen?`))return;const k=e.voelker.indexOf(vid);e.voelker=e.voelker.filter(i=>i!==vid);if(e.namen)e.namen=e.namen.filter((_,i)=>i!==k);if(e.von)delete e.von[vid];save();render();toast('Bei diesem Volk entfernt');return}
   if(confirm(e.typ==='behandlung'?'Behandlung löschen? Sie wird auch aus dem Bestandsbuch entfernt.':'Eintrag löschen?')){if(e.typ==='waben')wlBook(e,-1);(e.fotos||[]).forEach(fDel);S.log=S.log.filter(x=>x.id!==e.id);save();render();toast('Eintrag gelöscht')}}
  else if(a==='demo')demo();
+ else if(a==='pro')proSheet();
  else if(a==='axMore'){AX.open=!AX.open;const g=el.closest('.actions');if(g)g.outerHTML=actGrid(el.dataset.id)}
  else if(a==='newsOk'){S.cfg.news=NEWSV;save();el.closest('.card').remove()}
  else if(a==='introOff'){S.cfg.introDone=true;save();el.closest('.card').remove();toast('Erste Schritte ausgeblendet','info')}
@@ -2761,11 +2832,17 @@ document.addEventListener('click',ev=>{
  else if(a==='tskCopy')copyText(tskText(tsk()));
  else if(a==='tskDone'){const k=tsk();if(confirm(`Meldung ${k.Y} (${tskZahl(k).n} Völker) als erledigt markieren?`)){S.cfg.tskGemeldet={...S.cfg.tskGemeldet,[k.Y]:today()};save();render();toast('Als gemeldet markiert')}}
  else if(a==='import')$('#imp').click();
- else if(a==='wipe'){if(confirm('Wirklich ALLE Völker und Einträge löschen?')&&confirm('Bist du sicher? Das lässt sich nicht rückgängig machen.')){S=blank();save();location.hash='#/';render()}}
+ else if(a==='wipe'){if(confirm('Wirklich ALLE Völker und Einträge löschen?')&&confirm('Bist du sicher? Das lässt sich nicht rückgängig machen.')){{const l=S.cfg.lic;S=blank();if(l)S.cfg.lic=l}save();location.hash='#/';render()}}
 });
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.close()});
+/* Pro-Funktionen: in der Testphase (LIZ.pflicht=false) ohne Wirkung */
+labelForm=proWrap(labelForm,'Honig-Etiketten gehören zu Zargo Pro.');losBericht=proWrap(losBericht,'Der Losbericht gehört zu Zargo Pro.');
+printLabels=proWrap(printLabels,'QR-Etiketten gehören zu Zargo Pro.');kundeNeu=proWrap(kundeNeu,'Die Kundenkartei gehört zu Zargo Pro.');
+rbImg=proWrap(rbImg,'Der Jahresrückblick als Bild gehört zu Zargo Pro.');steckbrief=proWrap(steckbrief,'Der Steckbrief als Bild gehört zu Zargo Pro.');
+eurCsv=proWrap(eurCsv,'Der CSV-Export gehört zu Zargo Pro.');verkaufCsv=proWrap(verkaufCsv,'Der CSV-Export gehört zu Zargo Pro.');
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 render();
+lizInit().then(()=>{if(location.hash==='#/mehr')render()});
 document.addEventListener('themechange',()=>{const r=document.querySelector(`#themeSeg input[value=${THEME.pref}]`);if(r)r.checked=true});
 (()=>{const sp=$('#splash');if(sessionStorage.wwSplash){sp.remove();return}sessionStorage.wwSplash=1;
  const hide=()=>{if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(()=>sp.remove(),700)};
