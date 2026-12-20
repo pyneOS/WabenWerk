@@ -497,8 +497,8 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 .win{text-align:center;padding:6px 8px 4px}
 .wjar{position:relative;width:176px;aspect-ratio:400/387;margin:0 auto 2px;transform:translateX(7%)}
 .wjar img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.wjar .wfull{clip-path:inset(0 0 0 0);animation:jarfill 1.6s cubic-bezier(.3,.7,.2,1) .15s both}
-@keyframes jarfill{from{clip-path:inset(92% 0 0 0)}}
+.wjar .wfull{-webkit-mask:linear-gradient(to top,#000 50%,transparent 55%) 0 100%/100% 200% no-repeat;mask:linear-gradient(to top,#000 50%,transparent 55%) 0 100%/100% 200% no-repeat;animation:jarfill 3.4s cubic-bezier(.42,0,.25,1) .25s both}
+@keyframes jarfill{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
 .hhead{position:relative;padding-right:96px}
 .hjar{position:absolute;right:-6px;top:-10px;width:96px;height:auto}
 .empty .ejar{width:120px;height:auto;margin:-6px auto 4px;display:block;transform:translateX(7%)}
@@ -2634,7 +2634,7 @@ function lage(v){if(v.aufgeloest)return '';const cs=status(v),w=cs.find(c=>c[0]=
  const tr=cs.find(c=>c[0]==='ok'&&/Tracht/.test(c[1]));
  return C('ok','ccheck',`<b>Alles im grünen Bereich.</b>${tr?' Die Tracht läuft.':''}`)}
 /* ---------- Ernte: der Moment zum Herzeigen ---------- */
-function rollNum(el,to,ms=900){if(!el)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=n1(to);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=n1(to*e);if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function rollNum(el,to,ms=900,io){if(!el)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=n1(to);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=io?(k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2):1-Math.pow(1-k,3);el.textContent=n1(to*e);if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function ernteWin(e){const y=+e.datum.slice(0,4),E=S.log.filter(x=>x.typ==='ernte'),sum=Y=>E.filter(x=>x.datum.startsWith(String(Y))).reduce((a,x)=>a+(x.kg||0),0);
  const tot=sum(y),prev=sum(y-1),nV=new Set(E.filter(x=>x.datum.startsWith(String(y))).flatMap(x=>x.voelker)).size,lv=Math.min(.9,.3+.6*(prev?Math.min(1,tot/Math.max(tot,prev)):1));
  const diff=prev?(tot>=prev?`<span class="wd">${tot>prev?Math.round((tot/prev-1)*100)+' % mehr als '+(y-1):'genauso viel wie '+(y-1)}</span>`:`<span class="wd dn">${n1(prev-tot)} kg weniger als ${y-1}</span>`):'';
@@ -2643,7 +2643,7 @@ function ernteWin(e){const y=+e.datum.slice(0,4),E=S.log.filter(x=>x.typ==='ernt
   <div class="wk"><span id="wkN">0</span><small>kg</small></div><p>Dein Honigjahr ${y}: <b><span id="wkT">${n1(tot)}</span> kg</b> aus ${nV} ${nV===1?'Volk':'Völkern'}.</p>${diff}</div>
   ${PM('honig')?`<button type="button" class="btn" style="width:100%;margin-top:16px" data-act="los">${ic('jar')}Jetzt abfüllen</button>`:''}`,null);
  $('#sf').querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>$('#sheet').close()));
- rollNum($('#wkN'),e.kg||0)}
+ setTimeout(()=>rollNum($('#wkN'),e.kg||0,3400,true),250)}
 /* ---------- Weniger Auswahl: Aktionen ---------- */
 const AX={open:false},CORE=['varroa','behandlung','fuetterung','ernte','notiz'];
 function actGrid(id){const A=acts(),core=CORE.filter(t=>A.includes(t)),rest=A.filter(t=>!core.includes(t));
