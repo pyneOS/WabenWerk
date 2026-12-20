@@ -1081,6 +1081,7 @@ async function lizInit(){LIZ.ok=LIZ.alt=null;if(!S.cfg.lic)return;const r=await 
 const pro=what=>{if(!LIZ.pflicht||LIZ.ok)return true;proSheet(what);return false};
 const proWrap=(f,what)=>function(...a){return pro(what)?f.apply(this,a):undefined};
 function proBox(){
+ if(!LIZ.pflicht)return ''; // in der Testphase ausgeblendet
  const o=LIZ.ok,t=o?`Lizenziert für ${esc(o.n)}<small class="small" style="display:block">${o.t==='v'?'Vereinslizenz':'Einzellizenz'}${o.i?' · Nr. '+esc(o.i):''}${o.x?' · gültig bis '+lizD(o.x):''}</small>`
   :LIZ.alt?`Lizenz abgelaufen<small class="small" style="display:block">am ${lizD(LIZ.alt.x)} · Daten bleiben erhalten</small>`
   :LIZ.pflicht?`Ohne Lizenz<small class="small" style="display:block">Grundfunktionen frei, Pro-Funktionen mit Schlüssel</small>`:`Testphase<small class="small" style="display:block">Alle Funktionen sind freigeschaltet</small>`;
