@@ -79,6 +79,8 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 - **Beute:** `beute(v)` zeichnet jedes Volk mit seinen Zargen: Bruträume aus den Stammdaten, Honigräume aus der letzten Durchsicht, höchstens sechs. Die Teile liegen als SVG-Symbole `#b-*` in `index.html` und sind dieselben wie auf der Webseite.
 - **Spalten am PC (ab 980 px):** Startseite, Einstellungen und Imkerstil haben zwei unabhängige Spalten. Jeder Abschnitt kommt in die kürzere, Lücken in der Mitte gibt es nicht. Fällt auf der Startseite eine Karte weg, gleiten die anderen nach (`nachruecken()`).
 - **Infos und Empfehlungen:** In den Einstellungen abschaltbar (`INFOS()`, `EMPF()`). Neue Hinweise einer der beiden Gruppen zuordnen. Warnungen, Termine und Fristen bleiben immer sichtbar.
+- **Varroa-Verlauf (`varroaCard`):** eine Achse, eine Linie. Gemüll und Prozent werden umgeschaltet, nie übereinandergelegt. Richtwert gestrichelt, Behandlungen als Fläche dahinter, Punkte in Ampelfarben. Darüber der Satz zur letzten Behandlung, darunter alle Werte als Tabelle. Über Pausen von mehr als 120 Tagen läuft keine Linie.
+- **Blätter mit eigenem Hauptknopf** (Abgleich, Liste übernehmen): kein zweites „Sichern“ im Kopf (`kopfOhne()`). Sie zeigen vor dem Knopf, was sich ändert.
 - **Begrüßung (Startseite):** `zargo-greeting/` – Gruß, Wetter, die eigenen Völker als Reihe von Beuten, ein Satz zum Stand, das Jahr in drei Zahlen, Saisontipp. Daten kommen aus `fillGreet()` in `index.html`.
 - **Kopf der Stockkarte (vkopf / vlage):** Name und Beute stehen auf dem Boden, darunter Zustand, Lagesatz und Hauptaktion. Die Kennzahlen folgen erst danach.
 - **Karte:** `--z-surface`, weicher Schatten, keine Rahmen, keine farbigen Seitenränder.
