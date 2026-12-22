@@ -3,7 +3,7 @@
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
   const STATUS = { gut: 'Gut', achtung: 'Achtung', kritisch: 'Kritisch' };
 
-  const setMarker = (el, art) => { el.className = 'marker ' + art; el.textContent = STATUS[art]; };
+  const setMarker = (el, art, wort = STATUS[art]) => { el.className = 'marker ' + art; el.textContent = wort; };
   const setSatz = (el, [kern, rat]) => {
     const b = document.createElement('strong');
     b.textContent = kern;
@@ -27,13 +27,14 @@
   });
 
   /* ---------- Bienenstand ---------- */
+  /* Je Volk: Varroa, Gewicht, Honig, Weiselzellen als [Wert, Einheit, Zusatz]. auf = Nummer des auffälligen Werts. */
   const VOELKER = [
-    { z: 3, art: 'gut', satz: ['Alles im grünen Bereich.', 'Die Tracht läuft.'], meta: ['Volk 1, Carnica, Königin 2025.', 'Durchsicht vor 4 Tagen.'] },
-    { z: 4, art: 'kritisch', satz: ['Das Volk ist in Schwarmstimmung.', 'Ableger bilden oder Zellen brechen.'], meta: ['Volk 2, Carnica, Königin 2024.', 'Durchsicht heute.'] },
-    { z: 3, art: 'achtung', satz: ['Die Tracht läuft.', 'Honigraum geben, damit Platz ist.'], meta: ['Volk 3, Carnica, Königin 2025.', 'Durchsicht vor 4 Tagen.'], honigraum: true },
-    { z: 4, art: 'gut', satz: ['Alles im grünen Bereich.'], meta: ['Volk 4, Buckfast, Königin 2024.', 'Durchsicht vor 4 Tagen.'] },
-    { z: 3, art: 'achtung', satz: ['Die Milbenzahl steigt.', 'In zwei Wochen noch einmal messen.'], meta: ['Volk 5, Buckfast, Königin 2025.', 'Durchsicht vor 5 Tagen.'] },
-    { z: 1, art: 'achtung', satz: ['Das Volk ist vielleicht weisellos.', 'Nach Stiften suchen oder eine Weiselprobe geben.'], meta: ['Volk 6, Ableger.', 'Durchsicht heute.'] }
+    { z: 3, art: 'gut', meta: 'Volk 1, Carnica, Königin 2025', werte: [['2', 'Milben/Tag', 'Richtwert 10'], ['46,8', 'kg', '+4,2 kg in 7 Tagen'], ['14,5', 'kg', '1 Ernte'], ['Keine', '', 'Durchsicht vor 4 Tagen']] },
+    { z: 4, art: 'kritisch', meta: 'Volk 2, Carnica, Königin 2024', auf: 3, werte: [['3', 'Milben/Tag', 'Richtwert 10'], ['52,1', 'kg', '+3,7 kg in 7 Tagen'], ['16,0', 'kg', '1 Ernte'], ['Bestiftet', '', 'Durchsicht heute']] },
+    { z: 3, art: 'gut', meta: 'Volk 3, Carnica, Königin 2025', honigraum: true, werte: [['2', 'Milben/Tag', 'Richtwert 10'], ['48,3', 'kg', '+6,4 kg in 7 Tagen'], ['12,5', 'kg', '1 Ernte'], ['Keine', '', 'Durchsicht vor 4 Tagen']] },
+    { z: 4, art: 'gut', meta: 'Volk 4, Buckfast, Königin 2024', werte: [['4', 'Milben/Tag', 'Richtwert 10'], ['55,6', 'kg', '+5,1 kg in 7 Tagen'], ['18,5', 'kg', '1 Ernte'], ['Näpfchen', '', 'Durchsicht vor 4 Tagen']] },
+    { z: 3, art: 'achtung', meta: 'Volk 5, Buckfast, Königin 2025', auf: 0, werte: [['7', 'Milben/Tag', 'Richtwert 10'], ['44,9', 'kg', '+3,2 kg in 7 Tagen'], ['11,0', 'kg', '1 Ernte'], ['Keine', '', 'Durchsicht vor 5 Tagen']] },
+    { z: 1, art: 'achtung', meta: 'Volk 6, Ableger, Königin 2026', auf: 1, werte: [['1', 'Milben/Tag', 'Richtwert 10'], ['17,6', 'kg', '−1,8 kg in 7 Tagen'], ['0', 'kg', 'keine Ernte'], ['Keine', '', 'Durchsicht heute']] }
   ];
   const buehne = document.querySelector('.buehne');
   const reihe = document.querySelector('.reihe');
@@ -47,9 +48,20 @@
 
   const zeige = i => {
     const v = VOELKER[i];
-    setMarker($('a-status'), v.art);
-    [$('a-meta').textContent, $('a-wann').textContent] = v.meta;
-    setSatz($('a-satz'), v.satz);
+    $('a-meta').textContent = `${v.meta}, ${v.z} ${v.z === 1 ? 'Zarge' : 'Zargen'}`;
+    [...$('a-werte').children].forEach((feld, n) => {
+      const [wert, einheit, zusatz] = v.werte[n], b = document.createElement('b'), e = document.createElement('span');
+      b.textContent = wert;
+      e.textContent = einheit;
+      feld.children[1].replaceChildren(b, ' ', e);
+      const p = document.createElement('i');
+      p.className = 'punkt ' + v.art;
+      feld.children[2].replaceChildren(...(n === v.auf ? [p, zusatz] : [zusatz]));
+      feld.children[2].classList.toggle('auffaellig', n === v.auf);
+    });
+    $('a-werte').classList.remove('wechsel');
+    void $('a-werte').offsetWidth;
+    $('a-werte').classList.add('wechsel');
     knopf.hidden = !v.honigraum;
   };
 
@@ -93,34 +105,34 @@
     zeige(i);
     mitte(i, true);
   };
-  const benenne = i => beuten[i].setAttribute('aria-label', `Volk ${i + 1}, ${STATUS[VOELKER[i].art]}`);
+  const benenne = i => beuten[i].setAttribute('aria-label', `Volk ${i + 1}, ${{ gut: 'unauffällig', achtung: 'ein Wert auffällig', kritisch: 'ein Wert kritisch' }[VOELKER[i].art]}`);
   beuten.forEach((b, i) => { benenne(i); b.addEventListener('click', () => waehle(i)); });
 
   knopf.addEventListener('click', () => {
     const v = VOELKER[2];
-    Object.assign(v, { z: 4, art: 'gut', satz: ['Alles im grünen Bereich.', 'Die Tracht läuft.'], honigraum: false });
-    benenne(2);
+    Object.assign(v, { z: 4, honigraum: false });
     beuten[2].classList.add('voll');
-    beuten[2].querySelector('.punkt').className = 'punkt gut';
     buehne.style.setProperty('--hub', hub(2) + 'px');
     zeige(2);
     beuten[2].focus({ preventScroll: true });
   });
   new ResizeObserver(() => mitte(aktiv, false)).observe(reihe);
 
-  /* ---------- Durchsicht: Regeln und Sätze wie in der App ---------- */
+  /* ---------- Durchsicht: Regeln wie in der App, Ausgabe als Befund ---------- */
   const LAGE = {
-    schwarm: ['kritisch', 'Das Volk ist in Schwarmstimmung.', 'Ableger bilden oder Zellen brechen.'],
-    buckel: ['kritisch', 'Buckelbrut gesehen.', 'Vielleicht drohnenbrütig: Stifte und Königin prüfen.'],
-    weisellos: ['achtung', 'Das Volk ist vielleicht weisellos.', 'Nach Stiften suchen oder eine Weiselprobe geben.'],
-    lueckig: ['achtung', 'Die Brut war lückig.', 'Bei der nächsten Durchsicht genau hinsehen.'],
-    futter: ['achtung', 'Das Futter ist knapp.', 'Bald füttern.']
+    schwarm: ['kritisch', 'Weiselzellen bestiftet.', 'Zeichen für Schwarmstimmung.'],
+    verdeckelt: ['kritisch', 'Weiselzellen verdeckelt.', 'Zeichen für Schwarmstimmung.'],
+    buckel: ['kritisch', 'Buckelbrut.', 'Das Volk ist vielleicht drohnenbrütig.'],
+    weisellos: ['achtung', 'Königin und Stifte nicht gesehen.', 'Das Volk ist vielleicht weisellos.'],
+    lueckig: ['achtung', 'Brut lückig.'],
+    futter: ['achtung', 'Futter knapp.']
   };
   const form = $('d-form');
   const werte = () => Object.fromEntries(new FormData(form));
   const pruefe = d => {
     const p = [];
-    if (d.weisel === 'bestiftet' || d.weisel === 'verdeckelt') p.push(LAGE.schwarm);
+    if (d.weisel === 'bestiftet') p.push(LAGE.schwarm);
+    if (d.weisel === 'verdeckelt') p.push(LAGE.verdeckelt);
     if (d.brut === 'buckel') p.push(LAGE.buckel);
     else if ((d.koenigin === 'nein' && d.stifte === 'nein') || (d.brut === 'keine' && d.stifte !== 'ja' && d.koenigin !== 'ja')) p.push(LAGE.weisellos);
     if (d.brut === 'lueckig') p.push(LAGE.lueckig);
@@ -129,10 +141,9 @@
   };
   const auswerten = () => {
     const p = pruefe(werte()), w = p.find(x => x[0] === 'kritisch') || p[0];
-    const n = p.length - 1;
     setMarker($('d-status'), w ? w[0] : 'gut');
-    setSatz($('d-satz'), w ? w.slice(1) : ['Alles im grünen Bereich.']);
-    $('d-dazu').textContent = n > 0 ? `Dazu ${n} ${n === 1 ? 'weiterer Punkt' : 'weitere Punkte'}.` : '';
+    setSatz($('d-satz'), w ? w.slice(1) : ['Alle Werte unauffällig.']);
+    $('d-dazu').textContent = !w ? '' : p.length === 1 ? 'Die übrigen Werte sind unauffällig.' : 'Außerdem: ' + p.filter(x => x !== w).map(x => x[1]).join(' ');
   };
   form.addEventListener('change', auswerten);
   form.addEventListener('submit', e => e.preventDefault());
@@ -145,20 +156,20 @@
     karte.querySelectorAll('.umschalter button').forEach(x => x.setAttribute('aria-pressed', x === b));
   }));
 
-  /* ---------- Varroa-Verlauf: Sätze wie in der App ---------- */
+  /* ---------- Varroa-Verlauf: Einstufung und Vergleich wie in der App ---------- */
   const MESSUNGEN = [
-    ['gut', '20. Juni', ['4 Milben/Tag, niedrig.', 'Der Richtwert liegt bei 10.']],
-    ['kritisch', '22. Juli', ['Zu viele Milben.', 'Eine Behandlung planen.']],
-    ['achtung', '10. August', ['Von 12 auf 5 Milben/Tag, 58\u00a0% weniger.', 'Noch unter dem Richtwert von 10.']],
-    ['gut', '15. September', ['Von 5 auf 1 Milbe/Tag, 80\u00a0% weniger.', 'Unter dem Richtwert von 5.']]
+    ['gut', '20. Juni', ['4 Milben/Tag.', 'Unter dem Richtwert von 10.'], 'Niedrig'],
+    ['kritisch', '22. Juli', ['12 Milben/Tag.', 'Über dem Richtwert von 10.'], 'Hoch'],
+    ['achtung', '10. August', ['Von 12 auf 5 Milben/Tag, 58\u00a0% weniger.', 'Noch unter dem Richtwert von 10.'], 'Mittel'],
+    ['gut', '15. September', ['Von 5 auf 1 Milbe/Tag, 80\u00a0% weniger.', 'Unter dem Richtwert von 5.'], 'Niedrig']
   ];
   const verlauf = document.querySelector('.verlauf');
   const messungen = [...verlauf.querySelectorAll('.messung')], linien = [...verlauf.querySelectorAll('.v-linie')];
   messungen.forEach((b, i) => b.addEventListener('click', () => {
-    const [art, tag, satz] = MESSUNGEN[i];
+    const [art, tag, satz, wort] = MESSUNGEN[i];
     messungen.forEach((x, n) => x.setAttribute('aria-pressed', n === i));
     linien.forEach((l, n) => l.classList.toggle('an', n === i - 1));
-    setMarker($('v-status'), art);
+    setMarker($('v-status'), art, wort);
     $('v-meta').textContent = tag;
     setSatz($('v-satz'), satz);
   }));

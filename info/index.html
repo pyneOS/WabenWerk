@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zargo – digitale Stockkarte für Imker</title>
-<meta name="description" content="Zargo ist die digitale Stockkarte für Hobby- und Nebenerwerbsimker. Zu jedem Volk ein Satz: wie es ihm geht und was als Nächstes ansteht. Ohne Konto, auch ohne Internet.">
+<meta name="description" content="Zargo ist die digitale Stockkarte für Hobby- und Nebenerwerbsimker. Verläufe, Vergleiche und Kennzahlen zu jedem Volk, dazu das Bestandsbuch. Ohne Konto, auch ohne Internet.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF6EC">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17130E">
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Zargo – digitale Stockkarte für Imker">
-<meta property="og:description" content="Zu jedem Volk ein Satz: wie es ihm geht und was als Nächstes ansteht.">
+<meta property="og:description" content="Verläufe, Vergleiche und Kennzahlen zu jedem Volk, dazu das Bestandsbuch.">
 <link rel="icon" href="../icons/favicon.svg?v=82" type="image/svg+xml">
 <link rel="icon" href="../icons/favicon.ico?v=82" sizes="any">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=82">
@@ -113,9 +113,9 @@
 
 <section class="hero" id="top">
   <div class="rahmen hero-text">
-    <h1>Die Stockkarte, die dir sagt, was ansteht.</h1>
+    <h1>Die Stockkarte, die mitrechnet.</h1>
     <div class="hero-lead">
-      <p>Trag ein, was du am Volk siehst. Zargo sagt dir in einem Satz, wie es ihm geht und was als Nächstes zu tun ist.</p>
+      <p>Du trägst Durchsichten, Milbenzahlen, Gewichte und Ernten ein. Zargo macht daraus Verläufe, Vergleiche und Kennzahlen für jedes Volk.</p>
       <div class="knoepfe">
         <a class="knopf" href="#durchsicht">Durchsicht ausprobieren</a>
         <a class="textlink" href="#funktionen">Alle Funktionen</a>
@@ -129,7 +129,7 @@
       <path d="M0 262C210 206 420 214 640 246S1080 286 1440 206V300H0Z" fill="var(--huegel-2)"/>
     </svg>
     <div class="reihe" tabindex="-1">
-      <div class="buehne" role="group" aria-label="Sechs Beispielvölker. Eine Beute antippen, um den Satz zum Volk zu lesen." style="--i:2;--hub:0px">
+      <div class="buehne" role="group" aria-label="Sechs Beispielvölker. Eine Beute antippen, um die Werte des Volks zu sehen." style="--i:2;--hub:0px">
 
         <button class="volk" type="button" data-i="0" aria-pressed="false">
           <svg viewBox="-185 -330 370 450" aria-hidden="true"><use href="#b-schatten"/><use href="#b-boden"/><use href="#b-zarge-a"/><use href="#b-flugloch"/><use href="#b-zarge-b" y="-54"/><use href="#b-zarge-a" y="-108"/><g class="deckel" style="--y:0px"><use href="#b-deckel"/></g></svg>
@@ -143,7 +143,7 @@
 
         <button class="volk" type="button" data-i="2" aria-pressed="true">
           <svg viewBox="-185 -330 370 450" aria-hidden="true"><use href="#b-schatten"/><use href="#b-boden"/><use href="#b-zarge-a"/><use href="#b-flugloch"/><use href="#b-zarge-b" y="-54"/><use href="#b-zarge-a" y="-108"/><g class="neu"><use href="#b-zarge-b" y="-162"/></g><g class="deckel" style="--y:0px"><use href="#b-deckel"/></g></svg>
-          <span class="name"><i class="punkt achtung"></i>Volk 3</span>
+          <span class="name"><i class="punkt gut"></i>Volk 3</span>
         </button>
 
         <button class="volk" type="button" data-i="3" aria-pressed="false">
@@ -178,11 +178,16 @@
   <div class="antwort">
     <div class="rahmen">
       <div aria-live="polite">
-        <p class="meta"><span class="marker achtung" id="a-status">Achtung</span><span><span id="a-meta">Volk 3, Carnica, Königin 2025.</span> <span id="a-wann">Durchsicht vor 4 Tagen.</span></span></p>
-        <p class="satz" id="a-satz"><strong>Die Tracht läuft.</strong> Honigraum geben, damit Platz ist.</p>
+        <p class="meta" id="a-meta">Volk 3, Carnica, Königin 2025, 3 Zargen</p>
+        <dl class="werte" id="a-werte">
+          <div><dt>Varroa</dt><dd><b>2</b> <span>Milben/Tag</span></dd><dd class="dazu-wert">Richtwert 10</dd></div>
+          <div><dt>Gewicht</dt><dd><b>48,3</b> <span>kg</span></dd><dd class="dazu-wert">+6,4 kg in 7 Tagen</dd></div>
+          <div><dt>Honig 2026</dt><dd><b>12,5</b> <span>kg</span></dd><dd class="dazu-wert">1 Ernte</dd></div>
+          <div><dt>Weiselzellen</dt><dd><b>Keine</b></dd><dd class="dazu-wert">Durchsicht vor 4 Tagen</dd></div>
+        </dl>
       </div>
-      <button class="knopf still" type="button" id="honigraum"><svg aria-hidden="true"><use href="#i-plus"/></svg>Honigraum geben</button>
-      <p class="fussnote beispiel">Beispielstand mit den Sätzen aus der App</p>
+      <button class="knopf still" type="button" id="honigraum"><svg aria-hidden="true"><use href="#i-plus"/></svg>Honigraum eintragen</button>
+      <p class="fussnote beispiel">Beispielwerte vom Juni</p>
     </div>
   </div>
 </section>
@@ -190,9 +195,9 @@
 <section class="abschnitt durchsicht" id="durchsicht">
   <div class="rahmen zwei">
     <div class="spalte-text">
-      <h2>Du trägst ein, was du siehst. Zargo sagt, was es heißt.</h2>
+      <h2>Eingetragen, solange die Beute noch offen ist.</h2>
       <p class="lead">Große Felder, die auch mit Handschuhen gehen. Die Werte der letzten Durchsicht sind vorausgefüllt, der Rest lässt sich diktieren.</p>
-      <p class="fussnote">Probier es aus: Stell die Weiselzellen auf „Bestiftet“. Der Satz folgt denselben Regeln wie in der App.</p>
+      <p class="fussnote">Probier es aus: Stell die Weiselzellen auf „Bestiftet“. Ausgewertet wird nach denselben Regeln wie in der App.</p>
     </div>
 
     <div class="probe">
@@ -209,8 +214,8 @@
     </form>
     <div class="ergebnis" aria-live="polite">
       <span class="marker achtung" id="d-status">Achtung</span>
-      <p class="satz" id="d-satz"><strong>Das Futter ist knapp.</strong> Bald füttern.</p>
-      <p class="dazu" id="d-dazu"></p>
+      <p class="satz" id="d-satz"><strong>Futter knapp.</strong></p>
+      <p class="dazu" id="d-dazu">Die übrigen Werte sind unauffällig.</p>
     </div>
     </div>
   </div>
@@ -254,7 +259,7 @@
       <h2>Du siehst, ob die Behandlung gewirkt hat.</h2>
       <p class="lead">Jede Milbenzählung wird ein Punkt in der Kurve, dazu der Richtwert für den Monat. Nach einer Behandlung vergleicht Zargo die Werte davor und danach.</p>
     </div>
-    <div class="verlauf" role="group" aria-label="Milben pro Tag von Juni bis September. Eine Messung antippen, um den Satz dazu zu lesen.">
+    <div class="verlauf" role="group" aria-label="Milben pro Tag von Juni bis September. Eine Messung antippen, um sie mit dem Richtwert zu vergleichen.">
       <p class="v-titel">Milben pro Tag</p>
       <div class="v-feld">
         <span class="v-zahl" style="top:100%">0</span>
@@ -280,7 +285,7 @@
     </div>
     <div class="befund">
       <div aria-live="polite">
-        <p class="meta"><span class="marker gut" id="v-status">Gut</span><span id="v-meta">15. September</span></p>
+        <p class="meta"><span class="marker gut" id="v-status">Niedrig</span><span id="v-meta">15. September</span></p>
         <p class="satz" id="v-satz"><strong>Von 5 auf 1 Milbe/Tag, 80&nbsp;% weniger.</strong> Unter dem Richtwert von 5.</p>
       </div>
       <p class="fussnote">Beispieldaten. Tipp eine Messung an. Zählen kannst du im Gemüll, mit der Auswaschprobe oder mit Puderzucker.</p>
@@ -423,6 +428,7 @@
       <details><summary>Auf welchen Geräten läuft Zargo?</summary><p>Auf Android, iPhone, Tablet und PC. Die App läuft im Browser und lässt sich wie eine normale App auf dem Startbildschirm ablegen.</p></details>
       <details><summary>Kann ich Handy und PC zusammen nutzen?</summary><p>Ja. Du erstellst auf dem einen Gerät eine Datei und liest sie auf dem anderen ein, Zargo führt beide Bestände zusammen. Von selbst passiert das nicht, dafür müssten deine Daten auf einem Server liegen.</p></details>
       <details><summary>Kann ich meine bisherigen Listen übernehmen?</summary><p>Ja, aus Excel (.xlsx) und CSV. Zargo ordnet die Spalten zu und zeigt dir vorher, was übernommen wird. Zeilen, die nicht lesbar sind, werden einzeln genannt.</p></details>
+      <details><summary>Gibt Zargo mir Ratschläge?</summary><p>Das entscheidest du. Zargo zeigt auch kurze Empfehlungen, zum Beispiel zum Honigraum oder zur Nachzucht. In den Einstellungen schaltest du sie ab. Warnungen und Fristen bleiben sichtbar.</p></details>
       <details><summary>Erfüllt das Bestandsbuch die Vorgaben?</summary><p>Es erfasst die geforderten Angaben: Datum, Mittel, Charge, Menge, Wartezeit, Bezugsquelle, behandelte Völker und Anwender. Bei Fragen zum Einzelfall hilft das zuständige Veterinäramt.</p></details>
       <details><summary>Ersetzt der Etiketten-Check eine rechtliche Prüfung?</summary><p>Nein. Zargo prüft, ob die Pflichtangaben nach der Honigverordnung auf dem Etikett stehen. Für Sonderfälle, etwa Sortenhonig oder Angaben zur Region, gelten zusätzliche Regeln. Auskunft geben der Imkerverband und die Lebensmittelüberwachung.</p></details>
     </div>

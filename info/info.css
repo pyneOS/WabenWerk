@@ -146,7 +146,14 @@ h2{font-size:clamp(1.95rem,3.5vw,3rem);line-height:1.1}
 .antwort{background:var(--boden);padding-block:clamp(16px,2.4vh,28px) clamp(40px,5vh,64px)}
 .antwort .rahmen{position:relative}
 .antwort .beispiel{position:absolute;right:clamp(20px,4vw,48px);top:4px}
-.antwort .satz{min-height:2.4em;padding-right:13rem}
+.werte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,2.4vw,36px);margin-top:14px;padding-right:15.5rem}
+.werte dt{font-size:.875rem;font-weight:500;color:var(--z-text-muted)}
+.werte dd{white-space:nowrap}
+.werte b{font:600 clamp(1.6rem,2.5vw,2.125rem)/1.25 var(--z-font-display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.werte dd>span{font-size:.9375rem;color:var(--z-text-muted)}
+.werte .dazu-wert{display:flex;align-items:center;gap:7px;font-size:.875rem;color:var(--z-text-muted)}
+.werte .dazu-wert .punkt{width:9px;height:9px}
+.werte .auffaellig{color:var(--z-text);font-weight:500}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:.9375rem;color:var(--z-text-muted)}
 .satz{margin-top:12px;font-size:clamp(1.5rem,2.75vw,2.375rem);line-height:1.2;font-weight:400;letter-spacing:-.03em}
 .satz strong{font-weight:600}
@@ -349,6 +356,14 @@ details p{color:var(--z-text-muted);padding-bottom:26px;max-width:62ch}
 .fuss a{text-decoration:none;padding-block:10px}
 .fuss a:hover{color:var(--z-text);text-decoration:underline;text-underline-offset:5px}
 
+/* Hier wird es neben den vier Werten zu eng für den Knopf. */
+@media(max-width:1100px){
+  .werte{padding-right:0}
+  .antwort .rahmen{display:flex;flex-direction:column}
+  /* Der Platz bleibt frei, damit die Seite beim Antippen nicht springt. */
+  #honigraum{position:static;order:1;align-self:flex-start;margin-top:16px}
+  #honigraum[hidden]{display:inline-flex;visibility:hidden}
+}
 @media(max-width:900px){
   .hero-text,.kopfzeile{grid-template-columns:minmax(0,1fr);gap:20px}
   .zwei,.zwei.schmal,.durchsicht .zwei,.daten .zwei,.schluss .rahmen{grid-template-columns:minmax(0,1fr);gap:48px}
@@ -356,7 +371,7 @@ details p{color:var(--z-text-muted);padding-bottom:26px;max-width:62ch}
   .varroa .zwei{grid-template-columns:minmax(0,1fr);gap:32px}
   .verlauf,.befund{grid-area:auto}
   .befund{min-height:0}
-  /* Durchsicht: Der Satz bleibt unten im Bild, solange man tippt. */
+  /* Durchsicht: Der Befund bleibt unten im Bild, solange man tippt. */
   .durchsicht .zwei{gap:36px}
   .probe{display:block}
   .gedreht.zwei{gap:0}
@@ -386,7 +401,7 @@ details p{color:var(--z-text-muted);padding-bottom:26px;max-width:62ch}
   #bestandsbuch,#varroa,#bienenjahr,#fragen{scroll-margin-top:24px}
   h1{font-size:clamp(2.125rem,9.4vw,2.5rem)}
   h2{font-size:1.875rem}
-  /* Einstieg: Beuten und Satz stehen zusammen auf dem ersten Bildschirm. */
+  /* Einstieg: Beuten und Werte stehen zusammen auf dem ersten Bildschirm. */
   .hero-text{gap:14px;padding-top:18px}
   .hero-lead p{line-height:1.5}
   .knoepfe{margin-top:18px}
@@ -397,11 +412,9 @@ details p{color:var(--z-text-muted);padding-bottom:26px;max-width:62ch}
   .name{height:40px}
   .biene{bottom:40px}
   .antwort{padding-block:8px 28px}
-  .antwort .rahmen{display:flex;flex-direction:column;min-height:14rem}
   .meta{flex-wrap:nowrap;gap:10px}
-  #a-wann{display:none}
-  .antwort .satz{min-height:0;margin-top:10px;padding-right:0;font-size:1.4375rem}
-  .antwort .beispiel{margin-top:auto;padding-top:18px}
+  .werte{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:10px;padding-right:0}
+  .werte b{font-size:1.5rem}
   .v-feld{height:264px;margin-left:24px}.v-zahl{left:-24px}.v-monate{margin-left:24px}
   .v-band span,.v-wert{font-size:.8125rem}
   .v-wert.rechts{transform:translateY(5px)}
@@ -445,6 +458,7 @@ details p{color:var(--z-text-muted);padding-bottom:26px;max-width:62ch}
 }
 /* Sehr kleine Handys */
 @media(max-width:350px){
+  .antwort .meta{font-size:.875rem}
   .v-band span{font-size:.75rem}
   .befund .satz{min-height:4.8em}
   .sorten button{gap:8px;padding-inline:10px 6px;font-size:.875rem}
