@@ -333,7 +333,7 @@ html.nt *,html.nt *::before,html.nt *::after{transition:none!important}
 .ft button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}.ft button svg.i{width:14px;height:14px}
 .fadd{aspect-ratio:1;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);font:600 12px var(--ff);cursor:pointer}
 .fthumbs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.fthumbs img{width:62px;height:62px;border-radius:10px;object-fit:cover;background:var(--bg);cursor:zoom-in;display:block}
-.jdet summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--honeyd);font:600 14.5px var(--ff);padding:12px 0 2px;cursor:pointer}.jdet summary::-webkit-details-marker{display:none}.jdet summary svg.i{width:17px;height:17px;transition:transform .2s}.jdet[open] summary svg.i{transform:rotate(180deg)}
+.jdet summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--honeyd);font:600 14.5px var(--ff);padding:4px 0 0;min-height:44px;cursor:pointer}.jdet summary::-webkit-details-marker{display:none}.jdet summary svg.i{width:17px;height:17px;transition:transform .2s}.jdet[open] summary svg.i{transform:rotate(180deg)}
 h1{font-size:clamp(26px,8.2vw,34px)}
 @media (min-width:640px) and (max-width:979px){main{max-width:720px}}
 @media (min-width:980px){
@@ -443,6 +443,21 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 .ynav button{border:0;background:var(--feld);color:var(--ink2);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer}
 .ynav button:disabled{opacity:.3}.ynav svg.i{width:15px;height:15px}
 .cmp{padding:6px 14px}
+.vtabs{display:flex;gap:2px;background:var(--z-surface-raised);border-radius:var(--z-radius-md);padding:4px;margin:12px 0 14px;max-width:560px}
+.vtabs button{flex:1 1 auto;border:0;background:none;color:var(--ink2);padding:0 8px;min-height:44px;border-radius:10px;font:500 14px var(--ff);cursor:pointer;white-space:nowrap}.vtabs button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 2px var(--ink)}
+@media(max-width:359px){.vtabs{display:grid;grid-template-columns:1fr 1fr}}
+.yrs{max-width:100%;overflow-x:auto;scrollbar-width:none}.yrs::-webkit-scrollbar{display:none}.yrs button{flex:none}
+.cr.vz{grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;padding:12px 0}.cr.vz .cb,.cr.vz small{grid-column:1/-1}.cr.vz .cv{font:600 15px var(--ff);color:var(--ink)}.cr.vz small{font-size:13px;color:var(--mute)}.cr.zwei{grid-template-columns:minmax(0,1fr) auto}
+.rech p{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--mute)}.rech p:last-child{margin:0}
+.wrm+.wrm{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.wrk1{margin:0 0 10px;font-size:14px;color:var(--mute)}.wrk1 b{display:block;font:600 22px/1.25 var(--fd);letter-spacing:-.03em;color:var(--ink)}.wrm .small{margin:10px 0 0}
+.wrb>div{display:grid;grid-template-columns:3.6em minmax(0,1fr) 8.6em;gap:10px;align-items:center;font-size:14px;padding:4px 0;color:var(--ink2)}.wrb b{text-align:right;font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vvt a{color:inherit;text-decoration:none;font-weight:600;display:inline-block;padding:6px 0;margin:-6px 0}.vvt td small{display:block;font-size:13px;color:var(--mute);margin-top:1px}
+.vvt.zahl th:not(:first-child),.vvt.zahl td:not(:first-child){text-align:right;padding-left:6px;padding-right:0}.vvt.zahl td{vertical-align:top}.vvt.zahl td:first-child,.vvt td small{overflow-wrap:anywhere;hyphens:auto}.vvt.lin th{font-size:13px;padding-right:0}.vvt.lin td:first-child a{padding:9px 0;margin:-9px 0;overflow-wrap:anywhere}.vvt.lv td:not(:first-child){white-space:nowrap}
+@media(max-width:359px){.vvt.zahl th,.vvt.lin th{font-size:12px}.vvt.zahl th:not(:first-child),.vvt.zahl td:not(:first-child){padding-left:4px}.wrb>div{grid-template-columns:3.4em minmax(0,1fr) auto}}
+.stw{overflow-x:auto;margin:0 -4px}.stt{min-width:0;border-collapse:separate;border-spacing:2px;width:100%;font-size:14px;font-variant-numeric:tabular-nums}.stt th,.stt td{border:0}.stt thead th{text-align:center;background:none;position:static}.stt thead th:first-child{text-align:left;padding-left:2px}.stt tbody tr{cursor:default}.stt tbody .sum th{vertical-align:middle}.stt th{font-weight:600;color:var(--mute);font-size:12px;padding:2px 0}.stt tbody th{text-align:left;font-size:14px;color:var(--ink);padding:0 6px 0 2px;min-width:84px;overflow-wrap:anywhere;position:sticky;left:0;background:var(--card);z-index:1}.stt tbody th a{color:inherit;text-decoration:none;display:flex;align-items:center;min-height:44px;line-height:1.25}.stt tbody th small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin:-8px 0 6px}
+.stt td{position:relative;text-align:center;vertical-align:middle;padding:0;min-width:27px;height:44px;border-radius:8px;background:var(--feld);overflow:hidden}.stt td:empty{background:none;box-shadow:inset 0 0 0 1px var(--line)}.stt td::before{content:'';position:absolute;inset:0;background:var(--z-accent);opacity:calc(var(--o,0)*var(--st-t))}.stt td span{position:relative}.stt .sum th,.stt .sum td{font-weight:600}.stt .sum td{background:none;box-shadow:none;font-size:13px;letter-spacing:-.02em}
+:root{--st-wa:#A06C0B;--st-br:#3A6EA5;--st-t:.8;--st-vor:#B9AC97}[data-theme=dark]{--st-vor:#6E6353;--st-wa:#B98213;--st-br:#5B8FD0;--st-t:.42}
+.stk .tleg i{height:0;width:14px;border-radius:0;border-top:3px solid var(--st-wa)}.stk .tleg i.br{border-top-color:var(--st-br)}.stk .tleg i.an{border-top:2px dashed var(--mute)}
 .cr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 6.6em;gap:10px;align-items:center;padding:9px 0}
 .cr+.cr{border-top:1px solid var(--line)}
 .cn{font-weight:600;font-size:14.5px;min-width:0}.cn span{display:block;overflow-wrap:anywhere;line-height:1.25}.cn em{display:block;font-style:normal;font-size:13px;color:var(--ok);font-weight:600}
@@ -627,7 +642,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.seg input:focus-visi
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
 const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off',honig:true};
-const NEWSV='2026-12l';
+const NEWSV='2026-12m';
 const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],kunden:{},ausgaben:[],zeug:[],horn:[],cfg:{...CFG0,created:Date.now(),news:NEWSV}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
@@ -944,7 +959,7 @@ function viewHome(){
   (S.cfg.remind==='calendar'?`<button class="linkb" data-act="ics">${ic('cal')}Termine in den Kalender übernehmen</button>`:S.cfg.remind==='notify'?`<button class="linkb" data-act="go" data-to="#/mehr" style="color:var(--mute)">${ic('bell')}Benachrichtigungen sind an</button>`:`<button class="linkb" data-act="go" data-to="#/mehr">${ic('bell')}Erinnerungen einrichten</button>`);
  {const wst=allStands().find(s=>S.staende[s]?.lat!=null&&standVoelker(s).length)||allStands().find(s=>standVoelker(s).length);const W=wxCard(wst),B=bloomCard(wst);if(W||B)h+=`<h2>Wetter & Saison</h2>`+W+B}
  const LR=(act,icon,c,t,sub)=>`<div class="lrow" data-act="${act}"><span class="ti2" style="${NTINT}">${ic(icon)}</span><span class="t">${t}${sub?`<small class="small" style="display:block">${sub}</small>`:''}</span>${ic('chevR','chev')}</div>`;
- h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#3A6EA5','Völker vergleichen','Ertrag, Sanftmut, Varroa, Schwarmneigung').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${LR('go','spark','#A06C0B','Jahresrückblick','Dein Imkerjahr in Zahlen – auch als Bild').replace('data-act="go"','data-act="go" data-to="#/rueckblick"')}${LR('go','snow','#3A6EA5','Auswinterung & Winterverluste',(()=>{const w=winter(curW()-(new Date().getMonth()>=10?1:0));return w.n?`Winter ${w.W-1}/${String(w.W).slice(2)}: ${w.lost} von ${w.n} verloren`:'Völker nach dem Winter prüfen'})()).replace('data-act="go"','data-act="go" data-to="#/auswinterung"')}${PM('tracht')?LR('go','flower','#D9822B','Trachtkalender','Was blüht wann an deinem Stand').replace('data-act="go"','data-act="go" data-to="#/tracht"'):''}${LR('vertretung','ucheck','','Vertretungsblatt','Für Urlaub: alles Wichtige für deine Vertretung')}${PM('hornisse')?LR('go','bug','','Asiatische Hornisse',S.horn.length?`${S.horn.length} ${S.horn.length===1?'Sichtung':'Sichtungen'}${S.horn.some(x=>!x.gemeldet)?`, ${S.horn.filter(x=>!x.gemeldet).length} noch nicht gemeldet`:''}`:'Sichtung festhalten und melden').replace('data-act="go"','data-act="go" data-to="#/hornisse"'):''}${LR('go','map','#2F7A4B','Bienenstände & Karte','Standorte, Trachten'+(PM('wanderung')?', Wanderung, Zeugnis':'')).replace('data-act="go"','data-act="go" data-to="#/staende"')}${einfZeit()?LR('einfAll','drop','#C77A12','Einfütterung','Futtervorrat aller Völker'):''}${PM('waben')?LR('go','comb','#D9622B','Beuten & Waben',wabenSub()).replace('data-act="go"','data-act="go" data-to="#/waben"'):''}${PM('material')?LR('go','package','#0F7C74','Material-Lager',S.material.length?`${S.material.length} Artikel${matLow().length?' · '+matLow().length+' knapp':''}`:'Zargen, Rähmchen, Gläser …').replace('data-act="go"','data-act="go" data-to="#/material"'):''}${PM('qr')?LR('labels','qr','#78716C','QR-Etiketten drucken','Für alle Beuten'):''}</div>`;
+ h+=`<h2>Werkzeuge</h2><div class="group">${LR('go','chart','#3A6EA5','Auswertungen','Völker, Behandlungen, Stände und Königinnen').replace('data-act="go"','data-act="go" data-to="#/vergleich"')}${LR('go','spark','#A06C0B','Jahresrückblick','Dein Imkerjahr in Zahlen – auch als Bild').replace('data-act="go"','data-act="go" data-to="#/rueckblick"')}${LR('go','snow','#3A6EA5','Auswinterung & Winterverluste',(()=>{const w=winter(curW()-(new Date().getMonth()>=10?1:0));return w.n?`Winter ${w.W-1}/${String(w.W).slice(2)}: ${w.lost} von ${w.n} verloren`:'Völker nach dem Winter prüfen'})()).replace('data-act="go"','data-act="go" data-to="#/auswinterung"')}${PM('tracht')?LR('go','flower','#D9822B','Trachtkalender','Was blüht wann an deinem Stand').replace('data-act="go"','data-act="go" data-to="#/tracht"'):''}${LR('vertretung','ucheck','','Vertretungsblatt','Für Urlaub: alles Wichtige für deine Vertretung')}${PM('hornisse')?LR('go','bug','','Asiatische Hornisse',S.horn.length?`${S.horn.length} ${S.horn.length===1?'Sichtung':'Sichtungen'}${S.horn.some(x=>!x.gemeldet)?`, ${S.horn.filter(x=>!x.gemeldet).length} noch nicht gemeldet`:''}`:'Sichtung festhalten und melden').replace('data-act="go"','data-act="go" data-to="#/hornisse"'):''}${LR('go','map','#2F7A4B','Bienenstände & Karte','Standorte, Trachten'+(PM('wanderung')?', Wanderung, Zeugnis':'')).replace('data-act="go"','data-act="go" data-to="#/staende"')}${einfZeit()?LR('einfAll','drop','#C77A12','Einfütterung','Futtervorrat aller Völker'):''}${PM('waben')?LR('go','comb','#D9622B','Beuten & Waben',wabenSub()).replace('data-act="go"','data-act="go" data-to="#/waben"'):''}${PM('material')?LR('go','package','#0F7C74','Material-Lager',S.material.length?`${S.material.length} Artikel${matLow().length?' · '+matLow().length+' knapp':''}`:'Zargen, Rähmchen, Gläser …').replace('data-act="go"','data-act="go" data-to="#/material"'):''}${PM('qr')?LR('labels','qr','#78716C','QR-Etiketten drucken','Für alle Beuten'):''}</div>`;
  const arch=S.voelker.filter(v=>v.aufgeloest);
  if(arch.length)h+=`<h2>Archiv</h2><div class="group">`+arch.map(v=>`<div class="rowi archiv" data-act="open" data-id="${v.id}"><div class="tile">${ic('archive')}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">${esc(inVolkT(v))}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
  return h;
@@ -985,6 +1000,7 @@ function famCard(v){
  if(line.length>1)h+=`<p class="fline">${line.map(lk).join(' <span>›</span> ')} <span>›</span> <b>${esc(v.name)}</b></p>`;
  if(kids.length)h+=`<div class="fk">${kids.map(k=>`<div class="rowi${k.aufgeloest?' archiv':''}" data-act="open" data-id="${k.id}"><div class="tile">${ic(k.herkunft==='schwarm'?'swarm':'split')}</div><div class="t"><h3>${esc(k.name)}</h3><div class="s">${HK[k.herkunft]||'Nachkomme'}${k.gebildet?' · '+fmt(k.gebildet):''}${k.aufgeloest?k.inVolk?' · vereinigt':' · aufgelöst':''}</div></div>${ic('chevR','chev')}</div>`).join('')}</div>`;
  if(auf.length)h+=`<div class="fk">${auf.map(k=>`<div class="rowi" data-act="open" data-id="${k.id}"><div class="tile">${ic('merge')}</div><div class="t"><h3>${esc(k.name)}</h3><div class="s">aufgenommen am ${fmt(k.aufgeloest)}</div></div>${ic('chevR','chev')}</div>`).join('')}</div>`;
+ if(mom||kids.length)h+=`<button class="linkb" data-act="go" data-to="#/vergleich/koenigin" style="margin:4px 0 0">${ic('chart')}Werte der Linie ansehen</button>`;
  return h+'</div>';
 }
 function evText(e){
@@ -1022,7 +1038,7 @@ function viewVolk(id){
  ${v.notiz?`<p class="hint" style="font-size:15px">${esc(v.notiz)}</p>`:''}
  ${zuchtCard(v)}${einfCard(v)}${actGrid(id)}`;const SKH='<h2>Stockkarte <span id="skc"></span></h2>';
  const WG=PM('waage')&&!v.aufgeloest?gewCard(v):'',wgD=WG&&gewData(id).length;
- const AN=`${L.length||WG?`<h2>Auswertung</h2>${L.length?varroaCard(v,L):''}${wgD?WG:''}${L.length?jahrCard(v,L):''}${wgD?'':WG}`:''}`,FW=`${famCard(v)}${v.stand&&!v.aufgeloest?wxCard(v.stand):''}`;
+ const AN=`${L.length||WG?`<h2>Auswertung</h2>${L.length?varroaCard(v,L)+staerkeCard(v,L):''}${wgD?WG:''}${L.length?jahrCard(v,L):''}${wgD?'':WG}`:''}`,FW=`${famCard(v)}${v.stand&&!v.aufgeloest?wxCard(v.stand):''}`;
  if(!L.length)return h+SKH+`<div class="card empty"><div class="ei">${ic('note')}</div><h3>Noch keine Einträge</h3>Starte mit einer Durchsicht.</div>`+AN+FW;
  if(SK.id!==id)SK={q:'',typ:'alle',asc:false,id,all:false};
  const typs=Object.keys(TYP).filter(t=>L.some(e=>e.typ===t));
@@ -1371,7 +1387,7 @@ function vaWirkung(L,k){
  G.forEach((g,i)=>{g.vor=M.filter(e=>e.datum<=g.von&&e.datum>=addDays(g.von,-42)).pop()||null;
   g.nach=M.find(e=>e.datum>=addDays(g.bis,7)&&e.datum<=addDays(g.bis,60)&&(!G[i+1]||e.datum<=G[i+1].von))||null});
  return G}
-const vaMittel=b=>b.mittel.replace(/ ad us\. vet\./,'').replace(/ \(.*\)/,'').replace('-Lösung','').replace(/ %/g,'\u00a0%');
+const vaMittel=b=>(b.mittel||'Behandlung').replace(/ ad us\. vet\./,'').replace(/ \(.*\)/,'').replace('-Lösung','').replace(/ %/g,'\u00a0%');
 /* [Zustand, Satz] zu einer Behandlung */
 function vaSatz(g,k){const v=g.vor&&vaWert(g.vor,k),n=g.nach&&vaWert(g.nach,k);
  if(g.nach){const lv=varroaLevel(g.nach),u=vaLage(g.nach);
@@ -1413,13 +1429,44 @@ function varroaCard(v,L){
  ${P.map(e=>`<circle cx="${X(e.datum).toFixed(1)}" cy="${Y(vaWert(e,k)).toFixed(1)}" r="${r}" fill="${col[varroaLevel(e)]}" stroke="var(--card)" stroke-width="2"/>`).join('')}
  ${xl.map((d,i)=>{const m=+d.slice(5,7);return `<text x="${X(d).toFixed(1)}" y="${h-8}" font-size="12" fill="var(--mute)">${MON[m-1]}${MO.length>12&&(i===0||m<=schritt)?' '+d.slice(2,4):''}</text>`}).join('')}
  ${P.map(e=>`<circle class="vvp" cx="${X(e.datum).toFixed(1)}" cy="${Y(vaWert(e,k)).toFixed(1)}" r="16" fill="transparent" data-vv="${esc(zeile(e))}"/>`).join('')}</svg>
- <p class="vvi" id="vvi">${P.length?zeile(P[P.length-1]):'In diesem Zeitraum nicht gemessen.'}</p>
+ <p class="vvi">${P.length?zeile(P[P.length-1]):'In diesem Zeitraum nicht gemessen.'}</p>
  <div class="tleg"><span><i class="lin"></i>Messung</span><span><i class="ri"></i>Richtwert</span>${G.length?'<span><i class="be"></i>Behandlung</span>':''}</div>
  ${W.some(g=>g!==lz)?`<div class="vvb">${[...W].reverse().filter(g=>g!==lz).slice(0,3).map(g=>{const s=vaSatz(g,k);return `<div><b>${esc([...new Set(g.b.map(vaMittel))].join(', '))}</b><span class="d">${fmt(g.von)}${g.bis>g.von?' – '+fmt(g.bis):''}</span><p>${s[0]?`<i style="background:${col[s[0]]}"></i>`:''}${s[1]}</p></div>`}).join('')}</div>`:''}
+ ${W.some(g=>g.vor&&g.nach)?`<button class="linkb" data-act="go" data-to="#/vergleich/behandlung" style="margin:4px 0 0">${ic('chart')}Mit anderen Behandlungen vergleichen</button>`:''}
  <details class="jdet"><summary>${ic('chevD')}Alle Werte</summary><table class="vvt"><thead><tr><th>Datum</th><th>${k==='tag'?'Milben/Tag':'Befall'}</th><th>Richtwert</th><th>Lage</th></tr></thead><tbody>${[...M].reverse().map(e=>`<tr><td>${fmt(e.datum)}</td><td>${n1(vaWert(e,k))}${k==='pro'?' %':''}</td><td>${vaRicht(e.datum,k)}${k==='pro'?' %':''}</td><td>${wort[varroaLevel(e)]}</td></tr>`).join('')}</tbody></table>
  <p class="small" style="margin:10px 0 0">${k==='tag'?'Der Milbenfall schwankt auch ohne Behandlung, zum Beispiel wenn das Volk aus der Brut geht. ':''}Verglichen wird die letzte Messung vor der Behandlung mit der ersten ab einer Woche danach.</p></details></div>`;
 }
-for(const n of ['click','pointerover'])document.addEventListener(n,e=>{const p=e.target.closest?.('[data-vv]'),i=p&&$('#vvi');if(i)i.innerHTML=p.dataset.vv});
+for(const n of ['click','pointerover'])document.addEventListener(n,e=>{const p=e.target.closest?.('[data-vv]'),i=p&&p.closest('.card').querySelector('.vvi');if(i)i.innerHTML=p.dataset.vv});
+
+/* ---------- Volksstärke ----------
+   Besetzte Waben und Brutwaben haben dieselbe Einheit und teilen sich deshalb eine Achse. Ein Jahr je Bild. */
+const VST={},beuteK=v=>(v.beute||'').trim().toLowerCase();
+/* Schnitt der anderen Völker auf derselben Beute je Monat, ab zwei Völkern */
+function staerkeAndere(v,y){const M={},out={};for(const x of S.voelker){if(x===v||beuteK(x)!==beuteK(v))continue;const W={};for(const e of volkLog(x.id))if(e.typ==='durchsicht'&&e.waben&&e.datum.startsWith(String(y)))(W[+e.datum.slice(5,7)]=W[+e.datum.slice(5,7)]||[]).push(e.waben);
+  for(const m in W)(M[m]=M[m]||[]).push(schnitt(W[m]))}
+ for(const m in M)if(M[m].length>1)out[m]=[schnitt(M[m]),M[m].length];return out}
+function staerkeCard(v,L){const D=L.filter(e=>e.typ==='durchsicht'&&(e.waben||e.brutw)).reverse(),J=[...new Set(D.map(e=>+e.datum.slice(0,4)))],zahl=y=>D.filter(e=>e.datum.startsWith(String(y))).length;
+ if(!J.some(y=>zahl(y)>1))return '';const y=J.includes(VST[v.id])?VST[v.id]:J[J.length-1],P=D.filter(e=>e.datum.startsWith(String(y))),A=staerkeAndere(v,y),PM_=P.map(e=>+e.datum.slice(5,7)),m0=Math.min(...PM_),m1=Math.min(12,Math.max(...PM_,m0+2)),AM=Object.keys(A).map(Number).filter(m=>m>=m0&&m<=m1);
+ const T=d=>new Date(d+'T12:00').getTime(),tag=(m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,aw=$('#app').clientWidth||390,w=Math.max(250,aw>=800?(aw-144)/2:aw-64),h=w<400?158:200,x0=28,x1=w-6,y0=12,y1=h-26,t0=T(tag(m0,1)),t1=T(tag(m1,new Date(y,m1,0).getDate())),X=d=>x0+(T(d)-t0)/(t1-t0)*(x1-x0);
+ const roh=Math.max(4,...P.map(e=>e.waben||0),...P.map(e=>e.brutw||0),...AM.map(m=>A[m][0]))*1.08,st=[1,2,5,10,20,50].find(s=>roh/s<=4)||100,mx=Math.ceil(roh/st)*st,Y=n=>y1-n/mx*(y1-y0),GL=[];for(let n=0;n<=mx;n+=st)GL.push(n);
+ const linie=k=>{const Q=P.filter(e=>e[k]);return Q.map((e,i)=>(i&&e.datum<=addDays(Q[i-1].datum,120)?'L':'M')+X(e.datum).toFixed(1)+' '+Y(e[k]).toFixed(1)).join('')};
+ const and=AM.map((m,i)=>{const p=i&&m-AM[i-1]<=2,a=X(tag(m,15)),q=Y(A[m][0]).toFixed(1);return p?`L${a.toFixed(1)} ${q}`:AM[i+1]&&AM[i+1]-m<=2?`M${a.toFixed(1)} ${q}`:`M${(a-9).toFixed(1)} ${q}h18`}).join('');
+ const auf=v.beute?` auf ${esc(v.beute)}`:'',MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+ const zeile=e=>{const m=+e.datum.slice(5,7);return `${fmt(e.datum)}: <b>${[e.waben&&`${n1(e.waben)} ${e.waben===1?'besetzte Wabe':'besetzte Waben'}`,e.brutw&&`${n1(e.brutw)} ${e.brutw===1?'Brutwabe':'Brutwaben'}`].filter(Boolean).join(', ')}</b>${e.waben&&A[m]?`. Andere im ${MN[m-1]}: ${n1(A[m][0])}`:''}`};
+ const dot=(k,c)=>P.filter(e=>e[k]).map(e=>`<circle cx="${X(e.datum).toFixed(1)}" cy="${Y(e[k]).toFixed(1)}" r="${P.length>24?3:4.4}" fill="${c}" stroke="var(--card)" stroke-width="2"/>`).join(''),nw=P.some(e=>e.waben),nb=P.some(e=>e.brutw);
+ return `<div class="card chart vvc stk"><div class="row"><h3>Volksstärke</h3><span class="small">Waben</span></div>
+ ${J.length>1?`<div class="fchips" style="margin:10px 0 6px">${[...J].reverse().map(j=>`<button data-act="vst" data-y="${j}" data-id="${v.id}" class="${j===y?'on':''}">${j}</button>`).join('')}</div>`:''}
+ <svg class="spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Volksstärke ${y}, ${P.length} ${P.length===1?'Durchsicht':'Durchsichten'}. Die Werte stehen darunter als Liste.">
+ ${GL.map(n=>`<line x1="${x0}" x2="${x1}" y1="${Y(n)}" y2="${Y(n)}" stroke="currentColor" opacity="${n?.08:.2}"/><text x="${x0-6}" y="${Y(n)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${n}</text>`).join('')}
+ ${and?`<path d="${and}" fill="none" stroke="var(--mute)" stroke-width="1.8" stroke-dasharray="4 4"/>`:''}
+ ${nb?`<path d="${linie('brutw')}" fill="none" stroke="var(--st-br)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${dot('brutw','var(--st-br)')}`:''}
+ ${nw?`<path d="${linie('waben')}" fill="none" stroke="var(--st-wa)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${dot('waben','var(--st-wa)')}`:''}
+ ${Array.from({length:m1-m0+1},(_,i)=>m0+i).filter((m,i,a)=>i%Math.ceil(a.length/(w<300?6:9))===0).map(m=>`<text x="${X(tag(m,1)).toFixed(1)}" y="${h-8}" font-size="12" fill="var(--mute)">${MON[m-1]}</text>`).join('')}
+ ${P.map(e=>`<circle class="vvp" cx="${X(e.datum).toFixed(1)}" cy="${Y(e.waben||e.brutw).toFixed(1)}" r="16" fill="transparent" data-vv="${esc(zeile(e))}"/>`).join('')}</svg>
+ <p class="vvi">${zeile(P[P.length-1])}</p>
+ <div class="tleg">${nw?'<span><i class="wa"></i>Besetzte Waben</span>':''}${nb?'<span><i class="br"></i>Brutwaben</span>':''}${and?`<span><i class="an"></i>Schnitt der anderen${auf}</span>`:''}</div>
+ <details class="jdet"><summary>${ic('chevD')}Alle Werte</summary><table class="vvt zahl"><thead><tr><th>Datum</th><th>Besetzt</th><th>Brut</th>${and?'<th>Andere</th>':''}</tr></thead><tbody>${[...P].reverse().map(e=>{const a=A[+e.datum.slice(5,7)];return `<tr><td>${fmt(e.datum)}</td><td>${e.waben?n1(e.waben):'–'}</td><td>${e.brutw?n1(e.brutw):'–'}</td>${and?`<td>${a?n1(a[0]):'–'}</td>`:''}</tr>`}).join('')}</tbody></table>
+ ${and?`<p class="small" style="margin:10px 0 0">„Andere“ ist der Schnitt der besetzten Waben deiner anderen Völker${auf} im selben Monat, ab zwei Völkern.</p>`:''}</details></div>`}
 
 /* ---------- Völker vereinigen ---------- */
 /* Ein aufgenommenes Volk bringt seine Behandlungen mit: Seine Wartezeiten gelten danach auch für das andere. */
@@ -1823,7 +1870,7 @@ async function syBlatt(){
 function demo(){
  if(S.voelker.length&&!confirm('Beispieldaten zu deinen Daten hinzufügen?'))return;
  const y=new Date().getFullYear(),D=(m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
- const V=[{id:uid(),name:'Volk 1 „Linde“',stand:'Garten',beute:'Zander',qjahr:y-1,gez:true,notiz:'Carnica, sehr sanft'},{id:uid(),name:'Volk 2',stand:'Garten',beute:'Zander',qjahr:y,gez:false,notiz:'Umgeweiselt im Juni'},{id:uid(),name:'Volk 3 „Waldrand“',stand:'Waldrand',beute:'Dadant',qjahr:y-3,notiz:''}];
+ const V=[{id:uid(),name:'Volk 1 „Linde“',stand:'Garten',beute:'Zander',qjahr:y-1,gez:true,notiz:'Carnica, sehr sanft'},{id:uid(),name:'Volk 2',stand:'Garten',beute:'Zander',qjahr:y,gez:false,notiz:'Umgeweiselt im Juni'},{id:uid(),name:'Volk 3 „Waldrand“',stand:'Waldrand',beute:'Zander',qjahr:y-3,notiz:''}];
  const L=[];let t=1;const add=(vs,o)=>L.push({id:uid(),t:t++,voelker:vs,notiz:'',...o});
  const [a,b,c]=V.map(v=>v.id);V[0].br=2;V[1].br=2;V[2].br=1;
  add([a],{typ:'durchsicht',datum:D(4,12),koenigin:'ja',stifte:'ja',brut:'geschlossen',brutw:4,weisel:'keine',waben:7,sanft:1,futter:'ok'});
@@ -1852,6 +1899,14 @@ function demo(){
  {let w=27.5;for(let t=new Date(y,3,1);t<=new Date(y,8,20);t.setDate(t.getDate()+1)){const mo=t.getMonth()+1,dy=t.getDate(),ds=D(mo,dy);let g=-.07;
   if((mo===4&&dy>=24)||(mo===5&&dy<=25))g=.55;if((mo===6&&dy>=18)||(mo===7&&dy<=12))g=.42;if(ds===D(5,28))w-=13.5;if(ds===D(7,15))w-=10.5;if(ds===D(8,5))w+=6.5;if(ds===D(9,2))w+=5.2;
   w+=g+Math.sin(dy*1.7)*.22;S.waage.push({v:a,d:ds,kg:Math.round(w*10)/10})}}
+ /* Für die Auswertungen: weitere Durchsichten und Messungen in diesem Jahr, dazu das Vorjahr */
+ {const Y=(m,d)=>`${y-1}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,ds=(v,d,waben,brutw,sanft,weisel='keine')=>add([v],{typ:'durchsicht',datum:d,koenigin:'',stifte:'ja',brut:'geschlossen',brutw,weisel,waben,sanft,futter:'ok'}),gm=(v,d,n)=>add([v],{typ:'varroa',datum:d,methode:'gemuell',milben:n*3,tage:3,proTag:n}),pr=(v,d,n)=>add([v],{typ:'varroa',datum:d,methode:'auswaschung',milben:n,bienen:300,prozent:n/3}),AS=(vs,d)=>add(vs,{typ:'behandlung',datum:d,mittel:'Ameisensäure 60 % ad us. vet.',menge:'130',einheit:'ml',charge:'AS2307-04',quelle:'Imkerbedarf Muster, Hauptstr. 1',dauer:7,wartezeit:0,tierarzt:'',anwender:'Demo Imker'});
+  ds(b,D(4,14),6,4,2);ds(c,D(4,18),6,3,2);ds(c,D(5,15),9,6,3);ds(c,D(6,14),10,6,3);ds(a,D(6,14),14,9,1);ds(dd,D(7,20),8,5,2);ds(dd,D(9,14),9,4,2);
+  gm(b,D(7,19),8);gm(b,D(8,11),3);gm(b,D(9,14),1);
+  ds(b,Y(4,16),6,4,3);ds(b,Y(5,11),10,7,3,'bestiftet');ds(b,Y(6,15),11,7,3);ds(b,Y(9,18),8,3,3);ds(c,Y(4,20),7,4,2);ds(c,Y(5,18),10,7,2);ds(c,Y(6,20),11,7,2);ds(c,Y(9,17),8,3,2);ds(a,Y(6,18),5,3,1);ds(a,Y(7,22),8,5,1);ds(a,Y(9,18),9,4,1);
+  add([b],{typ:'ernte',datum:Y(6,1),kg:11,sorte:'Raps'});add([b],{typ:'ernte',datum:Y(7,18),kg:5,sorte:'Linde'});add([c],{typ:'ernte',datum:Y(7,24),kg:23,sorte:'Wald'});
+  gm(b,Y(7,20),11);pr(c,Y(7,26),10);AS([a,b,c],Y(7,28));gm(b,Y(8,16),4);pr(c,Y(8,18),3);AS([a,b,c],Y(8,24));gm(b,Y(9,18),2);
+  [[a,'stark'],[b,'mittel'],[c,'stark']].forEach(([v,z])=>{if(D(3,8)<=today())add([v],{typ:'auswinterung',datum:D(3,8),zustand:z,futter:'ok'})})}
  S.voelker.push(...V);S.log.push(...L);
  if(!S.material.length){matSeed();const B={'Zargen':12,'Böden':4,'Deckel (Beute)':4,'Absperrgitter':3,'Futterzargen':2,'Rähmchen':85,'Mittelwände':30,'Gläser 500 g':140,'Gläser 250 g':60,'Glasdeckel':200,'Etiketten':150,'Gewährverschlüsse':180,'Futtersirup':45,'Ameisensäure 60 %':2,'Oxalsäure':1};S.material.forEach(m=>m.bestand=B[m.name]??null)}
  if(!S.material.some(m=>m.key)){wlItem('mw');wlItem('leer').bestand=24;wlItem('futter').bestand=6;wlItem('alt').bestand=5;wlItem('wachs').bestand=2.5}
@@ -2105,10 +2160,115 @@ function jahrCard(v,L){
  ${barsH}<details class="jdet"><summary>${ic('chevD')}Monate im Detail</summary><div class="jms">${rows}</div></details>`:`<p class="small" style="margin:10px 0 2px">Keine Einträge in ${y}.</p>`}</div>`;
 }
 
-/* ---------- 6. Völker-Vergleich ---------- */
-let VY=new Date().getFullYear();
-function viewVergleich(){
- const years=[...new Set([new Date().getFullYear(),...S.log.map(e=>+e.datum.slice(0,4))])].sort().reverse();
+/* ---------- 6. Auswertungen: Völker, Behandlungen, Stände, Königinnen ----------
+   Alles wird aus den vorhandenen Einträgen gerechnet, es gibt keine eigenen Felder. */
+let VY=new Date().getFullYear(),BY=0;
+const AUSW={'':['Völker','Honig, Sanftmut, Varroa, Weiselzellen und Stärke je Volk'],behandlung:['Behandlungen','Milben vor und nach der Behandlung, über alle Völker'],stand:['Stände','Honig, Varroa und Winterverluste je Bienenstand'],koenigin:['Königinnen','Werte nach Abstammung, über alle Jahre']};
+const schnitt=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,von=(n,m)=>`${n} von ${m}`;
+const jahreLog=t=>[...new Set([...(t?[]:[new Date().getFullYear()]),...S.log.filter(e=>!t||e.typ===t).map(e=>+e.datum.slice(0,4))])].sort().reverse();
+function auswKopf(k,J,y){return `<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button></div><h1>Auswertungen</h1>
+ <div class="vtabs">${Object.entries(AUSW).map(([q,[l]])=>`<button data-act="vtab" data-k="${q}"${q===k?' class="on" aria-current="page"':''}>${l}</button>`).join('')}</div><p class="sub">${AUSW[k][1]}</p>
+ ${J.length>1?`<div class="yrs">${J.map(x=>`<button data-act="${k==='behandlung'?'by':'vy'}" data-y="${x}" class="${y===x?'on':''}">${x||'Alle Jahre'}</button>`).join('')}</div>`:''}`}
+const auswLeer=(i,t,s)=>`<div class="card empty"><div class="ei">${ic(i)}</div><h3>${t}</h3>${s}</div>`;
+const rechnung=t=>`<h2>So wird gerechnet</h2><div class="card rech">${t.map(x=>`<p>${x}</p>`).join('')}</div>`;
+/* eine Zeile im Vergleich: Name, Zusatz, Balken (0 bis 1), Wert */
+const vglZeile=(n,s,q,w,c='var(--honey)')=>`<div class="cr vz"><div class="cn"><span>${n}</span></div><div class="cv">${w}</div><div class="cb">${q>0?`<i style="width:${Math.max(3,Math.min(1,q)*100)}%;background:${c}"></i>`:''}</div>${s?`<small>${s}</small>`:''}</div>`;
+function viewVergleich(k){if(!AUSW[k])k='';return k==='behandlung'?viewWirkung():k==='stand'?viewStandVgl():k==='koenigin'?viewLinien():viewVoelkerVgl()}
+
+/* Besetzte Waben als Tabelle: Schnitt je Monat, die Fläche ist nach dem Wert getönt */
+function staerkeTab(y){const M=new Set(),R=S.voelker.map(v=>{const W={};for(const e of volkLog(v.id))if(e.typ==='durchsicht'&&e.waben&&e.datum.startsWith(y)){const m=+e.datum.slice(5,7);(W[m]=W[m]||[]).push(e.waben);M.add(m)}return {v,W}}).filter(r=>Object.keys(r.W).length);
+ if(!R.length)return '';const a=Math.min(...M),C=Array.from({length:Math.max(...M)-a+1},(_,i)=>a+i),B=[...new Set(R.map(r=>beuteK(r.v)))],mx=Math.max(...R.flatMap(r=>Object.values(r.W).map(schnitt)));
+ R.sort((p,q)=>beuteK(p.v).localeCompare(beuteK(q.v),'de')||p.v.name.localeCompare(q.v.name,'de',{numeric:true}));
+ const Z=(w,f)=>w==null?'<td></td>':`<td${f?` style="--o:${(.14+.86*w/mx).toFixed(2)}"`:''}><span>${n1(w)}</span></td>`;
+ return `<h2>Besetzte Waben je Monat</h2><div class="card"><div class="stw"><table class="stt"><thead><tr><th scope="col">Volk</th>${C.map(m=>`<th scope="col">${MON[m-1]}</th>`).join('')}</tr></thead><tbody>${R.map(({v,W})=>`<tr><th scope="row"><a href="#/volk/${v.id}">${esc(v.name)}</a>${B.length>1?`<small>${esc(v.beute||'Beute offen')}</small>`:''}</th>${C.map(m=>Z(W[m]?schnitt(W[m]):null,1)).join('')}</tr>`).join('')}${B.length===1&&R.length>2?`<tr class="sum"><th scope="row">Schnitt</th>${C.map(m=>Z(schnitt(R.filter(r=>r.W[m]).map(r=>schnitt(r.W[m]))))).join('')}</tr>`:''}</tbody></table></div>
+ <p class="small" style="margin:10px 0 0">Schnitt der Durchsichten im Monat. Je kräftiger die Fläche, desto stärker das Volk.${B.length>1?' Waben sind je nach Beute unterschiedlich groß, vergleichbar sind Völker auf derselben Beute.':''}</p></div>`}
+
+/* ---------- Behandlungen über alle Völker ---------- */
+const mittelName=b=>(b.mittel||'Ohne Angabe').replace(/\s*ad us\. vet\./,'').replace('-Lösung','').replace(/\s*%/g,'\u00a0%').trim();
+/* je Mittel: alle Paare aus Messung davor und danach, dazu wie viele Behandlungen ein solches Paar haben */
+function wirkung(y){const G=new Map(),z=m=>G.get(m)||G.set(m,{m,tag:[],pro:[],n:0,mit:0}).get(m),im=d=>!y||d.startsWith(String(y));
+ for(const v of S.voelker){const L=volkLog(v.id),B=L.filter(e=>e.typ==='behandlung'&&im(e.datum));if(!B.length)continue;const hat=new Set();
+  for(const k of ['tag','pro'])for(const g of vaWirkung(L,k)){if(!g.vor||!g.nach||!im(g.von))continue;
+   z([...new Set(g.b.map(mittelName))].sort((a,b)=>a.localeCompare(b,'de')).join(' + '))[k].push({v,g,a:vaWert(g.vor,k),n:vaWert(g.nach,k)});g.b.forEach(b=>hat.add(b.id))}
+  for(const b of B){const x=z(mittelName(b));x.n++;if(hat.has(b.id))x.mit++}}
+ return [...G.values()].sort((a,b)=>b.tag.length+b.pro.length-a.tag.length-a.pro.length||b.n-a.n||a.m.localeCompare(b.m,'de'))}
+/* Schnitt davor und danach. Aus den Schnitten gerechnet, damit ein einzelnes Volk mit wenig Milben den Prozentwert nicht verzerrt. */
+function rueckgang(D){const a=schnitt(D.map(d=>d.a)),n=schnitt(D.map(d=>d.n));return {a,n,p:a>0?Math.round((1-n/a)*100):null,u:D.filter(d=>varroaLevel(d.g.nach)!=='bad').length}}
+const rgText=p=>p==null?'–':p>0?`${p}\u00a0% weniger`:p<0?`${-p}\u00a0% mehr`:'unverändert';
+function viewWirkung(){const J=jahreLog('behandlung');if(BY&&!J.includes(BY))BY=0;
+ const h=auswKopf('behandlung',J.length>1?[0,...J]:J,BY),W=wirkung(BY),P=W.filter(x=>x.tag.length+x.pro.length),O=W.filter(x=>x.n>x.mit),MS={tag:'Gemüll',pro:'Befall in Prozent'},vg=n=>`${n} ${n===1?'Vergleich':'Vergleiche'}`;
+ if(!W.length)return h+auswLeer('flask','Noch keine Behandlungen',`${BY?`In ${BY} ist keine Behandlung eingetragen.`:'Sobald Behandlungen und Varroa-Kontrollen eingetragen sind, steht hier, wie sich die Milben verändert haben.'}`);
+ const Z=P.flatMap(x=>['tag','pro'].filter(k=>x[k].length).map(k=>({x,k,r:rueckgang(x[k]),n:x[k].length})));let s='';
+ if(P.length>1)s+=`<h2>Rückgang der Milben</h2><div class="card cmp">${[...Z].sort((a,b)=>(b.r.p??-1e9)-(a.r.p??-1e9)).map(({x,k,r,n})=>vglZeile(esc(x.m),`${MS[k]}, ${vg(n)}`,(r.p||0)/100,rgText(r.p))).join('')}</div>`;
+ for(const x of P){s+=`<h2>${esc(x.m)}</h2><div class="card wrk">`;
+  s+=['tag','pro'].filter(k=>x[k].length).map(k=>{const D=x[k],r=rueckgang(D),mx=Math.max(r.a,r.n,.0001),bar=(l,w,c)=>`<div><span>${l}</span><div class="cb">${w>0?`<i style="width:${Math.max(2,w/mx*100)}%;background:${c}"></i>`:''}</div><b>${vaEinheit(Math.round(w*10)/10,k)}</b></div>`;
+   return `<div class="wrm"><p class="wrk1"><b>${rgText(r.p)}</b> ${MS[k]}, ${vg(D.length)}</p><div class="wrb">${bar('Davor',r.a,'var(--st-vor)')}${bar('Danach',r.n,'var(--honey)')}</div><p class="small">Danach unter dem Richtwert: ${von(r.u,D.length)}${D.length<5?'. Bei so wenigen Vergleichen kann das Zufall sein.':''}</p></div>`}).join('');
+  s+=`<details class="jdet"><summary>${ic('chevD')}Einzelne Völker</summary><table class="vvt"><thead><tr><th>Volk</th><th>Behandelt</th><th>Davor</th><th>Danach</th></tr></thead><tbody>${['tag','pro'].flatMap(k=>x[k].map(d=>({...d,k}))).sort((a,b)=>b.g.von.localeCompare(a.g.von)||a.v.name.localeCompare(b.v.name,'de',{numeric:true})).map(d=>`<tr><td><a href="#/volk/${d.v.id}">${esc(d.v.name)}</a></td><td>${fmt(d.g.von)}</td><td>${n1(d.a)}${d.k==='pro'?'\u00a0%':''}</td><td>${n1(d.n)}${d.k==='pro'?'\u00a0%':''}</td></tr>`).join('')}</tbody></table>${x.tag.length&&x.pro.length?'<p class="small" style="margin:8px 0 0">Ohne Prozentzeichen: Milben pro Tag.</p>':''}</details></div>`}
+ if(!P.length)s+=auswLeer('chart','Noch kein Vergleich möglich','Dafür braucht es eine Varroa-Kontrolle vor und eine nach der Behandlung.');
+ if(O.length)s+=`<h2>Ohne Messung davor und danach</h2><div class="card cmp">${O.map(x=>`<div class="cr zwei"><div class="cn"><span>${esc(x.m)}</span></div><div class="cv">${von(x.n-x.mit,x.n)} Behandlungen</div></div>`).join('')}</div>`;
+ return h+s+rechnung(['Verglichen wird die letzte Messung bis zu sechs Wochen vor der Behandlung mit der ersten danach, frühestens eine Woche und spätestens 60 Tage nach dem Ende.','Jedes behandelte Volk zählt einzeln. Folgen zwei Behandlungen ohne Messung dazwischen aufeinander, werden sie zusammen bewertet.','Der Milbenfall schwankt auch ohne Behandlung, zum Beispiel wenn das Volk aus der Brut geht.'])}
+
+/* ---------- Bienenstände je Jahr ---------- */
+/* wie standAt(), aber einmal vorbereitet für viele Einträge */
+function standKarte(){const W=new Map(),V=new Map(S.voelker.map(v=>[v.id,v.stand||'']));for(const e of S.log)if(e.typ==='wanderung')for(const i of e.voelker)(W.get(i)||W.set(i,[]).get(i)).push(e);
+ for(const L of W.values())L.sort((a,b)=>a.datum.localeCompare(b.datum));
+ return (id,d)=>{const L=W.get(id);if(!L)return V.get(id)||'';const p=L.filter(e=>e.datum<=d).pop();return p?p.nach||'':L[0].von?.[id]||''}}
+function standWerte(y,at=standKarte()){const G=new Map(),z=s=>G.get(s)||G.set(s,{s,V:new Set(),H:new Set(),kg:0,va:new Map(),wn:0,wt:0,wc:0}).get(s),da=new Set(S.voelker.map(v=>v.id));
+ for(const e of S.log){if(!e.datum.startsWith(String(y))||e.typ==='wanderung'||e.typ==='auswinterung')continue;
+  for(const i of e.voelker){if(!da.has(i))continue;const x=z(at(i,e.datum));x.V.add(i);
+   if(e.typ==='ernte'){x.kg+=(e.kg||0)/e.voelker.length;x.H.add(i)}
+   if(e.typ==='varroa'&&vaWert(e,vaMass(e))!=null)x.va.set(i,x.va.get(i)||varroaLevel(e)==='bad')}}
+ if(y===new Date().getFullYear())aktiv().forEach(v=>z(v.stand||'').V.add(v.id));
+ for(const w of winter(y).list){const x=z(at(w.v.id,(y-1)+'-10-31'));x.wn++;if(w.tot)x.wt++;if(w.tot||w.e)x.wc++}
+ return [...G.values()].map(x=>({...x,je:x.H.size?x.kg/x.H.size:null,vu:[...x.va.values()].filter(Boolean).length}))}
+function viewStandVgl(){const J=jahreLog(),h=auswKopf('stand',J,VY),at=standKarte(),X=standWerte(VY,at),nm=s=>esc(s||'Ohne Stand'),V=n=>`${n} ${n===1?'Volk':'Völkern'}`;let s='';
+ const A=X.filter(x=>x.je!=null).sort((a,b)=>b.je-a.je),B=X.filter(x=>x.va.size).sort((a,b)=>a.vu/a.va.size-b.vu/b.va.size||b.va.size-a.va.size),C=X.filter(x=>x.wc).sort((a,b)=>a.wt/a.wn-b.wt/b.wn||b.wn-a.wn),mx=Math.max(...A.map(x=>x.je),.0001);
+ if(A.length)s+=`<h2>Honig je beerntetem Volk</h2><div class="card cmp">${A.map(x=>vglZeile(nm(x.s),x.V.size===1?`${n1(x.kg)} kg, 1 Volk am Stand`:`${n1(x.kg)} kg aus ${x.H.size} von ${V(x.V.size)}`,x.je/mx,n1(x.je)+' kg')).join('')}</div>`;
+ if(B.length)s+=`<h2>Varroa-Richtwert erreicht</h2><div class="card cmp">${B.map(x=>vglZeile(nm(x.s),`${V(x.va.size).replace('Völkern','Völker')} gemessen`,x.vu/x.va.size,`${von(x.vu,x.va.size)}`,'var(--z-critical)')).join('')}</div>`;
+ if(C.length)s+=`<h2>Winterverluste ${VY-1}/${String(VY).slice(2)}</h2><div class="card cmp">${C.map(x=>vglZeile(nm(x.s),x.wc<x.wn?`${von(x.wc,x.wn)} Völkern geprüft`:'alle geprüft',x.wt/x.wn,von(x.wt,x.wn),'var(--z-critical)')).join('')}</div>`;
+ const Y=J.slice(0,12).map(y=>[y,new Map(standWerte(y,at).filter(x=>x.je!=null).map(x=>[x.s,x.je]))]).filter(x=>x[1].size).slice(0,4).reverse();
+ if(Y.length>1){const N=[...new Set(Y.flatMap(x=>[...x[1].keys()]))].sort((a,b)=>a.localeCompare(b,'de'));
+  s+=`<h2>Honig je Volk nach Jahren</h2><div class="card"><table class="vvt zahl"><thead><tr><th>Stand</th>${Y.map(x=>`<th>${x[0]}</th>`).join('')}</tr></thead><tbody>${N.map(n=>`<tr><td>${nm(n)}</td>${Y.map(x=>`<td>${x[1].has(n)?n1(x[1].get(n)):'–'}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="small" style="margin:8px 0 0">Kilo je beerntetem Volk.</p></div>`}
+ if(!s)return h+auswLeer('pin',`Noch keine Daten für ${VY}`,'Ernten, Varroa-Kontrollen und die Auswinterung erscheinen hier automatisch, sortiert nach Bienenstand.');
+ return h+s+rechnung(['Jeder Eintrag zählt zu dem Stand, an dem das Volk an diesem Tag war. Dafür werden die eingetragenen Wanderungen genutzt, sonst gilt der heutige Stand.','Beim Honig zählen nur Völker, die dort geerntet wurden. Ableger ohne Ernte drücken den Schnitt also nicht.','Winterverluste zählen zu dem Stand, an dem das Volk am 31. Oktober war.'])}
+
+/* ---------- Königinnen und ihre Nachkommen ---------- */
+/* Saison = ein Volk in einem Jahr. ab/bis grenzen ein, welche Einträge zur Königin gehören. */
+function saisons(v,ab='',bis='9999'){const G={};for(const e of volkLog(v.id)){if(e.datum<ab||e.datum>=bis)continue;const y=+e.datum.slice(0,4),x=G[y]||(G[y]={y,v,kg:null,sa:[],wd:0,wz:0,va:null});
+  if(e.typ==='ernte')x.kg=(x.kg||0)+(e.kg||0)/e.voelker.length;
+  if(e.typ==='durchsicht'){if(e.sanft>0)x.sa.push(e.sanft);if(e.weisel){x.wd++;if(e.weisel==='bestiftet'||e.weisel==='verdeckelt')x.wz++}}
+  if(e.typ==='varroa'&&vaWert(e,vaMass(e))!=null)x.va=x.va||varroaLevel(e)==='bad'}
+ return Object.values(G)}
+function linienWerte(X,R){const H=X.filter(x=>x.kg!=null),Z=X.filter(x=>x.wd>1||x.wz),A=X.filter(x=>x.va!=null);
+ return {kg:schnitt(H.map(x=>x.kg)),hn:H.length,ref:R?schnitt(H.map(x=>R.get(x.y)).filter(x=>x!=null)):null,sa:schnitt(X.flatMap(x=>x.sa)),z:Z.filter(x=>x.wz).length,zn:Z.length,a:A.filter(x=>x.va).length,an:A.length}}
+/* Tage, an denen ein Volk eine Königin bekam, die nicht aus ihm selbst stammt: zugesetzte Königin oder Weiselzelle, mit fremder Königin
+   vereinigt oder ein neuerer Jahrgang, ohne dass eine Nachschaffung, ein Schwarm oder ein Ableger mit der alten Königin eingetragen ist. */
+function fremdeKoenigin(v,abl){const L=S.log.filter(e=>e.voelker.includes(v.id)),q=v.qjahr,neu=abl.get(v.id)?.datum||'',W=[],im=d=>d.startsWith(String(q));
+ for(const e of L){if(e.typ==='zucht'&&(e.zm==='zelle'||e.zm==='koenigin')&&e.ergebnis==='eilage'&&e.datum>neu)W.push(e.datum);if(e.typ==='vereinigung'&&e.bleibt===v.id&&e.kq!=='bleibt')W.push(e.datum)}
+ if(q&&(!v.gebildet||q>+v.gebildet.slice(0,4))&&!W.some(d=>+d.slice(0,4)>=q)&&!L.some(e=>e.typ==='zucht'&&e.zm==='nachschaffung'&&e.ergebnis==='eilage'&&im(e.ende||e.datum)||e.mutter===v.id&&im(e.datum)&&(e.typ==='schwarm'||e.typ==='ableger'&&e.koenigin==='alte')))W.push(q+'-01-01');
+ return [...new Set(W)].sort()}
+/* Jedes Volk zerfällt in Abschnitte je Königin, ein Ableger hängt an dem Abschnitt des Muttervolks, aus dem er stammt.
+   Wurde ihm eine Königin oder Zelle zugesetzt, beginnt mit ihm eine eigene Linie. L: Linien ab zwei Völkern, O: heutige Königinnen ohne Linie. */
+function linien(){const abl=new Map(S.log.filter(e=>(e.typ==='ableger'||e.typ==='schwarm')&&e.kind).map(e=>[e.kind,e])),A=new Map();
+ for(const v of S.voelker){const W=['',...fremdeKoenigin(v,abl),'9999'];A.set(v.id,W.slice(0,-1).map((ab,i)=>({v,ab,bis:W[i+1],jetzt:i===W.length-2,K:[],kind:false})))}
+ for(const v of S.voelker){const e=abl.get(v.id),d=v.gebildet||'9998';if(!v.mutter||v.mutter===v.id||e&&(e.koenigin==='koenigin'||e.koenigin==='zelle'))continue;
+  const m=(A.get(v.mutter)||[]).find(n=>n.ab<=d&&d<n.bis);if(m){m.K.push(A.get(v.id)[0]);A.get(v.id)[0].kind=true}}
+ const N=[...A.values()].flat(),weg=new Set(),baum=(n,g,out)=>{if(weg.has(n))return out;weg.add(n);out.push({...n,g});n.K.sort((a,b)=>(a.v.gebildet||'').localeCompare(b.v.gebildet||'')).forEach(k=>baum(k,g+1,out));return out},L=[];
+ for(const n of N)if(!n.kind&&n.K.length)L.push(baum(n,0,[]));
+ for(const n of N)if(!weg.has(n)&&n.K.length)L.push(baum(n,0,[])); /* Kreis in den Stammdaten */
+ return {L,O:N.filter(n=>!weg.has(n)&&n.jetzt&&!n.v.aufgeloest).map(n=>({...n,g:0}))}}
+function viewLinien(){const h=auswKopf('koenigin',[],0);if(!S.voelker.length)return h+auswLeer('crown','Noch keine Völker','Lege Völker mit Jahrgang und Muttervolk an, dann vergleicht die App ihre Werte.');
+ const alle=S.voelker.flatMap(v=>saisons(v)),R=new Map([...new Set(alle.map(x=>x.y))].map(y=>[y,schnitt(alle.filter(x=>x.y===y&&x.kg!=null).map(x=>x.kg))])),ref=linienWerte(alle),{L,O}=linien();
+ const T=E=>`<table class="vvt zahl lin"><thead><tr><th>Volk</th><th>Honig</th><th>Sanftmut</th><th>Zellen</th><th>Varroa</th></tr></thead><tbody>${E.map(({v,g,ab,bis,jetzt})=>{const w=linienWerte(saisons(v,ab,bis));return `<tr><td${g?` style="padding-left:${Math.min(g,3)*10}px"`:''}><a href="#/volk/${v.id}">${esc(v.name)}</a><small>${[!jetzt?`Königin bis ${fmt(addDays(bis,-1))}`:v.qjahr?'Königin '+v.qjahr:g&&HK[v.herkunft]||'',jetzt&&v.aufgeloest?v.inVolk?'vereinigt':'aufgelöst':''].filter(Boolean).join(', ')||'Jahrgang offen'}</small></td><td>${w.kg==null?'–':n1(w.kg)}</td><td>${w.sa==null?'–':n1(w.sa)}</td><td>${w.zn?`${w.z}/${w.zn}`:'–'}</td><td>${w.an?`${w.a}/${w.an}`:'–'}</td></tr>`}).join('')}</tbody></table>`;
+ let s='';
+ for(const E of L.map(E=>({E,w:linienWerte(E.flatMap(t=>saisons(t.v,t.ab,t.bis)),R)})).sort((a,b)=>b.E.length-a.E.length||b.w.hn-a.w.hn)){const {w}=E,g=Math.max(...E.E.map(t=>t.g))+1,sa=x=>x==null?'–':`${n1(x)}<small>${SANFT[Math.round(x)]}</small>`,zeile=(l,a,b)=>`<tr><td>${l}</td><td>${a}</td><td>${b}</td></tr>`;
+  s+=`<h2>Linie ${esc(E.E[0].v.name)}</h2><div class="card"><p class="small" style="margin:0 0 4px">${E.E.length} Völker in ${g} Generationen</p><table class="vvt zahl lv"><thead><tr><th></th><th>Linie</th><th>Alle Völker</th></tr></thead><tbody>${zeile('Honig je Volk und Saison',w.kg==null?'–':`${n1(w.kg)} kg<small>${w.hn} ${w.hn===1?'Saison':'Saisons'}</small>`,w.ref==null?'–':`${n1(w.ref)} kg<small>gleiche Jahre</small>`)}${zeile('Sanftmut, 1 bis 4',sa(w.sa),sa(ref.sa))}${zeile('Saisons mit Weiselzellen',w.zn?von(w.z,w.zn):'–',ref.zn?von(ref.z,ref.zn):'–')}${zeile('Saisons mit erreichtem Varroa-Richtwert',w.an?von(w.a,w.an):'–',ref.an?von(ref.a,ref.an):'–')}</tbody></table>
+  <details class="jdet"${E.E.length<5?' open':''}><summary>${ic('chevD')}Völker der Linie</summary>${T(E.E)}</details></div>`}
+ if(O.length)s+=`<h2>${L.length?'Ohne eingetragene Abstammung':'Königinnen'}</h2><div class="card">${T(O.sort((a,b)=>a.v.name.localeCompare(b.v.name,'de',{numeric:true})))}<p class="small" style="margin:10px 0 0">Das Muttervolk steht unter „Bearbeiten“ in der Stockkarte. Bei Ablegern und Schwärmen setzt die App es selbst.</p></div>`;
+ return h+s+rechnung(['Eine Saison ist ein Volk in einem Jahr. Honig steht in Kilo je Saison mit Ernte. „1/3“ bei Zellen und Varroa heißt: in einer von drei Saisons bestiftete oder verdeckelte Weiselzellen gesehen oder den Richtwert erreicht.','Werte zählen zur Linie, solange die Königin aus ihr stammt. Nach einem eingetragenen Wechsel gehören neue Einträge nicht mehr dazu.','Stand, Wetter und Pflege wirken auf alle Werte mit. Bei wenigen Saisons kann ein Unterschied Zufall sein.'])}
+
+/* ---------- Völker im Vergleich ---------- */
+function viewVoelkerVgl(){
  const V=aktiv(),y=String(VY);
  const M=V.map(v=>{const E=volkLog(v.id).filter(e=>e.datum.startsWith(y));
   const ds=E.filter(e=>e.typ==='durchsicht'),sa=ds.filter(e=>e.sanft>0),va=E.filter(e=>e.typ==='varroa');
@@ -2122,19 +2282,18 @@ function viewVergleich(){
   {k:'varroa',l:'Varroa (höchster Wert)',u:x=>x.vtext,better:'lo',has:x=>x.varroa!=null,bar:x=>x.varroa},
   {k:'schwarm',l:'Schwarmstimmung',u:x=>x.schwarm?x.schwarm+'× Weiselzellen':'keine',better:'lo',has:x=>x.schwarm!=null&&x.n>=2,bar:x=>x.schwarm}];
  const score=new Map(V.map(v=>[v.id,[]]));
- let sec='';
+ let sec=staerkeTab(y);
  for(const mt of metr){const D=M.filter(mt.has);if(!D.length)continue;
   const val=x=>x[mt.k],vals=D.map(val),hi=Math.max(...vals),lo=Math.min(...vals);
   const best=mt.better==='hi'?hi:lo;
   if(D.length>1&&hi!==lo)D.forEach(x=>score.get(x.v.id).push(mt.better==='hi'?(val(x)-lo)/(hi-lo):(hi-val(x))/(hi-lo)));
   const bv=x=>mt.bar?mt.bar(x):val(x),bmax=Math.max(...D.map(bv),0.0001);
-  sec+=`<h2>${mt.l}</h2><div class="card cmp">`+D.sort((a,b)=>mt.better==='hi'?val(b)-val(a):val(a)-val(b)).map(x=>`<div class="cr"><div class="cn"><span>${esc(x.v.name)}</span>${D.length>1&&val(x)===best&&hi!==lo?'<em>★ bestes</em>':''}</div><div class="cb"><i style="width:${Math.max(3,bv(x)/bmax*100)}%;background:${mt.k==='varroa'?(x.varroa>=1?'#B83A2B':x.varroa>=.5?'#C77A12':'#2F7A4B'):'var(--honey)'}"></i></div><div class="cv">${esc(mt.u(x))}</div></div>`).join('')+'</div>'}
+  sec+=`<h2>${mt.l}</h2><div class="card cmp">`+D.sort((a,b)=>mt.better==='hi'?val(b)-val(a):val(a)-val(b)).map(x=>`<div class="cr"><div class="cn"><span>${esc(x.v.name)}</span>${D.length>1&&val(x)===best&&hi!==lo&&vals.filter(q=>q===best).length===1?'<em>★ bestes</em>':''}</div><div class="cb">${bv(x)>0?`<i style="width:${Math.max(3,bv(x)/bmax*100)}%;background:${mt.k==='varroa'?(x.varroa>=1?'var(--z-critical)':x.varroa>=.5?'var(--z-warn)':'var(--z-good)'):'var(--honey)'}"></i>`:''}</div><div class="cv">${esc(mt.u(x))}</div></div>`).join('')+'</div>'}
  const ranked=V.map(v=>{const s=score.get(v.id);return {v,s:s.length?s.reduce((a,b)=>a+b,0)/s.length:null,n:s.length}}).filter(x=>x.s!=null&&x.n>=2).sort((a,b)=>b.s-a.s);
- let h=`<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button></div><h1>Völker-Vergleich</h1><p class="sub">Ertrag, Sanftmut, Varroa und Schwarmneigung im Überblick</p>
- ${years.length>1?`<div class="yrs">${years.map(x=>`<button data-act="vy" data-y="${x}" class="${VY===x?'on':''}">${x}</button>`).join('')}</div>`:''}`;
+ const h=auswKopf('',jahreLog(),VY);
  if(V.length<2)return h+`<div class="card empty"><div class="ei">${ic('chart')}</div><h3>Mindestens zwei Völker nötig</h3>Lege ein weiteres Volk an, um sie zu vergleichen.</div>`;
  if(!sec)return h+`<div class="card empty"><div class="ei">${ic('chart')}</div><h3>Noch keine Daten für ${y}</h3>Durchsichten, Varroa-Kontrollen und Ernten erscheinen hier automatisch.</div>`;
- if(ranked.length&&EMPF())h+=`<div class="card tipc"><div class="ti">${ic('crown')}</div><div><b>Nachzucht-Empfehlung ${y}</b><p><strong style="color:var(--ink)">${esc(ranked[0].v.name)}</strong> schneidet über alle Merkmale am besten ab.${ranked.length>1?' Danach: '+ranked.slice(1,3).map(x=>esc(x.v.name)).join(', ')+'.':''}</p><p class="small" style="margin-top:6px">Grobe Orientierung aus deinen Einträgen – je mehr Durchsichten, desto aussagekräftiger.</p></div></div>`;
+ if(ranked.length&&EMPF())sec+=`<h2>Empfehlung</h2><div class="card tipc"><div class="ti">${ic('crown')}</div><div><b>Nachzucht ${y}</b><p><strong style="color:var(--ink)">${esc(ranked[0].v.name)}</strong> schneidet über alle Merkmale am besten ab.${ranked.length>1?' Danach: '+ranked.slice(1,3).map(x=>esc(x.v.name)).join(', ')+'.':''}</p><p class="small" style="margin-top:6px">Grobe Orientierung aus deinen Einträgen – je mehr Durchsichten, desto aussagekräftiger.</p></div></div>`;
  return h+sec;
 }
 
@@ -2144,6 +2303,7 @@ function viewStaende(){
  let h=`<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button><button class="btn ghost" data-act="standEdit" data-stand="">Neuer Stand</button></div><h1>Bienenstände</h1><p class="sub">Standorte, Trachten und Wanderungen</p>`;
  h+=wo.length?`<div class="card mapc"><div id="map"></div></div>`:`<div class="card tipc"><div class="ti">${ic('map')}</div><div><b>Karte</b><p>Lege bei einem Stand den Standort fest, dann erscheint er hier auf der Karte – und du bekommst das Wetter am Stand.</p></div></div>`;
  if(st.length)h+=`<div class="group">`+st.map(s=>{const vs=standVoelker(s),m=S.staende[s]||{};return `<div class="rowi" data-act="standEdit" data-stand="${esc(s)}"><div class="tile" style="${m.lat!=null?'':'background:var(--bg);color:var(--mute)'}">${ic('pin')}</div><div class="t"><h3>${esc(s)}</h3><div class="s">${vs.length} ${vs.length===1?'Volk':'Völker'}${standPfl(s,m)?' · '+esc(standPfl(s,m)):''}${m.lat==null?' · kein Standort':''}</div></div>${ic('chevR','chev')}</div>`}).join('')+'</div>';
+ if(st.length&&S.log.length)h+=`<button class="linkb" data-act="go" data-to="#/vergleich/stand">${ic('chart')}Stände vergleichen</button>`;
  if(PM('wanderung')&&aktiv().length)h+=`<button class="btn wide" data-act="wandern">${ic('truck')}Völker wandern</button>`;
  const W=S.log.filter(e=>e.typ==='wanderung').sort((a,b)=>b.datum.localeCompare(a.datum));
  if(W.length)h+=`<h2>Wanderungen</h2><div class="card tl">${W.slice(0,20).map(e=>evRow(e,[],true)).join('')}</div>`;
@@ -2180,7 +2340,7 @@ function standForm(name){
   if(nn!==name&&allStands().includes(nn)&&!confirm(`„${nn}“ gibt es schon. Zusammenführen?`))return false;
   const lat=num(d.lat),lon=num(d.lon);
   if((d.lat||d.lon)&&(lat==null||lon==null||Math.abs(lat)>90||Math.abs(lon)>180)){note('Bitte gültige Koordinaten eingeben (z. B. 48.137 und 11.575).');return false}
-  if(name&&nn!==name){S.voelker.forEach(v=>{if(v.stand===name)v.stand=nn});for(const x of [...S.zeug,...S.horn])if(x.stand===name)x.stand=nn;delete S.staende[name]}
+  if(name&&nn!==name){S.voelker.forEach(v=>{if(v.stand===name)v.stand=nn});for(const x of [...S.zeug,...S.horn])if(x.stand===name)x.stand=nn;for(const e of S.log)if(e.typ==='wanderung'){if(e.nach===name)e.nach=nn;for(const i in e.von||{})if(e.von[i]===name)e.von[i]=nn}delete S.staende[name]}
   const old=S.staende[name]||{},moved=lat!==old.lat||lon!==old.lon;let hm=num(d.hoehe);if(moved&&hm===old.hoehe)hm=null;
   S.staende[nn]={...(S.staende[nn]||{}),lat,lon,hoehe:hm,pfl:d._all.getAll('pfl'),tracht:d.tracht.trim(),notiz:d.notiz.trim()};
   if(name&&nn!==name&&S.staende[name]?.beob)S.staende[nn].beob={...S.staende[name].beob,...S.staende[nn].beob};
@@ -3166,7 +3326,8 @@ function sectionize(h){const app=$('#app'),ok=WIDE.matches&&!/^#\/(buch|suche)/.
   /* Startseite und Einstellungen: zwei Spalten, die unabhängig voneinander nachrücken. Jeder weitere Abschnitt kommt in die kürzere. */
   const A=document.createElement('div'),B=document.createElement('div');A.className=B.className='spalte';A.append(...todo);B.append(...side);app.replaceChildren(...hd,A,B,...tools);
   for(const x of rest)(A.offsetHeight<=B.offsetHeight?A:B).append(x);return}
- if(h==='#/mehr'||h==='#/profil'){const A=document.createElement('div'),B=document.createElement('div');A.className=B.className='spalte';app.replaceChildren(...L.filter(x=>x.className==='shead'),A,B);for(const x of L)if(x.className==='sec')(A.offsetHeight<=B.offsetHeight?A:B).append(x);return}
+ if(h.startsWith('#/vergleich')&&L.filter(x=>x.className==='sec').length<3){app.replaceChildren(...L);return}
+ if(h==='#/mehr'||h==='#/profil'||h.startsWith('#/vergleich')){const A=document.createElement('div'),B=document.createElement('div');A.className=B.className='spalte';app.replaceChildren(...L.filter(x=>x.className==='shead'),A,B);for(const x of L)if(x.className==='sec')(A.offsetHeight<=B.offsetHeight?A:B).append(x);return}
  app.replaceChildren(...L);balance()}
 /* Startseite: Fällt eine Karte weg, gleiten die anderen an ihren neuen Platz. */
 function plaetze(){const M=new Map(),n={};let t='';for(const e of document.querySelectorAll('#app h2,#app .group,#app .card,#app .linkb')){if(e.parentElement.closest('.group,.card'))continue;if(e.tagName==='H2')t=e.firstChild.textContent.trim();
@@ -3235,7 +3396,7 @@ function actGrid(id){const A=acts(),core=CORE.filter(t=>A.includes(t)),rest=A.fi
  const tog=fold?`<button class="act more${op?' open wide':''}" data-act="axMore" data-id="${id}" aria-expanded="${op}"><span class="ti2">${ic('chevD')}</span>${op?'Weniger anzeigen':'Mehr'}</button>`:'';
  return `<div class="actions n${N}">${L.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${op?'':tog}${'<span class="act nil"></span>'.repeat(pad)}${op?tog:''}</div>`}
 /* ---------- Neu in Zargo ---------- */
-const NEWS=[['Kennzahlen und Befund zuerst','Die Stockkarte beginnt jetzt mit vier Kennzahlen, zum Beispiel Milben mit Richtwert und Gewicht mit Veränderung. Darunter steht, was auffällig ist. Die Auswertungen kommen vor den Einträgen. Empfehlungen stehen klein darunter und lassen sich in den Einstellungen ausschalten.'],['Varroa-Verlauf und Völker vereinigen','Die Stockkarte zeigt jede Milbenzählung als Kurve, mit Richtwert und Behandlungen. So siehst du, ob eine Behandlung gewirkt hat. Zwei Völker legst du unter „Mehr“ in der Stockkarte zusammen, beide Vorgeschichten bleiben erhalten.'],['Handy und PC abgleichen, Excel übernehmen','Beides findest du in den Einstellungen. Unter Bienenstände lässt sich das Gesundheitszeugnis fotografieren, unter Werkzeuge eine Asiatische Hornisse melden.'],['Dein Stand auf einen Blick','Oben auf der Startseite stehen deine Völker als Beuten, mit so vielen Zargen, wie du eingetragen hast. Antippen öffnet die Stockkarte. Darunter steht, wie viele Völker auffällig sind.'],['Klarer und ruhiger','Größere Überschriften, größere Tasten und weniger Farbe. In der Stockkarte steht der Zustand des Volks jetzt ganz oben.'],['Neues Aussehen','Zargo hat ein eigenes Logo, eigene Schriften und Farben erhalten. Die Hauptschaltflächen sind jetzt honigfarben. Deine Daten bleiben unverändert.'],['WabenWerk heißt jetzt Zargo','Neuer Name, gleiche App.'],['Vertretungsblatt, Quittung, NFC','Vertretungsblatt unter Werkzeuge, Quittung beim Verkauf, NFC-Aufkleber im QR-Code-Blatt eines Volks.'],['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt jedes Volk an und nimmt die Angaben per Sprache auf. Zum Abschluss „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und die Kosten pro Glas sehen. Zu finden unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometerwert je Los mit Ampelbewertung. Der Losbericht zeigt Ernten, Völker und Behandlungen, auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
+const NEWS=[['Behandlungen, Stände und Königinnen vergleichen','Unter Werkzeuge gibt es jetzt „Auswertungen“ mit vier Bereichen. Die Stockkarte zeigt die Volksstärke als Kurve, neben dem Schnitt deiner anderen Völker. Gerechnet wird mit dem, was du schon eingetragen hast.'],['Kennzahlen und Befund zuerst','Die Stockkarte beginnt jetzt mit vier Kennzahlen, zum Beispiel Milben mit Richtwert und Gewicht mit Veränderung. Darunter steht, was auffällig ist. Die Auswertungen kommen vor den Einträgen. Empfehlungen stehen klein darunter und lassen sich in den Einstellungen ausschalten.'],['Varroa-Verlauf und Völker vereinigen','Die Stockkarte zeigt jede Milbenzählung als Kurve, mit Richtwert und Behandlungen. So siehst du, ob eine Behandlung gewirkt hat. Zwei Völker legst du unter „Mehr“ in der Stockkarte zusammen, beide Vorgeschichten bleiben erhalten.'],['Handy und PC abgleichen, Excel übernehmen','Beides findest du in den Einstellungen. Unter Bienenstände lässt sich das Gesundheitszeugnis fotografieren, unter Werkzeuge eine Asiatische Hornisse melden.'],['Dein Stand auf einen Blick','Oben auf der Startseite stehen deine Völker als Beuten, mit so vielen Zargen, wie du eingetragen hast. Antippen öffnet die Stockkarte. Darunter steht, wie viele Völker auffällig sind.'],['Klarer und ruhiger','Größere Überschriften, größere Tasten und weniger Farbe. In der Stockkarte steht der Zustand des Volks jetzt ganz oben.'],['Neues Aussehen','Zargo hat ein eigenes Logo, eigene Schriften und Farben erhalten. Die Hauptschaltflächen sind jetzt honigfarben. Deine Daten bleiben unverändert.'],['WabenWerk heißt jetzt Zargo','Neuer Name, gleiche App.'],['Vertretungsblatt, Quittung, NFC','Vertretungsblatt unter Werkzeuge, Quittung beim Verkauf, NFC-Aufkleber im QR-Code-Blatt eines Volks.'],['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt jedes Volk an und nimmt die Angaben per Sprache auf. Zum Abschluss „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und die Kosten pro Glas sehen. Zu finden unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometerwert je Los mit Ampelbewertung. Der Losbericht zeigt Ernten, Völker und Behandlungen, auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
 function newsCard(){if(!INFOS()||S.cfg.news===NEWSV||!S.voelker.length)return '';
  return `<div class="card news"><div class="nh"><span class="ti2" style="${tint('#C77A12')}">${ic('spark')}</span><b>Neu in Zargo</b></div>${(li=>`<ul>${NEWS.slice(0,2).map(li).join('')}</ul><details class="jdet"><summary>${ic('chevD')}Frühere Neuigkeiten</summary><ul>${NEWS.slice(2).map(li).join('')}</ul></details>`)(([t,d])=>`<li><b>${t}</b>${d}</li>`)}<button class="btn sec" style="width:100%" data-act="newsOk">Verstanden</button></div>`}
 /* ---------- Erste Schritte ---------- */
@@ -3329,7 +3490,7 @@ function render(){
  else if(h==='#/kosten'&&S.cfg.honig){html=viewKosten();tab='honig'}
  else if(h==='#/auswinterung')html=viewAusw();
  else if(h==='#/rueckblick')html=viewRb();
- else if(h==='#/vergleich')html=viewVergleich();
+ else if(h==='#/vergleich'||h.startsWith('#/vergleich/'))html=viewVergleich(h.slice(12));
  else if(h==='#/staende')html=viewStaende();
  else if(h==='#/material')html=viewMaterial();
  else if(h==='#/hornisse')html=viewHorn();
@@ -3445,6 +3606,9 @@ document.addEventListener('click',ev=>{
  else if(a==='wandern'){ev.preventDefault();wanderForm(el.dataset.id)}
  else if(a==='yv'&&el.dataset.y){YV[el.dataset.id]=+el.dataset.y;const sy=scrollY;render();scrollTo(0,sy)}
  else if(a==='vy'){VY=+el.dataset.y;render()}
+ else if(a==='by'){BY=+el.dataset.y;render()}
+ else if(a==='vst'){VST[el.dataset.id]=+el.dataset.y;const v=S.voelker.find(x=>x.id===el.dataset.id),k=el.closest('.stk');if(v&&k)k.outerHTML=staerkeCard(v,volkLog(v.id))}
+ else if(a==='vtab'){history.replaceState(null,'','#/vergleich'+(el.dataset.k?'/'+el.dataset.k:''));render();$(`.vtabs [data-k="${el.dataset.k}"]`)?.focus({preventScroll:true})}
  else if(a==='ics')icsExport();
  else if(a==='los')losForm();
  else if(a==='losOpen')losForm(S.lose.find(l=>l.id===el.dataset.id));

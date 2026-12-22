@@ -37,7 +37,8 @@ Zargo ist eine offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbsimker. 
 ### Zucht und Völkerführung
 - **Ableger und Schwärme** als neue Völker, mit Stammbaum (Herkunft und Nachkommen)
 - **Königinnenzucht** mit Zuchtkalender für Umlarven, Nachschaffung, Weiselzelle oder zugesetzte Königin
-- **Völkervergleich** nach Ertrag, Sanftmut, Varroa und Schwarmneigung als Grundlage für die Auslese
+- **Auswertungen**: Völker, Behandlungen (Milben davor und danach), Bienenstände (Honig, Varroa, Winterverluste) und Königinnenlinien im Vergleich
+- **Volksstärke**: besetzte Waben und Brutwaben als Verlauf, neben dem Schnitt der anderen Völker
 - **Jahresübersicht** je Volk
 
 ### Stockwaage und Einfütterung
