@@ -10,129 +10,165 @@
 <meta property="og:title" content="Zargo – digitale Stockkarte für Imker">
 <meta property="og:description" content="Durchsicht, Varroa, Bestandsbuch und Honigverkauf in einer App. Offline nutzbar, ohne Konto.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/home.webp">
+<meta property="og:url" content="https://pyneos.github.io/WabenWerk/info/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://pyneos.github.io/WabenWerk/info/img/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Drei Bienenvölker mit je einem Satz zu ihrem Zustand">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pyneos.github.io/WabenWerk/info/">
 <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../icons/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="stylesheet" href="../zargo-brand/tokens/fonts.css">
 <link rel="stylesheet" href="../zargo-brand/tokens/tokens.css">
 <style>
-:root{--ff:var(--z-font-body);--fd:var(--z-font-display);--bg:var(--z-bg);--bg2:var(--z-surface-raised);--card:var(--z-surface);--ink:var(--z-text);--ink2:color-mix(in srgb,var(--z-text) 35%,var(--z-text-muted));--mute:var(--z-text-muted);--line:var(--z-line);--brand:var(--z-text);--honey:var(--z-accent);--honeyd:var(--z-accent-text);--honeyl:var(--z-hint-bg);--ok:var(--z-good);--r:var(--z-radius-lg)}
-h1,h2,h3,.steps .card:before{font-family:var(--fd)}
+:root{--ff:var(--z-font-body);--fd:var(--z-font-display);--bg:var(--z-bg);--bg2:var(--z-surface-raised);--card:var(--z-surface);--ink:var(--z-text);--ink2:color-mix(in srgb,var(--z-text) 35%,var(--z-text-muted));--mute:var(--z-text-muted);--line:var(--z-line);--honeyd:var(--z-accent-text);--drop:rgba(60,40,10,.18)}
 @media (prefers-color-scheme:light){:root{--z-accent-text:#875B0B}}
-.logo-dark{display:none}@media (prefers-color-scheme:dark){.logo-light{display:none}.logo-dark{display:inline-block}}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--ff);background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+@media (prefers-color-scheme:dark){:root{--drop:rgba(0,0,0,.45)}}
+.logo-dark{display:none}@media (prefers-color-scheme:dark){.logo-light{display:none}.logo-dark{display:block}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font-family:var(--ff);background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-/* header */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+img,svg{max-width:100%;display:block}
+img{height:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
+:focus-visible{outline:3px solid var(--z-accent-text);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:30;background:var(--card);padding:12px 16px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2,h3{font-family:var(--fd);letter-spacing:var(--z-tracking-display);font-weight:700;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02}
+h2{font-size:clamp(31px,4.2vw,50px);line-height:1.08}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.sub{font-size:clamp(17px,1.6vw,19px);color:var(--ink2);max-width:36em;margin-top:18px;text-wrap:pretty}
+section{padding:clamp(72px,9vw,120px) 0}
+/* Kopfzeile */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
 header.sc{border-color:var(--line)}
-.nav{display:flex;align-items:center;gap:22px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px;text-decoration:none;letter-spacing:-.01em}
-.logo img{height:44px;width:auto;margin:-5px 0 -5px -4px}
-.nav nav{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--ink2)}
-.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:650;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s;white-space:nowrap}
-.btn:active{transform:scale(.97)}
-.btn.pri{background:var(--z-accent);color:var(--z-on-accent)}
-.btn.sec{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.btn.sm{min-height:40px;padding:0 16px;font-size:15px;border-radius:12px}
-.btn svg{width:18px;height:18px}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:56px 0 40px}
-.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:650;color:var(--honeyd);background:var(--honeyl);padding:6px 12px;border-radius:99px;margin-bottom:20px}
-h1{font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:var(--z-tracking-display);font-weight:700;margin-bottom:20px}
-h1 em{font-style:normal;color:var(--honeyd)}
-.lead{font-size:clamp(18px,2vw,21px);color:var(--ink2);max-width:34em;margin-bottom:28px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
-.badges{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:15px;color:var(--ink2)}
-.badges span{display:inline-flex;align-items:center;gap:7px}
-.badges svg{width:18px;height:18px;color:var(--ok);flex:none}
-/* phone */
-.phone{position:relative;width:min(320px,78vw);aspect-ratio:585/1266;margin:0 auto;border-radius:44px;padding:10px;background:#17130E;box-shadow:0 40px 80px -30px rgba(60,40,10,.45),0 0 0 1px rgba(255,255,255,.06) inset}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:35px;background:#FBF6EC}
-.phone.sm{width:min(280px,72vw)}
-.stack{position:relative}
-.stack .phone.back{position:absolute;width:min(250px,60vw);right:-30px;top:60px;transform:rotate(6deg);opacity:.95;z-index:0}
-.stack .phone.front{position:relative;z-index:1;transform:translateX(-30px) rotate(-2deg)}
-/* trust */
-.trust{border-block:1px solid var(--line);background:var(--bg2)}
-.trust .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px;padding-block:20px;font-size:15px;color:var(--ink2);font-weight:550}
-.trust span{display:inline-flex;align-items:center;gap:8px}
-.trust svg{width:18px;height:18px;color:var(--honeyd)}
-/* sections */
-section{padding:88px 0}
-.kick{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--honeyd);margin-bottom:12px}
-h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:var(--z-tracking-display);font-weight:700;margin-bottom:16px}
-h3{font-size:18px;letter-spacing:-.01em;font-weight:600;margin-bottom:6px}
-.sub{font-size:19px;color:var(--ink2);max-width:36em}
-.center{text-align:center}.center .sub{margin-inline:auto}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.feat+.feat{margin-top:110px}
-.feat.rev .ftxt{order:2}
-.list{list-style:none;margin-top:24px;display:grid;gap:16px}
-.list li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
-.list .ic{width:40px;height:40px;border-radius:12px;background:var(--honeyl);color:var(--honeyd);display:grid;place-items:center}
-.list .ic svg{width:20px;height:20px}
-.list b{display:block;font-weight:680}
-.list p{color:var(--ink2);font-size:16px}
-/* grid */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
-.card{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.03)}
-.card .ic{width:44px;height:44px;border-radius:13px;background:var(--honeyl);color:var(--honeyd);display:grid;place-items:center;margin-bottom:14px}
-.card .ic svg{width:22px;height:22px}
-.card p{color:var(--ink2);font-size:15.5px}
-.alt{background:var(--bg2)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;counter-reset:s}
-.steps .card{position:relative;padding-top:64px}
-.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:22px;left:24px;width:30px;height:30px;border-radius:99px;background:var(--brand);color:var(--bg);display:grid;place-items:center;font-weight:750;font-size:15px}
-/* principles */
-.prin{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
-.prin .card{padding:26px}
-.demo{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
-.chip{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:13px;font-size:15px;font-weight:600;line-height:1.35}
-.chip i{width:9px;height:9px;border-radius:99px;flex:none}
-.chip.ok{background:var(--z-good-bg);color:var(--z-good)}.chip.ok i{background:var(--ok)}
-.chip.warn{background:var(--z-warn-bg);color:var(--z-warn-text)}.chip.warn i{background:var(--z-warn)}
-.chip.bad{background:var(--z-critical-bg);color:var(--z-critical-text)}.chip.bad i{background:var(--z-critical)}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.big span{display:grid;place-items:center;min-height:52px;border-radius:13px;background:var(--bg2);font-weight:650;font-size:15px;box-shadow:inset 0 0 0 1px var(--line)}
-.big span.on{background:var(--brand);color:var(--bg);box-shadow:none}
-
-/* moment */
-.duo{display:flex;gap:20px;align-items:center;justify-content:center}
-.duo .phone{margin:0;flex:none}
-.duo .phone.tilt{transform:rotate(3deg)}
-/* privacy */
-.priv{background:var(--z-neutral-700);color:var(--z-neutral-50);border-radius:var(--z-radius-xl);padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.priv .kick{color:var(--honey)}
+.nav{display:flex;align-items:center;height:64px}
+.nav .logo img{height:44px;width:auto;margin-left:-4px}
+.nav nav{display:flex;gap:4px;margin-left:auto;margin-right:-12px;font-size:15px;color:var(--ink2)}
+.nav nav a{text-decoration:none;min-height:44px;padding:0 12px;display:flex;align-items:center}
+.nav nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:650;font-size:17px;text-decoration:none;background:var(--z-accent);color:var(--z-on-accent);transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn svg{width:18px;height:18px}
+/* Einstieg: der Bienenstand */
+.hero{padding:clamp(28px,4vw,48px) 0 0;position:relative}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:118px;background:var(--bg2);z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.hh{display:grid;grid-template-columns:1.15fr 1fr;gap:28px 64px;align-items:end}
+.hh .sub{margin:0 0 22px}
+.act{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:15px;color:var(--mute)}
+.stand{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:clamp(28px,4vh,48px);list-style:none;position:relative}
+.stand li{display:flex;flex-direction:column}
+.say{position:relative;border-radius:18px;padding:14px 18px 15px;flex:1}
+.say:after{content:"";position:absolute;left:44%;bottom:-9px;width:20px;height:20px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.say b{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:2px}
+.say p{font-family:var(--fd);font-weight:600;font-size:17px;line-height:1.35;letter-spacing:-.015em;color:var(--ink)}
+.q{width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1px var(--line);flex:none}
+.ok{background:var(--z-good-bg)}.ok b{color:var(--z-good)}
+.warn{background:var(--z-warn-bg)}.warn b{color:var(--z-warn-text)}
+.bad{background:var(--z-critical-bg)}.bad b{color:var(--z-critical-text)}
+.hive{width:min(330px,100%);height:auto;margin:10px auto 0;transform:translateX(4%)}
+.bee{position:absolute;width:104px;left:28.5%;bottom:120px;z-index:2;pointer-events:none;animation:bfly 6s ease-in-out infinite}
+@keyframes bfly{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(-9px,-11px) rotate(-7deg)}}
+/* Durchsicht zum Ausprobieren */
+.try{background:var(--bg2);padding-top:clamp(56px,7vw,96px)}
+.tg{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,6vw,88px);align-items:start}
+.says{display:grid;gap:10px;margin-top:32px}
+.says>p{font-weight:600;font-size:16px}
+.says button{font:inherit;font-size:16px;line-height:1.4;text-align:left;color:var(--ink);background:none;border:1px solid color-mix(in srgb,var(--mute) 55%,var(--line));border-radius:14px;min-height:56px;padding:12px 16px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.says button:hover{background:var(--card)}
+.says button[aria-pressed=true]{background:var(--card);border-color:var(--z-accent);box-shadow:inset 0 0 0 1px var(--z-accent)}
+.says svg{width:20px;height:20px;flex:none;color:var(--honeyd)}
+.panel{background:var(--card);border-radius:24px;padding:clamp(18px,2.4vw,28px);box-shadow:var(--z-shadow)}
+.panel h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.panel h3 small{font:500 14px var(--ff);letter-spacing:0;color:var(--mute)}
+.res{border-radius:16px;padding:16px 18px;margin:16px 0 20px;min-height:104px;display:grid;align-content:center;transition:background-color .25s}
+.res b{font:600 clamp(19px,2vw,22px)/1.25 var(--fd);letter-spacing:-.02em;color:var(--ink)}
+.res p{color:var(--ink);font-size:16px;margin-top:3px}
+fieldset{border:0;margin-top:14px}
+legend{font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.opt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.opt.n2{grid-template-columns:1fr 1fr}.opt.n3{grid-template-columns:repeat(3,1fr)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opt label{position:relative;display:grid;place-items:center;min-height:56px;border-radius:14px;background:var(--bg);font-size:15px;font-weight:550;text-align:center;line-height:1.2;padding:4px;cursor:pointer}
+@media (prefers-color-scheme:dark){.opt label{background:var(--bg2)}}
+.opt input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.opt label:has(:checked){background:var(--z-accent);color:var(--z-on-accent);font-weight:650}
+.opt label:has(:focus-visible){outline:3px solid var(--honeyd);outline-offset:2px}
+.fine{font-size:14px;color:var(--mute);margin-top:16px}
+/* Bienenjahr */
+.year{display:grid;grid-template-columns:1fr 340px;gap:clamp(40px,8vw,120px);margin-top:clamp(28px,4vw,48px)}
+.year article{display:grid;grid-template-columns:150px 1fr;gap:4px 28px;padding:40px 0 44px;border-top:1px solid var(--line)}
+.year article:last-child{border-bottom:1px solid var(--line)}
+.mon{font:700 22px/1.2 var(--fd);letter-spacing:-.02em;color:var(--mute);display:flex;align-items:center;gap:10px;align-self:start}
+.mon:before{content:"";width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--mute);transition:.25s}
+.year article.on .mon{color:var(--ink)}.year article.on .mon:before{background:var(--z-accent);box-shadow:none;transform:scale(1.25)}
+.year article p{color:var(--ink2);margin-top:10px;max-width:34em}
+.year article ul{margin:14px 0 0;list-style:none;display:grid;gap:8px;font-size:16px}
+.year li,.ticks li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
+.year li svg,.ticks svg{width:18px;height:18px;margin-top:4px;color:var(--honeyd)}
+.shot{display:none}
+.phone{position:relative;width:340px;aspect-ratio:585/1266;border-radius:46px;padding:10px;background:#17130E;box-shadow:0 36px 70px -34px rgba(60,40,10,.5),inset 0 0 0 1px rgba(255,255,255,.09)}
+.side{position:sticky;top:88px;height:min(736px,calc(100vh - 112px));align-self:start}
+.side .phone{height:100%;width:auto;margin:0 auto}
+.phone div{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#FBF6EC}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .35s}
+.phone img.on{opacity:1}
+/* Ernte */
+.ernte{background:var(--z-hint-bg)}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.jar{position:relative;-webkit-mask:linear-gradient(90deg,#000 86%,transparent 99%);mask:linear-gradient(90deg,#000 86%,transparent 99%);width:min(480px,100%);aspect-ratio:400/387;margin:0 auto}
+.jar img{position:absolute;inset:0;width:100%;height:100%}
+.kg{font:700 clamp(80px,12vw,156px)/.95 var(--fd);letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:24px}
+.kg small{font-size:.32em;font-weight:600;letter-spacing:-.02em;margin-left:.15em}
+.eg .sub,.ernte .fine,.trio p{color:color-mix(in srgb,var(--ink) 82%,var(--z-hint-bg))}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:clamp(48px,7vw,88px);align-items:start}
+.trio h3{margin-top:22px}.trio>div>p{font-size:16px;margin-top:8px}
+.obj{height:252px;background:var(--card);border-radius:18px;padding:22px;box-shadow:var(--z-shadow);font-size:14px;line-height:1.45;display:flex;flex-direction:column}
+.obj .t{display:flex;justify-content:space-between;align-items:baseline;font:700 24px/1.1 var(--fd);letter-spacing:-.03em;gap:8px}
+.obj .t+small{font-size:13px;font-weight:600;color:var(--honeyd);margin-top:4px}
+.obj .foot{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;color:var(--mute)}
+.obj .good{display:flex;gap:8px;align-items:center;color:var(--z-good);font-weight:600;margin-top:12px}.good svg{width:18px;height:18px;flex:none}
+.obj.msg{background:var(--z-good-bg);font-size:15.5px;justify-content:center;gap:10px;border-bottom-right-radius:4px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0}.row.sum{border-top:1px solid var(--line);font-weight:700;font-size:17px;margin-top:4px}
+/* Register */
+.idx{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:clamp(32px,4vw,56px)}
+.idx h3{padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.idx dl div{padding:15px 0;border-bottom:1px solid var(--line)}
+.idx dt{font-weight:650}.idx dd{font-size:15.5px;color:var(--ink2);line-height:1.5}
+/* Datenschutz: immer dunkel */
+.priv{background:var(--z-neutral-800);color:var(--z-neutral-50)}
+@media (prefers-color-scheme:dark){.priv{background:var(--bg2)}}
+.priv .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,6vw,88px);align-items:start}
 .priv .sub{color:var(--z-neutral-200)}
-.priv ul{list-style:none;display:grid;gap:14px}
-.priv li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
-.priv li svg{width:22px;height:22px;color:var(--honey);flex:none;margin-top:1px}
-/* faq */
-.faq{max-width:780px;margin:40px auto 0;display:grid;gap:12px}
-.faq details{background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:20px 56px 20px 22px;font-weight:650;position:relative;font-size:17px}
+.ticks{list-style:none;display:grid;gap:10px;margin-top:26px}.ticks svg{color:var(--z-accent)}
+.out div{display:grid;grid-template-columns:150px 1fr;gap:4px 20px;padding:18px 0;border-top:1px solid var(--z-neutral-600)}
+.out div:last-child{border-bottom:1px solid var(--z-neutral-600)}
+.out dt{font:600 18px/1.4 var(--fd);letter-spacing:-.02em}.out dd{color:var(--z-neutral-200);font-size:16px}
+.priv h3{margin-bottom:18px}
+/* FAQ */
+.fg{display:grid;grid-template-columns:1fr 1.9fr;gap:40px clamp(36px,6vw,88px);align-items:start}
+.faq details{border-bottom:1px solid var(--line)}.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:19px 44px 19px 0;font-weight:600;position:relative;font-size:18px;line-height:1.4}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"";position:absolute;right:24px;top:50%;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
-.faq details[open] summary:after{transform:translateY(-30%) rotate(-135deg)}
-.faq details p{padding:0 22px 20px;color:var(--ink2);font-size:16px}
-/* final */
-.final{text-align:center;padding:96px 0;overflow-x:clip}
-/* Hero: die echte Beute steht neben den Handys */
-.stack .hive{position:absolute;z-index:2;left:-90px;bottom:-34px;width:min(250px,42vw);height:auto;pointer-events:none;filter:drop-shadow(0 24px 30px rgba(60,40,10,.18))}
-/* Biene fliegt heim: schwebt über der Beute, Kopf zur Beute */
-.stack .bee{position:absolute;z-index:3;left:-34px;bottom:236px;width:min(112px,26vw);height:auto;pointer-events:none;filter:drop-shadow(0 18px 18px rgba(60,40,10,.18));animation:bfly 6s ease-in-out infinite}
-@keyframes bfly{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(-10px,-12px) rotate(-8deg)}}
-@media (prefers-reduced-motion:reduce){.stack .bee{animation:none}}
-@media (prefers-color-scheme:dark){.stack .bee{filter:drop-shadow(0 0 1px rgba(251,246,236,.2)) drop-shadow(0 18px 18px rgba(0,0,0,.45))}}
-@media (prefers-color-scheme:dark){.stack .hive,.intro .in-beute{filter:drop-shadow(0 0 1px rgba(251,246,236,.25)) drop-shadow(0 24px 30px rgba(0,0,0,.5))}}
+.faq summary:after{content:"";position:absolute;right:8px;top:26px;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary:after{transform:translateY(5px) rotate(-135deg)}
+.faq details p{padding:0 44px 22px 0;color:var(--ink2);font-size:16.5px;max-width:42em}
+/* Schluss */
+.final{text-align:center;background:var(--bg2);overflow-x:clip}
+.final .sub{margin-inline:auto}
+.final .btn{margin-top:28px}
+/* Honigglas: Masken und Füllung wie im Ernte-Fenster der App */
+.jar .jfull{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 387' preserveAspectRatio='none'%3E%3Cpath d='M100 62L270 62C292 64 301 78 301 100L301 296C301 319 262 333 183 333C104 333 65 319 65 296L65 100C65 78 76 64 100 62Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Crect y='100' width='100' height='100'/%3E%3Cellipse cx='47' cy='100' rx='31' ry='4.6'/%3E%3C/svg%3E") 0 100%/100% 200% no-repeat;-webkit-mask-composite:source-in;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 387' preserveAspectRatio='none'%3E%3Cpath d='M100 62L270 62C292 64 301 78 301 100L301 296C301 319 262 333 183 333C104 333 65 319 65 296L65 100C65 78 76 64 100 62Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Crect y='100' width='100' height='100'/%3E%3Cellipse cx='47' cy='100' rx='31' ry='4.6'/%3E%3C/svg%3E") 0 100%/100% 200% no-repeat;mask-composite:intersect;}
+.jar .jshad{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 387' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0H400V387H0ZM100 62L270 62C292 64 301 78 301 100L301 296C301 319 262 333 183 333C104 333 65 319 65 296L65 100C65 78 76 64 100 62Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 387' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0H400V387H0ZM100 62L270 62C292 64 301 78 301 100L301 296C301 319 262 333 183 333C104 333 65 319 65 296L65 100C65 78 76 64 100 62Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;}
+.jar.wait .jfull,.jar.wait .jshad{opacity:0}
+.jar.go .jfull{animation:jarfill 3.4s cubic-bezier(.65,0,.35,1) both}
+.jar.go .jshad{animation:jarshad 3.4s ease-in-out both}
+@keyframes jarshad{from{opacity:0}}
+@keyframes jarfill{from{-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0}to{-webkit-mask-position:0 0,0 100%;mask-position:0 0,0 100%}}
 /* Abschluss: wie das Startbild der App – Beute schrumpft in die Zarge, dann kommt die Schrift. Maße = App-Startbild × 1,3846; Verschiebung in SVG-Einheiten wie in der App. Unten Platz für die große Beute */
 .intro{position:relative;width:360px;max-width:100%;margin:72px auto 130px}
 .intro .in-logo{display:block;width:360px;height:auto;overflow:visible;position:relative}
@@ -154,361 +190,224 @@ h3{font-size:18px;letter-spacing:-.01em;font-weight:600;margin-bottom:6px}
 @keyframes inMark{0%,82%{opacity:0}97%,100%{opacity:1}}
 @keyframes inMk{0%,81%{transform:translateX(181px)}100%{transform:none}}
 @keyframes inWm{from{transform:translateX(-10px);opacity:0}}
-footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom));font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
-footer nav{display:flex;gap:20px;flex-wrap:wrap}
-footer a{text-decoration:none}footer a:hover{color:var(--ink)}
-/* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-/* responsive */
-@media (max-width:920px){
- .hgrid,.feat,.priv{grid-template-columns:1fr}
- .feat{gap:40px}.feat.rev .ftxt{order:0}
- .grid{grid-template-columns:1fr 1fr}
- .steps,.prin{grid-template-columns:1fr}
- .priv{padding:36px 26px;border-radius:var(--z-radius-xl)}
- .hero{padding-top:36px}
- .stack{margin-top:12px}
+@media (prefers-color-scheme:dark){.hive,.bee img,.intro .in-beute{filter:drop-shadow(0 0 1px rgba(251,246,236,.25))}}
+
+footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}
+footer nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+footer nav a{min-height:44px;display:flex;align-items:center}
+@media (max-width:1000px){
+ .hh,.tg,.eg,.priv .wrap,.fg{grid-template-columns:minmax(0,1fr)}
+ .year{grid-template-columns:minmax(0,1fr)}.side{display:none}
+ .year article{grid-template-columns:minmax(0,1fr) 260px;align-items:start;gap:0 40px}
+ .year .mon{margin-bottom:12px;grid-column:1/-1;color:var(--ink)}.mon:before{background:var(--z-accent);box-shadow:none}
+ .shot{display:block;width:100%;aspect-ratio:585/660;object-fit:cover;object-position:0 var(--y,0%);border-radius:20px;box-shadow:0 0 0 1px var(--line),var(--z-shadow)}
+ .idx{gap:32px}.trio{gap:20px}
+ .jar{max-width:380px;order:-1}
 }
-@media (max-width:720px){.nav nav a.opt{display:none}.nav nav{gap:18px}}
-@media (min-width:921px){
- .hero{padding:40px 0 48px}
- h1{font-size:clamp(42px,4.3vw,60px)}
- .lead{font-size:19px;margin-bottom:24px}
- .ctas{margin-bottom:22px}
- .stack .phone.front{width:clamp(240px,calc((100vh - 190px)/2.16),310px)}
- .stack .phone.back{width:clamp(200px,calc((100vh - 190px)/2.6),250px)}
- .stack .hive{left:auto;right:-64px;bottom:-26px;width:clamp(170px,15vw,210px)}
- .stack .bee{left:auto;right:-30px;bottom:calc(clamp(170px,15vw,210px) * .95);width:clamp(84px,7vw,104px)}
+@media (max-width:860px){
+ .trio,.idx{grid-template-columns:minmax(0,1fr)}.trio{gap:44px}.idx{gap:44px}
+ .obj{height:auto;min-height:220px;max-width:460px}
+ .obj .foot{margin-top:14px}
 }
-@media (min-width:921px) and (max-width:1180px){.stack .phone.back{right:0}.stack .hive{right:-24px}.stack .bee{right:0}}
-@media (max-width:920px){.stack .hive{left:calc(50% - 200px);bottom:-30px;width:min(190px,40vw)}.stack .bee{left:calc(50% - 230px);bottom:170px;width:min(100px,22vw)}}
-@media (max-width:440px){.stack .hive{left:-6px;width:38vw;bottom:-24px}.stack .bee{left:-10px;bottom:36vw;width:22vw}.intro{zoom:.82}}
-@media (max-width:560px){
+@media (max-width:700px){
  body{font-size:16px}
- section{padding:64px 0}
- .grid{grid-template-columns:1fr}
- .stack .phone.back{display:none}.stack .phone.front{transform:none}
- .ctas .btn{flex:1 1 100%}
- .feat+.feat{margin-top:80px}
- .duo{gap:12px}.duo .phone.sm{width:44vw;border-radius:30px;padding:7px}.duo .phone.sm img{border-radius:24px}
+ .hero:after{display:none}
+ .hero{padding-bottom:44px}
+ .stand{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:36px}
+ .stand li{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}
+ .hive{order:-1;width:132px;max-width:none;margin:0 0 0 -16px;transform:none}
+ .say{padding:12px 16px 13px}
+ .say:after{left:-6px;bottom:auto;top:calc(50% - 8px);width:16px;height:16px}
+ .bee{width:72px;left:auto;right:4px;bottom:auto;top:-58px}
+ .act .btn{width:100%}
+ .opt{grid-template-columns:1fr 1fr}
+ .year article{grid-template-columns:minmax(0,1fr);padding:32px 0 36px}
+ .shot{margin-top:22px;max-width:380px}
+ .out div{grid-template-columns:minmax(0,1fr)}
 }
+@media (max-width:420px){.nav nav{font-size:14px}.nav nav a{padding:0 8px}.nav nav{margin-right:-8px}.intro{zoom:.82}}
+@media (min-width:1001px) and (max-height:820px){h1{font-size:clamp(40px,4.7vw,60px)}.hive{width:min(316px,100%);margin-top:4px}.hero{padding-top:24px}.stand{margin-top:26px}.hero:after{height:96px}.bee{width:88px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <defs>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01M8.5 16.43a5 5 0 0 1 7 0M2 8.82a15 15 0 0 1 4.17-2.65M10.66 5c4.01-.36 8.14.9 11.34 3.76M16.85 11.25a10 10 0 0 1 2.22 1.68M5 13a10 10 0 0 1 5.24-2.76M2 2l20 20"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
-  <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
-  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
-  <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
-  <symbol id="i-bug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9M9 7.1V6a3 3 0 1 1 6 0v1.1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6zM12 20v-9M6.5 13H3M21 13h-3.5M6 17l-3 2M18 17l3 2"/></symbol>
-  <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 9V3M14 9V3M10 9 4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9M7 15h10"/></symbol>
-  <symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5M12 7.5V9M7.5 12H9M16.5 12H15M12 16.5V15"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
-  <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
-  <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17M16 7h6v6"/></symbol>
-  <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 5.5 12 2.5c-.5 3-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
-  <symbol id="i-jar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8M9 2v3a4 4 0 0 0-3 3.9V19a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8.9A4 4 0 0 0 15 5V2M6 12h12"/></symbol>
-  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
-  <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zM5 20h14"/></symbol>
-  <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M8 3H3v5M12 22v-8.3a4 4 0 0 0-1.2-2.8L3 3M21 3l-7.8 7.8"/></symbol>
-  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
-  <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
-  <symbol id="i-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></symbol>
-  <symbol id="i-ucheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"/></symbol>
-  <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4h-4"/></symbol>
-  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
-  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></symbol>
-  <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13M16 6l-4-4-4 4M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></symbol>
-  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
- </defs>
-</svg>
-
+</defs></svg>
+<a class="skip" href="#top">Zum Inhalt</a>
 <header id="hd">
  <div class="wrap nav">
   <a class="logo" href="#top"><img class="logo-light" src="../zargo-brand/logo/zargo-logo-light.svg" alt="Zargo"><img class="logo-dark" src="../zargo-brand/logo/zargo-logo-dark.svg" alt="Zargo"></a>
-  <nav aria-label="Seitennavigation">
-   <a href="#funktionen">Funktionen</a>
-   <a href="#datenschutz" class="opt">Datenschutz</a>
-   <a href="#faq">FAQ</a>
-  </nav>
+  <nav aria-label="Seitennavigation"><a href="#funktionen">Funktionen</a><a href="#datenschutz">Datenschutz</a><a href="#faq">Fragen</a></nav>
  </div>
 </header>
 
 <main id="top">
 <section class="hero">
- <div class="wrap hgrid">
-  <div>
-   <span class="eyebrow">In Entwicklung · für Hobby- und Nebenerwerbsimker</span>
-   <h1>Die digitale <em>Stockkarte</em> für Imker</h1>
-   <p class="lead">Zargo dokumentiert Durchsichten, Behandlungen, Ernten und Termine aller Völker an einem Ort. Zu jedem Volk fasst ein Satz den aktuellen Zustand und den nächsten Arbeitsschritt zusammen. Die App funktioniert ohne Internetverbindung, alle Daten bleiben auf dem eigenen Gerät.</p>
-   <div class="ctas">
-    <a class="btn pri" href="#funktionen">Funktionen ansehen <svg><use href="#i-arrow"/></svg></a>
-   </div>
-   <div class="badges">
-    <span><svg><use href="#i-check"/></svg>Offline nutzbar</span>
-    <span><svg><use href="#i-check"/></svg>Kein Konto erforderlich</span>
-    <span><svg><use href="#i-check"/></svg>Daten bleiben auf dem Gerät</span>
-    <span><svg><use href="#i-check"/></svg>Keine Werbung</span>
-   </div>
-  </div>
-  <div class="stack">
-   <div class="phone back"><img src="img/volk.webp" alt="Volksseite mit Königin, Varroa und Honigernte" loading="lazy" width="585" height="1266"></div>
-   <div class="phone front"><img src="img/home.webp" alt="Startseite von Zargo mit Aufgaben und Völkern" width="585" height="1266" fetchpriority="high"></div>
-   <img class="hive" src="img/beute.webp" alt="" width="1200" height="985" decoding="async">
-   <img class="bee" src="img/biene.webp" alt="" width="560" height="413" decoding="async">
-  </div>
- </div>
-</section>
-
-<div class="trust">
  <div class="wrap">
-  <span><svg><use href="#i-book"/></svg>Bestandsbuch nach Art. 108 VO (EU) 2019/6</span>
-  <span><svg><use href="#i-wifi"/></svg>Offline nutzbar</span>
-  <span><svg><use href="#i-ban"/></svg>Kein Tracking</span>
-  <span><svg><use href="#i-phone"/></svg>Android, iPhone und PC</span>
- </div>
-</div>
-
-<section id="bedienung">
- <div class="wrap">
-  <div class="center rv">
-   <p class="kick">Bedienung</p>
-   <h2>Gebaut für den Bienenstand</h2>
-   <p class="sub">Am Bienenstand trägt man Handschuhe, hat wenig Zeit und oft keinen Empfang. Darauf ist die gesamte Bedienung ausgelegt.</p>
-  </div>
-  <div class="prin">
-   <div class="card rv"><div class="demo"><div class="chip ok"><i></i>Alles im grünen Bereich.</div><div class="chip warn"><i></i>Futter knapp. Bald nachfüttern.</div></div><h3>Ein Satz statt einer Tabelle</h3><p>Zu jedem Volk fasst ein Satz Zustand und nächste Aufgabe zusammen. Die Einzelwerte folgen darunter.</p></div>
-   <div class="card rv"><div class="demo big"><span class="on">Ja</span><span>Nein</span><span>Geschlossen</span><span>Lückig</span></div><h3>Große Schaltflächen, wenige Eingaben</h3><p>Alle Schaltflächen lassen sich mit Handschuhen bedienen. Die Werte der letzten Durchsicht sind vorausgefüllt, die übrigen Felder lassen sich per Diktat ausfüllen.</p></div>
-   <div class="card rv"><div class="demo"><div class="chip bad"><i></i>Zu viele Milben. Eine Behandlung planen.</div></div><h3>Farbe nur bei Handlungsbedarf</h3><p>Grün bedeutet in Ordnung, Bernstein beobachten, Rot handeln. Ansonsten bleibt die Oberfläche zurückhaltend.</p></div>
-  </div>
- </div>
-</section>
-
-<section id="funktionen" class="alt">
- <div class="wrap">
-  <div class="center rv" style="margin-bottom:72px">
-   <p class="kick">Funktionen</p>
-   <h2>Was Zargo kann</h2>
-   <p class="sub">Von der Durchsicht bis zum Honigverkauf, alles in einer App.</p>
-  </div>
-
-  <div class="feat rv">
-   <div class="ftxt">
-    <p class="kick">Durchsicht</p>
-    <h2>Eine Durchsicht, sechs Fragen</h2>
-    <p class="sub">Die wichtigsten Angaben stehen oben. Waben, Honigräume, Drohnenrahmen und Gewicht finden sich unter „Mehr erfassen“.</p>
-    <ul class="list">
-     <li><span class="ic"><svg><use href="#i-zap"/></svg></span><div><b>Vorausgefüllt</b><p>Königin, Stifte, Brut, Weiselzellen, Sanftmut und Futter werden aus der letzten Durchsicht übernommen.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-mic"/></svg></span><div><b>Eingabe per Diktat</b><p>Angaben wie „Königin gesehen, Brut geschlossen, Futter knapp“ werden erkannt und eingetragen. Alles Weitere wird als Notiz gespeichert.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-layers"/></svg></span><div><b>Freihändige Stand-Durchsicht</b><p>Alle Völker eines Standes nacheinander: Die App sagt jedes Volk an, Befehle wie „speichern“ oder „überspringen“ erfolgen per Sprache.</p></div></li>
-    </ul>
-   </div>
-   <div class="phone sm"><img src="img/quick.webp" alt="Schnell-Durchsicht mit großen Auswahlknöpfen" loading="lazy" width="585" height="1266"></div>
-  </div>
-
-  <div class="feat rev rv">
-   <div class="ftxt">
-    <p class="kick">Varroa und Bestandsbuch</p>
-    <h2>Behandlungen sauber dokumentiert</h2>
-    <p class="sub">Jede Behandlung wird automatisch ins Bestandsbuch für Tierarzneimittel übernommen, mit Charge, Menge, Wartezeit und Bezugsquelle.</p>
-    <ul class="list">
-     <li><span class="ic"><svg><use href="#i-bug"/></svg></span><div><b>Milbenfall bewerten</b><p>Ergebnis der Gemüll- oder Auswaschprobe eintragen. Die App rechnet es in Milben pro Tag um und bewertet den Wert abhängig von der Jahreszeit.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-flask"/></svg></span><div><b>Mehrere Völker gleichzeitig</b><p>Eine Behandlung für alle Völker eines Standes in einem Schritt eintragen.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-cal"/></svg></span><div><b>Wartezeit im Blick</b><p>Wird während einer Wartezeit eine Ernte eingetragen, warnt die App und nennt das Datum, ab dem der Honig wieder verkauft werden darf.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-book"/></svg></span><div><b>Bestandsbuch drucken</b><p>Ausdrucken, als PDF speichern oder als CSV exportieren.</p></div></li>
-    </ul>
-   </div>
-   <div class="phone sm"><img src="img/buch.webp" alt="Bestandsbuch mit Behandlungseinträgen" loading="lazy" width="585" height="1266"></div>
-  </div>
-
-  <div class="feat rv">
-   <div class="ftxt">
-    <p class="kick">Trachtkalender und Wetter</p>
-    <h2>Blühzeiten für den eigenen Stand</h2>
-    <p class="sub">Die Blühzeiten werden an Lage und Höhe des Standes angepasst. Eigene Beobachtungen verbessern die Vorhersage.</p>
-    <ul class="list">
-     <li><span class="ic"><svg><use href="#i-flower"/></svg></span><div><b>Was gerade blüht</b><p>Aktuelle und bevorstehende Trachten. Am Stand vorhandene Pflanzen sind markiert.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-pin"/></svg></span><div><b>Mehrere Stände</b><p>Jeder Stand mit eigener Lage, Höhenangabe und Karte.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-sun"/></svg></span><div><b>Wetter</b><p>Temperatur, Niederschlag und Wind für die kommenden Tage.</p></div></li>
-    </ul>
-   </div>
-   <div class="phone sm"><img src="img/tracht.webp" alt="Trachtkalender mit aktuellen Blühzeiten" loading="lazy" width="585" height="1266"></div>
-  </div>
-
-  <div class="feat rev rv">
-   <div class="ftxt">
-    <p class="kick">Stockwaage und Einfütterung</p>
-    <h2>Gewicht im Verlauf</h2>
-    <p class="sub">Gewichte von Hand eintragen oder die CSV-Datei einer Stockwaage importieren.</p>
-    <ul class="list">
-     <li><span class="ic"><svg><use href="#i-trend"/></svg></span><div><b>Tracht-Erkennung</b><p>Bei deutlicher Gewichtszunahme empfiehlt die App, den Honigraum zu prüfen. Nimmt das Gewicht im Sommer ab, erscheint eine Warnung.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-drop"/></svg></span><div><b>Einfütterungs-Rechner</b><p>Berechnet aus Gewicht und Zielwert, wie viel Futter jedes Volk noch braucht.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-scale"/></svg></span><div><b>Ernten und Fütterungen</b><p>Beide sind in der Gewichtskurve markiert.</p></div></li>
-    </ul>
-   </div>
-   <div class="phone sm"><img src="img/gewicht.webp" alt="Gewichtskurve mit Ernte- und Fütterungsmarkierungen" loading="lazy" width="585" height="1266"></div>
-  </div>
-
-  <div class="feat rv">
-   <div class="ftxt">
-    <p class="kick">Honig und Kunden</p>
-    <h2>Vom Glas bis zur Abholung</h2>
-    <p class="sub">Lose, Lagerbestand, Vorbestellungen und Kunden an einem Ort. Übersteigen die Bestellungen den Lagerbestand, hebt die App dies rot hervor.</p>
-    <ul class="list">
-     <li><span class="ic"><svg><use href="#i-msg"/></svg></span><div><b>Kunde benachrichtigen</b><p>Vorbereitete Nachricht „Dein Honig ist abholbereit“ mit Menge, Preis und Abholtermin, versendbar per WhatsApp, SMS oder über das Teilen-Menü.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-users"/></svg></span><div><b>Stammkunden</b><p>Kaufhäufigkeit, bevorzugte Sorten und Mengen, dazu Telefonnummer und offene Bestellungen.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-trend"/></svg></span><div><b>Kosten und Gewinn</b><p>Ausgaben für Gläser, Etiketten, Futter und Behandlungsmittel erfassen. Die App berechnet die Kosten pro Glas und den Jahresüberschuss. Export als CSV.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-receipt"/></svg></span><div><b>Quittung</b><p>Zu jedem Verkauf eine Quittung mit fortlaufender Nummer, wahlweise mit Hinweis nach § 19 UStG oder mit ausgewiesener Umsatzsteuer. Ausdrucken, als PDF speichern oder als Bild versenden.</p></div></li>
-    </ul>
-   </div>
-   <div class="phone sm"><img src="img/kunden.webp" alt="Kundenliste mit vorbereiteter Abholnachricht für WhatsApp und SMS" loading="lazy" width="585" height="1266"></div>
-  </div>
-
-  <div class="feat rev rv">
-   <div class="ftxt">
-    <p class="kick">Etiketten und Lose</p>
-    <h2>Pflichtangaben geprüft, Herkunft belegt</h2>
-    <p class="sub">Vor dem Druck prüft Zargo das Etikett anhand der Honigverordnung und nennt fehlende Angaben. Zu jedem Los gibt es einen Bericht zur Rückverfolgung.</p>
-    <ul class="list">
-     <li><span class="ic"><svg><use href="#i-tag"/></svg></span><div><b>Vollständige Pflichtangaben</b><p>Verkehrsbezeichnung „Honig“, Füllmenge, Mindesthaltbarkeitsdatum, Losnummer sowie Name und Anschrift mit Postleitzahl.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-pin"/></svg></span><div><b>Ursprungsland</b><p>Deutschland, EU oder EU und Nicht-EU. Der Etikettentext wird entsprechend angepasst.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-drop"/></svg></span><div><b>Wassergehalt</b><p>Refraktometerwert je Los mit Ampelbewertung: bis 18 % für das DIB-Glas geeignet, über 20 % nicht verkehrsfähig.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-book"/></svg></span><div><b>Losbericht</b><p>Ernten, Völker, Stände, Behandlungen mit Wartezeiten und Verbleib der Gläser, als PDF.</p></div></li>
-    </ul>
-   </div>
-   <div class="phone sm"><img src="img/etikett.webp" alt="Etikett-Vorschau mit Prüfung der Pflichtangaben" loading="lazy" width="585" height="1266"></div>
-  </div>
-
-  <div class="feat rv">
-   <div class="ftxt">
-    <p class="kick">Nach dem Winter</p>
-    <h2>Auswinterung und Winterverluste</h2>
-    <p class="sub">Im Frühjahr wird jedes Volk als stark, mittel, schwach oder tot erfasst. Die App berechnet die Verlustquote und vergleicht sie mit dem Vorjahr.</p>
-    <ul class="list">
-     <li><span class="ic"><svg><use href="#i-layers"/></svg></span><div><b>Nach Ständen sortiert</b><p>Auf einen Blick ist erkennbar, welche Völker noch nicht erfasst sind.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-bug"/></svg></span><div><b>Ursache festhalten</b><p>Varroa, verhungert, weisellos oder Räuberei. Die häufigste Ursache wird zuerst angezeigt.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-drop"/></svg></span><div><b>Futtervorrat erfassen</b><p>Reichlich, ausreichend oder knapp. So ist ersichtlich, wo nachgefüttert werden muss.</p></div></li>
-    </ul>
-   </div>
-   <div class="phone sm"><img src="img/ausw.webp" alt="Auswinterung mit Verlustquote und Zustand pro Volk" loading="lazy" width="585" height="1266"></div>
-  </div>
-
-  <div class="feat rev rv" id="ernte">
-   <div class="ftxt">
-    <p class="kick">Ernte und Jahresrückblick</p>
-    <h2>Ernte und Jahresbilanz im Überblick</h2>
-    <p class="sub">Nach dem Eintragen einer Ernte zeigt Zargo die geerntete Menge, die Jahressumme und den Vergleich zum Vorjahr. Von dort geht es direkt weiter zum Abfüllen.</p>
-    <ul class="list">
-     <li><span class="ic"><svg><use href="#i-jar"/></svg></span><div><b>Nach der Ernte</b><p>Direkt im Anschluss abfüllen, Lose anlegen und Etiketten drucken.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-trend"/></svg></span><div><b>Dein Imkerjahr</b><p>Honigertrag pro Monat, Durchsichten, Behandlungen, verkaufte Gläser und das ertragreichste Volk.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-share"/></svg></span><div><b>Als Bild teilen</b><p>Den Jahresrückblick als Bild mit Verein, Familie oder Kunden teilen, ohne Standortangaben.</p></div></li>
-    </ul>
-   </div>
-   <div class="duo"><div class="phone sm"><img src="img/ernte.webp" alt="Ernte eingetragen: Honigglas mit 14,5 kg" loading="lazy" width="585" height="1266"></div><div class="phone sm tilt"><img src="img/jahr.webp" alt="Jahresrückblick „Mein Imkerjahr 2026“ mit Honigmenge, Kennzahlen und Teilen-Knopf" loading="lazy" width="585" height="1266"></div></div>
-  </div>
-
-  <div class="feat rv">
-   <div class="ftxt">
-    <p class="kick">Mein Imkerstil</p>
-    <h2>An die eigene Betriebsweise anpassbar</h2>
-    <p class="sub">Bereiche wie Zucht, Wanderung, Waage oder Honigverkauf lassen sich ausblenden. Varroa-Methoden und Futterarten sind frei wählbar.</p>
-    <ul class="list">
-     <li><span class="ic"><svg><use href="#i-sliders"/></svg></span><div><b>Bereiche ein- und ausschalten</b><p>Die App zeigt nur, was tatsächlich gebraucht wird.</p></div></li>
-     <li><span class="ic"><svg><use href="#i-crown"/></svg></span><div><b>Zucht und Ableger</b><p>Königinnen mit Jahrgangsfarbe, Herkunft und Stammbaum.</p></div></li>
-    </ul>
-   </div>
-   <div class="phone sm"><img src="img/profil.webp" alt="Einstellungen „Mein Imkerstil“ mit Schaltern für einzelne Bereiche" loading="lazy" width="585" height="1266"></div>
-  </div>
- </div>
-</section>
-
-<section class="alt">
- <div class="wrap">
-  <div class="center rv">
-   <p class="kick">Außerdem</p>
-   <h2>Weitere Funktionen</h2>
-  </div>
-  <div class="grid">
-   <div class="card rv"><div class="ic"><svg><use href="#i-qr"/></svg></div><h3>QR-Stockkarten</h3><p>QR-Etikett an der Beute scannen und direkt das passende Volk öffnen.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-nfc"/></svg></div><h3>NFC-Aufkleber</h3><p>Das Handy an die Beute halten, und die Stockkarte öffnet sich. Der Aufkleber wird direkt in der App (Android) oder mit einer NFC-App beschrieben.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-ucheck"/></svg></div><h3>Vertretungsblatt</h3><p>Für Urlaub oder Krankheit: Völker, Hinweise, Termine und Zufahrt je Stand, zum Ausdrucken oder Versenden per WhatsApp.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-cal"/></svg></div><h3>Aufgaben und Termine</h3><p>Anstehende Durchsichten, Behandlungen und Wartezeiten werden automatisch angezeigt.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-layers"/></svg></div><h3>Beuten und Waben</h3><p>Bestand an Mittelwänden und Waben, mit Hinweis bei niedrigem Bestand.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-truck"/></svg></div><h3>Wanderung</h3><p>Völker zwischen Ständen umsetzen. Der Verlauf bleibt erhalten.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-split"/></svg></div><h3>Ableger und Schwärme</h3><p>Als neue Völker mit Herkunftsangabe anlegen.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-save"/></svg></div><h3>Sicherung und Export</h3><p>Vollständige Sicherung einschließlich Fotos als Datei sowie Export als CSV.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-flag"/></svg></div><h3>Tierseuchenkasse</h3><p>Stichtag und Frist nach Bundesland, Völkerzahl am Stichtag und fertiger Meldetext mit Mitgliedsnummer.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-trend"/></svg></div><h3>Völker vergleichen</h3><p>Ertrag, Sanftmut, Varroa und Schwarmneigung nebeneinander, als Grundlage für die Auslese.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-crown"/></svg></div><h3>Königin gezeichnet</h3><p>Zeichenfarbe nach Jahrgang und Plättchennummer. Bei der Durchsicht fragt die App die Markierung ab.</p></div>
-   <div class="card rv"><div class="ic"><svg><use href="#i-box"/></svg></div><h3>Material-Lager</h3><p>Bestand direkt eintippen oder mit Plus und Minus ändern. Gläser und Deckel werden beim Abfüllen abgebucht.</p></div>
-  </div>
- </div>
-</section>
-
-<section id="datenschutz">
- <div class="wrap">
-  <div class="priv rv">
+  <div class="hh">
+   <h1>Wissen, was jedes Volk braucht</h1>
    <div>
-    <p class="kick">Datenschutz</p>
-    <h2>Die Daten bleiben auf dem Gerät.</h2>
-    <p class="sub">Zargo speichert alle Einträge lokal. Es gibt kein Benutzerkonto und keinen Server, auf dem Daten gesammelt werden.</p>
+    <p class="sub">Zargo ist die digitale Stockkarte für Imker. Du trägst die Durchsicht ein, und ein Satz sagt dir, wie es dem Volk geht und was als Nächstes ansteht. Ohne Internet und ohne Konto.</p>
+    <div class="act"><a class="btn" href="#ausprobieren">Durchsicht ausprobieren</a><span>Zargo ist noch in Entwicklung.</span></div>
    </div>
-   <ul>
-    <li><svg><use href="#i-lock"/></svg>Speicherung nur auf dem eigenen Gerät</li>
-    <li><svg><use href="#i-ban"/></svg>Keine Werbung, kein Tracking, keine Cookies</li>
-    <li><svg><use href="#i-save"/></svg>Sicherung als Datei, die man selbst aufbewahrt</li>
-    <li><svg><use href="#i-sun"/></svg>Für Wetter und Karte wird nur der Standort des Bienenstands an Open-Meteo bzw. OpenStreetMap übermittelt</li>
-    <li><svg><use href="#i-msg"/></svg>Nachrichten an Kunden werden selbst über WhatsApp oder SMS versendet. Zargo überträgt dabei keine Daten.</li>
-   </ul>
+  </div>
+  <ul class="stand" aria-label="Beispiel: drei Völker und ihr Zustand">
+   <li><div class="say ok"><b><i class="q" style="background:var(--z-queen-5-0)"></i>Volk 1 „Linde“</b><p>Alles im grünen Bereich.</p></div><img class="hive" src="img/beute.webp" alt="" width="1200" height="985"></li>
+   <li><div class="say bad"><b><i class="q" style="background:var(--z-queen-4-9)"></i>Volk 2</b><p>Das Volk ist in Schwarmstimmung. Ableger bilden oder Zellen brechen.</p></div><img class="hive" src="img/beute.webp" alt="" width="1200" height="985"></li>
+   <li><div class="say warn"><b><i class="q" style="background:var(--z-queen-3-8)"></i>Volk 3 „Waldrand“</b><p>Das Futter ist knapp. Bald füttern.</p></div><img class="hive" src="img/beute.webp" alt="" width="1200" height="985"></li>
+   <li class="bee" aria-hidden="true"><img src="img/biene.webp" alt="" width="560" height="413"></li>
+  </ul>
+ </div>
+</section>
+
+<section class="try" id="ausprobieren">
+ <div class="wrap tg">
+  <div>
+   <h2>Probier eine Durchsicht aus</h2>
+   <p class="sub">Am Bienenstand trägst du Handschuhe und hast wenig Zeit. Deshalb sind die Tasten groß, und die Werte der letzten Durchsicht stehen schon drin. Du änderst nur, was anders ist.</p>
+   <div class="says" id="says">
+    <p>Oder du diktierst. Tippe einen Satz an:</p>
+    <button type="button" aria-pressed="false" data-v="ja,ja,geschlossen,,reich"><svg aria-hidden="true"><use href="#i-mic"/></svg>„Königin gesehen, Stifte, Brut geschlossen, Futter reichlich“</button>
+    <button type="button" aria-pressed="false" data-v=",,,bestiftet,knapp"><svg aria-hidden="true"><use href="#i-mic"/></svg>„Weiselzellen bestiftet, Futter knapp“</button>
+    <button type="button" aria-pressed="false" data-v="nein,nein,keine,,"><svg aria-hidden="true"><use href="#i-mic"/></svg>„Keine Königin, keine Stifte, keine Brut“</button>
+   </div>
+  </div>
+  <form class="panel" id="demo" autocomplete="off">
+   <h3>Volk 2 <small>Durchsicht im Mai</small></h3>
+   <div class="res ok" id="res" role="status"><b>Alles im grünen Bereich.</b></div>
+   <div class="pair">
+    <fieldset><legend>Königin</legend><div class="opt n2"><label><input type="radio" name="k" value="ja" checked>Ja</label><label><input type="radio" name="k" value="nein">Nein</label></div></fieldset>
+    <fieldset><legend>Stifte</legend><div class="opt n2"><label><input type="radio" name="s" value="ja" checked>Ja</label><label><input type="radio" name="s" value="nein">Nein</label></div></fieldset>
+   </div>
+   <fieldset><legend>Brut</legend><div class="opt"><label><input type="radio" name="b" value="geschlossen" checked>Geschlossen</label><label><input type="radio" name="b" value="lueckig">Lückig</label><label><input type="radio" name="b" value="keine">Keine Brut</label><label><input type="radio" name="b" value="buckel">Buckelbrut</label></div></fieldset>
+   <fieldset><legend>Weiselzellen</legend><div class="opt"><label><input type="radio" name="w" value="keine" checked>Keine</label><label><input type="radio" name="w" value="napf">Näpfchen</label><label><input type="radio" name="w" value="bestiftet">Bestiftet</label><label><input type="radio" name="w" value="verdeckelt">Verdeckelt</label></div></fieldset>
+   <fieldset><legend>Futter</legend><div class="opt n3"><label><input type="radio" name="f" value="knapp">Knapp</label><label><input type="radio" name="f" value="ok" checked>Ok</label><label><input type="radio" name="f" value="reich">Reichlich</label></div></fieldset>
+   <p class="fine">Ausschnitt aus der App. Hier wird nichts gespeichert.</p>
+  </form>
+ </div>
+</section>
+
+<section id="funktionen">
+ <div class="wrap">
+  <h2>Ein Bienenjahr mit Zargo</h2>
+  <p class="sub">Die App begleitet dich von der Auswinterung bis zum Jahresrückblick. Was du nicht brauchst, blendest du aus.</p>
+  <div class="year" id="year">
+   <div>
+    <article class="on"><p class="mon">März</p><div><h3>Wer hat den Winter überlebt?</h3><p>Du trägst jedes Volk als stark, mittel, schwach oder tot ein. Zargo berechnet deine Verlustquote und vergleicht sie mit dem Vorjahr.</p><ul><li><svg><use href="#i-check"/></svg>Verlustursache festhalten, etwa Varroa oder Räuberei</li><li><svg><use href="#i-check"/></svg>Futtervorrat gleich mit erfassen</li></ul></div><img class="shot" src="img/ausw.webp" alt="Auswinterung mit Verlustquote und Zustand je Volk" loading="lazy" width="585" height="1266"></article>
+    <article><p class="mon">Mai</p><div><h3>Was blüht gerade am Stand?</h3><p>Der Trachtkalender passt die Blühzeiten an Lage und Höhe deines Standes an. Eigene Beobachtungen machen ihn genauer.</p><ul><li><svg><use href="#i-check"/></svg>Wetter je Bienenstand für die nächsten Tage</li><li><svg><use href="#i-check"/></svg>In der Schwarmzeit erinnert die App an die Durchsicht</li></ul></div><img class="shot" src="img/tracht.webp" alt="Trachtkalender mit aktuellen Blühzeiten" loading="lazy" width="585" height="1266"></article>
+    <article><p class="mon">Juni</p><div><h3>Die Waage zeigt, ob Tracht läuft</h3><p>Nimmt ein Volk deutlich zu, rät Zargo, den Honigraum zu prüfen. Verliert es im Sommer Gewicht, bekommst du eine Warnung.</p><ul><li><svg><use href="#i-check"/></svg>Gewicht von Hand eintragen oder als CSV aus der Stockwaage laden</li><li><svg><use href="#i-check"/></svg>Ernten und Fütterungen sind in der Kurve markiert</li></ul></div><img class="shot" style="--y:88%" src="img/gewicht.webp" alt="Gewichtskurve mit markierten Ernten und Fütterungen" loading="lazy" width="585" height="1266"></article>
+    <article><p class="mon">August</p><div><h3>Behandelt und schon dokumentiert</h3><p>Trage den Milbenfall ein, und Zargo bewertet ihn passend zur Jahreszeit. Jede Behandlung steht danach von selbst im Bestandsbuch nach Art. 108 VO (EU) 2019/6.</p><ul><li><svg><use href="#i-check"/></svg>Mit Charge, Menge, Wartezeit und Bezugsquelle</li><li><svg><use href="#i-check"/></svg>Warnung, wenn du während der Wartezeit erntest</li><li><svg><use href="#i-check"/></svg>Drucken, als PDF sichern oder als CSV ausgeben</li></ul></div><img class="shot" src="img/buch.webp" alt="Bestandsbuch mit Behandlungseinträgen" loading="lazy" width="585" height="1266"></article>
+    <article><p class="mon">September</p><div><h3>Reicht das Futter für den Winter?</h3><p>Aus Gewicht und Leergewicht rechnet Zargo den Vorrat aus und sagt dir, wie viel jedem Volk noch fehlt.</p><ul><li><svg><use href="#i-check"/></svg>Übersicht über alle Völker</li><li><svg><use href="#i-check"/></svg>Geht auch ohne Stockwaage</li></ul></div><img class="shot" style="--y:86%" src="img/volk.webp" alt="Volksseite mit dem Stand der Einfütterung" loading="lazy" width="585" height="1266"></article>
+    <article><p class="mon">Dezember</p><div><h3>Dein Imkerjahr auf einem Bild</h3><p>Honig, Durchsichten, Behandlungen, verkaufte Gläser und dein bestes Volk. Das Bild kannst du mit Verein, Familie oder Kunden teilen.</p><ul><li><svg><use href="#i-check"/></svg>Ohne Angaben zum Standort</li></ul></div><img class="shot" style="--y:26%" src="img/jahr.webp" alt="Jahresrückblick „Mein Imkerjahr 2026“" loading="lazy" width="585" height="1266"></article>
+   </div>
+   <div class="side" aria-hidden="true"><div class="phone"><div><img class="on" src="img/ausw.webp" alt=""><img src="img/tracht.webp" alt="" loading="lazy"><img src="img/gewicht.webp" alt="" loading="lazy"><img src="img/buch.webp" alt="" loading="lazy"><img src="img/volk.webp" alt="" loading="lazy"><img src="img/jahr.webp" alt="" loading="lazy"></div></div></div>
   </div>
  </div>
 </section>
 
-<section id="faq" class="alt">
+<section class="ernte" id="ernte">
  <div class="wrap">
-  <div class="center rv">
-   <p class="kick">FAQ</p>
-   <h2>Häufige Fragen</h2>
+  <div class="eg">
+   <div>
+    <h2>Der Tag der Ernte</h2>
+    <p class="kg"><span id="kg">14,5</span><small>kg</small></p>
+    <p class="sub">Du trägst die Ernte ein, und das Glas füllt sich. Darunter steht dein Honigjahr im Vergleich zum Vorjahr. Von dort geht es direkt weiter zum Abfüllen.</p>
+   </div>
+   <div class="jar" id="jar" aria-hidden="true"><img src="../img/honigglas-leer.webp" alt="" width="400" height="387" loading="lazy"><img class="jshad" src="../img/honigglas-voll.webp" alt="" width="400" height="387" loading="lazy"><img class="jfull" src="../img/honigglas-voll.webp" alt="" width="400" height="387" loading="lazy"></div>
   </div>
+  <div class="trio">
+   <div>
+    <div class="obj"><div class="t"><span>Rapshonig</span><span>500 g</span></div><small>Honig aus Deutschland</small><p style="margin-top:12px">Mindestens haltbar bis: <b>03.06.2028</b><br>Los: <b>L2026-01</b></p><span class="good"><svg><use href="#i-check"/></svg>Alle Pflichtangaben sind vorhanden.</span><p class="foot">Imkerei Beispiel<br>Lindenweg 3, 12345 Musterdorf</p></div>
+    <h3>Etiketten, auf denen nichts fehlt</h3><p>Vor dem Druck prüft Zargo die Pflichtangaben nach der Honigverordnung. Zu jedem Los gibt es einen Bericht über Herkunft, Behandlungen und Verbleib.</p>
+   </div>
+   <div>
+    <div class="obj msg"><p>Hallo Hofladen Sommer,</p><p>dein Honig ist abholbereit: 10 × Rapshonig 500 g (75,00 €). Abholung ab Donnerstag, 1. Oktober.</p><p>Viele Grüße</p></div>
+    <h3>Kunden Bescheid geben</h3><p>Bestellungen, Lager und Stammkunden stehen an einem Ort. Die Nachricht zur Abholung ist fertig geschrieben, du verschickst sie per WhatsApp oder SMS.</p>
+   </div>
+   <div>
+    <div class="obj"><div class="t"><span>Quittung</span></div><div style="margin-top:16px"><div class="row"><span>10 × Rapshonig 500 g</span><span>75,00 €</span></div><div class="row sum"><span>Gesamt</span><span>75,00 €</span></div></div><p class="foot">Mit Hinweis nach § 19 UStG oder mit ausgewiesener Umsatzsteuer</p></div>
+    <h3>Wissen, was übrig bleibt</h3><p>Zu jedem Verkauf gibt es eine Quittung mit fortlaufender Nummer. Aus deinen Ausgaben berechnet Zargo die Kosten pro Glas und den Jahresüberschuss.</p>
+   </div>
+  </div>
+  <p class="fine" style="margin-top:36px">Namen und Zahlen sind Beispiele.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Was sonst noch drinsteckt</h2>
+  <div class="idx">
+   <div><h3>Am Bienenstand</h3><dl>
+    <div><dt>Freihändige Stand-Durchsicht</dt><dd>Die App sagt jedes Volk an. Du antwortest und sagst „speichern“ oder „überspringen“.</dd></div>
+    <div><dt>QR-Etiketten und NFC-Aufkleber</dt><dd>Handy an die Beute halten oder Code scannen, und die Stockkarte öffnet sich.</dd></div>
+    <div><dt>Fotos</dt><dd>Zu Durchsicht, Varroa-Kontrolle und Notiz. Sie sind Teil der Sicherung.</dd></div>
+    <div><dt>Wanderung</dt><dd>Völker zwischen Ständen umsetzen, der Verlauf bleibt erhalten.</dd></div>
+    <div><dt>Vertretungsblatt</dt><dd>Völker, Hinweise, Termine und Zufahrt für Urlaub oder Krankheit.</dd></div>
+   </dl></div>
+   <div><h3>Völker und Zucht</h3><dl>
+    <div><dt>Königinnen</dt><dd>Mit Jahrgangsfarbe, Plättchennummer, Herkunft und Stammbaum.</dd></div>
+    <div><dt>Ableger und Schwärme</dt><dd>Als neues Volk anlegen, die Abstammung bleibt sichtbar.</dd></div>
+    <div><dt>Zuchtkalender</dt><dd>Termine vom Umlarven bis zur Eilage.</dd></div>
+    <div><dt>Völker vergleichen</dt><dd>Ertrag, Sanftmut, Varroa und Schwarmneigung nebeneinander.</dd></div>
+    <div><dt>Mein Imkerstil</dt><dd>Funktionen, Varroa-Methoden und Futterarten ein- und ausblenden.</dd></div>
+   </dl></div>
+   <div><h3>Im Büro</h3><dl>
+    <div><dt>Aufgaben und Termine</dt><dd>Durchsichten, Behandlungen und Wartezeiten, auch für deinen Kalender.</dd></div>
+    <div><dt>Tierseuchenkasse</dt><dd>Stichtag nach Bundesland, Völkerzahl und fertiger Meldetext.</dd></div>
+    <div><dt>Material-Lager</dt><dd>Gläser und Deckel werden beim Abfüllen abgebucht.</dd></div>
+    <div><dt>Beuten und Waben</dt><dd>Bestand an Waben und Mittelwänden, Hinweis auf fällige Wabenerneuerung.</dd></div>
+    <div><dt>Wassergehalt</dt><dd>Refraktometerwert je Los: bis 18 % fürs DIB-Glas, über 20 % nicht verkehrsfähig.</dd></div>
+   </dl></div>
+  </div>
+ </div>
+</section>
+
+<section class="priv" id="datenschutz">
+ <div class="wrap">
+  <div>
+   <h2>Deine Daten bleiben auf deinem Gerät</h2>
+   <p class="sub">Zargo speichert alle Einträge lokal. Es gibt kein Benutzerkonto und keinen Server, auf dem deine Daten gesammelt werden.</p>
+   <ul class="ticks"><li><svg><use href="#i-check"/></svg>Keine Werbung, kein Tracking, keine Cookies</li><li><svg><use href="#i-check"/></svg>Läuft ohne Empfang weiter</li></ul>
+  </div>
+  <div>
+   <h3>Was dein Gerät verlässt</h3>
+   <dl class="out">
+    <div><dt>Wetter</dt><dd>Der Standort des Bienenstands geht an Open-Meteo.</dd></div>
+    <div><dt>Karte</dt><dd>Der Kartenausschnitt wird bei OpenStreetMap geladen.</dd></div>
+    <div><dt>Nachrichten</dt><dd>Du verschickst sie selbst über WhatsApp oder SMS.</dd></div>
+    <div><dt>Sicherung</dt><dd>Eine Datei mit allen Einträgen und Fotos. Du entscheidest, wo sie liegt.</dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap fg">
+  <h2>Häufige Fragen</h2>
   <div class="faq">
-   <details class="rv"><summary>Funktioniert die App ohne Internet?</summary><p>Ja. Einträge sind auch ohne Empfang möglich. Nur Wetter und Karte brauchen eine Verbindung.</p></details>
-   <details class="rv"><summary>Wo werden die Daten gespeichert?</summary><p>Nur auf dem eigenen Gerät. Eine Sicherungsdatei lässt sich jederzeit erstellen und auf einem anderen Gerät wieder einspielen, Fotos eingeschlossen.</p></details>
-   <details class="rv"><summary>Gibt es eine Synchronisierung zwischen Geräten?</summary><p>Nein, dafür müssten die Daten auf einem Server liegen. Zum Übertragen auf ein anderes Gerät dient die Sicherungsdatei.</p></details>
-   <details class="rv"><summary>Erfüllt das Bestandsbuch die Vorgaben?</summary><p>Es erfasst die geforderten Angaben: Datum, Mittel, Charge, Menge, Wartezeit, Bezugsquelle, behandelte Völker und Anwender. Bei Fragen zum Einzelfall hilft das zuständige Veterinäramt.</p></details>
-   <details class="rv"><summary>Auf welchen Geräten läuft Zargo?</summary><p>Auf Android, iPhone, Tablet und PC. Die App läuft im Browser und lässt sich wie eine normale App auf dem Startbildschirm ablegen.</p></details>
-   <details class="rv"><summary>Wird eine Stockwaage benötigt?</summary><p>Nein. Gewichte können auch von Hand eingetragen werden.</p></details>
-   <details class="rv"><summary>Ersetzt der Etiketten-Check eine rechtliche Prüfung?</summary><p>Nein. Die App prüft, ob die Pflichtangaben nach der Honigverordnung auf dem Etikett stehen. Für Sonderfälle, etwa Sortenhonig oder Angaben zur Region, gelten zusätzliche Regeln. Auskunft geben der Imkerverband und die Lebensmittelüberwachung.</p></details>
-   <details class="rv"><summary>Funktioniert die freihändige Durchsicht in jedem Browser?</summary><p>Die durchgehende Spracherkennung funktioniert in Chrome und Edge. Browser wie Brave unterstützen sie nicht. Dort wird pro Volk einmal das Mikrofon der Tastatur angetippt, die Sprachbefehle funktionieren anschließend genauso.</p></details>
-   <details class="rv"><summary>Mit welchen Handys lassen sich NFC-Aufkleber beschreiben?</summary><p>Direkt aus der App ist das mit Chrome auf Android möglich. Auf dem iPhone und in anderen Browsern zeigt die App den Link an, den man mit einer NFC-App auf den Aufkleber schreibt. Öffnen lässt sich die Stockkarte danach mit fast jedem Handy, das NFC hat. Geeignet sind beschreibbare Aufkleber, etwa NTAG213 oder NTAG215.</p></details>
-   <details class="rv"><summary>Ersetzt die Quittung eine Rechnung?</summary><p>Für den Verkauf an Privatkunden reicht eine Quittung meist aus. Für Firmenkunden oder größere Beträge gelten eigene Vorgaben an Rechnungen. Ob die Kleinunternehmerregelung passt, klärt man mit dem Finanzamt oder einer Steuerberatung.</p></details>
-   <details class="rv"><summary>Wie wird die Winterverlustquote berechnet?</summary><p>Gezählt werden alle Völker, die am 31. Oktober vorhanden waren. Davon wird der Anteil der Völker berechnet, die im Frühjahr als tot eingetragen oder im Winter aufgelöst wurden.</p></details>
+   <details><summary>Funktioniert die App ohne Internet?</summary><p>Ja. Einträge sind auch ohne Empfang möglich. Nur Wetter und Karte brauchen eine Verbindung.</p></details>
+   <details><summary>Wo werden die Daten gespeichert?</summary><p>Nur auf dem eigenen Gerät. Eine Sicherungsdatei lässt sich jederzeit erstellen und auf einem anderen Gerät wieder einspielen, Fotos eingeschlossen.</p></details>
+   <details><summary>Gibt es eine Synchronisierung zwischen Geräten?</summary><p>Nein, dafür müssten die Daten auf einem Server liegen. Zum Übertragen auf ein anderes Gerät dient die Sicherungsdatei.</p></details>
+   <details><summary>Erfüllt das Bestandsbuch die Vorgaben?</summary><p>Es erfasst die geforderten Angaben: Datum, Mittel, Charge, Menge, Wartezeit, Bezugsquelle, behandelte Völker und Anwender. Bei Fragen zum Einzelfall hilft das zuständige Veterinäramt.</p></details>
+   <details><summary>Auf welchen Geräten läuft Zargo?</summary><p>Auf Android, iPhone, Tablet und PC. Die App läuft im Browser und lässt sich wie eine normale App auf dem Startbildschirm ablegen.</p></details>
+   <details><summary>Wird eine Stockwaage benötigt?</summary><p>Nein. Gewichte können auch von Hand eingetragen werden.</p></details>
+   <details><summary>Ersetzt der Etiketten-Check eine rechtliche Prüfung?</summary><p>Nein. Die App prüft, ob die Pflichtangaben nach der Honigverordnung auf dem Etikett stehen. Für Sonderfälle, etwa Sortenhonig oder Angaben zur Region, gelten zusätzliche Regeln. Auskunft geben der Imkerverband und die Lebensmittelüberwachung.</p></details>
+   <details><summary>Funktioniert die freihändige Durchsicht in jedem Browser?</summary><p>Die durchgehende Spracherkennung funktioniert in Chrome und Edge. Browser wie Brave unterstützen sie nicht. Dort wird pro Volk einmal das Mikrofon der Tastatur angetippt, die Sprachbefehle funktionieren anschließend genauso.</p></details>
+   <details><summary>Mit welchen Handys lassen sich NFC-Aufkleber beschreiben?</summary><p>Direkt aus der App ist das mit Chrome auf Android möglich. Auf dem iPhone und in anderen Browsern zeigt die App den Link an, den man mit einer NFC-App auf den Aufkleber schreibt. Öffnen lässt sich die Stockkarte danach mit fast jedem Handy, das NFC hat. Geeignet sind beschreibbare Aufkleber, etwa NTAG213 oder NTAG215.</p></details>
+   <details><summary>Ersetzt die Quittung eine Rechnung?</summary><p>Für den Verkauf an Privatkunden reicht eine Quittung meist aus. Für Firmenkunden oder größere Beträge gelten eigene Vorgaben an Rechnungen. Ob die Kleinunternehmerregelung passt, klärt man mit dem Finanzamt oder einer Steuerberatung.</p></details>
+   <details><summary>Wie wird die Winterverlustquote berechnet?</summary><p>Gezählt werden alle Völker, die am 31. Oktober vorhanden waren. Davon wird der Anteil der Völker berechnet, die im Frühjahr als tot eingetragen oder im Winter aufgelöst wurden.</p></details>
   </div>
  </div>
 </section>
 
 <section class="final">
- <div class="wrap rv">
+ <div class="wrap" id="fin">
   <div class="intro" role="img" aria-label="Zargo"><div class="in-glow"></div><img class="in-beute" src="img/beute.webp" alt="" width="1200" height="985" loading="lazy" decoding="async"><svg class="in-logo" viewBox="21 21 529 200" width="360" height="136" aria-hidden="true"><g class="in-mk"><g class="in-mark"><g transform="translate(107.13 165.86) scale(0.5405)"><path d="M0.00 -84.00 L145.49 0.00 L-13.86 92.00 L-159.35 8.00 Z" fill="#7E6240"/><path d="M-159.35 18.00 L-13.86 102.00 L-13.86 92.00 L-159.35 8.00 Z" fill="#6B5233"/><path d="M-13.86 102.00 L145.49 10.00 L145.49 0.00 L-13.86 92.00 Z" fill="#4F3C25"/><path d="M0.00 -132.00 L138.56 -52.00 L0.00 28.00 L-138.56 -52.00 Z" fill="#F5D27A"/><path d="M-138.56 -2.00 L0.00 78.00 L0.00 28.00 L-138.56 -52.00 Z" fill="#E8A317"/><path d="M0.00 78.00 L138.56 -2.00 L138.56 -52.00 L0.00 28.00 Z" fill="#A06C0B"/><path d="M-90.07 -3.00 L-48.50 21.00" stroke="#7A5208" stroke-width="8.50" stroke-linecap="round" fill="none"/><path d="M48.50 21.00 L90.07 -3.00" stroke="#7A5208" stroke-width="8.50" stroke-linecap="round" fill="none"/><path d="M-95.26 17.50 L-43.30 47.50" stroke="#2A1E0E" stroke-width="5.00" stroke-linecap="round" fill="none"/><path d="M0.00 -186.00 L138.56 -106.00 L0.00 -26.00 L-138.56 -106.00 Z" fill="#F5D27A"/><path d="M-138.56 -56.00 L0.00 24.00 L0.00 -26.00 L-138.56 -106.00 Z" fill="#EFBC45"/><path d="M0.00 24.00 L138.56 -56.00 L138.56 -106.00 L0.00 -26.00 Z" fill="#C98A0E"/><path d="M-90.07 -57.00 L-48.50 -33.00" stroke="#9A6A0A" stroke-width="8.50" stroke-linecap="round" fill="none"/><path d="M48.50 -33.00 L90.07 -57.00" stroke="#9A6A0A" stroke-width="8.50" stroke-linecap="round" fill="none"/><path d="M0.00 -240.00 L138.56 -160.00 L0.00 -80.00 L-138.56 -160.00 Z" fill="#F5D27A"/><path d="M-138.56 -110.00 L0.00 -30.00 L0.00 -80.00 L-138.56 -160.00 Z" fill="#E8A317"/><path d="M0.00 -30.00 L138.56 -110.00 L138.56 -160.00 L0.00 -80.00 Z" fill="#A06C0B"/><path d="M-90.07 -111.00 L-48.50 -87.00" stroke="#7A5208" stroke-width="8.50" stroke-linecap="round" fill="none"/><path d="M48.50 -87.00 L90.07 -111.00" stroke="#7A5208" stroke-width="8.50" stroke-linecap="round" fill="none"/><path d="M-152.42 -164.00 L0.00 -76.00 L0.00 -92.00 L-152.42 -180.00 Z" fill="#6B5233"/><path d="M0.00 -76.00 L152.42 -164.00 L152.42 -180.00 L0.00 -92.00 Z" fill="#4F3C25"/><path d="M0.00 -268.00 L152.42 -180.00 L0.00 -92.00 L-152.42 -180.00 Z" fill="#9A7748"/></g></g></g><g transform="translate(21 -23)"><path class="in-wm" d="M208.17646436134766 186.0V171.84657534246574L251.84495751203258 118.02328767123288L252.24769723805997 120.26712328767124L248.56550545723806 115.43424657534247L251.0394780599778 117.47671232876712H209.64358764901888V102.0H274.16824518326547V116.15342465753425L230.38468353942983 169.97671232876712L229.9244095668271 167.53150684931506L233.77920408737504 172.70958904109588L231.07509449833395 170.52328767123288H274.1970123065531V186.0Z M320.10934107367643 186.0V167.41643835616438H317.06002600518326V147.16438356164383Q317.06002600518326 142.3027397260274 314.72988901888186 139.90068493150685Q312.3997520325805 137.4986301369863 307.36550545723804 137.4986301369863Q304.833998607923 137.4986301369863 300.6915328544983 137.61369863013698Q296.54906710107366 137.72876712328767 292.14769723806 137.93013698630136Q287.7463273750463 138.13150684931506 284.179204087375 138.36164383561643V122.82739726027398Q286.88331367641615 122.59726027397261 290.4360534024436 122.38150684931507Q293.98879312847095 122.16575342465754 297.80043696408734 122.06506849315069Q301.6120807997038 121.96438356164384 304.89153285449834 121.96438356164384Q314.58605340244355 121.96438356164384 321.21687532025175 124.68287671232878Q327.84769723805994 127.4013698630137 331.28536847093665 132.98219178082192Q334.7230397038134 138.56301369863013 334.7230397038134 147.36575342465753V186.0ZM299.9723547723065 187.6109589041096Q293.24084792299146 187.6109589041096 288.1059164161421 185.20890410958904Q282.97098490929284 182.8068493150685 280.09427258052574 178.2760273972603Q277.2175602517586 173.74520547945207 277.2175602517586 167.41643835616438Q277.2175602517586 160.42602739726027 280.79906710107366 156.01027397260273Q284.38057395038874 151.5945205479452 290.7956424435394 149.48013698630137Q297.2107109366901 147.36575342465753 305.6682451832654 147.36575342465753H319.0737246353202V157.54931506849314H305.55317669011475Q300.6915328544983 157.54931506849314 298.0737246353202 159.9513698630137Q295.45591641614214 162.35342465753425 295.45591641614214 166.2945205479452Q295.45591641614214 170.14931506849314 298.0737246353202 172.52260273972604Q300.6915328544983 174.8958904109589 305.55317669011475 174.8958904109589Q308.6024917586079 174.8958904109589 311.0908479229915 173.8027397260274Q313.57920408737505 172.70958904109588 315.20454655312847 170.04863013698628Q316.8298890188819 167.3876712328767 317.06002600518326 162.6986301369863L321.43262874490927 167.24383561643836Q320.85728627915586 173.8027397260274 318.26824518326544 178.3191780821918Q315.679204087375 182.83561643835617 311.133998607923 185.22328767123287Q306.5887931284709 187.6109589041096 299.9723547723065 187.6109589041096Z M345.7408479229915 186.0V123.0H360.3545465531285V150.04109589041096H360.06687532025177Q360.06687532025177 136.66438356164383 365.733998607923 129.40068493150685Q371.40112189559426 122.13698630136986 382.21756025175864 122.13698630136986H384.633998607923V138.07397260273973H380.0312588818956Q372.46550545723807 138.07397260273973 368.33742326545723 142.1445205479452Q364.20934107367646 146.21506849315068 364.20934107367646 153.86712328767123V186.0Z M414.46550545723807 211.05616438356165Q409.8627657312107 211.05616438356165 405.02988901888193 210.7109589041096Q400.1970123065531 210.36575342465753 396.1983821695668 209.79041095890412V194.34246575342465Q400.2545465531285 194.83150684931508 405.1018068271011 195.23424657534247Q409.9490671010737 195.63698630136986 414.0627657312107 195.63698630136986Q421.5134506627175 195.63698630136986 426.17372463532024 193.95410958904108Q430.833998607923 192.27123287671233 433.0346835394298 188.74726027397259Q435.2353684709367 185.22328767123287 435.2353684709367 179.72876712328767V167.12876712328767L438.57235477230654 159.76438356164383Q438.3134506627175 168.13561643835618 435.2641355942244 174.1191780821918Q432.2148205257312 180.1027397260274 426.77783422436136 183.28150684931506Q421.3408479229915 186.46027397260275 413.9189301147723 186.46027397260275Q407.47509449833393 186.46027397260275 402.2538616216216 184.11575342465756Q397.0326287449093 181.77123287671233 393.3504369640874 177.5280821917808Q389.66824518326547 173.28493150684932 387.6689301147723 167.54589041095892Q385.66961504627915 161.8068493150685 385.66961504627915 155.13287671232877V152.54383561643834Q385.66961504627915 145.84109589041097 387.7696150462791 140.08767123287672Q389.86961504627914 134.33424657534246 393.78194381340245 130.0623287671233Q397.6942725805257 125.79041095890412 403.0737246353202 123.44589041095891Q408.4531766901148 121.1013698630137 415.0120807997038 121.1013698630137Q422.63536847093667 121.1013698630137 428.24495751203256 124.46712328767123Q433.85454655312844 127.83287671232877 437.0333136764161 134.23356164383563Q440.2120807997038 140.63424657534247 440.47098490929284 149.81095890410958L437.9394780599778 150.44383561643835V123.0H452.55317669011475V178.57808219178082Q452.55317669011475 190.14246575342466 448.4250944983339 197.29109589041096Q444.29701230655314 204.43972602739726 435.8394780599778 207.74794520547945Q427.3819438134025 211.05616438356165 414.46550545723807 211.05616438356165ZM419.7011218955942 170.98356164383563Q423.9298890188819 170.98356164383563 427.35317669011476 169.08493150684933Q430.7764643613476 167.186301369863 432.83331367641614 163.5904109589041Q434.89016299148466 159.9945205479452 434.89016299148466 154.96027397260275V151.56575342465754Q434.89016299148466 146.64657534246575 432.761395868197 143.25205479452055Q430.6326287449093 139.85753424657534 427.18057395038875 138.10273972602738Q423.7285191558682 136.34794520547945 419.72988901888186 136.34794520547945Q415.1271492928545 136.34794520547945 411.60317669011476 138.5054794520548Q408.07920408737505 140.66301369863015 406.1086561421696 144.58972602739726Q404.1381081969641 148.51643835616437 404.1381081969641 153.83835616438355Q404.1381081969641 159.16027397260274 406.1230397038134 163.0150684931507Q408.1079712106627 166.86986301369862 411.6175602517586 168.9267123287671Q415.1271492928545 170.98356164383563 419.7011218955942 170.98356164383563Z M494.72577942984077 188.24383561643836Q486.4120807997038 188.24383561643836 479.9682451832654 185.65479452054797Q473.52440956682705 183.06575342465754 469.06550545723803 178.563698630137Q464.60660134764896 174.06164383561645 462.30523148463527 168.25068493150684Q460.0038616216216 162.43972602739726 460.0038616216216 155.96712328767123V153.37808219178083Q460.0038616216216 146.73287671232876 462.40591641614213 140.82123287671232Q464.8079712106627 134.9095890410959 469.32440956682706 130.40753424657535Q473.84084792299143 125.90547945205479 480.2846835394298 123.33082191780821Q486.7285191558682 120.75616438356164 494.72577942984077 120.75616438356164Q502.80934107367636 120.75616438356164 509.21002600518324 123.33082191780821Q515.6107109366901 125.90547945205479 520.1271492928545 130.40753424657535Q524.6435876490189 134.9095890410959 527.0456424435395 140.82123287671232Q529.44769723806 146.73287671232876 529.44769723806 153.37808219178083V155.96712328767123Q529.44769723806 162.43972602739726 527.1463273750462 168.25068493150684Q524.8449575120326 174.06164383561645 520.3860534024435 178.563698630137Q515.9271492928544 183.06575342465754 509.48331367641606 185.65479452054797Q503.03947805997774 188.24383561643836 494.72577942984077 188.24383561643836ZM494.72577942984077 172.65205479452055Q500.07646436134763 172.65205479452055 503.67235477230656 170.336301369863Q507.26824518326544 168.02054794520546 509.12372463532023 163.92123287671234Q510.979204087375 159.82191780821918 510.979204087375 154.67260273972602Q510.979204087375 149.32191780821918 509.0661903887449 145.22260273972603Q507.1531766901147 141.12328767123287 503.5141355942243 138.73561643835615Q499.8750944983339 136.34794520547945 494.72577942984077 136.34794520547945Q489.6052314846353 136.34794520547945 485.95180682710105 138.73561643835615Q482.2983821695668 141.12328767123287 480.38536847093667 145.22260273972603Q478.4723547723065 149.32191780821918 478.4723547723065 154.67260273972602Q478.4723547723065 159.82191780821918 480.3278342243613 163.92123287671234Q482.1833136764161 168.02054794520546 485.82235477230654 170.336301369863Q489.4613958681969 172.65205479452055 494.72577942984077 172.65205479452055Z"/></g></svg></div>
   <h2>Zargo ist in Entwicklung</h2>
-  <p class="sub" style="margin-inline:auto">Die Testversion läuft derzeit auf GitHub Pages. Später erhält Zargo eine eigene Domain. Weitere Informationen folgen.</p>
+  <p class="sub">Die Testversion läuft derzeit auf GitHub Pages. Später bekommt Zargo eine eigene Domain. Weitere Informationen folgen.</p>
  </div>
 </section>
 </main>
@@ -516,19 +415,49 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <footer>
  <div class="wrap">
   <span>© <span id="yr">2026</span> Zargo</span>
-  <nav aria-label="Fußzeile">
-   <a href="#funktionen">Funktionen</a>
-   <a href="#datenschutz">Datenschutz</a>
-   <a href="#faq">FAQ</a>
-  </nav>
+  <nav aria-label="Fußzeile"><a href="#funktionen">Funktionen</a><a href="#datenschutz">Datenschutz</a><a href="#faq">Fragen</a></nav>
   <span>Wetter: Open-Meteo · Karten: © OpenStreetMap · Icons: Lucide</span>
  </div>
 </footer>
 
 <script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-const hd=document.getElementById('hd');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>8),{passive:true});
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+{
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,seen='IntersectionObserver' in window;
+$('yr').textContent=new Date().getFullYear();
+const hd=$('hd'),sc=()=>hd.classList.toggle('sc',scrollY>8);addEventListener('scroll',sc,{passive:true});sc();
+
+/* Durchsicht zum Ausprobieren: gleiche Regeln und Sätze wie status() und LAGE in der App, Zeitraum Mai */
+const demo=$('demo'),res=$('res'),says=[...$('says').querySelectorAll('button')],start=['ja','ja','geschlossen','keine','ok'],names=['k','s','b','w','f'];
+const urteil=()=>{const [k,s,b,w,f]=names.map(n=>demo.elements[n].value),P=[];
+ if(w==='bestiftet'||w==='verdeckelt')P.push(['bad','Das Volk ist in Schwarmstimmung.','Ableger bilden oder Zellen brechen.']);
+ if(b==='buckel')P.push(['bad','Buckelbrut gesehen.','Vielleicht drohnenbrütig: Stifte und Königin prüfen.']);
+ else if((k==='nein'&&s==='nein')||(b==='keine'&&s!=='ja'&&k!=='ja'))P.push(['warn','Das Volk ist vielleicht weisellos.','Nach Stiften suchen oder eine Weiselprobe geben.']);
+ if(b==='lueckig')P.push(['warn','Die Brut war lückig.','Bei der nächsten Durchsicht genau hinsehen.']);
+ if(f==='knapp')P.push(['warn','Das Futter ist knapp.','Bald füttern.']);
+ const m=P.find(x=>x[0]==='bad')||P[0]||['ok','Alles im grünen Bereich.',''],n=P.length-1;
+ res.className='res '+m[0];res.replaceChildren(Object.assign(document.createElement('b'),{textContent:m[1]}));
+ const t=m[2]+(n>0?` Dazu ${n} ${n===1?'weiterer Punkt':'weitere Punkte'}.`:'');
+ if(t)res.append(Object.assign(document.createElement('p'),{textContent:t}))};
+const drueck=b=>says.forEach(x=>x.setAttribute('aria-pressed',x===b));
+demo.addEventListener('change',()=>{drueck();urteil()});
+demo.addEventListener('submit',e=>e.preventDefault());
+says.forEach(b=>b.addEventListener('click',()=>{b.dataset.v.split(',').forEach((v,i)=>demo.elements[names[i]].value=v||start[i]);drueck(b);urteil();
+ if(res.getBoundingClientRect().top>innerHeight-120)demo.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}));
+urteil();
+
+if(seen){
+ /* Bienenjahr: das Handy zeigt den Monat, der gerade in der Mitte steht */
+ const A=[...document.querySelectorAll('#year article')],I=[...document.querySelectorAll('.side img')];
+ const jahr=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const n=A.indexOf(e.target);A.forEach((a,i)=>a.classList.toggle('on',i===n));I.forEach((m,i)=>m.classList.toggle('on',i===n))}),{rootMargin:'-45% 0px -54% 0px'});
+ A.forEach(a=>jahr.observe(a));
+ /* Ernte: Glas füllt sich, Kilo zählen hoch */
+ if(!calm){const jar=$('jar'),kg=$('kg');jar.classList.add('wait');
+  const ernte=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;ernte.disconnect();jar.classList.replace('wait','go');const t0=performance.now();
+   const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/3400)),e=k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2;kg.textContent=(14.5*e).toFixed(1).replace('.',',');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.45});ernte.observe(jar);
+  /* Schluss: Beute schrumpft ins Logo, wie im Startbild der App */
+  const fin=$('fin');fin.classList.add('rv');const ende=new IntersectionObserver(es=>{if(es[0].isIntersecting){ende.disconnect();fin.classList.add('in')}},{rootMargin:'0px 0px -12% 0px'});ende.observe(fin.querySelector('.intro'))}
+}
+}
 </script>
 </body>
 </html>
