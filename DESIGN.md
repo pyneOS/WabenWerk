@@ -63,9 +63,9 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 
 ## Logo und Icons
 
-- Zeichen: „Z-Stapel“. Drei Zargen bilden ein Z, die mittlere liegt schräg (30 Grad, wie die Kanten der gezeichneten Beuten), unten ist das Flugloch offen. Logo-System in `zargo-brand/README.md`.
-- Kopfzeile: `zargo-logo-light.svg` bzw. `-dark.svg` (quer), umgeschaltet über `data-theme`, 29 px hoch, mindestens 96 px breit.
-- Das Zeichen reicht von der Oberkante des Z bis zur Unterkante des g. So in allen queren Logo-Dateien, im Startbild und auf der Infoseite.
+- Zeichen: „Z-Stapel“. Drei Zargen bilden ein Z, die mittlere liegt schräg (30 Grad, wie die Kanten der gezeichneten Beuten), unten ist das Flugloch offen. Im Logo ist das Zeichen selbst das Z von „Zargo“, danach folgt nur „argo“. Logo-System in `zargo-brand/README.md`.
+- Kopfzeile: `zargo-logo-light.svg` bzw. `-dark.svg` umgeschaltet über `data-theme`, 34 px hoch, mindestens 80 px breit.
+- Das Zeichen steht auf der Grundlinie und ist so hoch wie ein großes Z. Es steht nie zusätzlich vor dem Logo. Wo nur das Zeichen Platz hat (App-Icon, Favicon, Etikett), steht es allein.
 - Die gezeichneten Beuten bleiben Illustration (Begrüßung, Volk, Infoseite). Sie sind nicht das Logo.
 - Keine gerenderten 3D-Bilder. Beute, Biene, Waben und Honigglas sind flache Zeichnungen aus Code. Stehen Beuten nebeneinander, liegen alle Schatten auf einer Ebene dahinter und enden vor der nächsten Beute.
 - Druck (Bestandsbuch, Losbericht): immer `logo/svg/zargo-logo-einfarbig-schwarz.svg`, mindestens 20 mm breit.
@@ -77,6 +77,8 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 ## Komponenten
 
 - **Beute:** `beute(v)` zeichnet jedes Volk mit seinen Zargen: Bruträume aus den Stammdaten, Honigräume aus der letzten Durchsicht, höchstens sechs. Die Teile liegen als SVG-Symbole `#b-*` in `index.html` und sind dieselben wie auf der Webseite.
+- **Spalten am PC (ab 980 px):** Startseite, Einstellungen und Imkerstil haben zwei unabhängige Spalten. Jeder Abschnitt kommt in die kürzere, Lücken in der Mitte gibt es nicht. Fällt auf der Startseite eine Karte weg, gleiten die anderen nach (`nachruecken()`).
+- **Infos und Empfehlungen:** In den Einstellungen abschaltbar (`INFOS()`, `EMPF()`). Neue Hinweise einer der beiden Gruppen zuordnen. Warnungen, Termine und Fristen bleiben immer sichtbar.
 - **Begrüßung (Startseite):** `zargo-greeting/` – Gruß, Wetter, die eigenen Völker als Reihe von Beuten, ein Satz zum Stand, das Jahr in drei Zahlen, Saisontipp. Daten kommen aus `fillGreet()` in `index.html`.
 - **Kopf der Stockkarte (vkopf / vlage):** Name und Beute stehen auf dem Boden, darunter Zustand, Lagesatz und Hauptaktion. Die Kennzahlen folgen erst danach.
 - **Karte:** `--z-surface`, weicher Schatten, keine Rahmen, keine farbigen Seitenränder.
@@ -118,7 +120,7 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 - Keine Verläufe, Emojis oder Deko-Farben ohne Bedeutung.
 - Teilbare Bilder (Jahresrückblick, Steckbrief) nutzen denselben Kartenstil wie die App: Wachs-Hintergrund, weiße Karten mit feiner Linie, Zahlen in Sora. Flache Waben und die gezeichnete Biene sind die einzige Deko.
 - Honiggläser zeigen Mengen. Auf der Honig-Seite zeichnet `glas(p)` ein flaches Glas, dessen Füllhöhe dem Anteil im Lager entspricht, im leeren Zustand bleibt es leer. Im Ernte-Fenster steigt der Honig im selben Glas. Auf dem Etikett sitzt das Zeichen.
-- Startbild: die drei Zargen des Logos stapeln sich von unten nach oben, dann rückt das Zeichen nach links und die Schrift kommt dazu. Nach 3,5 Sekunden ist die App da.
+- Startbild: die drei Zargen des Logos stapeln sich von unten nach oben, dann rückt das Zeichen als Z an seinen Platz und „argo“ kommt dazu. Nach 3,5 Sekunden ist die App da.
 - Kein Lila oder Blau als Akzent.
 - Keine zweite Hauptaktion auf demselben Bildschirm.
 - Keine neuen Gesten erfinden. Vertraut sind: tippen, lange drücken, nach unten wischen, zurück.

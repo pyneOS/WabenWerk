@@ -57,7 +57,7 @@ h3{font-size:16px;margin:0;font-weight:600}
 .sub svg.i{width:16px;height:16px}
 .top{display:flex;align-items:center;justify-content:space-between;height:48px}
 .brand{display:flex;align-items:center}
-.brand img{height:29px;width:auto}
+.brand img{height:34px;width:auto}
 /* Theme-Schalter – adaptiert von Uiverse.io (satyamchaudharydev, MIT-Lizenz) */
 .topr{display:flex;align-items:center;gap:8px}
 .topr .iconbtn{width:44px;height:44px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line);transition:transform .15s,background .2s}
@@ -217,22 +217,22 @@ svg.spark{width:100%;height:auto;max-height:220px;display:block;margin-top:8px}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:ease}
 html.nt *,html.nt *::before,html.nt *::after{transition:none!important}
 
-/* Startbild: die drei Zargen des Logos werden von unten nach oben gestapelt, dann rückt das Zeichen nach links und der Schriftzug kommt dazu */
+/* Startbild: die drei Zargen des Logos werden von unten nach oben gestapelt, dann wird das Zeichen zum Z und „argo“ kommt dazu */
 #splash{--sp-ink:#17130E;--sp-mitte:#C98A0E}[data-theme=dark] #splash{--sp-ink:#FBF6EC;--sp-mitte:#F5D27A}
-#splash .sp-stage{position:relative;width:260px;z-index:1}
-#splash .sp-logo{width:260px;height:auto;display:block;position:relative;overflow:visible}
+#splash .sp-stage{position:relative;width:240px;z-index:1}
+#splash .sp-logo{width:240px;height:auto;display:block;position:relative;overflow:visible}
 #splash .sp-wm{fill:var(--sp-ink);animation:spWm .5s ease-out 1.96s both}
 #splash .sp-mk{animation:spMk 2s cubic-bezier(.65,0,.35,1) both}
 #splash .sp-z1,#splash .sp-z3{fill:#E8A317}#splash .sp-z2{fill:var(--sp-mitte)}
 #splash .sp-z1{animation:spZ1 .55s cubic-bezier(.2,.8,.2,1) .75s both}
 #splash .sp-z2{animation:spZ2 .6s cubic-bezier(.2,.8,.2,1) .45s both}
 #splash .sp-z3{animation:spZ1 .55s cubic-bezier(.2,.8,.2,1) .15s both}
-#splash .claim{z-index:1;color:var(--z-text-muted);font-size:14px;font-weight:600;text-transform:uppercase;margin-top:12px;animation:rise .5s 2.2s both;position:relative;width:260px;display:flex;justify-content:space-between}
+#splash .claim{z-index:1;color:var(--z-text-muted);font-size:14px;font-weight:600;text-transform:uppercase;margin-top:12px;animation:rise .5s 2.2s both;position:relative;width:240px;display:flex;justify-content:space-between}
 #splash .claim .sp{width:.5em}
 @keyframes spZ1{from{transform:translateY(-14px);opacity:0}}
 @keyframes spZ2{from{transform:translateX(16px);opacity:0}}
-@keyframes spMk{0%,72%{transform:translate(70.2px,-22.7px) scale(1.8)}100%{transform:none}}
-@keyframes spWm{from{transform:translateX(-8px);opacity:0}}
+@keyframes spMk{0%,72%{transform:translate(48.34px,-13.16px) scale(1.9)}100%{transform:none}}
+@keyframes spWm{from{transform:translateX(10px);opacity:0}}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 @keyframes rise{from{transform:translateY(10px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
@@ -340,13 +340,14 @@ h1{font-size:clamp(26px,8.2vw,34px)}
  main{max-width:1180px;padding-left:28px;padding-right:28px}
  #app.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
  #app.cols>.shead{grid-column:1/-1;min-width:0}
- #app.cols>.sec{display:block;padding-top:1px;min-width:0}
+ #app.cols .sec{display:block;padding-top:1px;min-width:0}
+ #app.cols>.spalte{min-width:0}
  #app.cols>.sec.fill{align-self:stretch;display:flex;flex-direction:column}
  #app.cols>.sec.fill>.zfill{flex:1}
  #app.cols>.sec.span{grid-column:1/-1}
  #app.cols>.sec.span>.group{display:grid;grid-template-columns:1fr 1fr;column-gap:0}
  #app.cols>.sec.span>.group>.rowi:nth-child(2)::before{display:none}
- #app.cols>.sec>h2:first-child{margin-top:14px}
+ #app.cols .sec>h2:first-child{margin-top:14px}
  #app.cols>.shead .kgrid{grid-template-columns:repeat(4,1fr)}
  #app.cols>.shead .actions{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}#app.cols>.shead .actions .nil{display:none}
  dialog{margin:auto;border-radius:var(--z-radius-xl);max-width:580px;max-height:88vh}
@@ -452,7 +453,7 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
  .printfoot{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px;break-inside:avoid}
  .printfoot div{font-size:9pt;color:#333}.printfoot span{display:block;border-bottom:1px solid #000;height:34px;margin-bottom:4px}
  .printnote{display:block;font-size:8pt;color:#666;margin-top:14px}
- .plogo{display:block;width:29mm;height:auto;margin:0 0 4mm}
+ .plogo{display:block;width:25mm;height:auto;margin:0 0 4mm}
  body.printlabels>*:not(#labels){display:none!important}
  body.printlabels #labels{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6mm}
  .lbl{display:flex;align-items:center;gap:4mm;border:1px dashed #999;border-radius:3mm;padding:3mm;break-inside:avoid}
@@ -580,7 +581,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.seg input:focus-visi
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="sp-stage"><svg class="sp-logo" viewBox="0 0 242.76 56.86" width="260" height="61" aria-hidden="true"><g class="sp-mk"><g transform="scale(1.4215)"><path class="sp-z1" d="M0 1.6A1.6 1.6 0 0 1 1.6 0L38.4 0A1.6 1.6 0 0 1 40 1.6L40 8.4A1.6 1.6 0 0 1 38.4 10L1.6 10A1.6 1.6 0 0 1 0 8.4Z"/><path class="sp-z2" d="M23.671 12.107A0.8 0.8 0 0 1 24.071 12L39.2 12A0.8 0.8 0 0 1 40 12.8L40 13.938A0.5 0.5 0 0 1 39.75 14.371L16.329 27.893A0.8 0.8 0 0 1 15.929 28L0.8 28A0.8 0.8 0 0 1 0 27.2L0 26.062A0.5 0.5 0 0 1 0.25 25.629Z"/><path class="sp-z3" d="M0 31.6A1.6 1.6 0 0 1 1.6 30L38.4 30A1.6 1.6 0 0 1 40 31.6L40 38.4A1.6 1.6 0 0 1 38.4 40L26.4 40A0.4 0.4 0 0 1 26 39.6L26 37.4A1.4 1.4 0 0 0 24.6 36L15.4 36A1.4 1.4 0 0 0 14 37.4L14 39.6A0.4 0.4 0 0 1 13.6 40L1.6 40A1.6 1.6 0 0 1 0 38.4Z"/></g></g><g transform="translate(72.96 -4.2)"><path class="sp-wm" d="M2.28 48.0V40.62L25.05 12.555L25.259999999999998 13.725000000000001L23.34 11.204999999999998L24.63 12.270000000000003H3.045V4.200000000000003H36.69V11.579999999999998L13.86 39.644999999999996L13.62 38.370000000000005L15.629999999999999 41.07L14.219999999999999 39.93H36.705V48.0Z M60.644999999999996 48.0V38.31H59.055V27.75Q59.055 25.215 57.84 23.9625Q56.625 22.71 54.0 22.71Q52.68 22.71 50.519999999999996 22.770000000000003Q48.36 22.830000000000002 46.065 22.935000000000002Q43.77 23.04 41.910000000000004 23.16V15.060000000000002Q43.32 14.939999999999998 45.1725 14.8275Q47.025000000000006 14.715000000000003 49.0125 14.662500000000001Q51.0 14.61 52.71 14.61Q57.765 14.61 61.222500000000004 16.0275Q64.68 17.445 66.4725 20.355Q68.265 23.265 68.265 27.855V48.0ZM50.145 48.84Q46.635000000000005 48.84 43.9575 47.587500000000006Q41.28 46.335 39.78 43.9725Q38.28 41.61 38.28 38.31Q38.28 34.665 40.1475 32.3625Q42.015 30.060000000000002 45.36 28.957500000000003Q48.705 27.855 53.115 27.855H60.105000000000004V33.165H53.055Q50.52 33.165 49.155 34.417500000000004Q47.79 35.67 47.79 37.725Q47.79 39.735 49.155 40.9725Q50.52 42.21 53.055 42.21Q54.644999999999996 42.21 55.942499999999995 41.64Q57.24 41.07 58.087500000000006 39.682500000000005Q58.935 38.295 59.055 35.85L61.335 38.22Q61.035 41.64 59.685 43.995000000000005Q58.335 46.35 55.965 47.595Q53.595 48.84 50.145 48.84Z M74.00999999999999 48.0V15.149999999999999H81.63V29.25H81.47999999999999Q81.47999999999999 22.275000000000002 84.435 18.487500000000004Q87.39 14.700000000000003 93.03 14.700000000000003H94.28999999999999V23.01H91.89Q87.945 23.01 85.79249999999999 25.1325Q83.64 27.255 83.64 31.245V48.0Z M109.845 61.065Q107.445 61.065 104.925 60.885Q102.405 60.705 100.32 60.405V52.35Q102.435 52.605 104.9625 52.815Q107.49 53.025 109.63499999999999 53.025Q113.52 53.025 115.94999999999999 52.1475Q118.38 51.27 119.5275 49.432500000000005Q120.675 47.595 120.675 44.73V38.16L122.41499999999999 34.32Q122.28 38.685 120.69 41.805Q119.1 44.925 116.26499999999999 46.582499999999996Q113.42999999999999 48.24 109.56 48.24Q106.19999999999999 48.24 103.47749999999999 47.0175Q100.755 45.795 98.835 43.582499999999996Q96.91499999999999 41.37 95.8725 38.3775Q94.83 35.385 94.83 31.905V30.555Q94.83 27.060000000000002 95.925 24.060000000000002Q97.02 21.060000000000002 99.06 18.832500000000003Q101.1 16.605 103.905 15.382500000000002Q106.71 14.160000000000004 110.13 14.160000000000004Q114.10499999999999 14.160000000000004 117.03 15.915000000000003Q119.955 17.67 121.6125 21.0075Q123.27 24.345000000000002 123.405 29.13L122.085 29.46V15.149999999999999H129.70499999999998V44.13Q129.70499999999998 50.16 127.55249999999998 53.8875Q125.39999999999999 57.615 120.99 59.34Q116.58 61.065 109.845 61.065ZM112.57499999999999 40.17Q114.78 40.17 116.565 39.18Q118.35 38.19 119.42249999999999 36.315Q120.49499999999999 34.44 120.49499999999999 31.815V30.045Q120.49499999999999 27.48 119.38499999999999 25.71Q118.27499999999999 23.94 116.475 23.025Q114.675 22.11 112.59 22.11Q110.19 22.11 108.35249999999999 23.235Q106.515 24.36 105.4875 26.4075Q104.46 28.455000000000002 104.46 31.23Q104.46 34.005 105.495 36.015Q106.53 38.025 108.36 39.0975Q110.19 40.17 112.57499999999999 40.17Z M151.695 49.17Q147.36 49.17 144.0 47.82Q140.64 46.47 138.315 44.1225Q135.99 41.775 134.79000000000002 38.745000000000005Q133.59 35.715 133.59 32.34V30.990000000000002Q133.59 27.525000000000002 134.8425 24.442500000000003Q136.095 21.36 138.45 19.012500000000003Q140.805 16.665000000000003 144.16500000000002 15.322500000000003Q147.525 13.980000000000004 151.695 13.980000000000004Q155.91 13.980000000000004 159.2475 15.322500000000003Q162.585 16.665000000000003 164.94 19.012500000000003Q167.29500000000002 21.36 168.5475 24.442500000000003Q169.8 27.525000000000002 169.8 30.990000000000002V32.34Q169.8 35.715 168.60000000000002 38.745000000000005Q167.4 41.775 165.075 44.1225Q162.75 46.47 159.39 47.82Q156.03 49.17 151.695 49.17ZM151.695 41.04Q154.485 41.04 156.36 39.832499999999996Q158.235 38.625 159.20250000000001 36.4875Q160.17000000000002 34.35 160.17000000000002 31.665Q160.17000000000002 28.875 159.1725 26.7375Q158.175 24.6 156.2775 23.355Q154.38 22.11 151.695 22.11Q149.025 22.11 147.12 23.355Q145.215 24.6 144.2175 26.7375Q143.22 28.875 143.22 31.665Q143.22 34.35 144.1875 36.4875Q145.155 38.625 147.0525 39.832499999999996Q148.95 41.04 151.695 41.04Z"/></g></svg></div><div class="claim"><span>D</span><span>i</span><span>g</span><span>i</span><span>t</span><span>a</span><span>l</span><span>e</span><i class="sp"></i><span>S</span><span>t</span><span>o</span><span>c</span><span>k</span><span>k</span><span>a</span><span>r</span><span>t</span><span>e</span></div></div>
+<div id="splash" aria-hidden="true"><div class="sp-stage"><svg class="sp-logo" viewBox="0 0 179.9 56.9" width="240" height="76" aria-hidden="true"><g class="sp-mk"><g transform="scale(1.095)"><path class="sp-z1" d="M0 1.6A1.6 1.6 0 0 1 1.6 0L38.4 0A1.6 1.6 0 0 1 40 1.6L40 8.4A1.6 1.6 0 0 1 38.4 10L1.6 10A1.6 1.6 0 0 1 0 8.4Z"/><path class="sp-z2" d="M23.671 12.107A0.8 0.8 0 0 1 24.071 12L39.2 12A0.8 0.8 0 0 1 40 12.8L40 13.938A0.5 0.5 0 0 1 39.75 14.371L16.329 27.893A0.8 0.8 0 0 1 15.929 28L0.8 28A0.8 0.8 0 0 1 0 27.2L0 26.062A0.5 0.5 0 0 1 0.25 25.629Z"/><path class="sp-z3" d="M0 31.6A1.6 1.6 0 0 1 1.6 30L38.4 30A1.6 1.6 0 0 1 40 31.6L40 38.4A1.6 1.6 0 0 1 38.4 40L26.4 40A0.4 0.4 0 0 1 26 39.6L26 37.4A1.4 1.4 0 0 0 24.6 36L15.4 36A1.4 1.4 0 0 0 14 37.4L14 39.6A0.4 0.4 0 0 1 13.6 40L1.6 40A1.6 1.6 0 0 1 0 38.4Z"/></g></g><g class="sp-wm"><path transform="translate(10.1 -4.2)" d="M60.644999999999996 48.0V38.31H59.055V27.75Q59.055 25.215 57.84 23.9625Q56.625 22.71 54.0 22.71Q52.68 22.71 50.519999999999996 22.770000000000003Q48.36 22.830000000000002 46.065 22.935000000000002Q43.77 23.04 41.910000000000004 23.16V15.060000000000002Q43.32 14.939999999999998 45.1725 14.8275Q47.025000000000006 14.715000000000003 49.0125 14.662500000000001Q51.0 14.61 52.71 14.61Q57.765 14.61 61.222500000000004 16.0275Q64.68 17.445 66.4725 20.355Q68.265 23.265 68.265 27.855V48.0Z M50.145 48.84Q46.635000000000005 48.84 43.9575 47.587500000000006Q41.28 46.335 39.78 43.9725Q38.28 41.61 38.28 38.31Q38.28 34.665 40.1475 32.3625Q42.015 30.060000000000002 45.36 28.957500000000003Q48.705 27.855 53.115 27.855H60.105000000000004V33.165H53.055Q50.52 33.165 49.155 34.417500000000004Q47.79 35.67 47.79 37.725Q47.79 39.735 49.155 40.9725Q50.52 42.21 53.055 42.21Q54.644999999999996 42.21 55.942499999999995 41.64Q57.24 41.07 58.087500000000006 39.682500000000005Q58.935 38.295 59.055 35.85L61.335 38.22Q61.035 41.64 59.685 43.995000000000005Q58.335 46.35 55.965 47.595Q53.595 48.84 50.145 48.84Z M74.00999999999999 48.0V15.149999999999999H81.63V29.25H81.47999999999999Q81.47999999999999 22.275000000000002 84.435 18.487500000000004Q87.39 14.700000000000003 93.03 14.700000000000003H94.28999999999999V23.01H91.89Q87.945 23.01 85.79249999999999 25.1325Q83.64 27.255 83.64 31.245V48.0Z M109.845 61.065Q107.445 61.065 104.925 60.885Q102.405 60.705 100.32 60.405V52.35Q102.435 52.605 104.9625 52.815Q107.49 53.025 109.63499999999999 53.025Q113.52 53.025 115.94999999999999 52.1475Q118.38 51.27 119.5275 49.432500000000005Q120.675 47.595 120.675 44.73V38.16L122.41499999999999 34.32Q122.28 38.685 120.69 41.805Q119.1 44.925 116.26499999999999 46.582499999999996Q113.42999999999999 48.24 109.56 48.24Q106.19999999999999 48.24 103.47749999999999 47.0175Q100.755 45.795 98.835 43.582499999999996Q96.91499999999999 41.37 95.8725 38.3775Q94.83 35.385 94.83 31.905V30.555Q94.83 27.060000000000002 95.925 24.060000000000002Q97.02 21.060000000000002 99.06 18.832500000000003Q101.1 16.605 103.905 15.382500000000002Q106.71 14.160000000000004 110.13 14.160000000000004Q114.10499999999999 14.160000000000004 117.03 15.915000000000003Q119.955 17.67 121.6125 21.0075Q123.27 24.345000000000002 123.405 29.13L122.085 29.46V15.149999999999999H129.70499999999998V44.13Q129.70499999999998 50.16 127.55249999999998 53.8875Q125.39999999999999 57.615 120.99 59.34Q116.58 61.065 109.845 61.065Z M112.57499999999999 40.17Q114.78 40.17 116.565 39.18Q118.35 38.19 119.42249999999999 36.315Q120.49499999999999 34.44 120.49499999999999 31.815V30.045Q120.49499999999999 27.48 119.38499999999999 25.71Q118.27499999999999 23.94 116.475 23.025Q114.675 22.11 112.59 22.11Q110.19 22.11 108.35249999999999 23.235Q106.515 24.36 105.4875 26.4075Q104.46 28.455000000000002 104.46 31.23Q104.46 34.005 105.495 36.015Q106.53 38.025 108.36 39.0975Q110.19 40.17 112.57499999999999 40.17Z M151.695 49.17Q147.36 49.17 144.0 47.82Q140.64 46.47 138.315 44.1225Q135.99 41.775 134.79000000000002 38.745000000000005Q133.59 35.715 133.59 32.34V30.990000000000002Q133.59 27.525000000000002 134.8425 24.442500000000003Q136.095 21.36 138.45 19.012500000000003Q140.805 16.665000000000003 144.16500000000002 15.322500000000003Q147.525 13.980000000000004 151.695 13.980000000000004Q155.91 13.980000000000004 159.2475 15.322500000000003Q162.585 16.665000000000003 164.94 19.012500000000003Q167.29500000000002 21.36 168.5475 24.442500000000003Q169.8 27.525000000000002 169.8 30.990000000000002V32.34Q169.8 35.715 168.60000000000002 38.745000000000005Q167.4 41.775 165.075 44.1225Q162.75 46.47 159.39 47.82Q156.03 49.17 151.695 49.17Z M151.695 41.04Q154.485 41.04 156.36 39.832499999999996Q158.235 38.625 159.20250000000001 36.4875Q160.17000000000002 34.35 160.17000000000002 31.665Q160.17000000000002 28.875 159.1725 26.7375Q158.175 24.6 156.2775 23.355Q154.38 22.11 151.695 22.11Q149.025 22.11 147.12 23.355Q145.215 24.6 144.2175 26.7375Q143.22 28.875 143.22 31.665Q143.22 34.35 144.1875 36.4875Q145.155 38.625 147.0525 39.832499999999996Q148.95 41.04 151.695 41.04Z"/></g></svg></div><div class="claim"><span>D</span><span>i</span><span>g</span><span>i</span><span>t</span><span>a</span><span>l</span><span>e</span><i class="sp"></i><span>S</span><span>t</span><span>o</span><span>c</span><span>k</span><span>k</span><span>a</span><span>r</span><span>t</span><span>e</span></div></div>
 <svg class="lager" aria-hidden="true" focusable="false"><defs><g id="b-boden"><path d="M0-84 145.49 0-13.86 92-159.35 8Z" fill="#7E6240"/><path d="M-159.35 18-13.86 102V92L-159.35 8Z" fill="#6B5233"/><path d="M-13.86 102 145.49 10V0L-13.86 92Z" fill="#4F3C25"/></g><g id="b-zarge-a"><path d="M0-132 138.56-52 0 28-138.56-52Z" fill="#F5D27A"/><path d="M-138.56-2 0 78V28L-138.56-52Z" fill="#E8A317"/><path d="M0 78 138.56-2V-52L0 28Z" fill="#A06C0B"/><path d="M-90.07-3-48.5 21M48.5 21 90.07-3" stroke="#7A5208" stroke-width="8.5" stroke-linecap="round"/></g><g id="b-zarge-b"><path d="M0-132 138.56-52 0 28-138.56-52Z" fill="#F5D27A"/><path d="M-138.56-2 0 78V28L-138.56-52Z" fill="#EFBC45"/><path d="M0 78 138.56-2V-52L0 28Z" fill="#C98A0E"/><path d="M-90.07-3-48.5 21M48.5 21 90.07-3" stroke="#9A6A0A" stroke-width="8.5" stroke-linecap="round"/></g><path id="b-flugloch" d="M-95.26 17.5-43.3 47.5" stroke="#2A1E0E" stroke-width="5" stroke-linecap="round"/><g id="b-deckel"><path d="M-152.42-164 0-76V-92L-152.42-180Z" fill="#6B5233"/><path d="M0-76 152.42-164V-180L0-92Z" fill="#4F3C25"/><path d="M0-268 152.42-180 0-92-152.42-180Z" fill="#9A7748"/></g><path id="b-schatten" d="M-13.86 102 145.49 10 178.4 29 19.05 121Z" fill="var(--schatten)"/></defs></svg>
 <main id="app"></main>
 <nav class="tabs">
@@ -674,6 +675,8 @@ const PDEF={mod:{waben:true,waage:true,zucht:true,ableger:true,wanderung:true,ma
  va:{gemuell:true,auswaschung:true,puder:true},fu:['Zuckerwasser 3:2','Sirup','Futterteig'],so:['Frühtracht','Raps','Sommertracht','Linde','Wald']};
 const FU_SUG=['Zuckerwasser 1:1','Zuckerwasser 3:2','Sirup','Futterteig','Honigfutter','Futterwaben'],SO_SUG=['Frühtracht','Raps','Obstblüte','Löwenzahn','Akazie','Sommertracht','Linde','Kastanie','Sonnenblume','Wald','Heide','Blüte'];
 function prof(){const p=S.cfg.p||{};return {mod:{...PDEF.mod,...p.mod},ds:{...PDEF.ds,...p.ds},va:{...PDEF.va,...p.va},mi:{...p.mi},mx:p.mx||[],fu:p.fu||PDEF.fu,so:p.so||PDEF.so}}
+/* Einstellungen: Infos und Empfehlungen lassen sich ausblenden, Warnungen und Fristen bleiben immer. */
+const INFOS=()=>S.cfg.infos!==false,EMPF=()=>S.cfg.empf!==false;
 const PM=k=>k==='honig'?!!S.cfg.honig:prof().mod[k]!==false;
 const DSO=k=>!!prof().ds[k];
 function meineMittel(){const p=prof();return [...MITTELN.filter(m=>p.mi[m.n]??!!m.on),...p.mx]}
@@ -733,8 +736,8 @@ function status(v){
  if(va&&daysSince(va.datum)<=60){const lv=varroaLevel(va);
   if(lv!=='ok'&&L.some(e=>e.typ==='behandlung'&&e.datum>=va.datum))chips.push(['ok','Varroa behandelt']);
   else chips.push([lv,lv==='bad'?'Varroa: behandeln':lv==='warn'?'Varroa: beobachten':'Varroa ok'])}
- if(v.qjahr&&new Date().getFullYear()-v.qjahr>=3)chips.push(['warn','Königin '+(new Date().getFullYear()-v.qjahr)+' Jahre alt']);
- const ts=trachtSignal(v);if(ts)chips.push(ts.k==='sinkt'?['warn','Gewicht sinkt']:hrFehlt(v)?['warn','Tracht läuft – Honigraum?']:['ok',ts.k==='stark'?'Starke Tracht':'Tracht läuft']);
+ if(v.qjahr&&new Date().getFullYear()-v.qjahr>=3)chips.push([EMPF()?'warn':'','Königin '+(new Date().getFullYear()-v.qjahr)+' Jahre alt']);
+ const ts=trachtSignal(v);if(ts)chips.push(ts.k==='sinkt'?['warn','Gewicht sinkt']:hrFehlt(v)&&EMPF()?['warn','Tracht läuft – Honigraum?']:['ok',ts.k==='stark'?'Starke Tracht':'Tracht läuft']);
  return chips;
 }
 const aktiv=()=>S.voelker.filter(v=>!v.aufgeloest);
@@ -862,7 +865,7 @@ const worst=cs=>cs.find(c=>c[0]==='bad')||cs.find(c=>c[0]==='warn')||cs.find(c=>
 
 function viewHome(){
  const y=new Date().getFullYear(),m=new Date().getMonth();
- let h=`<div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg?v=82" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg?v=82" alt="Zargo"></div><div class="topr">${S.voelker.length&&PM('qr')?`<button class="iconbtn" data-act="scan" aria-label="QR-Code scannen">${ic('scan')}</button>`:''}<button class="iconbtn themebtn" data-act="theme" aria-label="Hell / Dunkel umschalten"><span class="ts">${ic('sun')}</span><span class="tm">${ic('moon')}</span></button>${S.voelker.length?`<button class="iconbtn" data-act="newVolk" aria-label="Volk hinzufügen">${ic('plus')}</button>`:''}</div></div>
+ let h=`<div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg?v=83" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg?v=83" alt="Zargo"></div><div class="topr">${S.voelker.length&&PM('qr')?`<button class="iconbtn" data-act="scan" aria-label="QR-Code scannen">${ic('scan')}</button>`:''}<button class="iconbtn themebtn" data-act="theme" aria-label="Hell / Dunkel umschalten"><span class="ts">${ic('sun')}</span><span class="tm">${ic('moon')}</span></button>${S.voelker.length?`<button class="iconbtn" data-act="newVolk" aria-label="Volk hinzufügen">${ic('plus')}</button>`:''}</div></div>
  <div id="greet"></div>`;
  if(!S.voelker.length){
   return h+`<div class="card empty">${biene('ebee')}<h3>Noch keine Völker</h3><p style="margin:0 0 16px">Lege dein erstes Volk an oder sieh dir die App mit Beispieldaten an.</p>
@@ -1025,7 +1028,7 @@ function fillTL(){
  box.innerHTML=L.length?'<div class="card tl">'+LS.map(e=>evRow(e,t)).join('')+'</div>'+(cut?`<button class="morebtn" data-act="skAll">${ic('chevD')}Alle ${L.length} Einträge anzeigen</button>`:!t.length&&SK.all&&L.length>SKN+1?`<button class="morebtn" data-act="skAll">${ic('chevU')}Weniger anzeigen</button>`:''):`<div class="card empty"><div class="ei">${ic('search')}</div><h3>Nichts gefunden</h3>Andere Suchbegriffe oder Filter probieren.</div>`;
 }
 function viewSuche(){
- return `<div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg?v=82" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg?v=82" alt="Zargo"></div></div><h1>Suche</h1><p class="sub">Völker, Einträge, Mittel, Chargen und Notizen</p>
+ return `<div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg?v=83" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg?v=83" alt="Zargo"></div></div><h1>Suche</h1><p class="sub">Völker, Einträge, Mittel, Chargen und Notizen</p>
  <label class="search">${ic('search')}<input id="gq" type="search" placeholder="z. B. Ameisensäure, Weiselzellen, Juli" value="${esc(GQ)}" autocomplete="off"></label><div id="gres"></div>`;
 }
 function fillSearch(){
@@ -1042,8 +1045,8 @@ function viewBuch(){
  const ALL=behRows(),years=[...new Set(ALL.map(e=>e.datum.slice(0,4)))].sort().reverse();
  if(BJ!=='alle'&&!years.includes(BJ))BJ='alle';
  const R=BJ==='alle'?ALL:ALL.filter(e=>e.datum.startsWith(BJ));
- let h=`<img class="plogo" src="zargo-brand/logo/svg/zargo-logo-einfarbig-schwarz.svg?v=82" alt="Zargo" width="243" height="57"><div class="printhead"><h2 style="margin:0;color:#000;font-size:16px;text-transform:none;letter-spacing:0">Bestandsbuch über Tierarzneimittel (Bienen)</h2><div>Tierhalter: ${esc(S.cfg.name||'—')}, ${esc(S.cfg.adresse||'—')}${S.cfg.regnr?' · Registriernummer: '+esc(S.cfg.regnr):''}</div><div>${BJ==="alle"?"Alle Jahre":"Jahr "+BJ} · Stand: ${fmt(today())}</div></div>
- <div class="noprint"><div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg?v=82" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg?v=82" alt="Zargo"></div></div><h1>Bestandsbuch</h1><p class="sub">Tierarzneimittel nach Art. 108 VO (EU) 2019/6 · 5 Jahre aufbewahren</p></div>`;
+ let h=`<img class="plogo" src="zargo-brand/logo/svg/zargo-logo-einfarbig-schwarz.svg?v=83" alt="Zargo" width="180" height="57"><div class="printhead"><h2 style="margin:0;color:#000;font-size:16px;text-transform:none;letter-spacing:0">Bestandsbuch über Tierarzneimittel (Bienen)</h2><div>Tierhalter: ${esc(S.cfg.name||'—')}, ${esc(S.cfg.adresse||'—')}${S.cfg.regnr?' · Registriernummer: '+esc(S.cfg.regnr):''}</div><div>${BJ==="alle"?"Alle Jahre":"Jahr "+BJ} · Stand: ${fmt(today())}</div></div>
+ <div class="noprint"><div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg?v=83" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg?v=83" alt="Zargo"></div></div><h1>Bestandsbuch</h1><p class="sub">Tierarzneimittel nach Art. 108 VO (EU) 2019/6 · 5 Jahre aufbewahren</p></div>`;
  if(years.length>1)h+=`<div class="yrs noprint">${['alle',...years].map(y=>`<button data-act="bj" data-y="${y}" class="${BJ===y?'on':''}">${y==='alle'?'Alle':y}</button>`).join('')}</div>`;
  if(!R.length)return h+`<div class="card empty"><div class="ei">${ic('book')}</div><h3>Noch keine Behandlungen</h3>Trage eine Behandlung bei einem Volk ein. Sie erscheint automatisch hier.</div>`;
  if(!S.cfg.name)h+=`<div class="banner noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>Name und Anschrift fehlen</b> für den Ausdruck.</span><button class="btn sec" style="padding:8px 12px;font-size:14px" data-act="go" data-to="#/mehr">Eintragen</button></div>`;
@@ -1058,11 +1061,13 @@ function viewBuch(){
 
 function viewMehr(){
  const L=(act,icon,c,t,cls='')=>`<div class="lrow ${cls}" data-act="${act}"><span class="ti2" style="${cls==='red'?tint(c):NTINT}">${ic(icon)}</span><span class="t">${t}</span>${ic('chevR','chev')}</div>`;
- return `<div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg?v=82" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg?v=82" alt="Zargo"></div></div><h1>Einstellungen</h1><p class="sub">Tierhalter, Daten und Info</p>
+ return `<div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg?v=83" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg?v=83" alt="Zargo"></div></div><h1>Einstellungen</h1><p class="sub">Tierhalter, Daten und Info</p>
  <h2>Tierhalter</h2><div class="fld"><label class="l">Name</label><input type="text" id="cfgName" value="${esc(S.cfg.name)}" placeholder="Vor- und Nachname"><label class="l">Anschrift</label><input type="text" id="cfgAdr" value="${esc(S.cfg.adresse)}" placeholder="Straße, PLZ Ort"></div>
  <p class="hint">Erscheint im Kopf des Bestandsbuchs.</p>
  <h2>Darstellung</h2><div class="fld">${seg('theme',[['system','System'],['light','Hell'],['dark','Dunkel']],THEME.pref).replace('class="seg"','class="seg" id="themeSeg"')}<p class="hint" style="margin:-4px 0 14px">„System“ folgt automatisch der Einstellung deines Geräts.</p></div>
  <div class="fld"><label class="l">Vibration beim Tippen</label>${seg('hap',[['1','An'],['0','Aus']],S.cfg.hap===false?'0':'1').replace('class="seg"','class="seg" id="hapSeg"')}<p class="hint" style="margin:-4px 0 14px">Kurzes Feedback beim Speichern und Auswählen. Funktioniert auf Android, nicht auf dem iPhone.</p></div>
+ <h2>Infos & Empfehlungen</h2><div class="group">${swr('cfg.infos',INFOS(),'note','','Infos anzeigen','Neuigkeiten, Blühhinweise, Auswinterung, Jahresrückblick')}${swr('cfg.empf',EMPF(),'spark','','Empfehlungen anzeigen','Saisontipp, Rat zu Königin, Honigraum und Nachzucht')}</div>
+ <p class="hint">Warnungen wie knappes Futter oder zu viele Milben, Termine und Fristen siehst du immer.</p>
  <h2>Meldungen & Behörden</h2><div class="fld"><label class="l">Registriernummer (Veterinäramt)</label><input type="text" id="cfgReg" value="${esc(S.cfg.regnr)}" placeholder="optional, z. B. 09 162 000 0001">
   <label class="l">Mitgliedsnummer Tierseuchenkasse</label><input type="text" id="cfgTskNr" value="${esc(S.cfg.tskNr||'')}" placeholder="optional, steht auf dem Beitragsbescheid">
   <label class="l">Telefon oder E-Mail</label><input type="text" id="cfgKontakt" value="${esc(S.cfg.kontakt||'')}" placeholder="optional, für Rückfragen"></div>
@@ -1628,7 +1633,7 @@ function viewVergleich(){
  ${years.length>1?`<div class="yrs">${years.map(x=>`<button data-act="vy" data-y="${x}" class="${VY===x?'on':''}">${x}</button>`).join('')}</div>`:''}`;
  if(V.length<2)return h+`<div class="card empty"><div class="ei">${ic('chart')}</div><h3>Mindestens zwei Völker nötig</h3>Lege ein weiteres Volk an, um sie zu vergleichen.</div>`;
  if(!sec)return h+`<div class="card empty"><div class="ei">${ic('chart')}</div><h3>Noch keine Daten für ${y}</h3>Durchsichten, Varroa-Kontrollen und Ernten erscheinen hier automatisch.</div>`;
- if(ranked.length)h+=`<div class="card tipc"><div class="ti">${ic('crown')}</div><div><b>Nachzucht-Empfehlung ${y}</b><p><strong style="color:var(--ink)">${esc(ranked[0].v.name)}</strong> schneidet über alle Merkmale am besten ab.${ranked.length>1?' Danach: '+ranked.slice(1,3).map(x=>esc(x.v.name)).join(', ')+'.':''}</p><p class="small" style="margin-top:6px">Grobe Orientierung aus deinen Einträgen – je mehr Durchsichten, desto aussagekräftiger.</p></div></div>`;
+ if(ranked.length&&EMPF())h+=`<div class="card tipc"><div class="ti">${ic('crown')}</div><div><b>Nachzucht-Empfehlung ${y}</b><p><strong style="color:var(--ink)">${esc(ranked[0].v.name)}</strong> schneidet über alle Merkmale am besten ab.${ranked.length>1?' Danach: '+ranked.slice(1,3).map(x=>esc(x.v.name)).join(', ')+'.':''}</p><p class="small" style="margin-top:6px">Grobe Orientierung aus deinen Einträgen – je mehr Durchsichten, desto aussagekräftiger.</p></div></div>`;
  return h+sec;
 }
 
@@ -1838,7 +1843,7 @@ function viewHonig(){
  const lager=S.lose.reduce((s,l)=>s+losBestand(l),0),FL=S.lose.map(l=>[l,(RL[l.id]||0)-losBestand(l)]).filter(x=>x[1]>0),fehlt=FL.reduce((s,x)=>s+x[1],0),stk=V.reduce((s,v)=>s+v.anzahl,0),ums=V.reduce((s,v)=>s+v.anzahl*v.preis,0);
  const ernte=S.log.filter(e=>e.typ==='ernte'&&e.datum.startsWith(new Date().getFullYear())).reduce((s,e)=>s+(e.kg||0),0);
  const frei=S.log.filter(e=>e.typ==='ernte'&&e.datum>=addDays(today(),-365)&&!S.lose.some(l=>(l.ernten||[]).includes(e.id)));
- let h=`<div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg?v=82" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg?v=82" alt="Zargo"></div></div><div class="hhead">${S.lose.length?glas(lager/(S.lose.reduce((s,l)=>s+(+l.anzahl||0),0)||1),'hjar'):''}<div><h1>Honig</h1><p class="sub">Abfüllung, Etiketten und Verkauf</p></div></div>
+ let h=`<div class="top"><div class="brand"><img class="logo-light" src="zargo-brand/logo/zargo-logo-light.svg?v=83" alt="Zargo"><img class="logo-dark" src="zargo-brand/logo/zargo-logo-dark.svg?v=83" alt="Zargo"></div></div><div class="hhead">${S.lose.length?glas(lager/(S.lose.reduce((s,l)=>s+(+l.anzahl||0),0)||1),'hjar'):''}<div><h1>Honig</h1><p class="sub">Abfüllung, Etiketten und Verkauf</p></div></div>
  <div class="kgrid"><div><div class="l">Im Lager</div><div class="v">${lager}<small>Gläser</small></div>${resN?`<div class="small" style="margin-top:2px;color:${fehlt?'var(--bad)':'var(--honeyd)'};font-weight:600">${fehlt?`${resN} reserviert · ${fehlt} fehlen`:`davon ${resN} reserviert`}</div>`:''}</div><div><div class="l">Ernte ${new Date().getFullYear()}</div><div class="v">${n1(ernte)}<small>kg</small></div></div>
  <div><div class="l">Verkauft ${HY}</div><div class="v">${stk}<small>Gläser</small></div></div><div><div class="l">Umsatz ${HY}</div><div class="v">${eur(ums)}</div></div></div>
  <div class="two2"><button class="btn" data-act="verkauf" ${S.lose.length?'':'disabled'}>${ic('plus')}Verkauf</button><button class="btn sec" data-act="los">${ic('jar')}Abfüllen</button></div>`;
@@ -2006,7 +2011,7 @@ function winter(W){const a=(W-1)+'-10-31',b=W+'-06-30';
  const lost=list.filter(x=>x.tot).length,checked=list.filter(x=>x.e||x.tot).length;
  return {W,list,n:list.length,lost,checked,q:list.length?lost/list.length:0}}
 const pct=q=>Math.round(q*100)+' %';
-function auswCard(){const m=new Date().getMonth();if(m<1||m>4)return '';const w=winter(curW());if(!w.n||w.checked>=w.n)return '';
+function auswCard(){if(!INFOS())return '';const m=new Date().getMonth();if(m<1||m>4)return '';const w=winter(curW());if(!w.n||w.checked>=w.n)return '';
  return `<div class="card tipc" data-act="go" data-to="#/auswinterung" style="cursor:pointer"><div class="ti" style="${tint('#3A6EA5')}">${ic('snow')}</div><div style="flex:1"><b>Auswinterung ${w.W}</b><p>${w.checked?`${w.checked} von ${w.n} Völkern geprüft${w.lost?` · ${w.lost} verloren`:''}.`:`Wie sind deine ${w.n} Völker durch den Winter gekommen?`} Kurz eintragen: stark, schwach oder tot.</p></div>${ic('chevR','chev')}</div>`}
 function viewAusw(){const W=AWW||curW(),w=winter(W);
  const Ws=[...new Set([curW(),...S.log.filter(e=>e.typ==='auswinterung').map(e=>+e.datum.slice(0,4)+(+e.datum.slice(5,7)>=11?1:0))])].sort().reverse();
@@ -2089,7 +2094,7 @@ function losRep(l){const E=(l.ernten||[]).map(id=>S.log.find(e=>e.id===id)).filt
  const KV=P=>`<div class="rkv">${P.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
  const T=(head,rows)=>`<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${head[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
  const bad=B.filter(b=>E.some(e=>e.voelker.some(i=>b.voelker.includes(i))&&b.datum<=e.datum&&wzEnde(b)>=e.datum));
- return `<div class="rep"><img class="plogo" src="zargo-brand/logo/svg/zargo-logo-einfarbig-schwarz.svg?v=82" alt="Zargo" width="243" height="57"><div class="rh"><div><div class="rk">Losbericht</div><h2>${esc(l.bez)} · Los ${esc(l.nr)}</h2></div><div class="ra">${esc(S.cfg.name||'')}<br>${esc(S.cfg.adresse||'')}${S.cfg.regnr?'<br>Reg.-Nr. '+esc(S.cfg.regnr):''}</div></div>
+ return `<div class="rep"><img class="plogo" src="zargo-brand/logo/svg/zargo-logo-einfarbig-schwarz.svg?v=83" alt="Zargo" width="180" height="57"><div class="rh"><div><div class="rk">Losbericht</div><h2>${esc(l.bez)} · Los ${esc(l.nr)}</h2></div><div class="ra">${esc(S.cfg.name||'')}<br>${esc(S.cfg.adresse||'')}${S.cfg.regnr?'<br>Reg.-Nr. '+esc(S.cfg.regnr):''}</div></div>
  <h3>Abfüllung</h3>${KV([['Abgefüllt',fmt(l.abf)],['Mindestens haltbar',fmt(l.mhd)],['Glas',gl],['Gläser',l.anzahl],['Menge',l.kg!=null?n1(l.kg)+' kg':'–'],['Wassergehalt',l.wasser!=null?n1(l.wasser)+' %':'–'],['Herkunft',H]])}
  <h3>Ernten</h3>${E.length?T(['Datum','Menge','Tracht','Völker','Stand'],E.map(e=>[fmt(e.datum),n1(e.kg)+' kg',esc(e.sorte||'–'),esc(e.voelker.map((i,k)=>volkName(i,e,k)).join(', ')),esc([...new Set(e.voelker.map(i=>standAt(i,e.datum)||'–'))].join(', '))])):'<p>Mit diesem Los ist keine Ernte verknüpft. Unter „Los bearbeiten“ die Ernten auswählen.</p>'}
  <h3>Behandlungen der Völker <span>12 Monate vor der Ernte</span></h3>${B.length?T(['Datum','Mittel','Charge','Völker','Wartezeit bis'],B.map(b=>[fmt(b.datum),esc(b.mittel),esc(b.charge||'–'),esc(b.voelker.filter(i=>vids.includes(i)).map(i=>volkName(i,b,b.voelker.indexOf(i))).join(', ')),b.wartezeit?fmt(wzEnde(b)):'keine'])):'<p>Keine Behandlungen in diesem Zeitraum.</p>'}
@@ -2275,7 +2280,7 @@ async function steckbrief(id){
   for(const l of ls){if(!dry)g.fillText(l,x,y0);y0+=lh}return y0};
  g.fillStyle='#FBF6EC';g.fillRect(0,0,W,H);
  // Kopf
- try{const im=new Image();im.src='zargo-brand/logo/zargo-logo-light.svg?v=82';await im.decode();g.drawImage(im,72,85,239,56)}catch(e){}
+ try{const im=new Image();im.src='zargo-brand/logo/zargo-logo-light.svg?v=83';await im.decode();g.drawImage(im,72,77,209,66)}catch(e){}
  g.fillStyle='#5C5244';g.font=F(600,28);g.textAlign='right';g.fillText('Volk-Steckbrief',W-72,128);g.textAlign='left';
  // Titel
  g.fillStyle='#1E1A14';g.font=F(600,v.name.length>16?70:84,1);let yy=wrap(v.name,72,290,W-144,v.name.length>16?78:92,false,2);
@@ -2314,7 +2319,7 @@ function jahr(Y){Y=String(Y);const L=S.log.filter(e=>e.datum.startsWith(Y)),T=t=
   futter:T('fuetterung').reduce((s,e)=>s+(e.kg||0),0),neu:T('ableger').length+T('schwarm').filter(e=>e.kind).length,
   voelker:S.voelker.filter(v=>volkDa(v,Y+'-12-31')||volkDa(v,Y+'-06-30')).length,best:best&&{v:S.voelker.find(x=>x.id===best[0]),kg:best[1]},
   gl:V.reduce((s,v)=>s+v.anzahl,0),ums:V.reduce((s,v)=>s+v.anzahl*v.preis,0),kunden:new Set(V.map(v=>kKey(v.kaeufer)).filter(Boolean)).size,w:winter(+Y)}}
-function rbCard(){const Y=rbYear(),d=new Date();if(!(d.getMonth()===11&&d.getDate()>=10||d.getMonth()===0)||S.cfg.rbSeen===Y)return '';const j=jahr(Y);if(j.n<5)return '';
+function rbCard(){if(!INFOS())return '';const Y=rbYear(),d=new Date();if(!(d.getMonth()===11&&d.getDate()>=10||d.getMonth()===0)||S.cfg.rbSeen===Y)return '';const j=jahr(Y);if(j.n<5)return '';
  return `<div class="card tipc" data-act="go" data-to="#/rueckblick" style="cursor:pointer"><div class="ti" style="${tint('#A06C0B')}">${ic('spark')}</div><div style="flex:1"><b>Dein Imkerjahr ${Y}</b><p>${j.kg?n1(j.kg)+' kg Honig, ':''}${j.ds} Durchsichten, ${j.beh} Behandlungen. Sieh dir dein Jahr an – auch als Bild zum Teilen.</p></div>${ic('chevR','chev')}</div>`}
 function viewRb(){const Ys=[...new Set(S.log.map(e=>+e.datum.slice(0,4)))].sort().reverse(),Y=RBY||(Ys.includes(rbYear())?rbYear():Ys[0]||rbYear()),j=jahr(Y),pj=jahr(Y-1);
  if(S.cfg.rbSeen!==Y&&Y===rbYear()){S.cfg.rbSeen=Y;store()}
@@ -2338,7 +2343,7 @@ async function rbImg(Y){const j=jahr(Y),pj=jahr(Y-1);toast('Bild wird erstellt �
  const F=(w,sz,d)=>`${w} ${sz}px ${d?'"Sora",':''}"Inter",system-ui,sans-serif`;await zFonts();
  const rr=(x,y0,w,h,r)=>{g.beginPath();g.roundRect(x,y0,w,h,r)},card=(x,y0,w,h,r)=>{rr(x,y0,w,h,r);g.fillStyle='#FFFFFF';g.fill();g.strokeStyle='#E3D8C4';g.lineWidth=2;g.stroke()};
  g.fillStyle='#FBF6EC';g.fillRect(0,0,W,H);
- try{const im=new Image();im.src='zargo-brand/logo/zargo-logo-light.svg?v=82';await im.decode();g.drawImage(im,72,85,239,56)}catch(e){}
+ try{const im=new Image();im.src='zargo-brand/logo/zargo-logo-light.svg?v=83';await im.decode();g.drawImage(im,72,77,209,66)}catch(e){}
  g.fillStyle='#5C5244';g.font=F(600,28);g.textAlign='right';g.fillText('Jahresrückblick',W-72,128);g.textAlign='left';
  g.fillStyle='#1E1A14';g.font=F(600,84,1);g.fillText('Mein Imkerjahr',72,290);g.fillStyle='#A06C0B';g.fillText(String(Y),72,384);
  // Honig
@@ -2403,7 +2408,7 @@ function viewTracht(){
  return h;
 }
 function bloomCard(st){
- if(!PM('tracht'))return '';const y=new Date().getFullYear(),t=trToday(),k=st&&S.staende[st]?st:null,mine=(k&&S.staende[k].pfl)||[];
+ if(!PM('tracht')||!INFOS())return '';const y=new Date().getFullYear(),t=trToday(),k=st&&S.staende[st]?st:null,mine=(k&&S.staende[k].pfl)||[];
  const plan=trPlan(k,y);let now=plan.filter(p=>p.s<=t&&t<=p.e);if(mine.length&&now.some(p=>mine.includes(p.k)))now=now.filter(p=>mine.includes(p.k));
  let ti='Blüht jetzt',tx=now.map(p=>p.n.replace(' (Honigtau)','')).join(', ');
  if(!now.length){const nx=plan.filter(p=>p.s>t&&p.s-t<=21).sort((a,b)=>a.s-b.s);if(!nx.length)return '';ti='Bald blüht';tx=nx.slice(0,3).map(p=>`${p.n} ab ${trDate(y,p.s)}`).join(', ')}
@@ -2444,7 +2449,7 @@ function viewProfil(){
  const mi=MITTELN.map(m=>swr('mi.'+m.n,p.mi[m.n]??!!m.on,'','',esc(m.n),m.e)).join('')+p.mx.map(m=>`<div class="lrow swr"><span class="t">${esc(m.n)}<small class="small" style="display:block">${esc(m.e||'')} · eigenes Mittel</small></span><button class="btn ghost" data-act="pMxDel" data-v="${esc(m.n)}" aria-label="Entfernen">${ic('trash')}</button></div>`).join('');
  const tags=(l,sug)=>`<div class="tags">${p[l].map(x=>`<span class="tg">${esc(x)}<button data-act="pDel" data-l="${l}" data-v="${esc(x)}" aria-label="${esc(x)} entfernen">${ic('x')}</button></span>`).join('')}${sug.filter(x=>!p[l].includes(x)).map(x=>`<button class="sug" data-act="pSug" data-l="${l}" data-v="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div><div class="addrow"><input type="text" id="pin-${l}" placeholder="Eigene hinzufügen" enterkeyhint="done"><button class="btn sec" data-act="pAdd" data-l="${l}" aria-label="Hinzufügen">${ic('plus')}</button></div>`;
  return `<div class="navbar"><button class="back" data-act="go" data-to="#/mehr">${ic('chevL')}Einstellungen</button></div><h1>Mein Imkerstil</h1><p class="sub">Passe die App an deine Betriebsweise an. Ausgeblendete Daten bleiben gespeichert.</p>
- <h2>Funktionen</h2><div class="group">${PMODS.map(([k,i,c,t,sub])=>swr('mod.'+k,PM(k),i,c,t,sub)).join('')}</div>
+ <h2>Funktionen</h2><div class="group">${PMODS.map(([k,i,c,t,sub])=>swr('mod.'+k,PM(k),i,c,t,k==='tipp'&&!EMPF()?'Empfehlungen sind in den Einstellungen aus':sub)).join('')}</div>
  <h2>Durchsicht · Felder</h2><div class="group">${DSF.map(([cap,fs])=>`<div class="gcap">${cap}</div>`+fs.map(([k,t,sub])=>swr('ds.'+k,p.ds[k],'','',t,sub)).join('')).join('')}</div>
  <p class="hint">Gilt für die Durchsicht und die Stand-Durchsicht. Bereits erfasste Werte bleiben erhalten.</p>
  <h2>Varroa-Kontrolle · Methoden</h2><div class="group">${VAM.map(([k,t,sub])=>swr('va.'+k,p.va[k],'','',t,sub)).join('')}</div>
@@ -2651,8 +2656,16 @@ function sectionize(h){const app=$('#app'),ok=WIDE.matches&&!/^#\/(buch|suche)/.
  let L=out.filter(x=>x.childNodes.length);
  if(h==='#/'||h===''){const ti=x=>x.firstElementChild?.textContent||'',pick=f=>L.filter(x=>x.className==='sec'&&f(ti(x))),hd=L.filter(x=>x.className==='shead'),
   todo=pick(t=>t.startsWith('Zu erledigen')),term=pick(t=>t.startsWith('Termine')),wx=pick(t=>t.startsWith('Wetter')),tools=pick(t=>t.startsWith('Werkzeuge')),
-  rest=L.filter(x=>![...hd,...todo,...term,...wx,...tools].includes(x));tools.forEach(x=>x.classList.add('span'));let side=term;if(term.length&&wx.length){term[0].append(...wx[0].childNodes);side=term}else if(wx.length)side=wx;L=[...hd,...todo,...side,...rest,...tools]}
+  rest=L.filter(x=>![...hd,...todo,...term,...wx,...tools].includes(x));tools.forEach(x=>x.classList.add('span'));let side=term;if(term.length&&wx.length){term[0].append(...wx[0].childNodes);side=term}else if(wx.length)side=wx;
+  /* Startseite und Einstellungen: zwei Spalten, die unabhängig voneinander nachrücken. Jeder weitere Abschnitt kommt in die kürzere. */
+  const A=document.createElement('div'),B=document.createElement('div');A.className=B.className='spalte';A.append(...todo);B.append(...side);app.replaceChildren(...hd,A,B,...tools);
+  for(const x of rest)(A.offsetHeight<=B.offsetHeight?A:B).append(x);return}
+ if(h==='#/mehr'||h==='#/profil'){const A=document.createElement('div'),B=document.createElement('div');A.className=B.className='spalte';app.replaceChildren(...L.filter(x=>x.className==='shead'),A,B);for(const x of L)if(x.className==='sec')(A.offsetHeight<=B.offsetHeight?A:B).append(x);return}
  app.replaceChildren(...L);balance()}
+/* Startseite: Fällt eine Karte weg, gleiten die anderen an ihren neuen Platz. */
+function plaetze(){const M=new Map(),n={};let t='';for(const e of document.querySelectorAll('#app h2,#app .group,#app .card,#app .linkb')){if(e.parentElement.closest('.group,.card'))continue;if(e.tagName==='H2')t=e.firstChild.textContent.trim();
+  const k=t+'|'+e.tagName+e.className.replace(' zfill','');n[k]=(n[k]||0)+1;const r=e.getBoundingClientRect();M.set(k+n[k],[e,r.left,r.top+scrollY])}return M}
+function nachruecken(alt){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(const [k,[e,x,y]] of plaetze()){const a=alt.get(k);if(!a)continue;const dx=a[1]-x,dy=a[2]-y;if(Math.abs(dx)+Math.abs(dy)>2&&Math.abs(dy)<innerHeight)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.22,.8,.24,1)'})}}
 /* Laptop: Abschnitte stehen paarweise nebeneinander. Sind beide ähnlich hoch, wird die letzte Karte gestreckt, damit die Unterkanten bündig sind. */
 function balance(){const app=$('#app');if(!app.classList.contains('cols'))return;const S=[...app.querySelectorAll(':scope>.sec')];
  S.forEach(x=>{x.classList.remove('fill');x.querySelectorAll(':scope>.zfill').forEach(c=>c.classList.remove('zfill'))});
@@ -2673,7 +2686,7 @@ function lage(v){return v.aufgeloest?'':lageD(v)[1]}
 /* [Zustand, Satz als HTML, der Status, auf dem er beruht] */
 function lageD(v){const cs=status(v),w=cs.find(c=>c[0]==='bad')||cs.find(c=>c[0]==='warn');
  if(w){const m=LAGE.find(x=>w[1].startsWith(x[0])),q=w[1].match(/^Königin (\d+)/);const n=cs.filter(c=>c[0]==='bad'||c[0]==='warn').length-1;
-  const t=m?`<b>${m[1]}</b> ${m[2]}`:q?`<b>Die Königin ist ${q[1]} Jahre alt.</b> Über eine Umweiselung nachdenken.`:`<b>${esc(w[1])}.</b>`;
+const t=m?`<b>${m[1]}</b>${EMPF()?' '+m[2]:''}`:q?`<b>Die Königin ist ${q[1]} Jahre alt.</b> Über eine Umweiselung nachdenken.`:`<b>${esc(w[1])}.</b>`;
   return [w[0],t+(n>0?` <span class="mehrp">Dazu ${n}\u00a0${n===1?'weiterer Punkt':'weitere Punkte'}.</span>`:''),w]}
  const inf=cs.find(c=>c[0]==='info'),ds=volkLog(v.id).find(e=>e.typ==='durchsicht');
  if(!ds)return ['info','<b>Noch keine Durchsicht.</b> Danach kann die App den Zustand des Volks einschätzen.'];
@@ -2700,7 +2713,7 @@ function actGrid(id){const A=acts(),core=CORE.filter(t=>A.includes(t)),rest=A.fi
  return `<div class="actions n${N}">${L.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${op?'':tog}${'<span class="act nil"></span>'.repeat(pad)}${op?tog:''}</div>`}
 /* ---------- Neu in Zargo ---------- */
 const NEWS=[['Dein Stand auf einen Blick','Oben auf der Startseite stehen deine Völker als Beuten, mit so vielen Zargen, wie du eingetragen hast. Antippen öffnet die Stockkarte. Darunter steht in einem Satz, wo es etwas zu tun gibt.'],['Klarer und ruhiger','Größere Überschriften, größere Tasten und weniger Farbe. In der Stockkarte steht der Zustand des Volks jetzt ganz oben.'],['Neues Aussehen','Zargo hat ein eigenes Logo, eigene Schriften und Farben erhalten. Die Hauptschaltflächen sind jetzt honigfarben. Deine Daten bleiben unverändert.'],['WabenWerk heißt jetzt Zargo','Neuer Name, gleiche App.'],['Vertretungsblatt, Quittung, NFC','Vertretungsblatt unter Werkzeuge, Quittung beim Verkauf, NFC-Aufkleber im QR-Code-Blatt eines Volks.'],['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt jedes Volk an und nimmt die Angaben per Sprache auf. Zum Abschluss „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und die Kosten pro Glas sehen. Zu finden unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometerwert je Los mit Ampelbewertung. Der Losbericht zeigt Ernten, Völker und Behandlungen, auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
-function newsCard(){if(S.cfg.news===NEWSV||!S.voelker.length)return '';
+function newsCard(){if(!INFOS()||S.cfg.news===NEWSV||!S.voelker.length)return '';
  return `<div class="card news"><div class="nh"><span class="ti2" style="${tint('#C77A12')}">${ic('spark')}</span><b>Neu in Zargo</b></div>${(li=>`<ul>${NEWS.slice(0,2).map(li).join('')}</ul><details class="jdet"><summary>${ic('chevD')}Frühere Neuigkeiten</summary><ul>${NEWS.slice(2).map(li).join('')}</ul></details>`)(([t,d])=>`<li><b>${t}</b>${d}</li>`)}<button class="btn sec" style="width:100%" data-act="newsOk">Verstanden</button></div>`}
 /* ---------- Erste Schritte ---------- */
 function stepsCard(){if(S.cfg.introDone||!S.voelker.length||S.log.length>30)return '';
@@ -2756,7 +2769,7 @@ function greetWx(){
  return w&&typeof t==='number'&&Date.now()-w.t<3*36e5?{tempC:t,place:st}:null;
 }
 function greetTip(){
- if(!PM('tipp'))return null;
+ if(!PM('tipp')||!EMPF())return null;
  const t=TIPS[new Date().getMonth()][1],i=t.indexOf('. ');
  return i>0&&i<=28?{title:t.slice(0,i),text:t.slice(i+2)}:{text:t};
 }
@@ -2801,7 +2814,8 @@ function render(){
  else if(h==='#/waben')html=viewWaben();
  else if(h==='#/profil'){html=viewProfil();tab='mehr'}
  else html=viewHome();
- $('#app').innerHTML=html;sectionize(h);
+ const heim=h==='#/'||h==='',alt=heim&&render.h===h&&!$('#app').hidden?plaetze():null;render.h=h;
+ $('#app').innerHTML=html;sectionize(h);if(alt?.size)requestAnimationFrame(()=>nachruecken(alt));
  document.querySelectorAll('nav.tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.tab===tab);if(a.dataset.tab==='honig')a.hidden=!S.cfg.honig});
  if(h.startsWith('#/volk/')&&$('#tl')){fillTL();$('#skq').oninput=e=>{SK.q=e.target.value;fillTL()}}
  fillGreet();fillWx();if(h==='#/staende')fillMap();if(h==='#/tracht'||h==='#/'||h==='')fillHoehe();
@@ -2811,6 +2825,7 @@ function render(){
  if(tab==='suche'){fillSearch();const q=$('#gq');q.oninput=e=>{GQ=e.target.value;fillSearch()};if(!GQ)q.focus()}
  if(h==='#/mehr'){
   $('#themeSeg')?.addEventListener('change',e=>THEME.set(e.target.value));
+  document.querySelectorAll('.sw[data-p^="cfg."]').forEach(el=>el.onchange=()=>{S.cfg[el.dataset.p.slice(4)]=el.checked;save();HAP(10)});
   $('#hapSeg').onchange=e=>{S.cfg.hap=e.target.value==='1';save();HAP(20)};
   const sv=()=>{S.cfg.name=$('#cfgName').value.trim();S.cfg.adresse=$('#cfgAdr').value.trim();save()};
   $('#cfgName').onchange=sv;$('#cfgAdr').onchange=sv;
@@ -2848,7 +2863,7 @@ document.addEventListener('click',ev=>{
  else if(a==='demo')demo();
  else if(a==='pro')proSheet();
  else if(a==='axMore'){AX.open=!AX.open;const g=el.closest('.actions');if(g)g.outerHTML=actGrid(el.dataset.id)}
- else if(a==='newsOk'){S.cfg.news=NEWSV;save();el.closest('.card').remove()}
+ else if(a==='newsOk'){S.cfg.news=NEWSV;save();render()}
  else if(a==='introOff'){S.cfg.introDone=true;save();el.closest('.card').remove();toast('Erste Schritte ausgeblendet','info')}
  else if(a==='stOpen')location.hash='#/volk/'+el.dataset.id;
  else if(a==='print')window.print();
