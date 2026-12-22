@@ -63,11 +63,15 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 
 ## Logo und Icons
 
-- Zeichen: Beute aus drei Zargen mit Walnuss-Deckel (Markenpaket v2, Logo-System in `zargo-brand/README.md`).
-- Kopfzeile: `zargo-logo-light.svg` bzw. `-dark.svg` (quer, ohne Biene), umgeschaltet über `data-theme`, mindestens 96 px breit. Unter 48 px keine Biene.
-- Schriftzug steht mittig neben der Beute (Mitte der Versalhöhe = Mitte der Beute), nicht auf der Unterkante. So in allen queren Logo-Dateien, im Startbild und auf der Infoseite.
+- Zeichen: „Z-Stapel“. Drei Zargen bilden ein Z, die mittlere liegt schräg (30 Grad, wie die Kanten der gezeichneten Beuten), unten ist das Flugloch offen. Logo-System in `zargo-brand/README.md`.
+- Kopfzeile: `zargo-logo-light.svg` bzw. `-dark.svg` (quer), umgeschaltet über `data-theme`, 29 px hoch, mindestens 96 px breit.
+- Das Zeichen reicht von der Oberkante des Z bis zur Unterkante des g. So in allen queren Logo-Dateien, im Startbild und auf der Infoseite.
+- Die gezeichneten Beuten bleiben Illustration (Begrüßung, Volk, Infoseite). Sie sind nicht das Logo.
+- Keine gerenderten 3D-Bilder. Beute, Biene, Waben und Honigglas sind flache Zeichnungen aus Code. Stehen Beuten nebeneinander, liegen alle Schatten auf einer Ebene dahinter und enden vor der nächsten Beute.
 - Druck (Bestandsbuch, Losbericht): immer `logo/svg/zargo-logo-einfarbig-schwarz.svg`, mindestens 20 mm breit.
-- App-Icon: 3D-Beute auf Propolis; Favicon: flache Beute (`icons/`).
+- Logo-Dateien und Icons werden mit `?v=…` geladen (`index.html`, `sw.js`, `manifest.json`, `info/index.html`). Bei einer Änderung an den Dateien die Nummer überall erhöhen, sonst zeigt der Cache nach dem Update noch die alte Fassung.
+- Benachrichtigungen: `icons/badge-96.png` (weißer Umriss, durchsichtiger Grund). Android nutzt nur die Form.
+- App-Icon: Zeichen auf Propolis; Favicon: vereinfachtes Zeichen auf Propolis (`icons/`).
 - Symbole im Lucide-Stil, 2 px Linie. Keine Emojis als Icons.
 
 ## Komponenten
@@ -112,9 +116,9 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 ## Nicht machen
 
 - Keine Verläufe, Emojis oder Deko-Farben ohne Bedeutung.
-- Teilbare Bilder (Jahresrückblick, Steckbrief) nutzen denselben Kartenstil wie die App: Wachs-Hintergrund, weiße Karten mit feiner Linie, Zahlen in Sora. Die Renders (Wabe, Biene) sind die einzige Deko.
-- Honiggläser zeigen Mengen. Auf der Honig-Seite zeichnet `glas(p)` ein flaches Glas, dessen Füllhöhe dem Anteil im Lager entspricht, im leeren Zustand bleibt es leer. Das gerenderte Glas ist dem Ernte-Fenster vorbehalten.
-- Startbild: die gerenderte Beute erscheint, dann schrumpft die Beute deckungsgleich in die flache Beute des Logos und die Schrift kommt dazu.
+- Teilbare Bilder (Jahresrückblick, Steckbrief) nutzen denselben Kartenstil wie die App: Wachs-Hintergrund, weiße Karten mit feiner Linie, Zahlen in Sora. Flache Waben und die gezeichnete Biene sind die einzige Deko.
+- Honiggläser zeigen Mengen. Auf der Honig-Seite zeichnet `glas(p)` ein flaches Glas, dessen Füllhöhe dem Anteil im Lager entspricht, im leeren Zustand bleibt es leer. Im Ernte-Fenster steigt der Honig im selben Glas. Auf dem Etikett sitzt das Zeichen.
+- Startbild: die drei Zargen des Logos stapeln sich von unten nach oben, dann rückt das Zeichen nach links und die Schrift kommt dazu. Nach 3,5 Sekunden ist die App da.
 - Kein Lila oder Blau als Akzent.
 - Keine zweite Hauptaktion auf demselben Bildschirm.
 - Keine neuen Gesten erfinden. Vertraut sind: tippen, lange drücken, nach unten wischen, zurück.

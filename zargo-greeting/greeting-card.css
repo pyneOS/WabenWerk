@@ -24,16 +24,18 @@
 }
 .z-greet__hills { position: absolute; inset: auto 0 calc(var(--grund) - 1px); width: 100%; height: 56%; }
 .z-greet__row {
-  position: relative; display: flex; gap: 4px; padding: 14px 12px 0;
+  position: relative; isolation: isolate; display: flex; gap: 4px; padding: 14px 12px 0;
   overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
 }
 .z-greet__row::-webkit-scrollbar { display: none; }
 .z-greet__row::before, .z-greet__row::after { content: ""; margin: auto; } /* mittig, ohne beim Scrollen abzuschneiden */
-.z-greet__hive { flex: 0 1 132px; min-width: 88px; color: inherit; text-decoration: none; border-radius: 16px; }
-.z-greet__hive svg { display: block; width: 100%; height: auto; overflow: visible; transition: transform .35s cubic-bezier(.22, .8, .24, 1); }
+.z-greet__hive { position: relative; flex: 0 1 132px; min-width: 88px; color: inherit; text-decoration: none; border-radius: 16px; }
+.z-greet__hive svg { display: block; width: 100%; height: auto; overflow: visible; }
+.z-greet__shadow { position: absolute; inset: 0 0 auto; z-index: -1; }
+.z-greet__box { transition: transform .35s cubic-bezier(.22, .8, .24, 1); }
 .z-greet__hive:focus-visible { outline: 2px solid var(--z-accent-text); outline-offset: -2px; }
-@media (hover: hover) { .z-greet__hive:hover svg { transform: translateY(-4px); } }
-.z-greet__hive:active svg { transform: scale(.97); }
+@media (hover: hover) { .z-greet__hive:hover .z-greet__box { transform: translateY(-4px); } }
+.z-greet__hive:active .z-greet__box { transform: scale(.97); }
 .z-greet__name {
   display: flex; align-items: center; justify-content: center; gap: 7px; height: var(--name); padding: 0 4px;
   font-size: 14px; font-weight: 500; color: var(--z-text);
@@ -72,4 +74,4 @@
   .z-greet__ground .satz { max-width: 26em; }
   .z-greet__facts { margin: 0; padding: 0; border: 0; gap: 32px; flex: none; }
 }
-@media (prefers-reduced-motion: reduce) { .z-greet__hive svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .z-greet__box { transition: none; } }

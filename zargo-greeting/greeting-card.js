@@ -56,10 +56,17 @@
   const ICON_SUN = ['M12 2v2', 'M12 20v2', 'm4.93 4.93 1.41 1.41', 'm17.66 17.66 1.41 1.41', 'M2 12h2', 'M20 12h2', 'm6.34 17.66-1.41 1.41', 'm19.07 4.93-1.41 1.41', 'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z'];
 
   const top = (n) => -276 + (3 - n) * 54;
+  const frame = (max, cls) => svgEl('svg', { class: cls, viewBox: '-164 ' + top(max) + ' 328 ' + (106 - top(max)), 'aria-hidden': 'true' });
+  // Der Schatten liegt als eigenes Bild hinter allen Beuten, sonst fällt er beim Antippen über die Nachbarn.
+  function shadow(max) {
+    const s = frame(max, 'z-greet__shadow');
+    s.appendChild(svgEl('use', { href: '#b-schatten' }));
+    return s;
+  }
   function hive(n, max) {
-    const s = svgEl('svg', { viewBox: '-164 ' + top(max) + ' 328 ' + (106 - top(max)), 'aria-hidden': 'true' });
+    const s = frame(max, 'z-greet__box');
     const use = (id, y) => s.appendChild(svgEl('use', { href: '#b-' + id, y: y || 0 }));
-    use('schatten'); use('boden');
+    use('boden');
     for (let i = 0; i < n; i++) { use(i % 2 ? 'zarge-b' : 'zarge-a', -54 * i); if (!i) use('flugloch'); }
     use('deckel', (3 - n) * 54);
     return s;
@@ -78,6 +85,7 @@
       const a = el(c.href ? 'a' : 'span', 'z-greet__hive');
       if (c.href) a.href = c.href;
       if (LEVEL[c.level]) a.setAttribute('aria-label', c.name + ', ' + LEVEL[c.level]);
+      a.appendChild(shadow(max));
       a.appendChild(hive(c.boxes || 2, max));
       const nm = el('span', 'z-greet__name');
       if (LEVEL[c.level]) nm.appendChild(el('i', 'z-greet__dot ' + c.level));

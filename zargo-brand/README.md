@@ -1,4 +1,4 @@
-# Zargo – Markenpaket v2
+# Zargo – Markenpaket v3
 
 Zargo ist der neue Name der App (vorher **WabenWerk**): die digitale Stockkarte für Imker. Eine offline-fähige Web-App (PWA) ohne Konto und ohne Cloud.
 
@@ -11,68 +11,61 @@ zargo-brand/
 ├── README.md
 ├── logo/
 │   ├── svg/      Vektor-Master: alle Logo-Fassungen (siehe Logo-System)
-│   ├── png/      dieselben Fassungen als PNG (transparent)
-│   ├── 3d/       gerenderte 3D-Logos für große Flächen (PNG, transparent)
-│   ├── zargo-logo-light.svg / zargo-logo-dark.svg     = Kopfzeilen-Logo (quer, ohne Biene)
-│   ├── zargo-mark-light.svg / zargo-mark-dark.svg     = Bildmarke mit Biene
+│   ├── zargo-logo-light.svg / zargo-logo-dark.svg     = Kopfzeilen-Logo (quer)
+│   ├── zargo-mark-light.svg / zargo-mark-dark.svg     = Bildmarke
 │   └── zargo-wordmark-light.svg / -dark.svg           = nur Schriftzug
-├── icons/        App-Icons (3D-Beute), maskable Icons, Favicon (flache Beute)
+├── icons/        App-Icons, maskable Icons, Favicon, Symbol für Benachrichtigungen
 ├── tokens/       tokens.css, tokens.json, fonts.css
-└── fonts/        Sora, Inter (WOFF2, SIL OFL)
+├── fonts/        Sora, Inter (WOFF2, SIL OFL)
+└── alt/          Logo aus Paket v2 (isometrische Beute), nicht mehr verwenden
 ```
 
-Die Dateinamen in `logo/` (oberste Ebene) und `icons/` sind dieselben wie in Paket v1. Bestehender Code läuft ohne Änderung weiter und zeigt das neue Logo.
+Die Dateinamen in `logo/` (oberste Ebene) und `icons/` sind dieselben wie in Paket v2.
 
 ## Das Logo
 
-**Zeichen:** eine Beute aus drei Zargen mit Walnuss-Deckel und Boden mit Flugloch, isometrisch gezeichnet. Die mittlere Zarge ist heller. Jede Zarge hat Griffmulden. Eine Biene fliegt auf einer gepunkteten Bahn über die Beute.
+**Zeichen „Z-Stapel“:** drei Zargen übereinander bilden ein Z. Die mittlere liegt schräg, die untere hat ein offenes Flugloch.
 **Schriftzug:** „Zargo“ in Sora Bold, Laufweite −4 %.
 
 ### Logo-System – welche Fassung wofür
 
 | Fassung | Datei (`logo/svg/`) | Einsatz | Mindestgröße |
 |---|---|---|---|
-| Quer mit Biene | `zargo-logo-quer-fuer-…-grund.svg` | Infoseite, Website, Präsentationen, Startbildschirm | 160 px Breite |
-| Quer ohne Biene | `zargo-logo-quer-ohne-biene-…` | Kopfzeile der App, kleine Flächen | 96 px Breite |
-| Gestapelt | `zargo-logo-gestapelt-…` | Splash-Screen, Social-Media-Profil, quadratische Flächen | 120 px Breite |
-| Bildmarke mit Biene | `zargo-bildmarke-mit-biene-…` | Zeichen ohne Schrift, groß | 48 px Höhe |
-| Bildmarke | `zargo-bildmarke.svg` | Zeichen ohne Schrift, klein (hell und dunkel) | 24 px Höhe |
-| Favicon | `icons/favicon.svg` | Browser-Tab, Lesezeichen (ohne Griffmulden, vereinfacht) | 16 px |
-| Einfarbig schwarz/weiß | `zargo-logo-einfarbig-…`, `zargo-bildmarke-einfarbig-…` | Honig-Etiketten, Druck des Bestandsbuchs, Stempel, Prägung, Fax | 20 mm Breite |
-| 3D | `logo/3d/` | Hero-Flächen: Infoseite, App-Store, Präsentation – nie unter 240 px Breite | 240 px Breite |
-
-Faustregel: **unter 48 px keine Biene**, **unter 24 px das Favicon**. Das 3D-Logo ist eine Hero-Fassung, das Vektor-Logo ist der Standard.
+| Quer | `zargo-logo-quer-fuer-…-grund.svg` | Standard: Kopfzeile, Infoseite, Präsentationen | 96 px Breite |
+| Gestapelt | `zargo-logo-gestapelt-…` | Social-Media-Profil, quadratische Flächen | 80 px Breite |
+| Bildmarke | `zargo-bildmarke-fuer-…-grund.svg` | Zeichen ohne Schrift | 33 px Höhe |
+| Bildmarke klein | `zargo-bildmarke-klein-fuer-…-grund.svg` | Zeichen bis 32 px: breitere Fugen, schlankere Balken | 16 px Höhe |
+| Favicon | `icons/favicon.svg` | Browser-Tab, Lesezeichen | 16 px |
+| Einfarbig schwarz/weiß | `…-einfarbig-schwarz.svg`, `…-einfarbig-weiss.svg` | Honig-Etiketten, Druck des Bestandsbuchs, Stempel, Prägung | 20 mm Breite |
 
 ### Aufbau und Abstände
 
 - Maßeinheit **x** = Versalhöhe des „Z“.
-- Höhe der Beute = 2,4 x. Die Grundlinie der Schrift liegt auf Höhe der vorderen Unterkante der Beute.
-- Abstand Beute → Schriftzug = 0,42 x.
+- Das Zeichen reicht von der Oberkante des „Z“ bis zur Unterkante des „g“ (1,3 x).
+- Zeichen im Raster 40 × 40: Zarge 10, Fuge 2, schräge Zarge 16 hoch mit 30 Grad, Flugloch 12 × 4.
+- Abstand Zeichen → Schriftzug = 0,42 x.
 - **Schutzzone:** rundum mindestens 1 x frei. Keine Texte, Kanten oder Bilder darin.
 
 ### Farben im Logo
 
-| Teil | Vorderseite | Rechte Seite | Oberseite |
-|---|---|---|---|
-| Zarge 1 und 3 | `#E8A317` Honig | `#A06C0B` | `#F5D27A` |
-| Mittlere Zarge | `#EFBC45` | `#C98A0E` | `#F5D27A` |
-| Deckel, Boden | `#6B5233` | `#4F3C25` | `#9A7748` |
-
-Der Walnuss-Deckel ist heller als Propolis (`#17130E`), damit er im Dunkelmodus nicht verschwindet. Schriftzug: `#17130E` auf hellem, `#FBF6EC` auf dunklem Grund.
+| Teil | Auf hellem Grund | Auf dunklem Grund |
+|---|---|---|
+| Obere und untere Zarge | `#E8A317` Honig | `#E8A317` Honig |
+| Schräge Zarge | `#C98A0E` | `#F5D27A` |
+| Schriftzug | `#17130E` | `#FBF6EC` |
 
 ### Nicht erlaubt
 
-- Logo verzerren, drehen oder spiegeln. Die Biene fliegt immer nach rechts.
-- Farben der Zargen ändern oder Verläufe, Schatten oder Konturen hinzufügen. Ausnahme: die fertigen 3D-Dateien.
-- Die Biene vom Schriftzug lösen und anders platzieren.
+- Logo verzerren, drehen oder spiegeln.
+- Farben ändern oder Verläufe, Schatten oder Konturen hinzufügen.
 - Das farbige Logo auf unruhige Fotos setzen. Dort die einfarbige Fassung auf einer ruhigen Fläche verwenden.
 - Den Schriftzug in einer anderen Schrift setzen oder nachbauen. Immer die SVG-Datei nehmen.
 
 ### App-Icon
 
-- 3D-Beute auf Propolis (`#17130E`), ohne Biene. Die Beute nimmt 68 % der Höhe ein und steht in der Mitte. Das System rundet die Ecken selbst.
-- Maskable Icons (Android und PWA): Beute auf 52 % verkleinert. Damit liegt alles in der Kreis-Zone, die nie abgeschnitten wird.
-- Favicon: flache Beute ohne Griffmulden, damit sie in 16 px eindeutig bleibt.
+- Zeichen auf Propolis (`#17130E`), 56 % der Kantenlänge, mittig. Das System rundet die Ecken selbst.
+- Maskable Icons (Android und PWA): Zeichen auf 47 % verkleinert. Damit liegt alles in der Kreis-Zone, die nie abgeschnitten wird.
+- `badge-96.png`: weißer Umriss auf durchsichtigem Grund für Benachrichtigungen auf Android.
 
 ## Farben
 
@@ -142,7 +135,7 @@ Kopiere den Ordner `zargo-brand/` ins Projekt-Root von WabenWerk und gib Claude 
 >
 > 1. **Name:** Ersetze „WabenWerk“ überall durch „Zargo“: sichtbare Texte, `<title>`, `manifest` (`name`, `short_name`), Meta-Tags, Export-Dateinamen (CSV, PDF, `.ics`, Sicherung), Infoseite unter `info/` und README. Interne Schlüssel in localStorage/IndexedDB **nicht** umbenennen – oder eine Migration schreiben, damit vorhandene Daten der Nutzer erhalten bleiben. Melde mir, welche Schlüssel betroffen sind, bevor du sie änderst.
 > 2. **Icons:** Kopiere `zargo-brand/icons/*` nach `icons/` (oder den bestehenden Icon-Ordner). Trage im Web-App-Manifest `icon-192.png`, `icon-512.png` (`purpose: "any"`) und `icon-maskable-192.png`, `icon-maskable-512.png` (`purpose: "maskable"`) ein. Setze `background_color: "#17130E"`. Im `<head>`: `favicon.svg` (type image/svg+xml), `favicon.ico` als Fallback, `apple-touch-icon.png`, und zwei `theme-color`-Metas: `#FBF6EC` für `(prefers-color-scheme: light)`, `#17130E` für `(prefers-color-scheme: dark)`.
-> 3. **Logo:** Nutze in der Kopfzeile `zargo-logo-light.svg` bzw. `zargo-logo-dark.svg` je nach aktivem Modus (z. B. per `<picture>` mit `prefers-color-scheme` plus Umschaltung über `data-theme`), Höhe 28–32 px. Auf der Infoseite (`info/`) das Logo mit Biene oder das 3D-Logo aus `logo/3d/` verwenden. In Druckansichten (Bestandsbuch, Honig-Etiketten) immer `logo/svg/zargo-logo-einfarbig-schwarz.svg`. Halte dich an die Mindestgrößen und die Schutzzone aus dem Abschnitt „Logo-System“. Das alte Logo entfernen.
+> 3. **Logo:** Nutze in der Kopfzeile `zargo-logo-light.svg` bzw. `zargo-logo-dark.svg` je nach aktivem Modus (z. B. per `<picture>` mit `prefers-color-scheme` plus Umschaltung über `data-theme`), Höhe 28–32 px. In Druckansichten (Bestandsbuch, Honig-Etiketten) immer `logo/svg/zargo-logo-einfarbig-schwarz.svg`. Halte dich an die Mindestgrößen und die Schutzzone aus dem Abschnitt „Logo-System“. Das alte Logo entfernen.
 > 4. **Schriften:** Kopiere `zargo-brand/fonts/` ins Projekt und binde `tokens/fonts.css` ein (Pfade prüfen). Keine Google-Fonts-URLs – die App muss offline funktionieren. Schriften in den Service-Worker-Cache aufnehmen.
 > 5. **Farben:** Binde `tokens/tokens.css` vor dem bestehenden CSS ein. Ersetze fest eingetragene Farben im bestehenden CSS durch die Rollen-Variablen (`--z-bg`, `--z-surface`, `--z-text`, `--z-accent` …). Der bestehende Hell-/Dunkel-Schalter soll `data-theme="light"` bzw. `"dark"` auf `<html>` setzen; „System“ entfernt das Attribut. Varroa-Ampel → `--z-good` / `--z-warn` / `--z-critical`. Königinnen-Farbpunkte → `--z-queen-*`.
 > 6. **Service Worker:** Neue Dateien (Icons, Logos, Schriften, tokens) in die Precache-Liste aufnehmen und die Cache-Version erhöhen, damit installierte Apps das Update bekommen.
