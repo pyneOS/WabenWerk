@@ -145,6 +145,24 @@
     karte.querySelectorAll('.umschalter button').forEach(x => x.setAttribute('aria-pressed', x === b));
   }));
 
+  /* ---------- Varroa-Verlauf: Sätze wie in der App ---------- */
+  const MESSUNGEN = [
+    ['gut', '20. Juni', ['4 Milben/Tag, niedrig.', 'Der Richtwert liegt bei 10.']],
+    ['kritisch', '22. Juli', ['Zu viele Milben.', 'Eine Behandlung planen.']],
+    ['achtung', '10. August', ['Von 12 auf 5 Milben/Tag, 58\u00a0% weniger.', 'Noch unter dem Richtwert von 10.']],
+    ['gut', '15. September', ['Von 5 auf 1 Milbe/Tag, 80\u00a0% weniger.', 'Unter dem Richtwert von 5.']]
+  ];
+  const verlauf = document.querySelector('.verlauf');
+  const messungen = [...verlauf.querySelectorAll('.messung')], linien = [...verlauf.querySelectorAll('.v-linie')];
+  messungen.forEach((b, i) => b.addEventListener('click', () => {
+    const [art, tag, satz] = MESSUNGEN[i];
+    messungen.forEach((x, n) => x.setAttribute('aria-pressed', n === i));
+    linien.forEach((l, n) => l.classList.toggle('an', n === i - 1));
+    setMarker($('v-status'), art);
+    $('v-meta').textContent = tag;
+    setSatz($('v-satz'), satz);
+  }));
+
   /* ---------- Bienenjahr: Blühzeiten und Monatstipps aus der App ---------- */
   /* Name, Beginn, Ende, Hügelhöhe (0–1), Farbton (0 hell bis 2 kräftig), Versatz der Beschriftung. Hinten zuerst. */
   const TRACHT = [

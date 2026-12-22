@@ -99,6 +99,7 @@
     <nav id="navi" aria-label="Hauptnavigation">
       <a href="#durchsicht">Durchsicht</a>
       <a href="#bestandsbuch">Bestandsbuch</a>
+      <a href="#varroa">Varroa</a>
       <a href="#bienenjahr">Bienenjahr</a>
       <a href="#honig">Honig</a>
       <a class="immer" href="#daten">Datenschutz</a>
@@ -247,6 +248,46 @@
   </div>
 </section>
 
+<section class="abschnitt varroa" id="varroa">
+  <div class="rahmen zwei">
+    <div class="spalte-text">
+      <h2>Du siehst, ob die Behandlung gewirkt hat.</h2>
+      <p class="lead">Jede Milbenzählung wird ein Punkt in der Kurve, dazu der Richtwert für den Monat. Nach einer Behandlung vergleicht Zargo die Werte davor und danach.</p>
+    </div>
+    <div class="verlauf" role="group" aria-label="Milben pro Tag von Juni bis September. Eine Messung antippen, um den Satz dazu zu lesen.">
+      <p class="v-titel">Milben pro Tag</p>
+      <div class="v-feld">
+        <span class="v-zahl" style="top:100%">0</span>
+        <span class="v-zahl" style="top:64.29%">5</span>
+        <span class="v-zahl" style="top:28.57%">10</span>
+        <div class="v-band" style="left:42.16%;width:6.86%"><span>Behandlung</span></div>
+        <div class="v-band" style="left:72.55%;width:6.86%"><span>Behandlung</span></div>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="v-gitter" d="M0 100H100M0 64.29H100M0 28.57H100"/>
+          <path class="v-richt" d="M0 28.57H79.41V64.29H100"/>
+          <path class="v-linie" d="M7.84 71.43L39.22 14.29"/>
+          <path class="v-linie" d="M39.22 14.29L57.84 64.29"/>
+          <path class="v-linie an" d="M57.84 64.29L93.14 92.86"/>
+        </svg>
+        <span class="v-wert" style="left:0;top:28.57%">Richtwert 10</span>
+        <span class="v-wert rechts" style="right:0;top:64.29%">Richtwert 5</span>
+        <button class="messung gut" type="button" data-i="0" aria-pressed="false" aria-label="20. Juni, 4 Milben pro Tag" style="left:7.84%;top:71.43%"><b>4</b></button>
+        <button class="messung kritisch" type="button" data-i="1" aria-pressed="false" aria-label="22. Juli, 12 Milben pro Tag" style="left:39.22%;top:14.29%"><b>12</b></button>
+        <button class="messung achtung" type="button" data-i="2" aria-pressed="false" aria-label="10. August, 5 Milben pro Tag" style="left:57.84%;top:64.29%"><b>5</b></button>
+        <button class="messung gut" type="button" data-i="3" aria-pressed="true" aria-label="15. September, 1 Milbe pro Tag" style="left:93.14%;top:92.86%"><b>1</b></button>
+      </div>
+      <div class="v-monate" aria-hidden="true"><span style="left:0">Juni</span><span style="left:18.63%">Juli</span><span style="left:49.02%">Aug.</span><span style="left:79.41%">Sept.</span></div>
+    </div>
+    <div class="befund">
+      <div aria-live="polite">
+        <p class="meta"><span class="marker gut" id="v-status">Gut</span><span id="v-meta">15. September</span></p>
+        <p class="satz" id="v-satz"><strong>Von 5 auf 1 Milbe/Tag, 80&nbsp;% weniger.</strong> Unter dem Richtwert von 5.</p>
+      </div>
+      <p class="fussnote">Beispieldaten. Tipp eine Messung an. Zählen kannst du im Gemüll, mit der Auswaschprobe oder mit Puderzucker.</p>
+    </div>
+  </div>
+</section>
+
 <section class="jahr" id="bienenjahr">
   <div class="rahmen kopfzeile">
     <h2>Zargo kennt das Bienenjahr an deinem Stand.</h2>
@@ -335,7 +376,8 @@
       <dl class="fakten">
         <div><dt>Kein Konto</dt><dd>Öffnen und eintragen. Keine Anmeldung, keine Werbung, kein Tracking, keine Cookies.</dd></div>
         <div><dt>Kein Empfang nötig</dt><dd>Zargo funktioniert auch ohne Internet. Nur Wetter und Karte brauchen eine Verbindung.</dd></div>
-        <div><dt>Deine Sicherung</dt><dd>Alles samt Fotos als Datei sichern und auf einem anderen Gerät wieder einspielen.</dd></div>
+        <div><dt>Handy und PC</dt><dd>Eine Datei schicken, und Zargo führt beide Bestände zusammen. Vorher siehst du, was sich ändert.</dd></div>
+        <div><dt>Deine Sicherung</dt><dd>Alles samt Fotos als Datei sichern und jederzeit wieder einspielen.</dd></div>
       </dl>
       <p class="fussnote">Für Wetter und Karte wird nur der Standort des Bienenstands an Open-Meteo und OpenStreetMap übermittelt.</p>
     </div>
@@ -358,15 +400,18 @@
     <dl class="liste">
       <div><dt>QR und NFC an der Beute</dt><dd>Etikett scannen oder Handy dranhalten, und die richtige Stockkarte öffnet sich.</dd></div>
       <div><dt>Freihändige Durchsicht</dt><dd>Die App sagt jedes Volk an, du antwortest per Sprache.</dd></div>
-      <div><dt>Milbenfall bewerten</dt><dd>Gemüll oder Auswaschprobe eintragen, Zargo rechnet auf Milben pro Tag um.</dd></div>
+      <div><dt>Listen aus Excel</dt><dd>Völker und Einträge aus deiner Tabelle übernehmen, statt alles neu abzutippen.</dd></div>
       <div><dt>Einfütterungs-Rechner</dt><dd>Wie viel Futter jedes Volk bis zum Winterziel noch braucht.</dd></div>
       <div><dt>Stockwaage</dt><dd>Gewichte von Hand eintragen oder als CSV importieren.</dd></div>
       <div><dt>Auswinterung</dt><dd>Verlustquote im Frühjahr, verglichen mit dem Vorjahr.</dd></div>
+      <div><dt>Völker vereinigen</dt><dd>Aus zwei Völkern wird eins, beide Stockkarten bleiben erhalten.</dd></div>
       <div><dt>Zucht und Ableger</dt><dd>Königinnen mit Jahrgangsfarbe, Herkunft und Stammbaum.</dd></div>
       <div><dt>Vertretungsblatt</dt><dd>Völker, Hinweise und Zufahrt auf einem Blatt, wenn du im Urlaub bist.</dd></div>
+      <div><dt>Gesundheitszeugnis</dt><dd>Foto und Frist an einem Ort, mit Erinnerung vor dem Ablauf.</dd></div>
       <div><dt>Tierseuchenkasse</dt><dd>Stichtag, Frist und fertiger Meldetext für dein Bundesland.</dd></div>
+      <div><dt>Asiatische Hornisse</dt><dd>Sichtung mit Foto und Ort festhalten, Meldetext und Meldestelle sind schon da.</dd></div>
     </dl>
-    <p class="lead klein">Brauchst du etwas davon nicht, blendest du es aus.</p>
+    <p class="lead klein">Vieles davon lässt sich ausblenden, wenn du es nicht brauchst.</p>
   </div>
 </section>
 
@@ -376,7 +421,8 @@
     <div>
       <details open><summary>Ist die App schon fertig?</summary><p>Nein, Zargo ist noch ein Prototyp und wird laufend weiterentwickelt.</p></details>
       <details><summary>Auf welchen Geräten läuft Zargo?</summary><p>Auf Android, iPhone, Tablet und PC. Die App läuft im Browser und lässt sich wie eine normale App auf dem Startbildschirm ablegen.</p></details>
-      <details><summary>Werden meine Geräte untereinander abgeglichen?</summary><p>Nein, dafür müssten die Daten auf einem Server liegen. Zum Übertragen auf ein anderes Gerät dient die Sicherungsdatei.</p></details>
+      <details><summary>Kann ich Handy und PC zusammen nutzen?</summary><p>Ja. Du erstellst auf dem einen Gerät eine Datei und liest sie auf dem anderen ein, Zargo führt beide Bestände zusammen. Von selbst passiert das nicht, dafür müssten deine Daten auf einem Server liegen.</p></details>
+      <details><summary>Kann ich meine bisherigen Listen übernehmen?</summary><p>Ja, aus Excel (.xlsx) und CSV. Zargo ordnet die Spalten zu und zeigt dir vorher, was übernommen wird. Zeilen, die nicht lesbar sind, werden einzeln genannt.</p></details>
       <details><summary>Erfüllt das Bestandsbuch die Vorgaben?</summary><p>Es erfasst die geforderten Angaben: Datum, Mittel, Charge, Menge, Wartezeit, Bezugsquelle, behandelte Völker und Anwender. Bei Fragen zum Einzelfall hilft das zuständige Veterinäramt.</p></details>
       <details><summary>Ersetzt der Etiketten-Check eine rechtliche Prüfung?</summary><p>Nein. Zargo prüft, ob die Pflichtangaben nach der Honigverordnung auf dem Etikett stehen. Für Sonderfälle, etwa Sortenhonig oder Angaben zur Region, gelten zusätzliche Regeln. Auskunft geben der Imkerverband und die Lebensmittelüberwachung.</p></details>
     </div>

@@ -65,7 +65,7 @@ svg{display:block}
 
 .rahmen{width:100%;max-width:1248px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
 .abschnitt{padding-block:clamp(88px,11vw,168px);scroll-margin-top:-56px}
-#bestandsbuch,#bienenjahr,#fragen{scroll-margin-top:32px}
+#bestandsbuch,#varroa,#bienenjahr,#fragen{scroll-margin-top:32px}
 h1,h2,h3,.satz,.h-titel{font-family:var(--z-font-display);font-weight:600;letter-spacing:-.035em;text-wrap:balance}
 h1{font-size:clamp(2.5rem,min(5.3vw,8.4vh),4.5rem);line-height:1.04}
 h2{font-size:clamp(1.95rem,3.5vw,3rem);line-height:1.1}
@@ -210,6 +210,37 @@ form.geraet{background:var(--z-surface-raised);display:grid;gap:12px}
 [data-ansicht="bestandsbuch"] .behandlung dl{max-height:22rem;opacity:1;visibility:visible;padding-block:8px 28px}
 .buch>.rahmen>.fussnote{margin-top:24px;max-width:75ch}
 
+/* Varroa-Verlauf: Linien im SVG, Schrift und Punkte als HTML, damit beides in jeder Breite gleich groß bleibt. */
+.varroa{padding-top:0}
+.varroa .zwei{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,3vw,44px) clamp(48px,6vw,96px)}
+.varroa .spalte-text{align-self:end}
+.verlauf{grid-area:1/2/3/3}
+.befund{grid-area:2/1;align-self:start;min-height:15rem}
+.befund .satz{min-height:3.6em;font-size:clamp(1.5rem,2.3vw,2rem)}
+.befund .fussnote{margin-top:20px}
+.v-titel{font-size:.875rem;color:var(--z-text-muted)}
+.v-feld{position:relative;height:clamp(300px,31vw,400px);margin:44px 0 0 32px}
+.v-feld svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.v-feld path{fill:none;vector-effect:non-scaling-stroke}
+.v-gitter{stroke:var(--z-line)}
+.v-richt{stroke:var(--z-critical);stroke-width:1.5;stroke-dasharray:5 5}
+.v-linie{stroke:var(--z-text);stroke-width:2;stroke-linecap:round;opacity:.3;transition:opacity .4s}
+.v-linie.an{opacity:1;stroke-width:3}
+.v-zahl{position:absolute;left:-32px;transform:translateY(-50%);font-size:.875rem;color:var(--z-text-muted);font-variant-numeric:tabular-nums}
+.v-wert{position:absolute;transform:translateY(calc(-100% - 5px));font-size:.875rem;font-weight:500;color:var(--z-critical-text)}
+.v-band{position:absolute;top:-8px;bottom:0;background:var(--z-hint-bg);border-radius:6px 6px 0 0}
+.v-band span{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);font-size:.875rem;font-weight:500;color:var(--z-text-muted)}
+.messung{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;--ton:var(--z-good)}
+.messung.achtung{--ton:var(--z-warn)}.messung.kritisch{--ton:var(--z-critical)}
+.messung::before{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--ton);box-shadow:0 0 0 3px var(--z-bg);transition:inset .3s var(--ruhe),box-shadow .3s}
+@media(hover:hover){.messung:hover::before{inset:14px}}
+.messung[aria-pressed="true"]::before{inset:14px;box-shadow:0 0 0 3px var(--z-bg),0 0 0 5px var(--z-text)}
+.messung b{position:absolute;left:50%;bottom:calc(50% + 14px);transform:translateX(-50%);font:600 1.125rem/1 var(--z-font-display);letter-spacing:-.03em}
+.messung:focus-visible{outline-offset:-2px;border-radius:50%}
+.v-monate{position:relative;height:36px;margin-left:32px}
+.v-monate span{position:absolute;top:10px;font-size:.875rem;color:var(--z-text-muted)}
+.v-monate span+span::before{content:"";position:absolute;left:0;top:-10px;height:6px;border-left:1px solid var(--z-neutral-300)}
+
 /* Bienenjahr */
 .monat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px clamp(24px,4vw,56px);align-items:baseline;margin-top:clamp(40px,5vw,72px);min-height:5.5rem}
 .monat h3{font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.2;min-width:5.2em}
@@ -322,6 +353,9 @@ details p{color:var(--z-text-muted);padding-bottom:26px;max-width:62ch}
   .hero-text,.kopfzeile{grid-template-columns:minmax(0,1fr);gap:20px}
   .zwei,.zwei.schmal,.durchsicht .zwei,.daten .zwei,.schluss .rahmen{grid-template-columns:minmax(0,1fr);gap:48px}
   .zwei.schmal{gap:24px}
+  .varroa .zwei{grid-template-columns:minmax(0,1fr);gap:32px}
+  .verlauf,.befund{grid-area:auto}
+  .befund{min-height:0}
   /* Durchsicht: Der Satz bleibt unten im Bild, solange man tippt. */
   .durchsicht .zwei{gap:36px}
   .probe{display:block}
@@ -348,8 +382,8 @@ details p{color:var(--z-text-muted);padding-bottom:26px;max-width:62ch}
 @media(max-width:640px){
   html{scroll-padding-top:60px}
   .abschnitt{padding-block:64px;scroll-margin-top:-40px}
-  .buch,.fragen{padding-top:0}
-  #bestandsbuch,#bienenjahr,#fragen{scroll-margin-top:24px}
+  .buch,.varroa,.fragen{padding-top:0}
+  #bestandsbuch,#varroa,#bienenjahr,#fragen{scroll-margin-top:24px}
   h1{font-size:clamp(2.125rem,9.4vw,2.5rem)}
   h2{font-size:1.875rem}
   /* Einstieg: Beuten und Satz stehen zusammen auf dem ersten Bildschirm. */
@@ -368,6 +402,11 @@ details p{color:var(--z-text-muted);padding-bottom:26px;max-width:62ch}
   #a-wann{display:none}
   .antwort .satz{min-height:0;margin-top:10px;padding-right:0;font-size:1.4375rem}
   .antwort .beispiel{margin-top:auto;padding-top:18px}
+  .v-feld{height:264px;margin-left:24px}.v-zahl{left:-24px}.v-monate{margin-left:24px}
+  .v-band span,.v-wert{font-size:.8125rem}
+  .v-wert.rechts{transform:translateY(5px)}
+  .varroa .zwei{gap:28px}
+  .befund .satz{min-height:3.6em;font-size:1.4375rem}
   .regal{padding-bottom:152px}
   .glas{width:min(100%,360px)}
   .quittung{width:236px;padding:18px}
@@ -406,6 +445,8 @@ details p{color:var(--z-text-muted);padding-bottom:26px;max-width:62ch}
 }
 /* Sehr kleine Handys */
 @media(max-width:350px){
+  .v-band span{font-size:.75rem}
+  .befund .satz{min-height:4.8em}
   .sorten button{gap:8px;padding-inline:10px 6px;font-size:.875rem}
   .regal{padding-bottom:204px}
   .umschalter button{font-size:.875rem;padding:0 4px}
