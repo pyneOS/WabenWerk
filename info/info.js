@@ -13,14 +13,27 @@
     el.classList.add('wechsel');
   };
 
+  /* ---------- Menü am Handy ---------- */
+  const menue = $('menue'), kopf = document.querySelector('.kopf');
+  const offen = an => menue.setAttribute('aria-expanded', an);
+  menue.addEventListener('click', () => offen(menue.getAttribute('aria-expanded') !== 'true'));
+  $('navi').addEventListener('click', e => { if (e.target.closest('a')) offen(false); });
+  document.addEventListener('click', e => { if (!kopf.contains(e.target)) offen(false); });
+  kopf.addEventListener('focusout', e => { if (e.relatedTarget && !kopf.contains(e.relatedTarget)) offen(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || menue.getAttribute('aria-expanded') !== 'true') return;
+    offen(false);
+    menue.focus();
+  });
+
   /* ---------- Bienenstand ---------- */
   const VOELKER = [
-    { z: 3, art: 'gut', satz: ['Alles im grünen Bereich.', 'Die Tracht läuft.'], meta: 'Volk 1, Carnica, Königin 2025. Durchsicht vor 4 Tagen.' },
-    { z: 4, art: 'kritisch', satz: ['Das Volk ist in Schwarmstimmung.', 'Ableger bilden oder Zellen brechen.'], meta: 'Volk 2, Carnica, Königin 2024. Durchsicht heute.' },
-    { z: 3, art: 'achtung', satz: ['Die Tracht läuft.', 'Honigraum geben, damit Platz ist.'], meta: 'Volk 3, Carnica, Königin 2025. Durchsicht vor 4 Tagen.', honigraum: true },
-    { z: 4, art: 'gut', satz: ['Alles im grünen Bereich.'], meta: 'Volk 4, Buckfast, Königin 2024. Durchsicht vor 4 Tagen.' },
-    { z: 3, art: 'achtung', satz: ['Die Milbenzahl steigt.', 'In zwei Wochen noch einmal messen.'], meta: 'Volk 5, Buckfast, Königin 2025. Durchsicht vor 5 Tagen.' },
-    { z: 1, art: 'achtung', satz: ['Das Volk ist vielleicht weisellos.', 'Nach Stiften suchen oder eine Weiselprobe geben.'], meta: 'Volk 6, Ableger. Durchsicht heute.' }
+    { z: 3, art: 'gut', satz: ['Alles im grünen Bereich.', 'Die Tracht läuft.'], meta: ['Volk 1, Carnica, Königin 2025.', 'Durchsicht vor 4 Tagen.'] },
+    { z: 4, art: 'kritisch', satz: ['Das Volk ist in Schwarmstimmung.', 'Ableger bilden oder Zellen brechen.'], meta: ['Volk 2, Carnica, Königin 2024.', 'Durchsicht heute.'] },
+    { z: 3, art: 'achtung', satz: ['Die Tracht läuft.', 'Honigraum geben, damit Platz ist.'], meta: ['Volk 3, Carnica, Königin 2025.', 'Durchsicht vor 4 Tagen.'], honigraum: true },
+    { z: 4, art: 'gut', satz: ['Alles im grünen Bereich.'], meta: ['Volk 4, Buckfast, Königin 2024.', 'Durchsicht vor 4 Tagen.'] },
+    { z: 3, art: 'achtung', satz: ['Die Milbenzahl steigt.', 'In zwei Wochen noch einmal messen.'], meta: ['Volk 5, Buckfast, Königin 2025.', 'Durchsicht vor 5 Tagen.'] },
+    { z: 1, art: 'achtung', satz: ['Das Volk ist vielleicht weisellos.', 'Nach Stiften suchen oder eine Weiselprobe geben.'], meta: ['Volk 6, Ableger.', 'Durchsicht heute.'] }
   ];
   const buehne = document.querySelector('.buehne');
   const reihe = document.querySelector('.reihe');
@@ -35,7 +48,7 @@
   const zeige = i => {
     const v = VOELKER[i];
     setMarker($('a-status'), v.art);
-    $('a-meta').textContent = v.meta;
+    [$('a-meta').textContent, $('a-wann').textContent] = v.meta;
     setSatz($('a-satz'), v.satz);
     knopf.hidden = !v.honigraum;
   };
@@ -93,7 +106,7 @@
     zeige(2);
     beuten[2].focus({ preventScroll: true });
   });
-  mitte(aktiv, false);
+  new ResizeObserver(() => mitte(aktiv, false)).observe(reihe);
 
   /* ---------- Durchsicht: Regeln und Sätze wie in der App ---------- */
   const LAGE = {

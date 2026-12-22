@@ -53,6 +53,7 @@ h1,h2,h3,p,dl,dd,ol,ul,fieldset{margin:0;padding:0}
 ol,ul{list-style:none}
 fieldset{border:0}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 a{color:inherit}
 svg{display:block}
 ::selection{background:#F5D27A;color:#17130E}
@@ -73,11 +74,11 @@ h2{font-size:clamp(1.95rem,3.5vw,3rem);line-height:1.1}
 .textlink:hover{text-decoration-thickness:2px}
 
 .knopf{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--z-radius-md);background:var(--z-accent);color:var(--z-on-accent);font-weight:600;font-size:1rem;text-decoration:none;white-space:nowrap;transition:background .25s,transform .25s var(--ruhe)}
-.knopf:hover{background:#EFBC45}
+@media(hover:hover){.knopf:hover{background:#EFBC45}}
 .knopf:active{transform:scale(.98)}
 .knopf svg{width:18px;height:18px}
 .knopf.still{background:var(--z-surface);color:var(--z-text);box-shadow:inset 0 0 0 1px var(--z-line)}
-.knopf.still:hover{background:var(--z-bg)}
+@media(hover:hover){.knopf.still:hover{background:var(--z-bg)}}
 
 .marker{display:inline-block;padding:4px 12px;border-radius:var(--z-radius-pill);font-size:.875rem;font-weight:600;line-height:1.5;white-space:nowrap}
 .marker.gut{background:var(--z-good-bg);color:color-mix(in srgb,var(--z-good) 86%,#17130E)}
@@ -91,13 +92,23 @@ h2{font-size:clamp(1.95rem,3.5vw,3rem);line-height:1.1}
 /* Kopf */
 .kopf{position:sticky;top:0;z-index:10;background:var(--z-bg)}
 .kopf .rahmen{display:flex;align-items:center;gap:32px;height:76px}
-.marke{margin-right:auto;display:block}
+.marke{margin-right:auto;display:block;padding-block:4px}
 .marke svg{width:123px;height:46px}
 .kopf nav{display:flex;gap:28px}
 .kopf nav a{font-size:.9375rem;font-weight:500;color:var(--z-text-muted);text-decoration:none;padding-block:12px;transition:color .2s}
 .kopf nav a:hover{color:var(--z-text)}
-@media(max-width:860px){.kopf nav a:not(.immer){display:none}.kopf nav{gap:22px}}
-@media(max-width:600px){.kopf .rahmen{height:66px}.marke svg{width:107px;height:40px}}
+.menue,.kopf nav .nur-menue{display:none}
+@media(max-width:860px){
+  .kopf nav a:not(.immer){display:none}
+  .js .menue{display:flex;align-items:center;gap:10px;min-height:48px;padding-inline:14px;margin-right:-14px;font-size:1rem;font-weight:600}
+  .menue svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .menue path{transition:d .3s var(--ruhe)}
+  .menue[aria-expanded="true"] path{d:path("M6 6L18 18M6 18L18 6")}
+  .js .kopf nav{position:absolute;inset:100% 0 auto;display:grid;gap:0;padding:4px clamp(20px,4vw,48px) 20px;background:var(--z-bg);box-shadow:0 24px 40px -16px rgba(23,19,14,.3);max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .35s var(--ruhe),visibility .35s}
+  .js .menue[aria-expanded="true"]+nav{visibility:visible;clip-path:inset(0 0 -48px 0)}
+  .js .kopf nav a{display:flex;align-items:center;min-height:54px;padding:0;border-top:1px solid var(--z-line);font-size:1.125rem;font-weight:600;color:var(--z-text)}
+}
+@media(max-width:640px){.kopf .rahmen{height:60px}.marke svg{width:107px;height:40px}}
 
 /* Einstieg */
 .hero-text{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end;padding-top:clamp(28px,4.4vh,56px)}
@@ -106,7 +117,7 @@ h2{font-size:clamp(1.95rem,3.5vw,3rem);line-height:1.1}
 
 .stand{position:relative;margin-top:clamp(0px,1vh,16px);background:linear-gradient(transparent 0 66%,var(--boden) 66%)}
 .kulisse{position:absolute;inset:auto 0 33.9%;width:100%;height:48%}
-.reihe{position:relative;overflow-x:auto;scrollbar-width:none}
+.reihe{position:relative;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 .reihe::-webkit-scrollbar{display:none}
 .buehne{position:relative;display:grid;grid-template-columns:repeat(6,minmax(124px,1fr));width:max(100%,744px);max-width:min(1240px,calc(100svh*1.32));min-width:744px;margin-inline:auto;padding:clamp(64px,8.4vh,96px) 12px 0}
 .volk{position:relative;display:block;border-radius:18px;
@@ -171,7 +182,7 @@ form.geraet{background:var(--z-surface-raised);display:grid;gap:12px}
 .wahl label{position:relative;display:block;cursor:pointer}
 .wahl input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
 .wahl span{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:var(--z-bg);font-size:1rem;color:var(--z-text-muted);transition:background .3s,color .3s}
-.wahl label:hover span{background:var(--z-surface-raised)}
+@media(hover:hover){.wahl label:hover span{background:var(--z-surface-raised)}}
 .wahl input:checked+span{background:var(--z-accent);color:var(--z-on-accent);font-weight:600}
 .wahl input:focus-visible+span{outline:2px solid var(--z-accent-text);outline-offset:2px}
 
@@ -202,7 +213,7 @@ form.geraet{background:var(--z-surface-raised);display:grid;gap:12px}
 .monat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px clamp(24px,4vw,56px);align-items:baseline;margin-top:clamp(40px,5vw,72px);min-height:5.5rem}
 .monat h3{font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.2;min-width:5.2em}
 .monat p{font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.5;max-width:38em;text-wrap:pretty}
-.landschaft{overflow-x:auto;scrollbar-width:none;margin-top:8px}
+.landschaft{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-top:8px}
 .landschaft::-webkit-scrollbar{display:none}
 .panorama{position:relative;min-width:860px}
 #berge{width:100%;height:clamp(230px,25vw,360px)}
@@ -214,7 +225,7 @@ form.geraet{background:var(--z-surface-raised);display:grid;gap:12px}
 .monate{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:var(--boden)}
 .monate button{min-height:60px;font-size:.9375rem;font-weight:500;color:var(--z-text-muted);display:grid;place-items:center}
 .monate button span{padding:8px 14px;border-radius:var(--z-radius-pill);transition:background .3s,color .3s}
-.monate button:hover span{background:var(--z-bg)}
+@media(hover:hover){.monate button:hover span{background:var(--z-bg)}}
 .monate button[aria-pressed="true"] span{background:var(--z-accent);color:var(--z-on-accent);font-weight:600}
 .jahr-boden{background:var(--boden);padding-block:16px 40px}
 
@@ -242,9 +253,9 @@ form.geraet{background:var(--z-surface-raised);display:grid;gap:12px}
 .q-fein{margin-top:14px;font-size:.8125rem}
 .sorten{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
 .sorten button{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 12px;border-radius:var(--z-radius-pill);box-shadow:inset 0 0 0 1px var(--z-line);font-size:.9375rem;font-weight:500;transition:background .3s,box-shadow .3s}
-.sorten button:hover{background:var(--z-surface-raised)}
+@media(hover:hover){.sorten button:hover{background:var(--z-surface-raised)}}
 .sorten button[aria-pressed="true"]{background:var(--z-surface);box-shadow:inset 0 0 0 2px var(--z-text)}
-.sorten i{width:22px;height:22px;border-radius:50%;background:#F5D98E}
+.sorten i{flex:none;width:22px;height:22px;border-radius:50%;background:#F5D98E}
 .sorten [data-sorte="linde"] i{background:#EFBC45}.sorten [data-sorte="sommer"] i{background:#D9920F}.sorten [data-sorte="wald"] i{background:#77500B}
 .punkte{margin-top:36px;display:grid;gap:18px;max-width:34em}
 .punkte li{color:var(--z-text-muted)}
@@ -334,24 +345,92 @@ details p{color:var(--z-text-muted);padding-bottom:26px;max-width:62ch}
   .schlussbild{max-width:340px;margin-inline:auto}
 }
 @media(max-width:640px){
-  .antwort .rahmen{min-height:15rem}
-  .antwort .satz{padding-right:0}
-  .antwort .beispiel{position:static;margin-top:20px}
-  .regal{padding-bottom:176px}
+  html{scroll-padding-top:60px}
+  .abschnitt{padding-block:64px;scroll-margin-top:-40px}
+  .buch,.fragen{padding-top:0}
+  #bestandsbuch,#bienenjahr,#fragen{scroll-margin-top:24px}
+  h1{font-size:clamp(2.125rem,9.4vw,2.5rem)}
+  h2{font-size:1.875rem}
+  /* Einstieg: Beuten und Satz stehen zusammen auf dem ersten Bildschirm. */
+  .hero-text{gap:14px;padding-top:18px}
+  .hero-lead p{line-height:1.5}
+  .knoepfe{margin-top:18px}
+  .knoepfe .knopf{flex:1}
+  .knoepfe .textlink{display:none}
+  .stand{margin-top:4px}
+  .buehne{grid-template-columns:repeat(6,96px);width:600px;min-width:600px;padding-top:44px}
+  .name{height:40px}
+  .biene{bottom:40px}
+  .antwort{padding-block:8px 28px}
+  .antwort .rahmen{display:flex;flex-direction:column;min-height:14rem}
+  .meta{flex-wrap:nowrap;gap:10px}
+  #a-wann{display:none}
+  .antwort .satz{min-height:0;margin-top:10px;padding-right:0;font-size:1.4375rem}
+  .antwort .beispiel{margin-top:auto;padding-top:18px}
+  .regal{padding-bottom:152px}
   .glas{width:min(100%,360px)}
   .quittung{width:236px;padding:18px}
-  #honigraum{position:static;margin-top:20px}
-  .zeile{grid-template-columns:6.2rem minmax(0,1fr);gap:4px 16px;padding-block:16px}
-  .zeile>span{grid-column:2}
+  #honigraum{position:static;margin-top:16px;align-self:flex-start}
+  /* Stockkarte: Eintrag und Datum in einer Zeile, darunter die Angaben in voller Breite. */
+  .zeile{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding-block:13px}
+  .zeile b{grid-area:1/1}
+  .zeile time{grid-area:1/2;font-size:.9375rem}
+  .zeile>span{grid-column:1/-1;font-size:1rem;line-height:1.5}
+  .karte,.monat,.liste,.fakten{margin-top:28px}
   .behandlung dl{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:0;gap:14px 16px}
+  .behandlung dl>:nth-child(4){order:1;grid-column:1/-1}
+  .behandlung .zeile b{margin-left:0}
   .umschalter{width:100%}.umschalter button{flex:1;padding:0 8px}
-  .monat{grid-template-columns:minmax(0,1fr);min-height:11rem;align-content:start}
+  .monat{grid-template-columns:minmax(0,1fr);gap:4px;min-height:9.5rem;align-content:start}
   .liste{grid-template-columns:minmax(0,1fr)}
-  .liste div{padding-block:16px 18px}
-  .fakten div{grid-template-columns:minmax(0,1fr)}
+  .liste div{padding-block:13px 14px}
+  .liste dd,.fakten dd,.punkte li{font-size:1rem;line-height:1.5}
+  .liste dd{margin-top:2px}
+  .fakten div{grid-template-columns:minmax(0,1fr);padding-block:14px}
+  .sorten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+  .sorten button{min-height:48px}
+  .punkte{margin-top:28px;gap:14px}
+  .daten .spalte-text{padding-top:64px}
+  .daten .zwei{gap:36px}
+  .handy{max-height:404px;overflow:hidden}
+  .h-karte>span:last-child{font-size:.8125rem}
+  summary{font-size:1.0625rem;padding-block:18px}
+  details p{padding-bottom:20px}
+  .schluss .rahmen>div{padding-top:56px}
+  .schluss .lead{margin-top:16px}
+  .schlussbild{max-width:270px}
   .geraet{border-radius:36px;padding-inline:14px}
   .wahl span{font-size:.9375rem}
   .fuss nav{margin-left:0;flex-wrap:wrap}
+}
+/* Sehr kleine Handys */
+@media(max-width:350px){
+  .sorten button{gap:8px;padding-inline:10px 6px;font-size:.875rem}
+  .regal{padding-bottom:204px}
+  .umschalter button{font-size:.875rem;padding:0 4px}
+}
+@media(max-width:640px) and (max-height:620px){
+  .ergebnis{padding:12px 16px}
+  .ergebnis .satz{font-size:1.125rem;margin-top:6px}
+}
+/* Handy quer: Text und Beuten passen zusammen ins Bild. */
+@media(max-height:480px) and (max-width:960px) and (orientation:landscape){
+  html{scroll-padding-top:0}
+  .kopf{position:relative}
+  .kopf .rahmen{height:60px}
+  .hero-text{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:4px}
+  h1{font-size:2rem}
+  .hero-lead p{font-size:1rem;line-height:1.45}
+  .knoepfe{margin-top:12px}
+  .knoepfe .textlink{display:none}
+  .stand{margin-top:0}
+  .buehne{grid-template-columns:repeat(6,96px);width:600px;min-width:600px;padding-top:40px}
+  .name{height:40px}
+  .biene{bottom:40px}
+  .js .kopf nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .probe{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+  .probe form{grid-area:auto}
+  .ergebnis{grid-area:auto;top:16px;bottom:auto;margin:0}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
