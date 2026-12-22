@@ -6,6 +6,7 @@ Diese Datei legt fest, wie Zargo aussieht, sich bewegt und spricht. Jede neue An
 
 Zargo ist ein Werkzeug. Man öffnet es am Bienenstand, oft mit Handschuhen, und will schnell etwas erledigen.
 Deshalb gilt: **ruhige Oberfläche, eine Akzentfarbe, die Schrift trägt die Gestaltung.**
+App und Webseite (`info/`) sind eine Familie: gleiche Farben, gleiche Schriften, gleiche gezeichnete Beute auf Hügeln und Boden.
 Wo Zahlen auftauchen (Varroa, Gewicht, Honig), gelten die Regeln des Daten-Genres: eine Hauptzahl, Farbe mit Bedeutung, und immer ein Satz, der sagt, was die Zahl bedeutet.
 
 **Der besondere Moment:** die Ernte. Nach dem Eintragen füllt sich ein Honigglas, die Kilo zählen hoch, und die App zeigt das Honigjahr im Vergleich zum Vorjahr. Das ist der eine Bildschirm, den man herzeigen will. Sonst bleibt alles ruhig.
@@ -34,14 +35,27 @@ Die verbindliche Vorlage ist `zargo-brand/README.md`. Farben, Schriften und Radi
 | `--z-good` / `--z-warn` / `--z-critical` | Grün / Bernstein / Rot | nur für Zustände, z. B. Varroa-Ampel |
 | `--z-queen-*` | Weiß, Gelb, Rot, Grün, Blau | Königinnen-Farbcode. Weiße Punkte mit `--z-line`-Kontur |
 
-Die Farben der Eintragsarten (Durchsicht, Varroa, Behandlung …) sind Kategorien. Sie dürfen nur in der Stockkarte und bei den Aktionen auftauchen, nie als Dekoration.
+Dazu kommen in `index.html` vier Töne für Flächen, jeweils hell und dunkel:
+
+| Rolle | Verwendung |
+|---|---|
+| `--boden` | Boden unter den Beuten, darauf steht der Lagesatz |
+| `--huegel-1` / `--huegel-2` | Hügel hinter dem Stand |
+| `--schatten` | flacher Schlagschatten der Beuten und Gläser |
+| `--feld` | ruhige Fläche für Symbolfelder, Tasten und Balken. Ersetzt graue Töne |
+
+Die Farben der Eintragsarten (Durchsicht, Varroa, Behandlung …) sind Kategorien. Sie dürfen nur in der Stockkarte und bei den Aktionen auftauchen, nie als Dekoration. Gefärbt ist nur das Symbol, das Feld dahinter bleibt `--feld`.
+
+Die Farben der Zargen sind Teil der Marke und bleiben immer honigfarben. Den Zustand eines Volks zeigt ein Punkt neben dem Namen, nie die Beute selbst.
 
 Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus hell.
 
 ## Schrift und Abstände
 
-- **Sora** 600/700 für Titel, Volksnamen, große Zahlen und die Wortmarke (Laufweite −3 %). **Inter** für Fließtext, 16 px.
-- Größen: 12 / 14 / 16 / 18 / 22 / 30 / 40 px. Abschnittsüberschriften 13 px in Versalien mit Sperrung.
+- **Sora** 600 für Titel, Volksnamen, große Zahlen und den Lagesatz (Laufweite −3 %). **Inter** für Fließtext, 16 px.
+- Größen: 12 / 14 / 16 / 18 / 22 / 30 / 40 px. Abschnittsüberschriften Sora 600, 20 px.
+- Normale Schreibweise überall, auch bei kleinen Beschriftungen und in teilbaren Bildern. Versalien nur im Startbild und auf dem Honigetikett.
+- Kleine Beschriftungen und Hinweise 14 px, Badges 13 px. 12 px nur für die Leiste unten, Achsen und Maßeinheiten.
 - Zahlen groß und fett, Einheit klein und grau daneben (`52,5 kg`).
 - Abstände in 4er-Schritten. Radien: Knöpfe 14 px, Karten 18 px, Sheets 24 px, Badges als Pille.
 - Tippflächen mindestens 44 px, Hauptknöpfe 48 px, Tasten der Schnell-Durchsicht 56 px.
@@ -58,12 +72,19 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 
 ## Komponenten
 
-- **Begrüßungskarte (Startseite):** `zargo-greeting/` – Gruß, Wetter, Honig des Jahres mit Wabenbild, Saisontipp, Völker als Waben mit Königinnenfarbe. Daten kommen aus `fillGreet()` in `index.html`.
+- **Beute:** `beute(v)` zeichnet jedes Volk mit seinen Zargen: Bruträume aus den Stammdaten, Honigräume aus der letzten Durchsicht, höchstens sechs. Die Teile liegen als SVG-Symbole `#b-*` in `index.html` und sind dieselben wie auf der Webseite.
+- **Begrüßung (Startseite):** `zargo-greeting/` – Gruß, Wetter, die eigenen Völker als Reihe von Beuten, ein Satz zum Stand, das Jahr in drei Zahlen, Saisontipp. Daten kommen aus `fillGreet()` in `index.html`.
+- **Kopf der Stockkarte (vkopf / vlage):** Name und Beute stehen auf dem Boden, darunter Zustand, Lagesatz und Hauptaktion. Die Kennzahlen folgen erst danach.
 - **Karte:** `--z-surface`, weicher Schatten, keine Rahmen, keine farbigen Seitenränder.
 - **Knopf:** Honig mit dunkler Schrift. Zweitknopf: Fläche mit Linie.
-- **Liste (group / rowi / lrow):** Zeilen mit neutralem Icon-Feld, Chevron rechts.
-- **Hauptaktion (cta):** heller Honig-Balken mit Honigrand, Symbol im kräftigen Honigkreis, Pfeil rechts. Einer pro Bildschirm. Keine Verläufe.
-- **Lagesatz (coach):** ein Satz über dem Volk mit Farbe nach Zustand: Was ist los, was ist zu tun.
+- **Liste (group / rowi / lrow):** Zeilen mit neutralem Icon-Feld, feine Trennlinie, Chevron rechts. In `lrow` steht das Symbol ohne Feld.
+- **Hauptaktion (cta):** voller Honigknopf mit zwei Zeilen (Aktion, letzter Stand) und Pfeil rechts, 64 px hoch. Einer pro Bildschirm. Keine Verläufe.
+- **Lagesatz (satz):** ein großer Satz in Sora: was los ist fett, was zu tun ist normal. Darüber der Zustand als Wort: Gut, Achtung oder Kritisch.
+- **Hinweisleiste (coach):** kurze Rückmeldung in Eingaben und Auswertungen, Farbe nach Zustand.
+- **Badge (pill):** Text auf ruhiger Fläche ohne Punkt davor. Farbe nur bei Zuständen.
+- **Auswahl:** Filter und Umschalter (fchips, yrs) markieren die Wahl mit dunkler Linie. Antworten in Eingaben (seg) werden honigfarben.
+- **Leiste unten:** aktiver Bereich mit honigfarbener Pille hinter dem Symbol.
+- **Fokus:** sichtbare Kontur in `--z-accent-text`.
 - **Bottom-Sheet:** für jede Eingabe; nach unten wegwischbar.
 - **Toast:** kurze Bestätigung mit Symbol (Häkchen, Papierkorb, Warnung). Jede Änderung bekommt einen, auch kleine Löschungen.
 - **Rückgängig statt Nachfrage:** Löschen, Auflösen, Abschließen und Zurücksetzen passieren sofort, der Toast bietet sechs Sekunden lang „Rückgängig“. Fotos werden erst danach endgültig gelöscht. Eine Rückfrage vorher gibt es nur noch, wenn etwas ersetzt wird (Sicherung laden, alles löschen) oder eine Regel verletzt wird (Wartezeit, Wassergehalt).
@@ -92,7 +113,7 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 
 - Keine Verläufe, Emojis oder Deko-Farben ohne Bedeutung.
 - Teilbare Bilder (Jahresrückblick, Steckbrief) nutzen denselben Kartenstil wie die App: Wachs-Hintergrund, weiße Karten mit feiner Linie, Zahlen in Sora. Die Renders (Wabe, Biene) sind die einzige Deko.
-- Honiggläser (leer, halbvoll, voll) zeigen Mengen: Das Ernte-Fenster füllt das leere Glas, die Honig-Seite zeigt den Lagerstand, der leere Zustand das leere Glas.
+- Honiggläser zeigen Mengen. Auf der Honig-Seite zeichnet `glas(p)` ein flaches Glas, dessen Füllhöhe dem Anteil im Lager entspricht, im leeren Zustand bleibt es leer. Das gerenderte Glas ist dem Ernte-Fenster vorbehalten.
 - Startbild: die gerenderte Beute erscheint, dann schrumpft die Beute deckungsgleich in die flache Beute des Logos und die Schrift kommt dazu.
 - Kein Lila oder Blau als Akzent.
 - Keine zweite Hauptaktion auf demselben Bildschirm.
