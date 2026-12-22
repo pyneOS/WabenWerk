@@ -21,6 +21,10 @@ zargo-greeting/
 
 Voraussetzungen: `zargo-brand/tokens/tokens.css` und `fonts.css`, dazu aus `index.html` die Farben `--boden`, `--huegel-1`, `--huegel-2`, `--schatten`, die Klasse `.satz` und die SVG-Symbole `#b-*` der Beute.
 
+## Versionsnummer
+
+`index.html` und `sw.js` laden beide Dateien mit `?v=…`. Bei jeder Änderung an JS oder CSS die Zahl an allen vier Stellen erhöhen. Sonst zeigt die App beim ersten Öffnen nach einem Update die neue Seite mit der alten Karte aus dem Zwischenspeicher.
+
 ## Datenvertrag
 
 ```js
