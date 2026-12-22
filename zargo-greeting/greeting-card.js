@@ -11,7 +11,7 @@
      colonies: [                    // aktive Völker, Reihenfolge wie in der Liste
        { name: "Volk 1", href: "#/volk/1", level: "warn", boxes: 3 }  // level: '', 'ok', 'info', 'warn', 'bad'; boxes: Zargen 1–6
      ],
-     message: { strong: "Bei 2 Völkern lohnt ein Blick.", text: "Volk 1 und Volk 3." } | null,
+     message: { strong: "2 von 4 Völkern auffällig.", text: "Volk 1 und Volk 3." } | null,
      weather: { tempC: 2, place: "Garten" } | null,   // null = ausblenden
      seasonTip: { title: "Winterruhe", text: "Brutfreie Völker jetzt restentmilben." } | null
    }

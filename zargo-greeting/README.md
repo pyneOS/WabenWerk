@@ -1,11 +1,11 @@
 # Zargo – Begrüßung auf der Startseite
 
-Zeigt den eigenen Bienenstand: Jedes Volk steht als Beute auf den Hügeln, darunter sagt ein Satz, wo es etwas zu tun gibt.
+Zeigt den eigenen Bienenstand: Jedes Volk steht als Beute auf den Hügeln, darunter steht, wie viele Völker auffällig sind.
 
 **Aufbau von oben nach unten:**
 1. Gruß nach Tageszeit und Datum, rechts Temperatur und Stand.
 2. Die Völker als Reihe von Beuten mit ihrer Zahl an Zargen. Antippen öffnet die Stockkarte. Ein Punkt neben dem Namen zeigt Achtung oder kritisch.
-3. Ein Satz zum ganzen Stand, darunter das Jahr in drei Zahlen (Honig, Völker, Behandlungen). Antippen öffnet den Jahresrückblick.
+3. Eine Zeile zum ganzen Stand („2 von 4 Völkern auffällig.“), darunter das Jahr in drei Zahlen (Honig, Völker, Behandlungen). Antippen öffnet den Jahresrückblick.
 4. Der Saisontipp des Monats.
 
 Ohne Völker erscheinen nur Gruß und Saisontipp.
@@ -35,7 +35,7 @@ renderGreetingCard(document.getElementById('greeting'), {
   colonies: [                       // aktive Völker, Reihenfolge wie in der Völkerliste
     { name: 'Volk 1', href: '#/volk/1', level: 'warn', boxes: 3 }   // level: '', 'ok', 'info', 'warn', 'bad'; boxes: 1–6
   ],
-  message: { strong: 'Bei 2 Völkern lohnt ein Blick.', text: 'Volk 1 und Volk 3.' },   // null → ausblenden
+  message: { strong: '2 von 4 Völkern auffällig.', text: 'Volk 1 und Volk 3.' },   // null → ausblenden
   weather: { tempC: 2, place: 'Garten' },   // null → ausblenden
   seasonTip: { title: 'Winterruhe', text: 'Brutfreie Völker jetzt restentmilben.' }     // null → ausblenden
 }, {
@@ -43,12 +43,12 @@ renderGreetingCard(document.getElementById('greeting'), {
 });
 ```
 
-Die Werte liefert `fillGreet()` in `index.html`: Zustand aus `lageD(v)`, Zargen aus `zargen(v)`, Satz aus `greetSatz()`.
+Die Werte liefert `fillGreet()` in `index.html`: Zustand aus `status(v)`, Zargen aus `zargen(v)`, Zeile zum Stand aus `greetSatz()`.
 
 ## Verhalten
 
 - Bis vier Völker stehen nebeneinander. Bei mehr Völkern lässt sich die Reihe auf dem Handy seitlich wischen, die nächste Beute ist angeschnitten.
-- Der Zusatz in Anführungszeichen („Linde“) fällt in der Reihe weg, damit der Name passt. In der Liste und im Satz steht der volle Name.
+- Der Zusatz in Anführungszeichen („Linde“) fällt in der Reihe weg, damit der Name passt. Heißen zwei Völker ohne ihn gleich, steht in der Zeile zum Stand der volle Name. In der Liste steht er immer.
 - Völker mit Zustand haben ein Screenreader-Label („Volk 3, Achtung“).
 - Alle Texte werden per `textContent` gesetzt, Nutzereingaben können kein HTML einschleusen.
 - Dunkelmodus und `prefers-reduced-motion` werden berücksichtigt.

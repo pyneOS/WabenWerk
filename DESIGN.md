@@ -7,7 +7,9 @@ Diese Datei legt fest, wie Zargo aussieht, sich bewegt und spricht. Jede neue An
 Zargo ist ein Werkzeug. Man öffnet es am Bienenstand, oft mit Handschuhen, und will schnell etwas erledigen.
 Deshalb gilt: **ruhige Oberfläche, eine Akzentfarbe, die Schrift trägt die Gestaltung.**
 App und Webseite (`info/`) sind eine Familie: gleiche Farben, gleiche Schriften, gleiche gezeichnete Beute auf Hügeln und Boden.
-Wo Zahlen auftauchen (Varroa, Gewicht, Honig), gelten die Regeln des Daten-Genres: eine Hauptzahl, Farbe mit Bedeutung, und immer ein Satz, der sagt, was die Zahl bedeutet.
+Wo Zahlen auftauchen (Varroa, Gewicht, Honig), gelten die Regeln des Daten-Genres: die Zahl zuerst, daneben Richtwert oder Vergleich, Farbe nur mit Bedeutung.
+
+**Daten vor Rat:** Zargo zeigt Werte, Verläufe und Befunde. Was zu tun ist, entscheidet der Imker. Empfehlungen stehen klein darunter, sind als solche benannt und abschaltbar. Sie ändern nie den Zustand eines Volks.
 
 **Der besondere Moment:** die Ernte. Nach dem Eintragen füllt sich ein Honigglas, die Kilo zählen hoch, und die App zeigt das Honigjahr im Vergleich zum Vorjahr. Das ist der eine Bildschirm, den man herzeigen will. Sonst bleibt alles ruhig.
 
@@ -17,7 +19,7 @@ Wo Zahlen auftauchen (Varroa, Gewicht, Honig), gelten die Regeln des Daten-Genre
 2. **Ein System.** Zwei Schriften (Sora für Titel, Inter für Text), ein Icon-Satz (Lucide-Stil, 2 px Linie), ein Abstandsraster, ein Eckenradius pro Ebene.
 3. **Farbe nur mit Bedeutung.** Grün = gut, Bernstein = beobachten, Rot = handeln. Navigation und Einstellungen sind neutral. Honiggelb ist der einzige Akzent.
 4. **Bewegung wie echte Dinge.** Kurz, gedämpft und ohne Überschwingen, außer bei kleinen Erfolgsmomenten (Häkchen, Ernte). `prefers-reduced-motion` wird respektiert.
-5. **Texte wie ein Mensch.** Kurze Sätze, du-Form, kein Amtsdeutsch. Sagen, was los ist und was jetzt zu tun ist.
+5. **Texte wie ein Mensch.** Kurze Sätze, du-Form, kein Amtsdeutsch. Sagen, was gemessen oder gesehen wurde, nicht, was zu tun ist.
 
 ## Marke
 
@@ -39,7 +41,7 @@ Dazu kommen in `index.html` vier Töne für Flächen, jeweils hell und dunkel:
 
 | Rolle | Verwendung |
 |---|---|
-| `--boden` | Boden unter den Beuten, darauf steht der Lagesatz |
+| `--boden` | Boden unter den Beuten, darauf stehen Kennzahlen und Befund |
 | `--huegel-1` / `--huegel-2` | Hügel hinter dem Stand |
 | `--schatten` | flacher Schlagschatten der Beuten und Gläser |
 | `--feld` | ruhige Fläche für Symbolfelder, Tasten und Balken. Ersetzt graue Töne |
@@ -52,7 +54,7 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 
 ## Schrift und Abstände
 
-- **Sora** 600 für Titel, Volksnamen, große Zahlen und den Lagesatz (Laufweite −3 %). **Inter** für Fließtext, 16 px.
+- **Sora** 600 für Titel, Volksnamen, große Zahlen und die Zeile zum Stand (Laufweite −3 %). **Inter** für Fließtext, 16 px.
 - Größen: 12 / 14 / 16 / 18 / 22 / 30 / 40 px. Abschnittsüberschriften Sora 600, 20 px.
 - Normale Schreibweise überall, auch bei kleinen Beschriftungen und in teilbaren Bildern. Versalien nur im Startbild und auf dem Honigetikett.
 - Kleine Beschriftungen und Hinweise 14 px, Badges 13 px. 12 px nur für die Leiste unten, Achsen und Maßeinheiten.
@@ -78,16 +80,18 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 
 - **Beute:** `beute(v)` zeichnet jedes Volk mit seinen Zargen: Bruträume aus den Stammdaten, Honigräume aus der letzten Durchsicht, höchstens sechs. Die Teile liegen als SVG-Symbole `#b-*` in `index.html` und sind dieselben wie auf der Webseite.
 - **Spalten am PC (ab 980 px):** Startseite, Einstellungen und Imkerstil haben zwei unabhängige Spalten. Jeder Abschnitt kommt in die kürzere, Lücken in der Mitte gibt es nicht. Fällt auf der Startseite eine Karte weg, gleiten die anderen nach (`nachruecken()`).
-- **Infos und Empfehlungen:** In den Einstellungen abschaltbar (`INFOS()`, `EMPF()`). Neue Hinweise einer der beiden Gruppen zuordnen. Warnungen, Termine und Fristen bleiben immer sichtbar.
-- **Varroa-Verlauf (`varroaCard`):** eine Achse, eine Linie. Gemüll und Prozent werden umgeschaltet, nie übereinandergelegt. Richtwert gestrichelt, Behandlungen als Fläche dahinter, Punkte in Ampelfarben. Darüber der Satz zur letzten Behandlung, darunter alle Werte als Tabelle. Über Pausen von mehr als 120 Tagen läuft keine Linie.
+- **Infos und Empfehlungen:** In den Einstellungen abschaltbar (`INFOS()`, `EMPF()`). `status()` liefert je Punkt Befund, Einordnung und Empfehlung getrennt. Neue Hinweise einer der beiden Gruppen zuordnen. Warnungen, Termine und Fristen bleiben immer sichtbar.
+- **Varroa-Verlauf (`varroaCard`):** eine Achse, eine Linie. Gemüll und Prozent werden umgeschaltet, nie übereinandergelegt. Richtwert gestrichelt, Behandlungen als Fläche dahinter, Punkte in Ampelfarben. Darüber der Vergleich vor und nach der letzten Behandlung, darunter alle Werte als Tabelle. Über Pausen von mehr als 120 Tagen läuft keine Linie.
 - **Blätter mit eigenem Hauptknopf** (Abgleich, Liste übernehmen): kein zweites „Sichern“ im Kopf (`kopfOhne()`). Sie zeigen vor dem Knopf, was sich ändert.
-- **Begrüßung (Startseite):** `zargo-greeting/` – Gruß, Wetter, die eigenen Völker als Reihe von Beuten, ein Satz zum Stand, das Jahr in drei Zahlen, Saisontipp. Daten kommen aus `fillGreet()` in `index.html`.
-- **Kopf der Stockkarte (vkopf / vlage):** Name und Beute stehen auf dem Boden, darunter Zustand, Lagesatz und Hauptaktion. Die Kennzahlen folgen erst danach.
+- **Begrüßung (Startseite):** `zargo-greeting/` – Gruß, Wetter, die eigenen Völker als Reihe von Beuten, wie viele auffällig sind, das Jahr in drei Zahlen, Saisontipp. Daten kommen aus `fillGreet()` in `index.html`.
+- **Kopf der Stockkarte (vkopf / vlage):** Name, Königin und Beute stehen auf dem Boden, darunter vier Kennzahlen, der Befund und die Hauptaktion. Danach kommen die Auswertungen, dann die Einträge.
+- **Kennzahlen (werte, `kennz()`):** Name, große Zahl mit kleiner Einheit, darunter Richtwert, Veränderung oder Datum. Am Handy zwei, sonst vier nebeneinander. Ein farbiger Punkt steht nur an auffälligen Werten.
 - **Karte:** `--z-surface`, weicher Schatten, keine Rahmen, keine farbigen Seitenränder.
 - **Knopf:** Honig mit dunkler Schrift. Zweitknopf: Fläche mit Linie.
 - **Liste (group / rowi / lrow):** Zeilen mit neutralem Icon-Feld, feine Trennlinie, Chevron rechts. In `lrow` steht das Symbol ohne Feld.
 - **Hauptaktion (cta):** voller Honigknopf mit zwei Zeilen (Aktion, letzter Stand) und Pfeil rechts, 64 px hoch. Einer pro Bildschirm. Keine Verläufe.
-- **Lagesatz (satz):** ein großer Satz in Sora: was los ist fett, was zu tun ist normal. Darüber der Zustand als Wort: Gut, Achtung oder Kritisch.
+- **Befund (befund):** der Zustand als Wort (Gut, Achtung oder Kritisch), darunter je Punkt eine Zeile: der Befund fett, die Einordnung normal. Schriftgröße 17 px. Die Empfehlung folgt in 15 px und grau.
+- **Zeile zum Stand (satz):** große Zeile in Sora auf der Startseite, zum Beispiel „2 von 4 Völkern auffällig.“
 - **Hinweisleiste (coach):** kurze Rückmeldung in Eingaben und Auswertungen, Farbe nach Zustand.
 - **Badge (pill):** Text auf ruhiger Fläche ohne Punkt davor. Farbe nur bei Zuständen.
 - **Auswahl:** Filter und Umschalter (fchips, yrs) markieren die Wahl mit dunkler Linie. Antworten in Eingaben (seg) werden honigfarben.
@@ -114,8 +118,9 @@ Druckansichten (Bestandsbuch, Etiketten, Losbericht) bleiben auch im Dunkelmodus
 |---|---|
 | Keine gültige Sicherungsdatei. | Das ist keine Zargo-Sicherung. Bitte die .json-Datei wählen, die beim Sichern entstanden ist. |
 | Termin überfällig | seit 3 Tagen fällig |
-| Varroa: behandeln | Zu viele Milben. Eine Behandlung planen. |
-| 2 Warnungen | Bei 2 Völkern lohnt ein Blick. |
+| Zu viele Milben. Eine Behandlung planen. | 12 Milben/Tag. Über dem Richtwert von 10. |
+| Bei 2 Völkern lohnt ein Blick. | 2 von 4 Völkern auffällig. |
+| Alles im grünen Bereich. | Alle Werte unauffällig. |
 
 ## Nicht machen
 

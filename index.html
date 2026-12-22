@@ -340,7 +340,7 @@ h1{font-size:clamp(26px,8.2vw,34px)}
  main{max-width:1180px;padding-left:28px;padding-right:28px}
  #app.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
  #app.cols>.shead{grid-column:1/-1;min-width:0}
- #app.cols .sec{display:block;padding-top:1px;min-width:0}
+ #app.cols .sec:not(.btn){display:block;padding-top:1px;min-width:0}
  #app.cols>.spalte{min-width:0}
  #app.cols>.sec.fill{align-self:stretch;display:flex;flex-direction:column}
  #app.cols>.sec.fill>.zfill{flex:1}
@@ -520,7 +520,19 @@ mark{background:color-mix(in srgb,var(--honey) 22%,transparent);color:inherit;bo
 .vlage{margin:-1px -16px 16px;padding:9px 20px 20px;background:var(--boden)}
 .satz{margin:0;font:400 clamp(21px,6vw,26px)/1.25 var(--fd);letter-spacing:-.03em;text-wrap:pretty}.satz b{font-weight:600}.satz .mehrp{color:var(--mute)}
 .vlage .pill{margin-bottom:10px}.vlage .pill.ok{background:var(--okl)}.vlage .pills{margin-top:12px}.vlage .pills .pill{margin:0;background:var(--card)}.vlage .pills .pill.warn,.vlage .pills .pill.bad{background:var(--warnl)}.vlage .pills .pill.bad{background:var(--badl)}
+.vkopf .kq{display:block;position:relative;padding-left:22px}.vkopf .kq .dotl{position:absolute;left:3px;top:.45em;width:11px;height:11px;margin:0;box-shadow:0 0 0 1px var(--line)}
+.werte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin:0}
+.werte dt{font-size:14px;color:var(--mute)}.werte dd{margin:0}
+.werte .w{font-size:14px;color:var(--mute)}.werte .w b{margin-right:1px;font:600 24px/1.25 var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.werte .z{display:flex;align-items:baseline;gap:7px;font-size:14px;line-height:1.35;color:var(--mute)}.werte .z i{flex:none;width:9px;height:9px;border-radius:50%}.werte .z.auf{color:var(--ink);font-weight:500}
+.befund{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.befund .bk{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:var(--mute)}.vlage .befund .bk .pill{margin:0}
+.befund ul{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.befund li{position:relative;padding-left:20px;font-size:17px;line-height:1.4;text-wrap:pretty}.befund li b{font-weight:600}
+.befund li i{position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%}
+.befund .rat{display:flex;gap:8px;margin:14px 0 0;font-size:15px;line-height:1.4;color:var(--mute)}.befund .rat svg.i{flex:none;width:18px;height:18px;margin-top:1px}
 .vlage .cta{margin-top:18px}
+@media(min-width:640px){.werte{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}.werte .w b{font-size:28px}}
 @media(min-width:640px){.vkopf{margin:8px 0 0;padding:20px 48px 0 28px;background-image:linear-gradient(var(--huegel-1) 0 calc(100% - 22px),var(--boden) calc(100% - 22px));border-radius:var(--z-radius-xl) var(--z-radius-xl) 0 0}.vlage{margin:-1px 0 16px;padding:9px 28px 28px;border-radius:0 0 var(--z-radius-xl) var(--z-radius-xl)}.vlage .cta{max-width:420px}}
 .win{text-align:center;padding:6px 8px 4px}
 .wjar{width:128px;margin:0 auto 12px}.wjar .wglas{display:block;width:100%;height:auto}
@@ -615,7 +627,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.seg input:focus-visi
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
 const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off',honig:true};
-const NEWSV='2026-12k';
+const NEWSV='2026-12l';
 const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],kunden:{},ausgaben:[],zeug:[],horn:[],cfg:{...CFG0,created:Date.now(),news:NEWSV}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
@@ -751,6 +763,7 @@ const zuchtAktiv=id=>S.log.filter(e=>e.typ==='zucht'&&e.voelker.includes(id)&&!e
 const zuchtNext=e=>{const d=daysSince(e.datum),P=ZPLAN[e.zm].s;return P.find(x=>x[0]>=d)||P.at(-1)};
 const volkName=(id,e,k)=>(S.voelker.find(v=>v.id===id)||{}).name||e?.namen?.[k]||'(gelöscht)';
 
+/* Je Punkt [Zustand, Kurzform, {b: Befund, e: Einordnung, r: Empfehlung}]. Empfehlungen ändern den Zustand nie. */
 function status(v){
  if(v.aufgeloest)return [['',inVolkT(v)]];
  const L=volkLog(v.id),chips=[];
@@ -761,20 +774,20 @@ function status(v){
  for(const z of zuchtAktiv(v.id)){const nx=zuchtNext(z),n=nx[0]-daysSince(z.datum);chips.push(['info',`Zucht: ${nx[2]} ${n<=0?'heute':n===1?'morgen':'in '+n+' T.'}`])}
  if(ds){
   const d=daysSince(ds.datum);
-  if(schwarmzeit&&d>9)chips.push(['bad',`Durchsicht fällig (${d} T.)`]);
+  if(schwarmzeit&&d>9)chips.push(['bad',`Durchsicht fällig (${d} T.)`,{b:`Letzte Durchsicht vor ${d} Tagen`,e:'In der Schwarmzeit sind 7 bis 9 Tage üblich',r:'Auf Weiselzellen kontrollieren.'}]);
   else chips.push(['',d<=0?'Durchsicht heute':d===1?'Durchsicht gestern':`Durchsicht vor ${d} Tagen`]);
-  if(d<=21&&(ds.weisel==='bestiftet'||ds.weisel==='verdeckelt'))chips.push(['bad','Schwarmstimmung']);
-  if(d<=30&&ds.brut==='buckel')chips.push(['bad','Buckelbrut – drohnenbrütig?']);
-  else if(d<=30&&!zuchtAktiv(v.id).length&&((ds.koenigin==='nein'&&ds.stifte==='nein')||(ds.brut==='keine'&&ds.stifte!=='ja'&&ds.koenigin!=='ja'&&m>=4&&m<=8)))chips.push(['warn','weisellos?']);
-  if(d<=30&&ds.brut==='lueckig')chips.push(['warn','Brut lückig']);
-  if(ds.futter==='knapp'&&!L.some(e=>e.typ==='fuetterung'&&e.datum>=ds.datum))chips.push(['warn','Futter knapp']);
+  if(d<=21&&(ds.weisel==='bestiftet'||ds.weisel==='verdeckelt'))chips.push(['bad',WEISEL[ds.weisel],{e:'Zeichen für Schwarmstimmung',r:'Ableger bilden oder Zellen brechen.'}]);
+  if(d<=30&&ds.brut==='buckel')chips.push(['bad','Buckelbrut',{e:'Vielleicht drohnenbrütig',r:'Stifte und Königin prüfen.'}]);
+  else if(d<=30&&!zuchtAktiv(v.id).length&&((ds.koenigin==='nein'&&ds.stifte==='nein')||(ds.brut==='keine'&&ds.stifte!=='ja'&&ds.koenigin!=='ja'&&m>=4&&m<=8)))chips.push(['warn','Vielleicht weisellos',{b:ds.koenigin==='nein'&&ds.stifte==='nein'?'Königin und Stifte nicht gesehen':'Keine Brut gesehen',e:'Vielleicht weisellos',r:'Nach Stiften suchen oder eine Weiselprobe geben.'}]);
+  if(d<=30&&ds.brut==='lueckig')chips.push(['warn','Brut lückig',{r:'Das Brutbild bei der nächsten Durchsicht noch einmal ansehen.'}]);
+  if(ds.futter==='knapp'&&!L.some(e=>e.typ==='fuetterung'&&e.datum>=ds.datum))chips.push(['warn','Futter knapp',{e:'Seitdem nicht gefüttert',r:'Bald füttern.'}]);
  }else chips.push(['','noch keine Durchsicht']);
  const va=L.find(e=>e.typ==='varroa');
  if(va&&daysSince(va.datum)<=60){const lv=varroaLevel(va);
   if(lv!=='ok'&&L.some(e=>e.typ==='behandlung'&&e.datum>=va.datum))chips.push(['ok','Varroa behandelt']);
-  else chips.push([lv,lv==='bad'?'Varroa: behandeln':lv==='warn'?'Varroa: beobachten':'Varroa ok'])}
- if(v.qjahr&&new Date().getFullYear()-v.qjahr>=3)chips.push([EMPF()?'warn':'','Königin '+(new Date().getFullYear()-v.qjahr)+' Jahre alt']);
- const ts=trachtSignal(v);if(ts)chips.push(ts.k==='sinkt'?['warn','Gewicht sinkt']:hrFehlt(v)&&EMPF()?['warn','Tracht läuft – Honigraum?']:['ok',ts.k==='stark'?'Starke Tracht':'Tracht läuft']);
+  else chips.push([lv,lv==='bad'?'Varroa hoch':lv==='warn'?'Varroa mittel':'Varroa niedrig',{b:vaMass(va)==='tag'?vaEinheit(va.proTag,'tag'):vaEinheit(va.prozent,'pro')+' Varroa-Befall',e:vaLage(va),r:lv==='bad'?'Eine Behandlung planen.':lv==='warn'?'In zwei Wochen noch einmal messen.':''}])}
+ if(v.qjahr&&new Date().getFullYear()-v.qjahr>=3)chips.push(['','Königin '+(new Date().getFullYear()-v.qjahr)+' Jahre alt',{r:'Über eine Umweiselung nachdenken.'}]);
+ const ts=trachtSignal(v);if(ts)chips.push(ts.k==='sinkt'?['warn','Gewicht sinkt',{e:`${sgn(ts.g)} kg in ${Math.round(ts.sp)} Tagen, ohne Ernte`,r:'Den Futtervorrat prüfen.'}]:['ok',ts.k==='stark'?'Starke Tracht':'Tracht läuft',{e:`${sgn(ts.g)} kg in ${Math.round(ts.sp)} Tagen`,r:hrFehlt(v)?'Einen Honigraum geben, bisher ist keiner eingetragen.':''}]);
  return chips;
 }
 const aktiv=()=>S.voelker.filter(v=>!v.aufgeloest);
@@ -915,14 +928,14 @@ function viewHome(){
  const todo=[];for(const v of aktiv())for(const c of status(v))if(c[0]==='bad'||c[0]==='warn')todo.push([v,c]);
  todo.sort((a,b)=>(a[1][0]==='bad'?0:1)-(b[1][0]==='bad'?0:1));
  const lowM=PM('material')?matLow():[];
- if(todo.length||lowM.length)h+=`<h2>Zu erledigen <span>${todo.length+(lowM.length?1:0)}</span></h2><div class="group">`+(lowM.length?`<div class="rowi" data-act="go" data-to="#/material"><div class="tile" style="background:var(--warnl);color:var(--warn)">${ic('package')}</div><div class="t"><h3>Material knapp</h3><div class="s">${lowM.map(m=>esc(m.name)+' ('+(m.bestand??0)+')').join(', ')}</div></div>${ic('chevR','chev')}</div>`:'')+todo.map(([v,[k,t]])=>`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile" style="background:var(--${k}l);color:var(--${k})">${ic('alert')}</div><div class="t"><h3>${esc(t)}</h3><div class="s">${esc(v.name)}</div></div>${ic('chevR','chev')}</div>`).join('')+'</div>';
+ if(todo.length||lowM.length)h+=`<h2>Auffällig <span>${todo.length+(lowM.length?1:0)}</span></h2><div class="group">`+todo.map(([v,[k,t,x]])=>`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile" style="background:var(--${k}l);color:var(--${k})">${ic('alert')}</div><div class="t"><h3>${esc(x?.b||t)}</h3><div class="s">${esc(v.name)}${x?.e?' · '+esc(x.e):''}</div></div>${ic('chevR','chev')}</div>`).join('')+(lowM.length?`<div class="rowi" data-act="go" data-to="#/material"><div class="tile" style="background:var(--warnl);color:var(--warn)">${ic('package')}</div><div class="t"><h3>Material knapp</h3><div class="s">${lowM.map(m=>esc(m.name)+' ('+(m.bestand??0)+')').join(', ')}</div></div>${ic('chevR','chev')}</div>`:'')+'</div>';
  h+=rbCard()+auswCard()+tskCard()+backupBanner();
  const stands=[...new Set(aktiv().map(v=>v.stand||'Ohne Stand'))];
  for(const st of stands){
   const vs=aktiv().filter(v=>(v.stand||'Ohne Stand')===st);
   h+=`<h2 ${st!=='Ohne Stand'?`data-act="standEdit" data-stand="${esc(st)}" style="cursor:pointer"`:''}><span style="display:flex;align-items:center;gap:5px">${ic('pin')}${esc(st)}</span><span>${vs.length} ${vs.length===1?'Volk':'Völker'}</span></h2><div class="group">`;
   for(const v of vs){const cs=status(v),w=worst(cs);const base=cs.find(c=>c[1].startsWith('Durchsicht')||c[1].startsWith('noch'));
-   h+=`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile vb">${beute(v)}${qdot(v)}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">${esc(base?base[1]:'')}${v.beute?' · '+esc(v.beute):''}</div>${w?`<span class="pill ${w[0]}" style="margin-top:6px">${esc(w[1].replace('Varroa: ','Varroa '))}</span>`:''}</div>${ic('chevR','chev')}</div>`}
+   h+=`<div class="rowi" data-act="open" data-id="${v.id}"><div class="tile vb">${beute(v)}${qdot(v)}</div><div class="t"><h3>${esc(v.name)}</h3><div class="s">${esc(base?base[1]:'')}${v.beute?' · '+esc(v.beute):''}</div>${w?`<span class="pill ${w[0]}" style="margin-top:6px">${esc(w[1])}</span>`:''}</div>${ic('chevR','chev')}</div>`}
   h+='</div>';
   if(vs.length>1)h+=`<button class="linkb tourb" data-act="tour" data-stand="${esc(st==='Ohne Stand'?'':st)}">${ic('listcheck')}Stand durchsehen · ${vs.length} Völker nacheinander</button>`;
  }
@@ -949,7 +962,7 @@ function tourStep(t,i){t.i=i;if(i<t.q.length){addForm('durchsicht',t.q[i],null,t
  render();const sk=t.q.length-t.done.length;if(HF.on){say('Stand fertig. '+t.done.length+' von '+t.q.length+' Völkern eingetragen.');HF.on=false;hfLock(false)}
  sheet('Stand fertig',`<div class="card tsum"><div class="ei">${ic('ccheck')}</div><h3>${esc(t.stand||'Ohne Stand')} durchgesehen</h3><p class="small">${t.done.length} von ${t.q.length} ${t.q.length===1?'Volk':'Völkern'} eingetragen${sk?` · ${sk} übersprungen`:''}</p></div>
   <div class="group">${t.q.map(id=>{const v=S.voelker.find(x=>x.id===id);if(!v)return '';const c=status(v).filter(x=>x[0]==='bad'||x[0]==='warn');const ok=t.done.includes(id);
-   return `<div class="rowi" data-act="open" data-id="${id}"><div class="tile" style="${ok?tint('#2F7A4B'):'background:var(--bg);color:var(--mute)'}">${ic(ok?'check':'x')}</div><div class="t"><h3>${esc(v.name)}</h3>${c.length?pillsHtml(c):`<div class="s">${ok?'alles in Ordnung':'übersprungen'}</div>`}</div>${ic('chevR','chev')}</div>`}).join('')}</div>`,null);
+   return `<div class="rowi" data-act="open" data-id="${id}"><div class="tile" style="${ok?tint('#2F7A4B'):'background:var(--bg);color:var(--mute)'}">${ic(ok?'check':'x')}</div><div class="t"><h3>${esc(v.name)}</h3>${c.length?pillsHtml(c):`<div class="s">${ok?'unauffällig':'übersprungen'}</div>`}</div>${ic('chevR','chev')}</div>`}).join('')}</div>`,null);
  $('#sf').querySelectorAll('[data-act=open]').forEach(el=>el.addEventListener('click',()=>$('#sheet').close()));
 }
 function zuchtCard(v){
@@ -1000,33 +1013,21 @@ function evText(e){
 
 function viewVolk(id){
  const v=S.voelker.find(v=>v.id===id);if(!v){location.hash='#/';return ''}
- const L=volkLog(id);const y=new Date().getFullYear();
- const ernte=L.filter(e=>e.typ==='ernte'&&e.datum.startsWith(y)).reduce((s,e)=>s+e.kg,0);
- const q=qc(v);
- const ds=L.find(e=>e.typ==='durchsicht'),va=L.find(e=>e.typ==='varroa');
- const cs=status(v).filter(c=>!c[1].startsWith('Durchsicht')&&!c[1].startsWith('noch'));
- const vcol={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'};
- const LG=v.aufgeloest?[]:lageD(v),rest=cs.filter(c=>c!==LG[2]&&c[1]!==LG[2]?.[1]);
+ const L=volkLog(id),q=qc(v);
+ const ds=L.find(e=>e.typ==='durchsicht');
  let h=`<div class="navbar"><button class="back" data-act="home">${ic('chevL')}Völker</button><div style="display:flex;gap:14px;align-items:center"><button class="btn ghost" data-act="steckbrief" data-id="${id}" aria-label="Steckbrief teilen">${ic('share')}</button>${PM('qr')?`<button class="btn ghost" data-act="qr" data-id="${id}" aria-label="QR-Code">${ic('qr')}</button>`:''}<button class="btn ghost" data-act="editVolk" data-id="${id}">Bearbeiten</button></div></div>
- <div class="vkopf"><div class="vt"><h1>${esc(v.name)}</h1><p class="sub">${ic('pin')}${esc(v.stand||'Ohne Stand')}${v.beute?' · '+esc(v.beute):''}</p>${v.aufgeloest||!PM('wanderung')?'':`<a class="wl" href="#" data-act="wandern" data-id="${id}">Stand wechseln</a>`}</div>${beute(v,true)}</div>
- <div class="vlage">${v.aufgeloest?`<p class="satz"><b>${v.inVolk?`Am ${fmt(v.aufgeloest)} mit <a href="#/volk/${v.inVolk}">${esc(volkName(v.inVolk))}</a> vereinigt.`:`Aufgelöst am ${fmt(v.aufgeloest)}.`}</b> Die Einträge bleiben für das Bestandsbuch erhalten.</p>`:`${LG[0]==='info'?'':`<span class="pill ${LG[0]}">${LWORT[LG[0]]}</span>`}<p class="satz">${LG[1]}</p>${rest.length?pillsHtml(rest):''}
- <button class="cta" data-act="quick" data-id="${id}"><span class="tx">Durchsicht starten<small>${ds?'Letzte '+(daysSince(ds.datum)<=0?'heute':daysSince(ds.datum)===1?'gestern':'vor '+daysSince(ds.datum)+' Tagen'):'Noch keine Durchsicht erfasst'}</small></span>${ic('chevR')}</button>`}</div>
- <div class="kgrid">
-  <div><div class="l">Königin</div><div class="v">${q?`<span class="dotl" style="width:11px;height:11px;background:${q[1]};box-shadow:0 0 0 1px rgba(0,0,0,.18)"></span>${v.qjahr||''}<small>${q[0]}</small>`:'<small>unbekannt</small>'}</div>${v.gez!=null?`<div class="small" style="margin-top:2px">${gezT(v)}${v.gez&&v.gezF&&v.qjahr&&v.gezF!==qcol(v.qjahr)[0]?' · Jahresfarbe wäre '+qcol(v.qjahr)[0]:''}${v.gez&&v.gezNr?' · Nr. '+esc(v.gezNr):''}</div>`:''}</div>
-  <div><div class="l">Durchsicht</div><div class="v">${ds?(daysSince(ds.datum)<=0?'heute':daysSince(ds.datum)===1?'gestern':daysSince(ds.datum)+'<small>Tage her</small>'):'<small>noch keine</small>'}</div></div>
-  <div><div class="l">Varroa</div><div class="v">${va?`<span class="dotl" style="background:${vcol[varroaLevel(va)]}"></span>${va.methode==='gemuell'?n1(va.proTag)+'<small>/Tag</small>':n1(va.prozent)+'<small>%</small>'}`:'<small>keine Messung</small>'}</div></div>
-  <div><div class="l">Honig ${y}</div><div class="v">${n1(ernte)}<small>kg</small></div></div>
- </div>
+ <div class="vkopf"><div class="vt"><h1>${esc(v.name)}</h1><p class="sub">${ic('pin')}${esc(v.stand||'Ohne Stand')}${v.beute?' · '+esc(v.beute):''}</p>${q||v.gez!=null?`<p class="sub kq">${q?`<span class="dotl" style="background:${q[1]}"></span>`:''}Königin${v.qjahr?' '+v.qjahr:''}${[q&&q[0],v.gez!=null&&gezT(v),v.gez&&v.gezNr&&'Nr. '+esc(v.gezNr),v.gez&&v.gezF&&v.qjahr&&v.gezF!==qcol(v.qjahr)[0]&&'Jahresfarbe wäre '+qcol(v.qjahr)[0]].filter(Boolean).map(t=>', '+t).join('')}</p>`:''}${v.aufgeloest||!PM('wanderung')?'':`<a class="wl" href="#" data-act="wandern" data-id="${id}">Stand wechseln</a>`}</div>${beute(v,true)}</div>
+ <div class="vlage">${v.aufgeloest?`<p class="satz"><b>${v.inVolk?`Am ${fmt(v.aufgeloest)} mit <a href="#/volk/${v.inVolk}">${esc(volkName(v.inVolk))}</a> vereinigt.`:`Aufgelöst am ${fmt(v.aufgeloest)}.`}</b> Die Einträge bleiben für das Bestandsbuch erhalten.</p>`:`${kennzHtml(v,L)}${befundHtml(v)}
+ <button class="cta" data-act="quick" data-id="${id}"><span class="tx">Durchsicht starten<small>${ds?'Letzte '+vorT(ds.datum):'Noch keine Durchsicht erfasst'}</small></span>${ic('chevR')}</button>`}</div>
  ${v.notiz?`<p class="hint" style="font-size:15px">${esc(v.notiz)}</p>`:''}
- ${zuchtCard(v)}${einfCard(v)}${actGrid(id)}
- <h2>Stockkarte <span id="skc"></span></h2>`;
- const WG=PM('waage')&&!v.aufgeloest?gewCard(v):'';
- const AN=`${L.length||WG?`<h2>Auswertung</h2>${WG}${L.length?varroaCard(v,L)+jahrCard(v,L):''}`:''}${famCard(v)}${v.stand&&!v.aufgeloest?wxCard(v.stand):''}`;
- if(!L.length)return h+`<div class="card empty"><div class="ei">${ic('note')}</div><h3>Noch keine Einträge</h3>Starte mit einer Durchsicht.</div>`+AN;
+ ${zuchtCard(v)}${einfCard(v)}${actGrid(id)}`;const SKH='<h2>Stockkarte <span id="skc"></span></h2>';
+ const WG=PM('waage')&&!v.aufgeloest?gewCard(v):'',wgD=WG&&gewData(id).length;
+ const AN=`${L.length||WG?`<h2>Auswertung</h2>${L.length?varroaCard(v,L):''}${wgD?WG:''}${L.length?jahrCard(v,L):''}${wgD?'':WG}`:''}`,FW=`${famCard(v)}${v.stand&&!v.aufgeloest?wxCard(v.stand):''}`;
+ if(!L.length)return h+SKH+`<div class="card empty"><div class="ei">${ic('note')}</div><h3>Noch keine Einträge</h3>Starte mit einer Durchsicht.</div>`+AN+FW;
  if(SK.id!==id)SK={q:'',typ:'alle',asc:false,id,all:false};
  const typs=Object.keys(TYP).filter(t=>L.some(e=>e.typ===t));
- h+=`<div class="tools"><label class="search">${ic('search')}<input id="skq" type="search" placeholder="Stockkarte durchsuchen" value="${esc(SK.q)}" autocomplete="off"></label><button class="sortb" data-act="sksort">${ic(SK.asc?'sortUp':'sort')}${SK.asc?'Älteste':'Neueste'}</button></div>
- <div class="fchips">${['alle',...typs].map(t=>`<button data-act="sktyp" data-t="${t}" class="${SK.typ===t?'on':''}">${t==='alle'?'Alle':`<i style="background:${TYP[t].c}"></i>${TYP[t].l}`}</button>`).join('')}</div><div id="tl"></div>`+AN;
+ h+=AN+SKH+`<div class="tools"><label class="search">${ic('search')}<input id="skq" type="search" placeholder="Stockkarte durchsuchen" value="${esc(SK.q)}" autocomplete="off"></label><button class="sortb" data-act="sksort">${ic(SK.asc?'sortUp':'sort')}${SK.asc?'Älteste':'Neueste'}</button></div>
+ <div class="fchips">${['alle',...typs].map(t=>`<button data-act="sktyp" data-t="${t}" class="${SK.typ===t?'on':''}">${t==='alle'?'Alle':`<i style="background:${TYP[t].c}"></i>${TYP[t].l}`}</button>`).join('')}</div><div id="tl"></div>`+FW;
  return h;
 }
 /* ---------- Suche ---------- */
@@ -1093,7 +1094,7 @@ function viewMehr(){
  <p class="hint">Erscheint im Kopf des Bestandsbuchs.</p>
  <h2>Darstellung</h2><div class="fld">${seg('theme',[['system','System'],['light','Hell'],['dark','Dunkel']],THEME.pref).replace('class="seg"','class="seg" id="themeSeg"')}<p class="hint" style="margin:-4px 0 14px">„System“ folgt automatisch der Einstellung deines Geräts.</p></div>
  <div class="fld"><label class="l">Vibration beim Tippen</label>${seg('hap',[['1','An'],['0','Aus']],S.cfg.hap===false?'0':'1').replace('class="seg"','class="seg" id="hapSeg"')}<p class="hint" style="margin:-4px 0 14px">Kurzes Feedback beim Speichern und Auswählen. Funktioniert auf Android, nicht auf dem iPhone.</p></div>
- <h2>Infos & Empfehlungen</h2><div class="group">${swr('cfg.infos',INFOS(),'note','','Infos anzeigen','Neuigkeiten, Blühhinweise, Auswinterung, Jahresrückblick')}${swr('cfg.empf',EMPF(),'spark','','Empfehlungen anzeigen','Saisontipp, Rat zu Königin, Honigraum und Nachzucht')}</div>
+ <h2>Infos & Empfehlungen</h2><div class="group">${swr('cfg.infos',INFOS(),'note','','Infos anzeigen','Neuigkeiten, Blühhinweise, Auswinterung, Jahresrückblick')}${swr('cfg.empf',EMPF(),'spark','','Empfehlungen anzeigen','Saisontipp, Rat unter dem Befund, Nachzucht. Werte und Befunde bleiben sichtbar.')}</div>
  <p class="hint">Warnungen wie knappes Futter oder zu viele Milben, Termine und Fristen siehst du immer.</p>
  <h2>Meldungen & Behörden</h2><div class="fld"><label class="l">Registriernummer (Veterinäramt)</label><input type="text" id="cfgReg" value="${esc(S.cfg.regnr)}" placeholder="optional, z. B. 09 162 000 0001">
   <label class="l">Mitgliedsnummer Tierseuchenkasse</label><input type="text" id="cfgTskNr" value="${esc(S.cfg.tskNr||'')}" placeholder="optional, steht auf dem Beitragsbescheid">
@@ -1324,7 +1325,7 @@ function addForm(typ,vid,old,quick,tour){
   S.log.push(e);save();
   if(tour){tour.done.push(vid);setTimeout(()=>tourStep(tour,tour.i+1),60);return}
   if(typ==='ernte'){setTimeout(()=>ernteWin(e),280);return}
-  if(typ==='varroa'){const lv=varroaLevel(e);toast(lv==='bad'?'Über Richtwert – Behandlung prüfen':lv==='warn'?'Varroa beobachten':'Varroa im grünen Bereich')}else toast('Eingetragen');
+  if(typ==='varroa'){const lv=varroaLevel(e);toast(`${vaEinheit(vaWert(e,vaMass(e)),vaMass(e))}. ${vaLage(e)}.`,lv==='ok'?'check':'alert')}else toast('Eingetragen');
  });
  fotoBind(old);
  if(typ==='ernte'){const f=$('#sf'),up=()=>{const W=wzSperre(old?old.voelker:[vid],f.datum.value);$('#wzWarn').innerHTML=W.length?`<div class="coach bad">${ic('alert')}<span><b>Wartezeit läuft noch bis ${fmt(W[0].bis)}.</b> Nach „${esc(W[0].mittel)}“ vom ${fmt(W[0].datum)} darf dieser Honig nicht in den Verkauf.</span></div>`:''};f.datum.addEventListener('change',up);up()}
@@ -1357,6 +1358,7 @@ const VV={r:365,k:null,id:null};
 const vaMass=e=>e.methode==='gemuell'?'tag':'pro',vaWert=(e,k)=>k==='tag'?e.proTag:e.prozent;
 const vaRicht=(d,k)=>k==='tag'?VTH[+d.slice(5,7)-1]:3;
 const vaEinheit=(v,k)=>k==='tag'?`${n1(v)} ${v===1?'Milbe':'Milben'}/Tag`:`${n1(v)} %`;
+const vaLage=e=>{const k=vaMass(e),w=vaWert(e,k),r=vaRicht(e.datum,k),lv=varroaLevel(e);return `${w===r?'Genau am':lv==='bad'?'Über dem':lv==='warn'?'Noch unter dem':'Unter dem'} Richtwert von ${r}${k==='pro'?'\u00a0%':''}`};
 const behEnde=b=>addDays(b.datum,Math.max(0,(b.dauer||1)-1));
 /* Behandlungen mit der letzten Messung davor und der ersten danach. In den 7 Tagen nach dem Ende fallen noch
    behandelte Milben, diese Messungen zählen nicht. Folgt die nächste Behandlung ohne Messung dazwischen,
@@ -1372,12 +1374,12 @@ function vaWirkung(L,k){
 const vaMittel=b=>b.mittel.replace(/ ad us\. vet\./,'').replace(/ \(.*\)/,'').replace('-Lösung','').replace(/ %/g,'\u00a0%');
 /* [Zustand, Satz] zu einer Behandlung */
 function vaSatz(g,k){const v=g.vor&&vaWert(g.vor,k),n=g.nach&&vaWert(g.nach,k);
- if(g.nach){const lv=varroaLevel(g.nach),r=vaRicht(g.nach.datum,k),u=lv==='bad'?'Über dem Richtwert':lv==='warn'?'Noch unter dem Richtwert':'Unter dem Richtwert';
-  if(!g.vor)return [lv,`Danach ${vaEinheit(n,k)}. ${u} von ${r}${k==='pro'?' %':''}. Davor keine Messung.`];
+ if(g.nach){const lv=varroaLevel(g.nach),u=vaLage(g.nach);
+  if(!g.vor)return [lv,`Danach ${vaEinheit(n,k)}. ${u}. Davor keine Messung.`];
   const p=v>0?Math.round(Math.abs(n/v-1)*100):0;
-  return [lv,`Von ${n1(v)} auf ${vaEinheit(n,k)}${v>0&&p?`, ${p}\u00a0% ${n<v?'weniger':'mehr'}`:''}. ${u} von ${r}${k==='pro'?' %':''}.`]}
+  return [lv,`Von ${n1(v)} auf ${vaEinheit(n,k)}${v>0&&p?`, ${p}\u00a0% ${n<v?'weniger':'mehr'}`:''}. ${u}.`]}
  const ab=addDays(g.bis,14);
- if(today()<=addDays(g.bis,60))return ['',today()<ab?`Ab ${fmt(ab)} nachmessen, dann zeigt sich die Wirkung.`:'Jetzt nachmessen, dann zeigt sich die Wirkung.'];
+ if(today()<=addDays(g.bis,60))return ['',today()<ab?`Ab ${fmt(ab)} zeigt eine Messung die Wirkung.`:'Seitdem noch nicht gemessen.'];
  return ['','Danach nicht gemessen.']}
 function varroaCard(v,L){
  const A=L.filter(e=>e.typ==='varroa'&&vaWert(e,vaMass(e))!=null);if(!A.length)return '';
@@ -1888,7 +1890,7 @@ function termine(){
   if(ds&&!zuchtAktiv(v.id).length&&ds.koenigin!=='ja'&&ds.stifte!=='ja'&&(ds.stifte==='nein'||ds.brut==='keine'||ds.brut==='buckel')&&daysSince(ds.datum)<=45){const d=addDays(ds.datum,7);out.push({d:d<T?T:d,t:'Weiselrichtigkeit prüfen',v,k:'durchsicht'})}
  }
  if(S.cfg.honig)for(const r of S.reserv.filter(r=>!r.abgeholt&&r.abholung)){const over=r.abholung<T?daysSince(r.abholung):0;out.push({d:over?T:r.abholung,t:`Abholung: ${r.kunde} (${r.anzahl} ${r.anzahl===1?'Glas':'Gläser'})`,k:'ernte',go:'#/honig',over})}
- for(const v of aktiv()){const ts=trachtSignal(v);if(ts&&ts.k==='sinkt')out.push({d:T,t:'Gewicht sinkt – Futter prüfen',v,k:'fuetterung'});else if(ts&&hrFehlt(v))out.push({d:T,t:'Tracht läuft – Honigraum geben?',v,k:'durchsicht'})}
+ for(const v of aktiv()){const ts=trachtSignal(v);if(ts&&ts.k==='sinkt')out.push({d:T,t:EMPF()?'Gewicht sinkt – Futter prüfen':'Gewicht sinkt',v,k:'fuetterung'});else if(ts&&hrFehlt(v)&&EMPF())out.push({d:T,t:'Tracht läuft – Honigraum geben?',v,k:'durchsicht'})}
  if(PM('waben')&&m>=5&&m<=9&&wlVorrat()>0){const c=S.cfg.wmCheck,d=c?addDays(c,21):T;out.push({d:d<T?T:d,t:'Wabenlager auf Wachsmotten prüfen',k:'waben',go:'#/waben',over:c&&d<T?daysSince(d):0})}
  for(const z of S.zeug)if(z.bis>=T&&zgVoelker(z).length){const w=addDays(z.bis,-42),o=z.stand?` (${z.stand})`:'';if(w>=T)out.push({d:w,t:`Gesundheitszeugnis läuft in 6 Wochen ab${o}`,k:'zeug',go:'#/staende'});out.push({d:z.bis,t:`Letzter Tag: Gesundheitszeugnis${o}`,k:'zeug',go:'#/staende'})}
  const k=tsk();if(k.show&&PM('tsk'))out.push({d:k.frist,t:'Seuchenkasse: Völkerzahl melden',k:'tsk'});
@@ -3107,7 +3109,7 @@ function trachtSignal(v){
 }
 const hrFehlt=v=>{const m=new Date().getMonth()+1,ds=volkLog(v.id).find(e=>e.typ==='durchsicht'&&e.hr!=null);return m>=4&&m<=7&&!(ds?.hr>0)};
 function sigText(v,s){const st=v.stand&&S.staende[v.stand]?v.stand:null,y=new Date().getFullYear(),t=trToday(),now=trPlan(st,y).filter(p=>p.s<=t&&t<=p.e&&p.a!=='P'),mine=(st&&S.staende[st].pfl)||[],pl=(mine.length&&now.some(p=>mine.includes(p.k))?now.filter(p=>mine.includes(p.k)):now).slice(0,3).map(p=>p.n.replace(/ \(.*\)/,''));
- return s.k==='sinkt'?`Gewicht sinkt: ${sgn(s.g)} kg in ${Math.round(s.sp)} Tagen. Trachtlücke – Futtervorrat prüfen.`:`${s.k==='stark'?'Starke Tracht':'Tracht läuft'}: ${sgn(s.g)} kg in ${Math.round(s.sp)} Tagen${pl.length?' – vermutlich '+pl.join(', '):''}.${hrFehlt(v)?' Honigraum geben?':''}`}
+ return s.k==='sinkt'?`Gewicht sinkt: ${sgn(s.g)} kg in ${Math.round(s.sp)} Tagen, ohne Ernte.`:`${s.k==='stark'?'Starke Tracht':'Tracht läuft'}: ${sgn(s.g)} kg in ${Math.round(s.sp)} Tagen${pl.length?' – vermutlich '+pl.join(', '):''}.`}
 
 /* ---------- Einfütterung ---------- */
 const ffak=a=>/teig/i.test(a)?1.1:/1:1/.test(a)?.6:/3:2/.test(a)?.75:/honig/i.test(a)?1:.9;
@@ -3159,7 +3161,7 @@ function sectionize(h){const app=$('#app'),ok=WIDE.matches&&!/^#\/(buch|suche)/.
  for(const k of kids){if(k.tagName==='H2'){cur=document.createElement('section');cur.className='sec';out.push(cur)}cur.appendChild(k)}
  let L=out.filter(x=>x.childNodes.length);
  if(h==='#/'||h===''){const ti=x=>x.firstElementChild?.textContent||'',pick=f=>L.filter(x=>x.className==='sec'&&f(ti(x))),hd=L.filter(x=>x.className==='shead'),
-  todo=pick(t=>t.startsWith('Zu erledigen')),term=pick(t=>t.startsWith('Termine')),wx=pick(t=>t.startsWith('Wetter')),tools=pick(t=>t.startsWith('Werkzeuge')),
+  todo=pick(t=>t.startsWith('Auffällig')),term=pick(t=>t.startsWith('Termine')),wx=pick(t=>t.startsWith('Wetter')),tools=pick(t=>t.startsWith('Werkzeuge')),
   rest=L.filter(x=>![...hd,...todo,...term,...wx,...tools].includes(x));tools.forEach(x=>x.classList.add('span'));let side=term;if(term.length&&wx.length){term[0].append(...wx[0].childNodes);side=term}else if(wx.length)side=wx;
   /* Startseite und Einstellungen: zwei Spalten, die unabhängig voneinander nachrücken. Jeder weitere Abschnitt kommt in die kürzere. */
   const A=document.createElement('div'),B=document.createElement('div');A.className=B.className='spalte';A.append(...todo);B.append(...side);app.replaceChildren(...hd,A,B,...tools);
@@ -3183,20 +3185,37 @@ WIDE.addEventListener?.('change',()=>render());
 /* ---------- Wartezeit ---------- */
 const wzEnde=b=>addDays(b.datum,Math.max(0,(b.dauer||1)-1)+(b.wartezeit||0));
 function wzSperre(vids,datum){vids=mitVor(vids,datum);return S.log.filter(b=>b.typ==='behandlung'&&b.datum<=datum&&b.voelker.some(i=>vids.includes(i))&&wzEnde(b)>=datum).map(b=>({mittel:b.mittel,datum:b.datum,bis:wzEnde(b)})).sort((a,b)=>b.bis.localeCompare(a.bis))}
-/* ---------- Klartext: was die Zahlen bedeuten ---------- */
-const LAGE=[['Durchsicht fällig','Die Durchsicht ist fällig.','In der Schwarmzeit alle 7 bis 9 Tage nachsehen.'],['Schwarmstimmung','Das Volk ist in Schwarmstimmung.','Ableger bilden oder Zellen brechen.'],['Buckelbrut','Buckelbrut gesehen.','Vielleicht drohnenbrütig: Stifte und Königin prüfen.'],['weisellos','Das Volk ist vielleicht weisellos.','Nach Stiften suchen oder eine Weiselprobe geben.'],['Brut lückig','Die Brut war lückig.','Bei der nächsten Durchsicht genau hinsehen.'],['Futter knapp','Das Futter ist knapp.','Bald füttern.'],['Varroa: behandeln','Zu viele Milben.','Eine Behandlung planen.'],['Varroa: beobachten','Die Milbenzahl steigt.','In zwei Wochen noch einmal messen.'],['Gewicht sinkt','Das Gewicht sinkt.','Das Volk zehrt, Futter prüfen.'],['Tracht läuft – Honigraum','Die Tracht läuft.','Honigraum geben, damit Platz ist.']];
-const LWORT={ok:'Gut',warn:'Achtung',bad:'Kritisch'};
-function lage(v){return v.aufgeloest?'':lageD(v)[1]}
-/* [Zustand, Satz als HTML, der Status, auf dem er beruht] */
-function lageD(v){const cs=status(v),w=cs.find(c=>c[0]==='bad')||cs.find(c=>c[0]==='warn');
- if(w){const m=LAGE.find(x=>w[1].startsWith(x[0])),q=w[1].match(/^Königin (\d+)/);const n=cs.filter(c=>c[0]==='bad'||c[0]==='warn').length-1;
-const t=m?`<b>${m[1]}</b>${EMPF()?' '+m[2]:''}`:q?`<b>Die Königin ist ${q[1]} Jahre alt.</b> Über eine Umweiselung nachdenken.`:`<b>${esc(w[1])}.</b>`;
-  return [w[0],t+(n>0?` <span class="mehrp">Dazu ${n}\u00a0${n===1?'weiterer Punkt':'weitere Punkte'}.</span>`:''),w]}
- const inf=cs.find(c=>c[0]==='info'),ds=volkLog(v.id).find(e=>e.typ==='durchsicht');
- if(!ds)return ['info','<b>Noch keine Durchsicht.</b> Danach kann die App den Zustand des Volks einschätzen.'];
- if(inf)return ['info',`<b>${esc(inf[1])}.</b> Sonst ist alles im grünen Bereich.`,inf];
- const tr=cs.find(c=>c[0]==='ok'&&/Tracht/.test(c[1]));
- return ['ok',`<b>Alles im grünen Bereich.</b>${tr?' Die Tracht läuft.':''}`,tr]}
+/* ---------- Kennzahlen und Befund: Werte zuerst, Empfehlung getrennt und abschaltbar ---------- */
+const LWORT={ok:'Gut',warn:'Achtung',bad:'Kritisch'},LCOL={ok:'var(--z-good)',warn:'var(--z-warn)',bad:'var(--z-critical)'};
+const vorT=d=>{const n=daysSince(d);return n<=0?'heute':n===1?'gestern':`vor ${n} Tagen`};
+/* z: Zustand ('' ohne Durchsicht), f: Auffälliges als [Befund, Einordnung, Zustand], p: übrige Punkte, r: Empfehlungen */
+function befund(v){const cs=status(v),da=volkLog(v.id).some(e=>e.typ==='durchsicht'),W=[...cs.filter(c=>c[0]==='bad'),...cs.filter(c=>c[0]==='warn')];
+ return {z:W.length?W[0][0]:da?'ok':'',f:W.map(c=>[c[2]?.b||c[1],c[2]?.e||'',c[0]]),
+  p:cs.filter(c=>!W.includes(c)&&!/^(Durchsicht|noch|Varroa niedrig)/.test(c[1])),
+  r:[...W,...cs.filter(c=>!W.includes(c))].filter(c=>c[2]?.r).map(c=>c[2].r)}}
+/* zum Vorlesen bei freihändiger Durchsicht */
+function lage(v){if(v.aufgeloest)return '';const B=befund(v);if(!B.f.length)return B.z?'Unauffällig.':'Noch keine Durchsicht.';
+ return B.f.map(([b,e],i)=>b.replace('/Tag',' pro Tag')+'.'+(e&&!i?' '+e+'.':'')).join(' ')}
+function befundHtml(v){const B=befund(v),ds=volkLog(v.id).find(e=>e.typ==='durchsicht'),alt=ds&&daysSince(ds.datum)>30,R=EMPF()?B.r.slice(0,2):[];
+ return `<div class="befund"><p class="bk">Befund${B.z?`<span class="pill ${B.z}">${LWORT[B.z]}</span>`:''}</p>
+ <ul>${B.f.length?B.f.map(([b,e,z])=>`<li><i style="background:${LCOL[z]}"></i><b>${esc(b)}.</b>${e?' '+esc(e)+'.':''}</li>`).join(''):B.z?`<li><i style="background:${LCOL.ok}"></i><b>${alt?'Nichts Auffälliges eingetragen.':'Alle Werte unauffällig.'}</b>${alt?` Letzte Durchsicht ${vorT(ds.datum)}.`:''}</li>`:'<li style="padding:0"><b>Noch keine Durchsicht.</b> Danach wertet die App das Volk aus.</li>'}</ul>
+ ${B.p.length?pillsHtml(B.p.map(c=>[c[0],/Tracht/.test(c[1])&&c[2]?.e?`${c[1]}, ${c[2].e}`:c[1]])):''}${R.length?`<p class="rat">${ic('spark')}<span>Empfehlung: ${esc(R.join(' '))}</span></p>`:''}</div>`}
+/* Vier Kennzahlen als [Name, Wert, Einheit, Zusatz, Zustand]. Was nicht eingetragen ist, macht dem Nächsten Platz. */
+function kennz(v,L){const y=new Date().getFullYear(),m=new Date().getMonth()+1,K=[],cs=status(v),zu=t=>{const c=cs.find(c=>c[1].startsWith(t));return c&&(c[0]==='bad'||c[0]==='warn')?c[0]:''},D=L.filter(e=>e.typ==='durchsicht'),ds=D[0],tag=d=>fmt(d).slice(0,6);
+ const va=L.find(e=>e.typ==='varroa');
+ if(va){const k=vaMass(va),w=vaWert(va,k);K.push(['Varroa',n1(w),k==='pro'?'% Befall':w===1?'Milbe/Tag':'Milben/Tag',`Richtwert ${vaRicht(va.datum,k)}${k==='pro'?'\u00a0%':''} · ${tag(va.datum)}`,zu('Varroa')])}else K.push(['Varroa','–','','noch keine Messung','']);
+ const G=PM('waage')?gewData(v.id):[],wa=D.filter(e=>e.waben);
+ if(G.length){const [d,kg]=G[G.length-1],p=[...G].reverse().find(x=>x[0]<=addDays(d,-7)),n=p&&Math.round((new Date(d)-new Date(p[0]))/864e5);
+  K.push(['Gewicht',n1(kg),'kg',daysSince(d)<=14&&p?`${sgn(kg-p[1])} kg in ${n} Tagen`:`gewogen am ${tag(d)}`,zu('Gewicht')])}
+ else if(wa.length)K.push(['Besetzte Waben',String(wa[0].waben),'',wa[1]?`${tag(wa[1].datum)}: ${wa[1].waben}`:`am ${tag(wa[0].datum)}`,'']);
+ const E=L.filter(e=>e.typ==='ernte'),sum=j=>E.filter(e=>e.datum.startsWith(String(j))).reduce((s,e)=>s+(e.kg||0),0),nE=E.filter(e=>e.datum.startsWith(String(y))).length;
+ K.push(['Honig '+y,n1(sum(y)),'kg',sum(y-1)?`${y-1}: ${n1(sum(y-1))} kg`:nE?`${nE} ${nE===1?'Ernte':'Ernten'}`:'keine Ernte','']);
+ const am=ds&&'Durchsicht '+vorT(ds.datum),WZ={keine:'Keine',napf:'Näpfchen',bestiftet:'Bestiftet',verdeckelt:'Verdeckelt'},FU={knapp:'Knapp',ok:'Ok',reich:'Reichlich'};
+ const futter=ds&&FU[ds.futter]&&['Futter',FU[ds.futter],'',am,zu('Futter')],zellen=ds&&WZ[ds.weisel]&&['Weiselzellen',WZ[ds.weisel],'',am,zu('Weiselzellen')];
+ const f=m>=4&&m<=7?zellen||futter:futter||zellen;K.push(f||['Durchsicht',ds?(daysSince(ds.datum)<=0?'Heute':daysSince(ds.datum)===1?'Gestern':String(daysSince(ds.datum))):'–',ds&&daysSince(ds.datum)>1?'Tage her':'',ds?fmtL(ds.datum):'noch keine',zu('Durchsicht')]);
+ if(K.length<4)K.push(futter&&f!==futter?futter:['Einträge',String(L.length),'',L.length?'zuletzt am '+tag(L[0].datum):'noch keine','']);
+ return K}
+const kennzHtml=(v,L)=>`<dl class="werte">${kennz(v,L).map(([t,w,e,z,k])=>`<div><dt>${t}</dt><dd class="w"><b>${w}</b>${e?' '+e:''}</dd><dd class="z${k?' auf':''}">${k?`<i style="background:${LCOL[k]}"></i>`:''}<span>${z}</span></dd></div>`).join('')}</dl>`;
 /* ---------- Ernte: der Moment zum Herzeigen ---------- */
 function rollNum(el,to,ms=900,io){if(!el)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=n1(to);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=io?(k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2):1-Math.pow(1-k,3);el.textContent=n1(to*e);if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function ernteWin(e){const y=+e.datum.slice(0,4),E=S.log.filter(x=>x.typ==='ernte'),sum=Y=>E.filter(x=>x.datum.startsWith(String(Y))).reduce((a,x)=>a+(x.kg||0),0);
@@ -3216,7 +3235,7 @@ function actGrid(id){const A=acts(),core=CORE.filter(t=>A.includes(t)),rest=A.fi
  const tog=fold?`<button class="act more${op?' open wide':''}" data-act="axMore" data-id="${id}" aria-expanded="${op}"><span class="ti2">${ic('chevD')}</span>${op?'Weniger anzeigen':'Mehr'}</button>`:'';
  return `<div class="actions n${N}">${L.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${op?'':tog}${'<span class="act nil"></span>'.repeat(pad)}${op?tog:''}</div>`}
 /* ---------- Neu in Zargo ---------- */
-const NEWS=[['Varroa-Verlauf und Völker vereinigen','Die Stockkarte zeigt jede Milbenzählung als Kurve, mit Richtwert und Behandlungen. So siehst du, ob eine Behandlung gewirkt hat. Zwei Völker legst du unter „Mehr“ in der Stockkarte zusammen, beide Vorgeschichten bleiben erhalten.'],['Handy und PC abgleichen, Excel übernehmen','Beides findest du in den Einstellungen. Unter Bienenstände lässt sich das Gesundheitszeugnis fotografieren, unter Werkzeuge eine Asiatische Hornisse melden.'],['Dein Stand auf einen Blick','Oben auf der Startseite stehen deine Völker als Beuten, mit so vielen Zargen, wie du eingetragen hast. Antippen öffnet die Stockkarte. Darunter steht in einem Satz, wo es etwas zu tun gibt.'],['Klarer und ruhiger','Größere Überschriften, größere Tasten und weniger Farbe. In der Stockkarte steht der Zustand des Volks jetzt ganz oben.'],['Neues Aussehen','Zargo hat ein eigenes Logo, eigene Schriften und Farben erhalten. Die Hauptschaltflächen sind jetzt honigfarben. Deine Daten bleiben unverändert.'],['WabenWerk heißt jetzt Zargo','Neuer Name, gleiche App.'],['Vertretungsblatt, Quittung, NFC','Vertretungsblatt unter Werkzeuge, Quittung beim Verkauf, NFC-Aufkleber im QR-Code-Blatt eines Volks.'],['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt jedes Volk an und nimmt die Angaben per Sprache auf. Zum Abschluss „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und die Kosten pro Glas sehen. Zu finden unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometerwert je Los mit Ampelbewertung. Der Losbericht zeigt Ernten, Völker und Behandlungen, auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
+const NEWS=[['Kennzahlen und Befund zuerst','Die Stockkarte beginnt jetzt mit vier Kennzahlen, zum Beispiel Milben mit Richtwert und Gewicht mit Veränderung. Darunter steht, was auffällig ist. Die Auswertungen kommen vor den Einträgen. Empfehlungen stehen klein darunter und lassen sich in den Einstellungen ausschalten.'],['Varroa-Verlauf und Völker vereinigen','Die Stockkarte zeigt jede Milbenzählung als Kurve, mit Richtwert und Behandlungen. So siehst du, ob eine Behandlung gewirkt hat. Zwei Völker legst du unter „Mehr“ in der Stockkarte zusammen, beide Vorgeschichten bleiben erhalten.'],['Handy und PC abgleichen, Excel übernehmen','Beides findest du in den Einstellungen. Unter Bienenstände lässt sich das Gesundheitszeugnis fotografieren, unter Werkzeuge eine Asiatische Hornisse melden.'],['Dein Stand auf einen Blick','Oben auf der Startseite stehen deine Völker als Beuten, mit so vielen Zargen, wie du eingetragen hast. Antippen öffnet die Stockkarte. Darunter steht, wie viele Völker auffällig sind.'],['Klarer und ruhiger','Größere Überschriften, größere Tasten und weniger Farbe. In der Stockkarte steht der Zustand des Volks jetzt ganz oben.'],['Neues Aussehen','Zargo hat ein eigenes Logo, eigene Schriften und Farben erhalten. Die Hauptschaltflächen sind jetzt honigfarben. Deine Daten bleiben unverändert.'],['WabenWerk heißt jetzt Zargo','Neuer Name, gleiche App.'],['Vertretungsblatt, Quittung, NFC','Vertretungsblatt unter Werkzeuge, Quittung beim Verkauf, NFC-Aufkleber im QR-Code-Blatt eines Volks.'],['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt jedes Volk an und nimmt die Angaben per Sprache auf. Zum Abschluss „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und die Kosten pro Glas sehen. Zu finden unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometerwert je Los mit Ampelbewertung. Der Losbericht zeigt Ernten, Völker und Behandlungen, auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
 function newsCard(){if(!INFOS()||S.cfg.news===NEWSV||!S.voelker.length)return '';
  return `<div class="card news"><div class="nh"><span class="ti2" style="${tint('#C77A12')}">${ic('spark')}</span><b>Neu in Zargo</b></div>${(li=>`<ul>${NEWS.slice(0,2).map(li).join('')}</ul><details class="jdet"><summary>${ic('chevD')}Frühere Neuigkeiten</summary><ul>${NEWS.slice(2).map(li).join('')}</ul></details>`)(([t,d])=>`<li><b>${t}</b>${d}</li>`)}<button class="btn sec" style="width:100%" data-act="newsOk">Verstanden</button></div>`}
 /* ---------- Erste Schritte ---------- */
@@ -3274,8 +3293,7 @@ function greetWx(){
 }
 function greetTip(){
  if(!PM('tipp')||!EMPF())return null;
- const t=TIPS[new Date().getMonth()][1],i=t.indexOf('. ');
- return i>0&&i<=28?{title:t.slice(0,i),text:t.slice(i+2)}:{text:t};
+ return {title:'Saisontipp',text:TIPS[new Date().getMonth()][1]};
 }
 function fillGreet(){
  const box=$('#greet');if(!box||typeof renderGreetingCard!=='function')return;
@@ -3290,14 +3308,14 @@ function fillGreet(){
   seasonTip:greetTip()
  },{href:'#/rueckblick'});
 }
-/* Ein Satz für den ganzen Stand */
+/* Der ganze Stand in einer Zeile: wie viele Völker auffällig sind, bei einem Volk gleich der Befund */
 function greetSatz(){
  const A=aktiv();if(!A.length)return null;
- const T=A.filter(v=>status(v).some(c=>c[0]==='bad'||c[0]==='warn')),nm=v=>v.name;
- if(!T.length)return A.some(v=>volkLog(v.id).some(e=>e.typ==='durchsicht'))?{strong:'Alles im grünen Bereich.',text:A.length===1?'':'Bei keinem Volk ist etwas auffällig.'}:{strong:'Noch keine Durchsicht eingetragen.',text:'Danach schätzt die App deine Völker ein.'};
- if(T.length===1){const d=document.createElement('div');d.innerHTML=lageD(T[0])[1];d.querySelector('.mehrp')?.remove();const b=d.querySelector('b');return {strong:nm(T[0])+': '+(b?.textContent||''),text:(b?.nextSibling?.textContent||'').trim()}}
+ const T=A.filter(v=>status(v).some(c=>c[0]==='bad'||c[0]==='warn')),kn=v=>v.name.replace(/\s*[„“"][^„“"]*[“”"]\s*$/,'')||v.name,nm=v=>A.filter(x=>kn(x)===kn(v)).length>1?v.name:kn(v);
+ if(!T.length)return A.some(v=>volkLog(v.id).some(e=>e.typ==='durchsicht'))?{strong:A.length===1?`${nm(A[0])} ist unauffällig.`:`Alle ${A.length} Völker unauffällig.`,text:''}:{strong:'Noch keine Durchsicht eingetragen.',text:'Danach wertet die App deine Völker aus.'};
+ if(T.length===1){const F=befund(T[0]).f,[b,e]=F[0];return {strong:`${nm(T[0])}: ${b}.`,text:F.length>1?`Außerdem: ${F.slice(1).map(x=>x[0]).join(', ')}.`:e?e+'.':''}}
  const L=T.slice(0,3).map(nm),r=T.length-L.length;
- return {strong:`Bei ${T.length} Völkern lohnt ein Blick.`,text:r?`${L.slice(0,2).join(', ')} und ${r+1} weitere.`:`${L.slice(0,-1).join(', ')} und ${L[L.length-1]}.`};
+ return {strong:`${T.length} von ${A.length} Völkern auffällig.`,text:r?`${L.slice(0,2).join(', ')} und ${r+1} weitere.`:`${L.slice(0,-1).join(', ')} und ${L[L.length-1]}.`};
 }
 function render(){
  if(location.hash==='#/scan'){history.replaceState(null,'','#/');setTimeout(()=>S.voelker.length&&scanStart(),300)}
