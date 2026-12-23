@@ -28,7 +28,8 @@ Zargo ist eine offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbsimker. 
 ### Planung und Saison
 - **Termine** für Schwarmkontrolle, Varroa-Kontrolle, Behandlungsende und Wartezeit; Export als ICS-Datei mit Erinnerung
 - **Saisontipp** für jeden Monat
-- **Wetter am Bienenstand** (Open-Meteo) mit Bewertung für Durchsicht, Flug und Behandlung
+- **Wetter am Bienenstand** (Deutscher Wetterdienst) mit Bewertung für Durchsicht und Flug und den Temperaturen der nächsten Tage
+- **Ortssuche ohne Internet**: rund 82.000 deutsche Orte und Gemeinden und die Postleitzahlen liegen in der App
 - **Trachtkalender** mit Blühzeiten, angepasst an Breitengrad und Höhe des Standes und an eigene Beobachtungen
 - **Bienenstände auf der Karte** (OpenStreetMap) mit Trachten und **Wanderung** zwischen Ständen
 - **Tierseuchenkasse**: Erinnerung an die jährliche Meldung mit vorbereitetem Meldetext
@@ -80,4 +81,5 @@ Prototyp in Entwicklung. Die Varroa-Richtwerte dienen nur der Orientierung; regi
 - Icons: [Lucide](https://lucide.dev) (ISC-Lizenz); Bienenbeute, Honigglas und Wabe als eigene Zeichnungen im selben Stil.
 - Bibliotheken in `vendor/`: qrcode-generator (MIT), jsQR (Apache-2.0), Leaflet (BSD-2-Clause), siehe `vendor/README.txt`.
 - Schriften: Sora und Inter (SIL Open Font License), lokal in `zargo-brand/fonts/`.
-- Wetter: [Open-Meteo](https://open-meteo.com) (CC BY 4.0); Karten: © OpenStreetMap-Mitwirkende.
+- Wetter: Datenbasis [Deutscher Wetterdienst](https://www.dwd.de) (CC BY 4.0), abgerufen über [Bright Sky](https://brightsky.dev); Karten: © OpenStreetMap-Mitwirkende.
+- Orte und Postleitzahlen: [GeoNames](https://www.geonames.org) (CC BY 4.0), gekürzt und zusammengefasst.

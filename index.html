@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' data: blob: https://api.open-meteo.com https://geocoding-api.open-meteo.com; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' data: blob: https://api.brightsky.dev; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#FBF6EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17130E" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -642,7 +642,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.seg input:focus-visi
 /* ---------- Daten ---------- */
 const KEY='wabenwerk-v1';
 const CFG0={name:'',adresse:'',regnr:'',tskStichtag:'01.01.',tskFrist:'15.01.',tskGemeldet:{},backupDays:30,lastBackup:0,remind:'off',honig:true};
-const NEWSV='2026-12n';
+const NEWSV='2026-12o';
 const blank=()=>({voelker:[],log:[],staende:{},lose:[],verkauf:[],material:[],reserv:[],waage:[],kunden:{},ausgaben:[],zeug:[],horn:[],cfg:{...CFG0,created:Date.now(),news:NEWSV}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
@@ -1140,7 +1140,7 @@ function viewMehr(){
  <h2>Geräte abgleichen</h2><div class="group">${L('abgl','sync','','Handy und PC abgleichen<small class="small" style="display:block">'+((x=>x?'zuletzt mit '+esc(x.name)+' am '+new Date(x.t).toLocaleDateString('de-DE'):'Einträge beider Geräte zusammenführen')(Object.values(SYG.mit).sort((a,b)=>b.t-a.t)[0]))+'</small>')}</div>
  <h2>Daten</h2><div class="group">${L('liste','file','','Liste aus Excel übernehmen<small class="small" style="display:block">Völker und Einträge aus .xlsx oder CSV</small>')}${L('demo','spark','#C77A12','Beispieldaten laden')}${L('wipe','trash','#B83A2B','Alle Daten löschen','red')}</div>
  ${proBox()}
- <h2>Info</h2><div class="card small" style="line-height:1.55"><b style="color:var(--ink)">Zargo</b> · Prototyp ${new Date().getFullYear()} · <a href="info/" style="color:var(--honeyd)">Über die App</a><br>Varroa-Ampel nach Richtwerten für den natürlichen Milbenfall (Mai 3, Juni–August 10, September 5 Milben/Tag; Ableger und Schwärme im ersten Jahr höchstens 5; Befall ab 3 % bei Auswaschung). Regionale Empfehlungen der Bieneninstitute haben Vorrang.<br>Königinnen-Farben nach internationalem Farbcode (1/6 weiß, 2/7 gelb, 3/8 rot, 4/9 grün, 5/0 blau).</div>
+ <h2>Info</h2><div class="card small" style="line-height:1.55"><b style="color:var(--ink)">Zargo</b> · Prototyp ${new Date().getFullYear()} · <a href="info/" style="color:var(--honeyd)">Über die App</a><br>Varroa-Ampel nach Richtwerten für den natürlichen Milbenfall (Mai 3, Juni–August 10, September 5 Milben/Tag; Ableger und Schwärme im ersten Jahr höchstens 5; Befall ab 3 % bei Auswaschung). Regionale Empfehlungen der Bieneninstitute haben Vorrang.<br>Wetter: Datenbasis <a href="https://www.dwd.de/" target="_blank" rel="noopener" style="color:var(--honeyd)">Deutscher Wetterdienst</a>, abgerufen über <a href="https://brightsky.dev/" target="_blank" rel="noopener" style="color:var(--honeyd)">Bright Sky</a>. Ortssuche: <a href="https://www.geonames.org/" target="_blank" rel="noopener" style="color:var(--honeyd)">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:var(--honeyd)">CC BY 4.0</a>, gekürzt. Karte: © OpenStreetMap-Mitwirkende.<br>Königinnen-Farben nach internationalem Farbcode (1/6 weiß, 2/7 gelb, 3/8 rot, 4/9 grün, 5/0 blau).</div>
  <input type="file" id="imp" accept="application/json,.json" hidden>`;
 }
 
@@ -1787,7 +1787,7 @@ function syMisch(A,B,seit=0){
  const a=syAlle(A),b=syAlle(B),am=A.mt||{},bm=B.mt||{},aw=A.weg||{},bw=B.weg||{},E=new Map(),mt={},weg={},st={neu:[],anders:[],weg:[],beide:[],doppelt:[]};
  const ts=(k,r,m)=>m[k]||(k.startsWith('log:')?r?.t:0)||0;
  for(const k of new Set([...a.keys(),...b.keys()])){let ra=a.get(k),rb=b.get(k);const ha=a.has(k),hb=b.has(k),ta=ha?ts(k,ra,am):0,tb=hb?ts(k,rb,bm):0;
-  /* Die Höhe holt sich jedes Gerät selbst aus dem Wetterdienst: kein Unterschied, den jemand gemacht hat */
+  /* Die Höhe schätzt jedes Gerät selbst aus der Ortsliste: kein Unterschied, den jemand gemacht hat */
   if(ha&&hb&&k.startsWith('staende:')&&ra&&rb&&ra.lat===rb.lat&&ra.lon===rb.lon&&(ra.hoehe==null)!==(rb.hoehe==null)){const h=ra.hoehe??rb.hoehe;ra={...ra,hoehe:h};rb={...rb,hoehe:h}}
   if(ha&&hb){let r=ra,t=Math.max(ta,tb);const sa=sySort(ra),sb=sySort(rb);
    if(sa!==sb){let vonB=tb>ta;
@@ -2045,14 +2045,34 @@ function bindDictat(f){
 
 /* ---------- 3. Wetter ---------- */
 const wxIcon=c=>c>=95?'storm':c>=71&&c<=86?'snow':c>=51?'rain':c>=45?'fog':c>=3?'cloud':c>=1?'cloudsun':'sun';
-const WXT=c=>c>=95?'Gewitter':c>=71&&c<=86?'Schnee':c>=61?'Regen':c>=51?'Niesel':c>=45?'Nebel':c>=3?'bedeckt':c>=1?'leicht bewölkt':'sonnig';
-async function wetter(lat,lon,force){
- const key='wabenwerk-wx-'+(+lat).toFixed(2)+','+(+lon).toFixed(2);let c=null;try{c=JSON.parse(localStorage.getItem(key))}catch(e){}
- if(c&&!force&&Date.now()-c.t<30*6e4)return c;
- try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7`;
-  const r=await fetch(u);if(!r.ok)throw 0;const d=await r.json();c={t:Date.now(),d};localStorage.setItem(key,JSON.stringify(c));return c}
- catch(e){if(c){c.stale=1;return c}throw e}
+const WXT=(c,n)=>c>=95?'Gewitter':c>=71&&c<=86?'Schnee':c>=61?'Regen':c>=51?'leichter Regen':c>=45?'Nebel':c>=3?'bedeckt':c>=1?'leicht bewölkt':n?'klar':'sonnig';
+/* Werte des Deutschen Wetterdienstes, abgerufen über Bright Sky. Gesendet wird nur der auf rund einen Kilometer gerundete Standort. */
+const wxCode=h=>{const c=h.condition,i=h.icon||'',nass=c==='rain'||c==='sleet'||c==='snow',w=h.cloud_cover;
+ if(c==='thunderstorm'||c==='hail'||i==='thunderstorm'||i==='hail')return 95;if(c==='fog'||i==='fog')return 45;
+ if(nass&&(h.precipitation>0||/^(rain|sleet|snow)$/.test(i)))return c!=='rain'?71:i==='rain'||h.precipitation>=.5?61:51;
+ return w!=null?(w>80?3:w>25?1:0):/^cloudy|wind/.test(i)?3:/^partly/.test(i)?1:0};
+async function wxHol(q){const r=await fetch('https://api.brightsky.dev/'+q);if(!r.ok)throw {status:r.status};return r.json()}
+const wxKm=m=>m<1000?'unter 1\u00a0km':Math.round(m/1000)+'\u00a0km',wxName=s=>(s||'').toLowerCase().replace(/(^|[^a-zäöüß])([a-zäöü])/g,(m,a,b)=>a+b.toUpperCase());
+/* Liegt die nächste Station viel höher oder tiefer als der Stand, passen ihre Temperaturen nicht. Dann zählt der Höhenunterschied mit: 100 m wiegen so viel wie 10 km. */
+const wxStation=(S,h)=>S.filter(s=>s.observation_type==='forecast'&&s.height!=null).sort((a,b)=>(a.distance/1000+Math.abs(a.height-h)/10)-(b.distance/1000+Math.abs(b.height-h)/10))[0];
+function wxBau(j){const W=j.weather||[],ende=addDays(today(),7),T=new Map(),src=j.sources.find(s=>s.observation_type==='forecast')||j.sources[0],X=W.filter(h=>h.timestamp.slice(0,10)<ende);if(!X.some(h=>h.temperature!=null))throw {status:404};
+ for(const h of X){const d=h.timestamp.slice(0,10);(T.get(d)||T.set(d,[]).get(d)).push(h)}
+ const jetzt=X.filter(h=>h.temperature!=null).reduce((a,b)=>Math.abs(new Date(b.timestamp)-Date.now())<Math.abs(new Date(a.timestamp)-Date.now())?b:a),D=[...T].filter(([,l])=>l.filter(h=>h.temperature!=null).length>=20),mm=(l,k,f)=>{const v=l.map(h=>h[k]).filter(x=>x!=null);return v.length?f(...v):null};
+ return {current:{time:jetzt.timestamp.slice(0,16),temperature_2m:jetzt.temperature,precipitation:jetzt.precipitation||0,weather_code:wxCode(jetzt),wind_speed_10m:jetzt.wind_speed??0,nacht:/night/.test(jetzt.icon||'')},
+  hourly:{time:X.map(h=>h.timestamp.slice(0,16)),temperature_2m:X.map(h=>h.temperature),precipitation_probability:X.map(h=>h.precipitation_probability??null),wind_speed_10m:X.map(h=>h.wind_speed??0),weather_code:X.map(wxCode)},
+  daily:{time:D.map(([d])=>d),temperature_2m_max:D.map(([,l])=>mm(l,'temperature',Math.max)),temperature_2m_min:D.map(([,l])=>mm(l,'temperature',Math.min)),precipitation_probability_max:D.map(([,l])=>mm(l,'precipitation_probability',Math.max)),code:D.map(([,l])=>Math.max(...l.filter(h=>+h.timestamp.slice(11,13)>=9&&+h.timestamp.slice(11,13)<18).map(wxCode)))},
+  station:src?{id:src.id,name:wxName(src.station_name),km:src.distance,h:src.height}:null}}
+async function wetter(lat,lon,force,hoehe){
+ const la=(+lat).toFixed(2),lo=(+lon).toFixed(2),key='wabenwerk-wx2-'+la+','+lo;let c=null;try{c=JSON.parse(localStorage.getItem(key))}catch(e){}
+ const passt=c&&(hoehe==null||c.h===hoehe);if(c&&!force&&passt&&Date.now()-c.t<30*6e4&&c.d.daily.time[0]===today())return c;
+ try{const z='date='+today()+'T00:00&last_date='+addDays(today(),7)+'T00:00&tz=Europe/Berlin',ort='lat='+la+'&lon='+lo;let j=null,s=passt?c.wahl:null;
+  if(s)j=await wxHol('weather?source_id='+s.id+'&'+z).catch(e=>{if(e?.status!==404)throw e;s=null;return null});
+  if(!j){j=await wxHol('weather?'+ort+'&'+z);const f=j.sources.find(x=>x.observation_type==='forecast');
+   if(hoehe!=null&&f&&Math.abs(f.height-hoehe)>200){const b=wxStation((await wxHol('sources?'+ort+'&max_dist=50000')).sources,hoehe);if(b&&b.id!==f.id){s={id:b.id,distance:b.distance};j=await wxHol('weather?source_id='+b.id+'&'+z)}}}
+  const d=wxBau(j);if(s&&d.station)d.station.km=s.distance;c={t:Date.now(),d,h:hoehe??null,...(s?{wahl:s}:{})};localStorage.setItem(key,JSON.stringify(c));return c}
+ catch(e){if(c&&e?.status!==404){c.stale=1;return c}throw e}
 }
+for(const k of Object.keys(localStorage))if(k.startsWith('wabenwerk-wx-'))localStorage.removeItem(k);
 function wxUrteil(d){
  const okH=(i)=>d.hourly.temperature_2m[i]>=15&&d.hourly.wind_speed_10m[i]<25&&(d.hourly.precipitation_probability[i]??0)<40&&d.hourly.weather_code[i]<51;
  const cur=d.current,curOk=cur.temperature_2m>=15&&cur.wind_speed_10m<25&&cur.weather_code<51&&!cur.precipitation;
@@ -2073,13 +2093,33 @@ function wxCard(st){
 async function fillWx(){await fillWx0();balance()}
 async function fillWx0(){
  const box=$('#wx');if(!box)return;const st=box.dataset.stand,c=S.staende[st];
- try{const w=await wetter(c.lat,c.lon),d=w.d,cur=d.current,u=wxUrteil(d);if(!box.isConnected)return;fillGreet();
-  box.innerHTML=`<div class="wxh"><div class="wxi big">${ic(wxIcon(cur.weather_code))}</div><div class="wxt"><div class="small">${ic('pin')}${esc(st)}${w.stale?' · offline, Stand '+new Date(w.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):''}</div><div class="temp">${Math.round(cur.temperature_2m)}°<span>${WXT(cur.weather_code)}</span></div></div><div class="wxm"><div>${ic('wind')}${Math.round(cur.wind_speed_10m)} km/h</div><div>${ic('rain')}${d.daily.precipitation_probability_max[0]??0} %</div><div>${Math.round(d.daily.temperature_2m_min[0])}° / ${Math.round(d.daily.temperature_2m_max[0])}°</div></div></div>
+ try{const w=await wetter(c.lat,c.lon,false,c.hoehe),d=w.d,cur=d.current,u=wxUrteil(d);if(!box.isConnected)return;fillGreet();
+  box.innerHTML=`<div class="wxh"><div class="wxi big">${ic(cur.nacht&&cur.weather_code<1?'moon':wxIcon(cur.weather_code))}</div><div class="wxt"><div class="small">${ic('pin')}${esc(st)}${w.stale?' · offline, Stand '+new Date(w.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):''}</div><div class="temp">${Math.round(cur.temperature_2m)}°<span>${WXT(cur.weather_code,cur.nacht)}</span></div></div><div class="wxm"><div>${ic('wind')}${Math.round(cur.wind_speed_10m)} km/h</div><div>${ic('rain')}${d.daily.precipitation_probability_max[0]??0} %</div><div>${Math.round(d.daily.temperature_2m_min[0])}° / ${Math.round(d.daily.temperature_2m_max[0])}°</div></div></div>
   <div class="pills" style="margin-top:10px">${pillsHtml([u.ds,u.flug?['ok','Flugwetter']:['','kein Flugwetter']]).replace(/^<div class="pills">|<\/div>$/g,'')}</div>
-  <div class="wxdays" role="group" aria-label="Höchst- und Tiefsttemperatur der nächsten Tage">${d.daily.time.slice(1).map((z,j)=>{const i=j+1,D=new Date(z+'T12:00');return `<div><span aria-label="${D.toLocaleDateString('de-DE',{weekday:'long'})}">${D.toLocaleDateString('de-DE',{weekday:'short'})}</span>${ic(wxIcon(Math.max(...d.hourly.weather_code.slice(i*24+9,i*24+18))))}<b>${Math.round(d.daily.temperature_2m_max[i])}°</b><small>${Math.round(d.daily.temperature_2m_min[i])}°</small></div>`}).join('')}</div>
-  <div class="wxq"><span>Höchst- und Tiefstwerte</span><a class="small" href="https://open-meteo.com/" target="_blank" rel="noopener">Daten: Open-Meteo</a></div>`;
- }catch(e){if(box.isConnected)box.innerHTML=`<div class="small">${ic('pin')}${esc(st)} · Gerade kein Wetter, vermutlich kein Netz. Es kommt von selbst wieder.</div>`}
+  <div class="wxdays" role="group" aria-label="Höchst- und Tiefsttemperatur der nächsten Tage">${d.daily.time.slice(1).map((z,j)=>{const i=j+1,D=new Date(z+'T12:00');return `<div><span aria-label="${D.toLocaleDateString('de-DE',{weekday:'long'})}">${D.toLocaleDateString('de-DE',{weekday:'short'})}</span>${ic(wxIcon(d.daily.code[i]))}<b>${Math.round(d.daily.temperature_2m_max[i])}°</b><small>${Math.round(d.daily.temperature_2m_min[i])}°</small></div>`}).join('')}</div>
+  <div class="wxq"><span>Höchst- und Tiefstwerte${d.station?`, Station ${esc(d.station.name)} (${wxKm(d.station.km)})`:''}</span><a class="small" href="https://www.dwd.de/" target="_blank" rel="noopener">Datenbasis: Deutscher Wetterdienst</a></div>`;
+ }catch(e){if(box.isConnected)box.innerHTML=`<div class="small">${ic('pin')}${esc(st)} · ${e?.status===404?'Für diesen Ort hat der Deutsche Wetterdienst keine Vorhersage.':'Gerade kein Wetter, vermutlich kein Netz. Es kommt von selbst wieder.'}</div>`}
 }
+
+/* ---------- Ortsliste ----------
+   Liegt in der App, die Suche braucht kein Internet und schickt nichts weg. Aufbau siehe vendor/README.txt */
+const ORTE_URL='vendor/orte-1.txt';let ORTE=null;
+const oFalt=s=>s.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function orte(){return ORTE||(ORTE=(async()=>{const r=await fetch(ORTE_URL);if(!r.ok)throw 0;const [,k,n,la,lo,h,ki,gr,pl]=(await r.text()).split('\n\n');
+  const K=k.split(';'),Z=(s,i,l)=>parseInt(s.slice(i*l,i*l+l),36);let vor='';const N=n.split('\n').map(z=>vor=vor.slice(0,parseInt(z[0],36))+z.slice(1));let q='';
+  return {N,F:N.map(oFalt),n:N.length,la:i=>47+Z(la,i,3)/500,lo:i=>5+Z(lo,i,3)/500,h:i=>{const x=Z(h,i,2);return x===1295?null:x*10},k:i=>K[Z(ki,i,2)],g:i=>+gr[i],
+   P:pl.split('\n').map(z=>{const [p,name,l]=z.split(';');q=p||q;return {p:q,name,lat:47+Z(l,0,3)/500,lon:5+Z(l,1,3)/500}})}})().catch(e=>{ORTE=null;throw e}))}
+async function ortSuche(text,max=8){const O=await orte(),zahl=(text.match(/\d{2,5}/)||[])[0],q=oFalt(text.replace(/\d+/g,' '));
+ if(zahl)return O.P.filter(x=>x.p.startsWith(zahl)&&(!q||oFalt(x.name).includes(q))).slice(0,max).map(x=>({name:x.name,sub:x.p,lat:x.lat,lon:x.lon}));
+ if(q.length<2)return [];
+ const such=q=>{const w=q.split(' '),T=[];for(let i=0;i<O.n;i++){const f=O.F[i];let r;if(f===q)r=0;else if(f.startsWith(q))r=1;else if(f.includes(' '+q))r=2;else if(w.length>1&&f.startsWith(w[0])&&w.slice(1).every(x=>(' '+f+' '+oFalt(O.k(i))).includes(' '+x)))r=2;else continue;T.push([r-O.g(i)*.6,i])}
+  return T.sort((a,b)=>a[0]-b[0]||O.N[a[1]].length-O.N[b[1]].length||a[1]-b[1]).slice(0,max)};
+ let T=such(q);if(!T.length&&/[aou]e/.test(q))T=such(q.replace(/([aou])e/g,'$1'));
+ return T.map(([,i])=>({name:O.N[i],sub:O.k(i),lat:O.la(i),lon:O.lo(i)}))}
+/* Höhe des nächsten Orts, höchstens 8 km entfernt */
+async function ortHoehe(lat,lon){const O=await orte(),c=Math.cos(lat*Math.PI/180)*111;let b=64,h=null;for(let i=0;i<O.n;i++){const y=(O.la(i)-lat)*111;if(y>8||y<-8)continue;const x=(O.lo(i)-lon)*c,d=x*x+y*y;if(d<b&&O.h(i)!=null){b=d;h=O.h(i)}}return h}
+/* einmal im Hintergrund auf dem Gerät ablegen, damit die Suche später ohne Netz geht. Bleibt bei Updates der App liegen. */
+async function orteAblegen(){try{if(!window.caches||!navigator.onLine||navigator.connection?.saveData)return;const c=await caches.open('wabenwerk-data');if(!await c.match(ORTE_URL))await c.add(ORTE_URL)}catch(e){}}
 
 /* ---------- 4. QR-Codes & Scanner ---------- */
 const volkUrl=id=>location.origin+location.pathname.replace(/index\.html$/,'')+'#/volk/'+id;
@@ -2335,7 +2375,7 @@ function standForm(name){
    <div class="locbtns"><button type="button" class="btn sec" id="gpsBtn">${ic('pin')}Mein Standort</button><button type="button" class="btn sec" id="geoBtn">${ic('search')}Ort suchen</button></div>
    <div id="geoBox" hidden><div class="search" style="margin:8px 0 6px"><input type="search" id="geoQ" placeholder="Ort oder PLZ"></div><div id="geoRes"></div></div>
    ${m.lat!=null?`<a class="small" style="display:inline-block;margin-top:8px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lon}">In Karten-App öffnen / Route</a>`:''}</div>
-  <div class="fld"><label class="l">Höhe über NN (m)</label><input type="number" name="hoehe" min="0" max="3000" inputmode="numeric" value="${m.hoehe??''}" placeholder="wird mit dem Standort automatisch ermittelt"></div>
+  <div class="fld"><label class="l">Höhe über NN (m)</label><input type="number" name="hoehe" min="0" max="3000" inputmode="numeric" value="${m.hoehe??''}" placeholder="wird aus dem nächsten Ort geschätzt"></div>
   <div class="fld"><label class="l">Trachtpflanzen am Stand</label><div class="pfl">${TRACHT.map(([k,n])=>`<input type="checkbox" name="pfl" value="${k}" id="pf-${k}" ${(m.pfl||[]).includes(k)?'checked':''}><label for="pf-${k}">${n.replace(' (Honigtau)','').replace(' (Akazie)','')}</label>`).join('')}</div>
    <label class="l">Weitere Trachten</label><input type="text" name="tracht" value="${esc(m.tracht||'')}" placeholder="z. B. Buchweizen, Kornblume"><label class="l">Notiz</label><textarea name="notiz" placeholder="Zufahrt, Eigentümer, Schlüssel …">${esc(m.notiz||'')}</textarea></div>
   ${!isNew?`<p class="hint">${standVoelker(name).length} Völker an diesem Stand.</p>`:''}
@@ -2356,9 +2396,9 @@ function standForm(name){
   navigator.geolocation.getCurrentPosition(p=>{f.lat.value=p.coords.latitude.toFixed(5);f.lon.value=p.coords.longitude.toFixed(5);toast('Standort übernommen')},()=>note('Standort konnte nicht ermittelt werden. Bitte Freigabe prüfen.'),{enableHighAccuracy:true,timeout:15000})};
  $('#geoBtn').onclick=()=>{$('#geoBox').hidden=false;$('#geoQ').focus()};if($('#vtBtn'))$('#vtBtn').onclick=()=>vertretung(name);
  let gt;$('#geoQ').oninput=e=>{clearTimeout(gt);const q=e.target.value.trim();if(q.length<2){$('#geoRes').innerHTML='';return}
-  gt=setTimeout(async()=>{try{const r=await(await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=de&countryCode=DE`)).json();
-   $('#geoRes').innerHTML=(r.results||[]).map(x=>`<button type="button" class="geoopt" data-lat="${x.latitude}" data-lon="${x.longitude}">${esc(x.name)}<span>${esc([x.postcodes?.[0],x.admin2||x.admin1].filter(Boolean).join(' · '))}</span></button>`).join('')||'<div class="small">Nichts gefunden.</div>';
-   $('#geoRes').querySelectorAll('.geoopt').forEach(b=>b.onclick=()=>{f.lat.value=(+b.dataset.lat).toFixed(5);f.lon.value=(+b.dataset.lon).toFixed(5);$('#geoBox').hidden=true;toast('Ort übernommen')})}catch(err){$('#geoRes').innerHTML='<div class="small">Suche offline nicht möglich.</div>'}},350)};
+  gt=setTimeout(async()=>{try{if(!ORTE)$('#geoRes').innerHTML='<div class="small">Ortsliste wird geladen …</div>';const r=await ortSuche(q);if($('#geoQ')?.value.trim()!==q)return;
+   $('#geoRes').innerHTML=r.map(x=>`<button type="button" class="geoopt" data-lat="${x.lat}" data-lon="${x.lon}">${esc(x.name)}<span>${esc(x.sub)}</span></button>`).join('')||'<div class="small">Nichts gefunden. Du kannst auch „Mein Standort“ nutzen oder die Koordinaten eintragen.</div>';
+   $('#geoRes').querySelectorAll('.geoopt').forEach(b=>b.onclick=()=>{f.lat.value=(+b.dataset.lat).toFixed(5);f.lon.value=(+b.dataset.lon).toFixed(5);$('#geoBox').hidden=true;toast('Ort übernommen')})}catch(err){$('#geoRes').innerHTML='<div class="small">Die Ortsliste ist noch nicht auf diesem Gerät. Bitte einmal mit Internet öffnen.</div>'}},200)};
  if($('#delStand'))$('#delStand').onclick=()=>{undoable('Stand gelöscht',()=>{delete S.staende[name]})};
 }
 function wanderForm(pre){
@@ -3090,7 +3130,7 @@ const FH=new Set();
 async function fillHoehe(){
  let ch=false;const h0=location.hash;
  for(const s of allStands()){const m=S.staende[s];if(!m||m.lat==null||m.hoehe!=null||FH.has(m.lat+','+m.lon))continue;FH.add(m.lat+','+m.lon);
-  try{const w=await wetter(m.lat,m.lon);if(typeof w.d.elevation==='number'&&S.staende[s]===m){m.hoehe=Math.round(w.d.elevation);SYB.set('staende:'+s,JSON.stringify(m));ch=true}}catch(e){}}
+  try{const h=await ortHoehe(+m.lat,+m.lon);if(h!=null&&S.staende[s]===m&&m.hoehe==null){m.hoehe=h;SYB.set('staende:'+s,JSON.stringify(m));ch=true}}catch(e){}}
  if(ch){store();if(location.hash===h0&&!$('#sheet').open)render()}
 }
 function beobForm(st,k){
@@ -3411,7 +3451,7 @@ function actGrid(id){const A=acts(),core=CORE.filter(t=>A.includes(t)),rest=A.fi
  const tog=fold?`<button class="act more${op?' open wide':''}" data-act="axMore" data-id="${id}" aria-expanded="${op}"><span class="ti2">${ic('chevD')}</span>${op?'Weniger anzeigen':'Mehr'}</button>`:'';
  return `<div class="actions n${N}">${L.map(t=>`<button class="act" data-act="add" data-typ="${t}" data-id="${id}">${tIcon(t)}${TYP[t].l}</button>`).join('')}${op?'':tog}${'<span class="act nil"></span>'.repeat(pad)}${op?tog:''}</div>`}
 /* ---------- Neu in Zargo ---------- */
-const NEWS=[['Mehr Sicherheit bei Behandlungen','Die Wartezeit ist nicht mehr mit 0 vorbelegt. Bitte prüfe auch ältere Einträge mit 0 Tagen. Vor einer Ernte weist Zargo auf Säurebehandlungen im selben Jahr hin. Ameisensäure 85 % steht nicht mehr in der Liste. Ableger und Schwärme haben im ersten Jahr einen eigenen Varroa-Richtwert.'],['Behandlungen, Stände und Königinnen vergleichen','Unter Werkzeuge gibt es jetzt „Auswertungen“ mit vier Bereichen. Die Stockkarte zeigt die Volksstärke als Kurve, neben dem Schnitt deiner anderen Völker. Gerechnet wird mit dem, was du schon eingetragen hast.'],['Kennzahlen und Befund zuerst','Die Stockkarte beginnt jetzt mit vier Kennzahlen, zum Beispiel Milben mit Richtwert und Gewicht mit Veränderung. Darunter steht, was auffällig ist. Die Auswertungen kommen vor den Einträgen. Empfehlungen stehen klein darunter und lassen sich in den Einstellungen ausschalten.'],['Varroa-Verlauf und Völker vereinigen','Die Stockkarte zeigt jede Milbenzählung als Kurve, mit Richtwert und Behandlungen. So siehst du, ob eine Behandlung gewirkt hat. Zwei Völker legst du unter „Mehr“ in der Stockkarte zusammen, beide Vorgeschichten bleiben erhalten.'],['Handy und PC abgleichen, Excel übernehmen','Beides findest du in den Einstellungen. Unter Bienenstände lässt sich das Gesundheitszeugnis fotografieren, unter Werkzeuge eine Asiatische Hornisse melden.'],['Dein Stand auf einen Blick','Oben auf der Startseite stehen deine Völker als Beuten, mit so vielen Zargen, wie du eingetragen hast. Antippen öffnet die Stockkarte. Darunter steht, wie viele Völker auffällig sind.'],['Klarer und ruhiger','Größere Überschriften, größere Tasten und weniger Farbe. In der Stockkarte steht der Zustand des Volks jetzt ganz oben.'],['Neues Aussehen','Zargo hat ein eigenes Logo, eigene Schriften und Farben erhalten. Die Hauptschaltflächen sind jetzt honigfarben. Deine Daten bleiben unverändert.'],['WabenWerk heißt jetzt Zargo','Neuer Name, gleiche App.'],['Vertretungsblatt, Quittung, NFC','Vertretungsblatt unter Werkzeuge, Quittung beim Verkauf, NFC-Aufkleber im QR-Code-Blatt eines Volks.'],['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt jedes Volk an und nimmt die Angaben per Sprache auf. Zum Abschluss „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und die Kosten pro Glas sehen. Zu finden unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometerwert je Los mit Ampelbewertung. Der Losbericht zeigt Ernten, Völker und Behandlungen, auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
+const NEWS=[['Wetter vom Deutschen Wetterdienst','Das Wetter kommt jetzt vom Deutschen Wetterdienst, mit Angabe der Station. Orte und Postleitzahlen findest du auch ohne Internet.'],['Mehr Sicherheit bei Behandlungen','Die Wartezeit ist nicht mehr mit 0 vorbelegt. Bitte prüfe auch ältere Einträge mit 0 Tagen. Vor einer Ernte weist Zargo auf Säurebehandlungen im selben Jahr hin. Ameisensäure 85 % steht nicht mehr in der Liste. Ableger und Schwärme haben im ersten Jahr einen eigenen Varroa-Richtwert.'],['Behandlungen, Stände und Königinnen vergleichen','Unter Werkzeuge gibt es jetzt „Auswertungen“ mit vier Bereichen. Die Stockkarte zeigt die Volksstärke als Kurve, neben dem Schnitt deiner anderen Völker. Gerechnet wird mit dem, was du schon eingetragen hast.'],['Kennzahlen und Befund zuerst','Die Stockkarte beginnt jetzt mit vier Kennzahlen, zum Beispiel Milben mit Richtwert und Gewicht mit Veränderung. Darunter steht, was auffällig ist. Die Auswertungen kommen vor den Einträgen. Empfehlungen stehen klein darunter und lassen sich in den Einstellungen ausschalten.'],['Varroa-Verlauf und Völker vereinigen','Die Stockkarte zeigt jede Milbenzählung als Kurve, mit Richtwert und Behandlungen. So siehst du, ob eine Behandlung gewirkt hat. Zwei Völker legst du unter „Mehr“ in der Stockkarte zusammen, beide Vorgeschichten bleiben erhalten.'],['Handy und PC abgleichen, Excel übernehmen','Beides findest du in den Einstellungen. Unter Bienenstände lässt sich das Gesundheitszeugnis fotografieren, unter Werkzeuge eine Asiatische Hornisse melden.'],['Dein Stand auf einen Blick','Oben auf der Startseite stehen deine Völker als Beuten, mit so vielen Zargen, wie du eingetragen hast. Antippen öffnet die Stockkarte. Darunter steht, wie viele Völker auffällig sind.'],['Klarer und ruhiger','Größere Überschriften, größere Tasten und weniger Farbe. In der Stockkarte steht der Zustand des Volks jetzt ganz oben.'],['Neues Aussehen','Zargo hat ein eigenes Logo, eigene Schriften und Farben erhalten. Die Hauptschaltflächen sind jetzt honigfarben. Deine Daten bleiben unverändert.'],['WabenWerk heißt jetzt Zargo','Neuer Name, gleiche App.'],['Vertretungsblatt, Quittung, NFC','Vertretungsblatt unter Werkzeuge, Quittung beim Verkauf, NFC-Aufkleber im QR-Code-Blatt eines Volks.'],['Freihändige Stand-Durchsicht','Bei „Stand durchsehen“ auf „Freihändig“ tippen. Die App sagt jedes Volk an und nimmt die Angaben per Sprache auf. Zum Abschluss „speichern“ oder „überspringen“ sagen.'],['Kosten & Gewinn','Ausgaben erfassen und die Kosten pro Glas sehen. Zu finden unter „Honig“.'],['Wassergehalt und Losbericht','Refraktometerwert je Los mit Ampelbewertung. Der Losbericht zeigt Ernten, Völker und Behandlungen, auch als PDF.'],['Königin gezeichnet','Mit Farbe und Plättchen-Nummer, Abfrage bei der Durchsicht.']];
 function newsCard(){if(!INFOS()||S.cfg.news===NEWSV||!S.voelker.length)return '';
  return `<div class="card news"><div class="nh"><span class="ti2" style="${tint('#C77A12')}">${ic('spark')}</span><b>Neu in Zargo</b></div>${(li=>`<ul>${NEWS.slice(0,2).map(li).join('')}</ul><details class="jdet"><summary>${ic('chevD')}Frühere Neuigkeiten</summary><ul>${NEWS.slice(2).map(li).join('')}</ul></details>`)(([t,d])=>`<li><b>${t}</b>${d}</li>`)}<button class="btn sec" style="width:100%" data-act="newsOk">Verstanden</button></div>`}
 /* ---------- Erste Schritte ---------- */
@@ -3463,7 +3503,7 @@ document.addEventListener('change',e=>{if(e.target.matches('.seg input,input[typ
 function greetWx(){
  if(!PM('wetter'))return null;
  const st=allStands().find(s=>S.staende[s]?.lat!=null&&standVoelker(s).length);if(!st)return null;
- const c=S.staende[st];let w=null;try{w=JSON.parse(localStorage.getItem('wabenwerk-wx-'+(+c.lat).toFixed(2)+','+(+c.lon).toFixed(2)))}catch(e){}
+ const c=S.staende[st];let w=null;try{w=JSON.parse(localStorage.getItem('wabenwerk-wx2-'+(+c.lat).toFixed(2)+','+(+c.lon).toFixed(2)))}catch(e){}
  const t=w?.d?.current?.temperature_2m;
  return w&&typeof t==='number'&&Date.now()-w.t<3*36e5?{tempC:t,place:st}:null;
 }
@@ -3658,7 +3698,7 @@ document.addEventListener('themechange',()=>{const r=document.querySelector(`#th
 (()=>{const sp=$('#splash');if(sessionStorage.wwSplash){sp.remove();return}sessionStorage.wwSplash=1;
  const hide=()=>{if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(()=>sp.remove(),700)};
  sp.addEventListener('click',hide);setTimeout(hide,matchMedia('(prefers-reduced-motion:reduce)').matches?600:3500)})();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>{syncReminders();bgSync();pruefeTermine()}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>{syncReminders();bgSync();pruefeTermine();setTimeout(orteAblegen,8000)}).catch(()=>{});
 addEventListener('offline',()=>toast('Kein Netz. Alles läuft weiter, nur Wetter und Karte warten.','info'));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pruefeTermine();fillGreet()}});
 </script>
