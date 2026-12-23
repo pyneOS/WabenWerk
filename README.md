@@ -21,9 +21,9 @@ Zargo ist eine offline-fähige Web-App (PWA) für Hobby- und Nebenerwerbsimker. 
 - **Hinweise** bei Schwarmstimmung, möglicher Weisellosigkeit, knappem Futter oder fälliger Durchsicht
 
 ### Varroa und Bestandsbuch
-- **Varroa-Ampel und Verlauf** für Gemüllwindel, Auswaschung oder Puderzucker, mit monatlichen Richtwerten
+- **Varroa-Ampel und Verlauf** für Gemüllwindel, Auswaschung oder Puderzucker, mit monatlichen Richtwerten und eigenem Wert für Jungvölker
 - **Bestandsbuch über Tierarzneimittel** nach Art. 108 VO (EU) 2019/6, automatisch geführt; Ausdruck mit Unterschriftsfeldern, PDF und CSV-Export
-- **Wartezeiten**: Warnung, wenn während einer Wartezeit eine Ernte eingetragen wird
+- **Wartezeiten**: Warnung, wenn während einer Wartezeit eine Ernte eingetragen wird, wenn die Wartezeit fehlt oder wenn vor der Ernte im selben Jahr mit Säure oder Thymol behandelt wurde
 
 ### Planung und Saison
 - **Termine** für Schwarmkontrolle, Varroa-Kontrolle, Behandlungsende und Wartezeit; Export als ICS-Datei mit Erinnerung
